@@ -413,13 +413,7 @@ fun MarkdownText (
                 }
               }
             }
-            is Format.SimplexName -> {
-              hasLinks = true
-              val ftStyle = Format.linkStyle
-              withAnnotation(tag = "SIMPLEX_NAME", annotation = i.toString()) {
-                withStyle(ftStyle) { append(ft.text) }
-              }
-            }
+            is Format.SimplexName -> append(ft.text)
             is Format.Email -> {
               hasLinks = true
               val ftStyle = Format.linkStyle
@@ -493,13 +487,6 @@ fun MarkdownText (
               withAnnotation("WEB_URL") { a -> openBrowserAlert(a.item, uriHandler) }
               withAnnotation("OTHER_URL") { a -> safeOpenUri(a.item, uriHandler) }
               withAnnotation("SIMPLEX_URL") { a -> uriHandler.openVerifiedSimplexUri(a.item) }
-              withAnnotation("SIMPLEX_NAME") { a ->
-                val idx = a.item.toIntOrNull()
-                val nameText = idx?.let { formattedText.getOrNull(it) }?.text
-                // The name string is routed through the same connect path as a
-                // link; planAndConnect resolves it on the core (name target).
-                if (nameText != null) uriHandler.openVerifiedSimplexUri(nameText)
-              }
             }
             if (hasSecrets) {
               withAnnotation("SECRET") { a ->
@@ -518,7 +505,7 @@ fun MarkdownText (
           },
           onHover = { offset ->
             val hasAnnotation: (String) -> Boolean = { tag -> annotatedText.hasStringAnnotations(tag, start = offset, end = offset) }
-            val hand = hasAnnotation("WEB_URL") || hasAnnotation("SIMPLEX_URL") || hasAnnotation("OTHER_URL") || hasAnnotation("SIMPLEX_NAME") || hasAnnotation("SECRET") || hasAnnotation("COMMAND") || hasAnnotation("MODAL")
+            val hand = hasAnnotation("WEB_URL") || hasAnnotation("SIMPLEX_URL") || hasAnnotation("OTHER_URL") || hasAnnotation("SECRET") || hasAnnotation("COMMAND") || hasAnnotation("MODAL")
             icon.value = if (hand) PointerIcon.Hand else PointerIcon.Text
           },
           onHoverExit = {

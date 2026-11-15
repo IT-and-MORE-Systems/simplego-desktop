@@ -679,11 +679,6 @@ private fun PasteLinkView(rhId: Long?, pastedLink: MutableState<String>, showQRC
           showQRCodeScanner.value = false
           withBGApi { connect(rhId, target.text, close) { pastedLink.value = "" } }
         }
-        is ConnectTarget.Name -> {
-          pastedLink.value = target.text
-          showQRCodeScanner.value = false
-          withBGApi { connect(rhId, target.text, close) { pastedLink.value = "" } }
-        }
         null -> AlertManager.shared.showAlertMsg(
           title = generalGetString(MR.strings.invalid_contact_link),
           text = generalGetString(MR.strings.the_text_you_pasted_is_not_a_link)
@@ -828,7 +823,6 @@ fun strIsSimplexLink(str: String): Boolean {
 
 sealed class ConnectTarget {
   class Link(val text: String, val linkType: SimplexLinkType, val linkText: String) : ConnectTarget()
-  class Name(val text: String, val nameInfo: SimplexNameInfo) : ConnectTarget()
 }
 
 fun strConnectTarget(str: String): ConnectTarget? {
@@ -838,11 +832,6 @@ fun strConnectTarget(str: String): ConnectTarget? {
     val fmt = links[0].format as Format.SimplexLink
     val text = if (fmt.showText != null) fmt.simplexUri else links[0].text
     return ConnectTarget.Link(text, fmt.linkType, fmt.simplexLinkText)
-  }
-  if (links.isEmpty()) {
-    val nameFt = parsedMd.firstOrNull { it.format is Format.SimplexName }
-    val nameInfo = (nameFt?.format as? Format.SimplexName)?.nameInfo
-    if (nameFt != null && nameInfo != null) return ConnectTarget.Name(nameFt.text, nameInfo)
   }
   return null
 }

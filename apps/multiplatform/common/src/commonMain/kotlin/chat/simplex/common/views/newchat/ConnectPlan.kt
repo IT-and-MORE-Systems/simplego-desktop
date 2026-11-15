@@ -41,9 +41,7 @@ suspend fun planAndConnect(
         return CompletableDeferred(false)
       }
     }
-    // A SimplexName falls through to apiConnectPlan, which resolves it on the
-    // core (the /_connect plan command accepts a name target, not only a link).
-    is ConnectTarget.Name, null -> {}
+    null -> {}
   }
   connectProgressManager.cancelConnectProgress()
   val inProgress = mutableStateOf(true)
