@@ -887,8 +887,6 @@
     <string name="relay_bar_all_relays_removed">Alle relays fjernet</string>
     <string name="embed_any_webpage_can_show">Enhver hjemmeside kan vise forhåndsvisningen.</string>
     <string name="badge_unknown_key_title">Mærke kan ikke bekræftes</string>
-    <string name="onboarding_be_free">Vær fri\ni dit netværk</string>
-    <string name="why_built_tagline">Vær fri i dit netværk.</string>
     <string name="v7_0_channels">Bedre kanaler 📢</string>
     <string name="block_subscriber_for_all_question">Blokér abonnent for alle?</string>
     <string name="one_hand_ui_bottom_bar">Værktøjslinje nederst</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="thousand_abbreviation">k</string>
     <!-- Connect via Link - MainActivity.kt -->
     <string name="connect_via_contact_link">Über den Kontaktadressen-Link verbinden?</string>
@@ -324,7 +323,9 @@
     <string name="your_settings">Einstellungen</string>
     <string name="your_simplex_contact_address">Ihre SimpleX-Adresse</string>
     <string name="database_passphrase_and_export">Datenbank-Passwort und -Export</string>
-    <string name="about_simplex_chat">Über SimpleX Chat</string>
+    <string name="about_simplex_chat">Über SENTINEL X</string>
+    <string name="about_app_license_notice">SENTINEL X basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhältst du von deinem SENTINEL X Administrator.</string>
+    <string name="about_app_third_party_notice">Rechner-Symbol und -Name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
     <string name="how_to_use_simplex_chat">Wie man SimpleX nutzt</string>
     <string name="markdown_help">Markdown-Hilfe</string>
     <string name="markdown_in_messages">Markdown in Nachrichten</string>
@@ -2711,15 +2712,6 @@
     <string name="onboarding_post_address">Diese Adresse in Ihrem Social‑Media‑Profil, auf Ihrer Webseite oder in Ihrer E‑Mail‑Signatur verwenden.</string>
     <string name="v6_5_invite_friends_descr">Wir haben das Verbinden für neue Nutzer vereinfacht.</string>
     <string name="your_public_address">Ihre öffentliche Adresse</string>
-    <string name="why_built_heading">Sie wurden ohne ein Benutzerkonto geboren.</string>
-    <string name="why_built_p1">Niemand verfolgte Ihre Gespräche. Niemand hat eine Karte erstellt, wo Sie überall waren. Privatsphäre war nie ein Feature – sie war eine Selbstverständlichkeit.</string>
-    <string name="why_built_p2">Dann sind wir online gegangen, und jede Plattform wollte Etwas von Ihnen - Ihren Namen, Ihre Nummer, Ihre Freunde. Wir akzeptierten, dass es der Preis mit Anderen zu kommunizieren ist, Jemandem preiszugeben, mit wem und wie wir miteinander kommunizieren. Jede Generation, Menschen und Technologien, kannten es nur so - Telefon, E-Mail, Messenger, soziale Medien. Es schien der einzig mögliche Weg zu sein.</string>
-    <string name="why_built_p3">Es gibt einen anderen Weg. Ein Netzwerk ohne Telefonnummern, ohne Benutzerkonten, ohne Benutzerkennungen und ohne jegliche Benutzeridentität. Ein Netzwerk, welches Menschen verbindet und verschlüsselte Nachrichten überträgt, ohne zu wissen, wer mit wem verbunden ist.</string>
-    <string name="why_built_p4">Nicht ein besseres Schloss an der Tür eines Anderen. Kein freundlicher Vermieter, der Ihre Privatsphäre respektiert, aber dennoch jeden Besucher registriert. Sie sind kein Gast. Sie sind zu Hause. Kein Vermieter, kein Fremder kann es betreten - Sie sind souverän.</string>
-    <string name="why_built_p5">Ihre Kommunikation gehört Ihnen, so wie es immer war, bevor es das Internet gab. Das Netzwerk ist kein Ort, den Sie besuchen. Es ist ein Ort, den Sie erschaffen und besitzen und Niemand kann es Ihnen nehmen, egal ob Sie es privat oder öffentlich machen.</string>
-    <string name="why_built_p6">Die älteste Freiheit des Menschen - mit einem anderen Menschen sprechen zu können, ohne beobachtet zu werden - gestützt auf einer Infrastruktur, die Sie nicht verraten kann.</string>
-    <string name="why_built_p7">Weil wir die Macht zerstört haben, zu wissen, wer Sie sind. Damit Ihnen Ihre Macht niemals genommen werden kann.</string>
-    <string name="why_built_tagline">Genießen Sie die Freiheit in Ihrem Netzwerk.</string>
     <!-- channel preferences (subscribers) -->
     <string name="group_reports_subscriber_reports">Abonnenten-Meldungen</string>
     <string name="allow_direct_messages_channel">Das Senden von Direktnachrichten an Abonnenten erlauben.</string>
@@ -2739,7 +2731,6 @@
     <string name="recent_history_is_not_sent_to_new_members_channel">Der Nachrichtenverlauf wird nicht an neue Abonnenten gesendet.</string>
     <string name="allow_chat_with_admins">Mitgliedern den Chat mit Administratoren erlauben.</string>
     <string name="allow_chat_with_admins_channel">Abonnenten den Chat mit Administratoren erlauben.</string>
-    <string name="onboarding_be_free">Seien Sie frei\nin Ihrem Netzwerk</string>
     <string name="chat_with_admins_is_prohibited">Chats mit Administratoren sind nicht erlaubt.</string>
     <string name="chat_with_admins_relay_note">Chats mit Administratoren in öffentlichen Kanälen sind nicht Ende‑zu‑Ende‑verschlüsselt – bitte nur über vertrauenswürdige Chat‑Relais nutzen.</string>
     <string name="support_chats_disabled">Chats mit Mitgliedern sind deaktiviert</string>
@@ -2756,13 +2747,10 @@
     <string name="onboarding_no_account">Kein Benutzerkonto. Keine Telefonnummer. Keine E‑Mail. Keine ID.\nDie sicherste Verschlüsselung.</string>
     <string name="onboarding_on_your_phone">Auf Ihrem Gerät, nicht auf Servern.</string>
     <string name="open_external_link_title">Externen Link öffnen?</string>
-    <string name="onboarding_private_and_secure">Private und sichere Kommunikation.</string>
     <string name="prohibit_chat_with_admins">Chat mit Administratoren nicht erlauben.</string>
     <string name="onboarding_configure_notifications">Benachrichtigungen einrichten</string>
     <string name="onboarding_configure_routers">Router einrichten</string>
     <string name="members_can_chat_with_admins_channel">Abonnenten können mit Administratoren chatten.</string>
-    <string name="onboarding_first_network">Das erste Netzwerk,\nin dem Sie Ihre Kontakte und Gruppen besitzen.</string>
-    <string name="why_simplex_is_built">Warum SimpleX entwickelt wurde.</string>
     <string name="onboarding_your_network">Ihr Netzwerk</string>
     <string name="onboarding_your_profile">Ihr Profil</string>
     <string name="one_hand_ui_bottom_bar">Untere Leiste</string>

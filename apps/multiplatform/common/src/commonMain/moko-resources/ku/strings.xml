@@ -870,7 +870,6 @@
     <string name="app_check_for_updates_button_skip">Ser vê versiyonê ve derbas bibe</string>
     <string name="address_welcome_message">Mesaja xêrhatinê</string>
     <string name="callstate_connected">girêdayî</string>
-    <string name="why_simplex_is_built">Çima SimpleX tê avakirin.</string>
     <string name="onboarding_your_profile">Profîla te</string>
     <string name="onboarding_notifications_mode_off">Wextê ko aplîkasyon dixebite</string>
     <string name="onboarding_your_network">Tora te</string>
@@ -987,8 +986,6 @@
     <string name="app_check_for_updates_notice_title">Li versiyona nû bigere</string>
     <string name="business_address">Adresa şirketê</string>
     <string name="confirm_password">Şîfrê tesdîq bike</string>
-    <string name="onboarding_be_free">Di tora xwe\nde serbest be</string>
-    <string name="why_built_tagline">Di tora xwe de serbest be.</string>
     <string name="onboarding_notifications_mode_off_desc"><![CDATA[<b>Herî baş ji bo pîlê</b>. Tê tenê notîfîkasyonan wextê ko aplîkasyon vekirî ye bistînî (xizmeta zemîna paş nîne).]]></string>
     <string name="onboarding_notifications_mode_periodic_desc_short">Her serê 10 deqan li mesajan bigere</string>
     <string name="always_use_relay">Hercar relayê bişuxilîne</string>

@@ -224,7 +224,6 @@
     <string name="v4_5_reduced_battery_usage_descr">更多改進即將推出！</string>
     <string name="v4_5_italian_interface">意大利語言界面</string>
     <string name="v4_5_italian_interface_descr">感謝用戶 - 使用 Weblate 的翻譯貢獻！</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="thousand_abbreviation">k</string>
     <string name="connect_via_contact_link">透過聯絡人地址連接？</string>
     <string name="connect_via_invitation_link">透過一次性連結連接？</string>
@@ -2339,25 +2338,12 @@
     <string name="save_and_notify_channel_subscribers">儲存並通知頻道訂閱者</string>
     <string name="unable_to_open_browser_desc">通話需要預設網頁瀏覽器。請在系統中設定預設瀏覽器，並向開發者分享更多資訊。</string>
     <string name="error_initializing_web_view_wrong_arch">初始化 WebView 時發生錯誤。請確認已安裝 WebView，且其支援的架構為 arm64。\n錯誤：%s</string>
-    <string name="onboarding_be_free">在你的網路中\n自由交流</string>
-    <string name="onboarding_private_and_secure">私密且安全的通訊。</string>
-    <string name="onboarding_first_network">第一個讓你擁有\n自己聯絡人和群組的網路。</string>
     <string name="get_started">開始使用</string>
-    <string name="why_simplex_is_built">SimpleX 的打造初衷。</string>
     <string name="onboarding_your_profile">你的個人檔案</string>
     <string name="onboarding_on_your_phone">在你的手機上，不在伺服器上。</string>
     <string name="onboarding_no_account">沒有帳戶。沒有電話。沒有電子郵件。沒有 ID。\n最安全的加密。</string>
     <string name="enter_profile_name">輸入個人檔案名稱…</string>
     <string name="migrate">遷移</string>
-    <string name="why_built_heading">你生來就沒有帳戶。</string>
-    <string name="why_built_p1">沒有人追蹤你的對話。沒有人繪製你去過哪裡的地圖。私隱從來不是一項功能——它本來就是生活方式。</string>
-    <string name="why_built_p2">後來我們轉到線上，每個平台都要求你交出一部分自己——你的姓名、電話號碼、朋友。我們接受了這樣的代價：與他人交談，就要讓別人知道我們在和誰交談。每一代人和技術都是如此——電話、電子郵件、通訊應用程式、社交媒體。這似乎是唯一可行的方式。</string>
-    <string name="why_built_p3">但還有另一種方式。一個沒有電話號碼、沒有使用者名稱、沒有帳戶、沒有任何使用者身份的網路。一個能連接人們並傳送加密訊息，卻不知道誰與誰連線的網路。</string>
-    <string name="why_built_p4">這不是在別人的門上加一把更好的鎖。也不是一位更尊重你私隱、卻仍記錄所有訪客的房東。你不是訪客。這裡就是你的家。沒有人能擅自進入——你擁有自主權。</string>
-    <string name="why_built_p5">你的對話屬於你，就像互聯網出現以前一直如此。網路不是你到訪的地方，而是你建立並擁有的地方。無論你讓它私密還是公開，沒有人能從你手中奪走它。</string>
-    <string name="why_built_p6">人類最古老的自由——不被監視地與另一個人交談——建立在不會背叛它的基礎設施之上。</string>
-    <string name="why_built_p7">因為我們摧毀了識別你身份的能力，讓你的自主權永遠不會被奪走。</string>
-    <string name="why_built_tagline">在你的網路中自由交流。</string>
     <string name="onboarding_conditions_private_chats_not_accessible">營運商承諾：\n- 保持獨立\n- 盡量減少中繼資料使用\n- 執行已驗證的開源程式碼</string>
     <string name="onboarding_conditions_by_using_you_agree">你承諾：\n- 只在公開群組中發佈合法內容\n- 尊重其他使用者——不發送垃圾訊息</string>
     <string name="onboarding_conditions_privacy_policy_and_conditions_of_use">私隱政策與使用條件。</string>

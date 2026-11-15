@@ -70,25 +70,14 @@ private fun SimpleXInfoDesktop(chatModel: ChatModel) {
   CompositionLocalProvider(LocalAppBarHandler provides rememberAppBarHandler()) {
     ModalView({}, showClose = false) {
       ColumnWithScrollBar(Modifier.padding(horizontal = DEFAULT_PADDING), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(DEFAULT_PADDING))
-        Box(Modifier.widthIn(max = 600.dp).fillMaxWidth(0.45f).align(Alignment.CenterHorizontally)) {
-          SimpleXLogo()
-        }
         Spacer(Modifier.fillMaxHeight().weight(1f))
         Column(Modifier.widthIn(max = 600.dp).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
-          Box(Modifier.align(Alignment.CenterHorizontally)) {
-            AppBarTitle(stringResource(MR.strings.onboarding_be_free), bottomPadding = DEFAULT_PADDING, withPadding = false, overrideTitleColor = MaterialTheme.colors.onBackground, textAlign = TextAlign.Center, lineHeight = 42.sp)
-          }
-          Text(stringResource(MR.strings.onboarding_private_and_secure), style = MaterialTheme.typography.h3, fontWeight = FontWeight.Medium, color = MaterialTheme.colors.secondary, lineHeight = 25.sp, textAlign = TextAlign.Center)
-          Spacer(Modifier.height(DEFAULT_PADDING_HALF))
-          ReadableText(MR.strings.onboarding_first_network, TextAlign.Center, padding = PaddingValues(), style = MaterialTheme.typography.body2.copy(color = MaterialTheme.colors.secondary))
+          AboutAppContent()
         }
         Spacer(Modifier.fillMaxHeight().weight(1f))
         Column(Modifier.widthIn(max = 1000.dp).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
           OnboardingActionButton(user, onboardingStage)
-          TextButtonBelowOnboardingButton(stringResource(MR.strings.why_simplex_is_built), icon = painterResource(MR.images.ic_info), onClick = {
-            ModalManager.fullscreen.showModal(forceAnimated = true) { HowItWorks(user, onboardingStage) }
-          })
+          TextButtonBelowOnboardingButton("", null)
         }
       }
     }
@@ -110,59 +99,15 @@ fun SimpleXInfoLayout(
   val barHeight = AppBarHeight * fontSizeSqrtMultiplier
   val modifier = Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = DEFAULT_ONBOARDING_HORIZONTAL_PADDING)
   Column(modifier.padding(top = if (topBar) barHeight else 0.dp, bottom = if (bottomBar) barHeight else 0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    Box(Modifier.padding(top = DEFAULT_PADDING * 2).widthIn(max = if (appPlatform.isAndroid) 185.dp else 160.dp), contentAlignment = Alignment.Center) {
-      SimpleXLogo()
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+      AboutAppContent()
     }
-    OnboardingShrinkingLayout(
-      modifier = Modifier.fillMaxSize(),
-      image = {
-        Column(Modifier.padding(vertical = DEFAULT_PADDING_HALF), horizontalAlignment = Alignment.CenterHorizontally) {
-          OnboardingImage(
-            MR.images.intro, MR.images.intro_light, MR.images.ic_forum,
-            modifier = if (appPlatform.isAndroid) Modifier.fillMaxWidth() else Modifier.heightIn(max = 280.dp)
-          )
-      }
-    },
-    content = {
-      Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-          stringResource(MR.strings.onboarding_be_free),
-          style = MaterialTheme.typography.h1,
-          fontWeight = FontWeight.Bold,
-          textAlign = TextAlign.Center,
-          lineHeight = 42.sp,
-          modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
-        )
-        Text(
-          stringResource(MR.strings.onboarding_private_and_secure),
-          style = MaterialTheme.typography.h3,
-          color = MaterialTheme.colors.secondary,
-          fontWeight = FontWeight.Medium,
-          lineHeight = 25.sp,
-          textAlign = TextAlign.Center,
-          modifier = Modifier.padding(top = 14.dp)
-        )
-        Text(
-          stringResource(MR.strings.onboarding_first_network),
-          style = MaterialTheme.typography.body2,
-          color = MaterialTheme.colors.secondary,
-          textAlign = TextAlign.Center,
-          lineHeight = 20.sp,
-          modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
-        )
-      }
-    },
-    button = {
+    if (onboardingStage != null) {
       Column(Modifier.widthIn(max = if (appPlatform.isAndroid) 450.dp else 1000.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (onboardingStage != null) {
-          OnboardingActionButton(user, onboardingStage)
-        }
-        TextButtonBelowOnboardingButton(stringResource(MR.strings.why_simplex_is_built), icon = painterResource(MR.images.ic_info), onClick = {
-          ModalManager.fullscreen.showModal { HowItWorks(user, onboardingStage) }
-        })
+        OnboardingActionButton(user, onboardingStage)
+        TextButtonBelowOnboardingButton("", null)
       }
     }
-  )
   }
   LaunchedEffect(Unit) {
     if (chatModel.migrationState.value != null && !ModalManager.fullscreen.hasModalsOpen()) {
@@ -172,15 +117,23 @@ fun SimpleXInfoLayout(
 }
 
 @Composable
-fun SimpleXLogo() {
-  Image(
-    painter = painterResource(if (isInDarkTheme()) MR.images.logo_light else MR.images.logo),
-    contentDescription = stringResource(MR.strings.image_descr_simplex_logo),
-    contentScale = ContentScale.FillWidth,
-    modifier = Modifier
-      .padding(bottom = 10.dp)
-      .fillMaxWidth()
+private fun AboutAppContent() {
+  Text(
+    stringResource(MR.strings.app_name),
+    style = MaterialTheme.typography.h1,
+    fontWeight = FontWeight.Bold,
+    textAlign = TextAlign.Center,
+    modifier = Modifier.padding(top = DEFAULT_PADDING * 2)
   )
+  Text(
+    String.format(stringResource(MR.strings.app_version_name), appVersionInfo.first),
+    style = MaterialTheme.typography.body2,
+    color = MaterialTheme.colors.secondary,
+    textAlign = TextAlign.Center,
+    modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
+  )
+  ReadableText(MR.strings.about_app_license_notice, TextAlign.Center, padding = PaddingValues(top = DEFAULT_PADDING * 2))
+  ReadableText(MR.strings.about_app_third_party_notice, TextAlign.Center, padding = PaddingValues(top = DEFAULT_PADDING, bottom = DEFAULT_PADDING))
 }
 
 @Composable

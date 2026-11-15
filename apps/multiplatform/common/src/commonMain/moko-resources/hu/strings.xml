@@ -2629,15 +2629,6 @@
     <string name="v6_5_security">Biztonság: a csatornák kulcsait a tulajdonosok őrzik.</string>
     <string name="v6_5_non_profit_governance_descr">A SimpleX hálózat hosszú távú működésének biztosítása érdekében.</string>
     <string name="v6_5_invite_friends_descr">Az új felhasználók számára egyszerűbbé tettük a kapcsolatok létrehozását.</string>
-    <string name="why_built_heading">Fiók nélkül születtünk.</string>
-    <string name="why_built_p1">Senki sem követte nyomon a beszélgetéseinket. Senki sem készített térképet arról, hogy merre jártunk. A magánéletünk nem csak egy funkció volt, hanem az életmódunk.</string>
-    <string name="why_built_p2">Aztán felléptünk az internetre, és minden platform kért belőlünk egy darabot– nevet, telefonszámot, baráti kapcsolatokat. Elfogadtuk, hogy a kommunikáció ára az, hogy mások megtudják, hogy kivel beszélünk. Minden generáció, az emberek és a technológia is eddig így működött – telefon, e-mail, üzenetküldő programok, közösségi média. Úgy tűnt, ez az egyetlen lehetséges mód.</string>
-    <string name="why_built_p3">De van egy másik lehetőség is. Egy hálózat, amelyben nincsenek telefonszámok. Nincsenek felhasználónevek. Nincsenek fiókok. Nincsenek semmiféle felhasználói azonosítók. Egy hálózat, amely összeköti az embereket és titkosított üzeneteket továbbít, anélkül, hogy tudná, ki csatlakozik hozzá.</string>
-    <string name="why_built_p4">Nem egy jobb zár mások ajtaján. Nem egy kedvesebb házmester, aki tiszteletben tartja az Ön magánéletét, de mégis nyilvántartást vezet minden látogatójáról. Ön itt nem csak egy vendég. Ön itt otthon van. Nincs az a hatalom, amely beléphetne ide – Ön itt szuverén.</string>
-    <string name="why_built_p5">A beszélgetései Önhöz tartoznak, ahogy az internet megjelenése előtt is mindig így volt. A hálózat nem egy hely, amelyet meglátogat. Ez egy olyan hely, amelyet Ön hoz létre saját magának. És senki sem veheti el Öntől, függetlenül attól, hogy privát vagy nyilvános.</string>
-    <string name="why_built_p6">A legrégebbi emberi szabadság – beszélgetni az emberekkel, anélkül, hogy mások megfigyelnének – olyan infrastruktúrán alapul, amely nem tudja elárulni.</string>
-    <string name="why_built_p7">Mert felszámoltuk a lehetőségét is annak, hogy megtudjuk, Ön kicsoda. Így az önrendelkezése soha nem kerülhet idegen kezekbe.</string>
-    <string name="why_built_tagline">Váljon szabaddá a saját hálózatában.</string>
     <!-- channel preferences (subscribers) -->
     <string name="group_reports_subscriber_reports">Feliratkozók jelentései</string>
     <string name="allow_direct_messages_channel">A közvetlen üzenetek küldése a feliratkozók között engedélyezve van.</string>
@@ -2657,7 +2648,6 @@
     <string name="recent_history_is_not_sent_to_new_members_channel">Az előzmények nem lesznek elküldve az új feliratkozók számára.</string>
     <string name="allow_chat_with_admins">A csevegés az adminisztrátorokkal engedélyezve van a tagok számára.</string>
     <string name="allow_chat_with_admins_channel">A csevegés az adminisztrátorokkal engedélyezve van a feliratkozók számára.</string>
-    <string name="onboarding_be_free">Váljon szabaddá\na saját hálózatában</string>
     <string name="chat_with_admins_is_prohibited">A csevegés az adminisztrátorokkal le van tiltva.</string>
     <string name="chat_with_admins_relay_note">A nyilvános csatornákban az adminisztrátorokkal való csevegések nem rendelkeznek végpontok közötti titkosítással – csak megbízható csevegési átjátszókkal használja őket.</string>
     <string name="support_chats_disabled">A csevegés a tagokkal le van tiltva</string>
@@ -2674,15 +2664,12 @@
     <string name="onboarding_no_account">Nincs fiók. Nincs telefonszám. Nincs e-mail-cím. Nincs személyazonosító.\nA legbiztonságosabb titkosítás.</string>
     <string name="onboarding_on_your_phone">Az eszközön, nem pedig kiszolgálókon.</string>
     <string name="open_external_link_title">Megnyitja a külső hivatkozást?</string>
-    <string name="onboarding_private_and_secure">Privát és biztonságos üzenetváltás.</string>
     <string name="prohibit_chat_with_admins">A csevegés az adminisztrátorokkal le van tiltva.</string>
     <string name="onboarding_configure_notifications">Értesítések beállítása</string>
     <string name="onboarding_configure_routers">Útválasztók beállítása</string>
     <string name="members_can_chat_with_admins_channel">A feliratkozók cseveghetnek az adminisztrátorokkal.</string>
-    <string name="why_simplex_is_built">Miért jött létre a SimpleX.</string>
     <string name="onboarding_your_network">Saját hálózat</string>
     <string name="onboarding_your_profile">Saját profil létrehozása</string>
-    <string name="onboarding_first_network">Az első hálózat, ahol Ön birtokolja\na saját kapcsolatait és csoportjait.</string>
     <string name="one_hand_ui_bottom_bar">Alsó sáv</string>
     <string name="link_previews_alert_desc_socks">A hivatkozások előnézetét SOCKS proxyn keresztül kéri le a kliens. A DNS-lekérdezés viszont továbbra is történhet helyi szinten, a saját DNS-kiszolgálón keresztül.</string>
     <string name="one_hand_ui_top_bar">Felső sáv</string>

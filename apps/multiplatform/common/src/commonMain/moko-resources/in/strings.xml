@@ -2471,9 +2471,6 @@
     <string name="another_instance_title">Aplikasi sudah berjalan</string>
     <string name="app_update_required">Pembaruan aplikasi diperlukan</string>
     <string name="badge_unknown_key_title">Lencana tidak dapat diverifikasi</string>
-    <string name="why_built_p7">Karena kami menghancurkan kemampuan untuk mengetahui siapa Anda. Agar kekuatan Anda tidak akan pernah bisa direnggut.</string>
-    <string name="onboarding_be_free">Bebas\ndi jaringan Anda</string>
-    <string name="why_built_tagline">Bebas di jaringan Anda.</string>
     <string name="block_subscriber_for_all_question">Blokir pelanggan untuk semua?</string>
     <string name="one_hand_ui_bottom_bar">Bilah bawah</string>
     <string name="compose_view_broadcast">Siaran</string>
@@ -2607,7 +2604,6 @@
     <string name="onboarding_no_account">Tanpa akun. Tanpa telepon. Tanpa email. Tanpa ID.\nEnkripsi paling aman.</string>
     <string name="relay_bar_no_active_relays">Tidak ada relay aktif</string>
     <string name="no_available_relays">Tidak ada relai yang tersedia</string>
-    <string name="why_built_p1">Tidak ada yang melacak percakapan Anda. Tidak ada yang menggambar peta ke mana pun Anda pergi. Privasi tidak pernah menjadi fitur — itu adalah cara hidup.</string>
     <string name="no_chat_relays_enabled">Tidak ada fitur relay obrolan yang diaktifkan.</string>
     <string name="relay_bar_no_relays">Tidak ada relai</string>
     <string name="no_relays_selected">Tidak ada relay yang dipilih</string>

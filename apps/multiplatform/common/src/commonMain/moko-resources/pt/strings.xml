@@ -262,7 +262,6 @@
     <string name="error_changing_role">Erro ao alterar função</string>
     <string name="chat_preferences_contact_allows">O contacto permite</string>
     <string name="chat_preferences">Preferências de conversa</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="thousand_abbreviation">mil</string>
     <string name="connect_via_contact_link">Ligar através do endereço de contacto?</string>
     <string name="connect_via_invitation_link">Ligar através de link de utilização única?</string>
@@ -981,7 +980,6 @@
     <string name="group_preferences">Preferências do grupo</string>
     <string name="your_servers">Os seus servidores</string>
     <string name="your_simplex_name">O seu nome SimpleX</string>
-    <string name="why_built_heading">Nasceu sem uma conta.</string>
     <string name="channel_role_label">canal</string>
     <string name="chat_banner_channel">Canal</string>
     <string name="info_row_channel">Canal</string>
@@ -1855,24 +1853,12 @@
     <string name="error_initializing_web_view">Erro ao inicializar o WebView. Atualize o sistema para a nova versão. Contacte os programadores.\nErro: %s</string>
     <string name="error_initializing_web_view_wrong_arch">Erro ao inicializar o WebView. Certifique-se de que o WebView está instalado e de que a arquitetura suportada é arm64.\nErro: %s</string>
     <string name="migrate_from_another_device">Migrar de outro dispositivo</string>
-    <string name="onboarding_be_free">Seja livre\nna sua rede</string>
-    <string name="onboarding_private_and_secure">Mensagens privadas e seguras.</string>
-    <string name="onboarding_first_network">A primeira rede onde os seus\ncontactos e grupos lhe pertencem.</string>
     <string name="get_started">Começar</string>
-    <string name="why_simplex_is_built">Porque existe o SimpleX.</string>
     <string name="onboarding_your_profile">O seu perfil</string>
     <string name="onboarding_on_your_phone">No seu telemóvel, não em servidores.</string>
     <string name="onboarding_no_account">Sem conta. Sem telefone. Sem e-mail. Sem ID.\nA encriptação mais segura.</string>
     <string name="enter_profile_name">Introduza o nome do perfil…</string>
     <string name="migrate">Migrar</string>
-    <string name="why_built_p1">Ninguém seguia as suas conversas. Ninguém desenhava um mapa dos sítios por onde andou. A privacidade nunca foi uma funcionalidade — era o modo de vida.</string>
-    <string name="why_built_p2">Depois passámos para o online e cada plataforma pediu um pedaço de si — o nome, o número, os amigos. Aceitámos que o preço de falar com os outros é deixar alguém saber com quem falamos. Todas as gerações, de pessoas e de tecnologia, o viveram assim — telefone, e-mail, mensageiros, redes sociais. Parecia a única forma possível.</string>
-    <string name="why_built_p3">Existe outra forma. Uma rede sem números de telefone. Sem nomes de utilizador. Sem contas. Sem identidades de utilizador de qualquer tipo. Uma rede que liga pessoas e transporta mensagens encriptadas sem saber quem está ligado.</string>
-    <string name="why_built_p4">Não uma fechadura melhor na porta de outra pessoa. Não um senhorio mais simpático que respeita a sua privacidade, mas continua a guardar o registo de todos os visitantes. Não é um convidado. Está em casa. Nenhum rei lá pode entrar — é soberano.</string>
-    <string name="why_built_p5">As suas conversas pertencem-lhe, como sempre foi antes da Internet. A rede não é um local que se visita. É um local que se cria e de que se é dono. E ninguém lho pode tirar, quer o torne privado quer público.</string>
-    <string name="why_built_p6">A mais antiga liberdade humana — falar com outra pessoa sem ser vigiado — assente numa infraestrutura que não a pode trair.</string>
-    <string name="why_built_p7">Porque destruímos o poder de saber quem é. Para que o seu poder nunca lhe possa ser retirado.</string>
-    <string name="why_built_tagline">Seja livre na sua rede.</string>
     <string name="onboarding_notifications_mode_title">Notificações privadas</string>
     <string name="onboarding_notifications_mode_off">Quando a aplicação está em execução</string>
     <string name="onboarding_notifications_mode_service">Instantânea</string>

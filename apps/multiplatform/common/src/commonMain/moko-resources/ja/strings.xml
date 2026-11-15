@@ -608,7 +608,6 @@
     <string name="incognito_info_share">連絡相手にシークレットモードのプロフィールを共有すると、その連絡相手に招待されたグループでも同じプロフィールが使われます。</string>
     <string name="theme">テーマ</string>
     <string name="voice_messages">音声メッセージ</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="you_will_join_group">グループメンバー全員と接続する。</string>
     <string name="connected_to_server_to_receive_messages_from_contact">この連絡先から受信するメッセージのサーバに既に接続してます。</string>
     <string name="sending_files_not_yet_supported">ファイル送信機能がまだ実装されてません</string>
@@ -2261,25 +2260,12 @@
     <string name="save_admission_question">参加承認の設定を保存しますか？</string>
     <string name="save_and_notify_channel_subscribers">保存してチャンネルの購読者に通知</string>
     <string name="short_descr">あなたの自己紹介：</string>
-    <string name="onboarding_be_free">あなたのネットワークで\n自由に</string>
-    <string name="onboarding_private_and_secure">プライベートで安全なメッセージング。</string>
-    <string name="onboarding_first_network">連絡先とグループを\nあなた自身が所有する初めてのネットワーク。</string>
     <string name="get_started">始める</string>
-    <string name="why_simplex_is_built">SimpleXが作られた理由。</string>
     <string name="onboarding_your_profile">あなたのプロフィール</string>
     <string name="onboarding_on_your_phone">サーバではなく、あなたのスマートフォンに。</string>
     <string name="onboarding_no_account">アカウント不要。電話番号不要。メール不要。ID不要。\n最も安全な暗号化。</string>
     <string name="enter_profile_name">プロフィール名を入力…</string>
     <string name="migrate">移行</string>
-    <string name="why_built_heading">あなたはアカウントなしで生まれた。</string>
-    <string name="why_built_p1">誰もあなたの会話を追跡しなかった。あなたがどこにいたかの地図を描く者もいなかった。プライバシーは機能などではなく、生き方そのものだった。</string>
-    <string name="why_built_p2">やがて私たちはオンラインに移り、あらゆるプラットフォームがあなたの一部を求めた — 名前、電話番号、友人。他者と話す代償として、誰と話しているかを誰かに知られることを、私たちは受け入れてしまった。電話、メール、メッセンジャー、ソーシャルメディア — 世代を超えて、人もテクノロジーもそうであり続けた。それが唯一の方法に思えた。</string>
-    <string name="why_built_p3">別の方法がある。電話番号のないネットワーク。ユーザー名もない。アカウントもない。いかなる種類のユーザー識別子もない。誰が接続しているかを知ることなく、人々をつなぎ、暗号化されたメッセージを運ぶネットワーク。</string>
-    <string name="why_built_p4">他人のドアに付いた、より良い錠ではない。あなたのプライバシーを尊重しつつも、すべての訪問者の記録を残し続ける、より親切な家主でもない。あなたは客ではない。あなたは我が家にいる。どんな王もそこには入れない — あなたは主権者だ。</string>
-    <string name="why_built_p5">あなたの会話はあなたのものだ。インターネット以前は常にそうだったように。ネットワークはあなたが訪れる場所ではない。あなたが作り、所有する場所だ。そしてそれをプライベートにしようと公開にしようと、誰もあなたから奪うことはできない。</string>
-    <string name="why_built_p6">監視されることなく他者と話すという、人類最古の自由を — それを裏切ることのできないインフラの上に築く。</string>
-    <string name="why_built_p7">私たちは、あなたが誰であるかを知る力を破壊したからだ。あなたの力が決して奪われないように。</string>
-    <string name="why_built_tagline">あなたのネットワークで自由に。</string>
     <string name="onboarding_notifications_mode_battery">通知とバッテリー</string>
     <string name="onboarding_network_operators">ネットワーク運営者</string>
     <string name="onboarding_network_operators_app_will_use_different_operators">アプリは会話ごとに異なる運営者を使用することで、あなたのプライバシーを保護します。</string>

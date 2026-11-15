@@ -2,7 +2,6 @@
 <resources>
     <string name="thousand_abbreviation">k</string>
     <string name="connect_via_contact_link">Se connecter via l\'adresse du contact ?</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="profile_will_be_sent_to_contact_sending_link">Votre profil va être envoyé au contact qui vous a envoyé ce lien.</string>
     <string name="you_will_join_group">Vous vous connecterez à tous les membres du groupe.</string>
     <string name="connect_via_group_link">Rejoindre le groupe ?</string>
@@ -2360,7 +2359,6 @@
     <string name="channel_webpage">Page web du canal</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Le canal sera supprimé pour tous les abonnés — cette action est irréversible !</string>
     <string name="action_button_channel_link">Lien</string>
-    <string name="why_built_p7">Parce que nous avons détruit le pouvoir de vous identifier. Pour que votre pouvoir ne puisse jamais vous être enlevé.</string>
     <string name="chat_banner_bot">Bot</string>
     <string name="info_row_signed">Signé</string>
     <string name="info_row_signed_verified">Signé et vérifié</string>
@@ -2530,25 +2528,13 @@
     <string name="save_admission_question">Enregistrer les paramètres d\'admission ?</string>
     <string name="save_and_notify_channel_subscribers">Enregistrer et avertir les abonnés du canal</string>
     <string name="short_descr">Votre bio :</string>
-    <string name="onboarding_be_free">Soyez libre\ndans votre réseau</string>
-    <string name="onboarding_private_and_secure">Messagerie privée et sécurisée.</string>
-    <string name="onboarding_first_network">Le premier réseau où vous possédez\nvos contacts et vos groupes.</string>
     <string name="get_started">Commencer</string>
-    <string name="why_simplex_is_built">Pourquoi SimpleX a été créé.</string>
     <string name="onboarding_your_profile">Votre profil</string>
     <string name="onboarding_on_your_phone">Sur votre téléphone, pas sur les serveurs.</string>
     <string name="onboarding_no_account">Pas de compte. Pas de numéro de téléphone. Pas d\'email. Pas d\'identité.\nLe chiffrement le plus sécurisé.</string>
     <string name="enter_profile_name">Saisissez le nom du profil…</string>
     <string name="migrate">Migrer</string>
-    <string name="why_built_heading">Vous êtes né·e sans compte.</string>
-    <string name="why_built_p1">Personne n\'a tracé vos conversations. Personne n\'a dressé la carte de vos déplacements. La confidentialité n\'a jamais été une fonctionnalité — c\'était un mode de vie.</string>
-    <string name="why_built_p2">Puis nous sommes passés en ligne, et chaque plateforme a réclamé une partie de vous : votre nom, votre numéro, vos amis. Nous avons accepté que le prix à payer pour parler aux autres soit de permettre à quelqu\'un de savoir avec qui nous parlons. Chaque génération, humaine et technologique, a fonctionné ainsi : téléphone, email, messageries, réseaux sociaux. Il semblait que ce fût la seule voie possible.</string>
-    <string name="why_built_p3">Il existe une autre voie. Un réseau sans numéros de téléphone. Sans noms d\'utilisateur. Sans comptes. Sans aucune identité utilisateur. Un réseau qui connecte les personnes et achemine des messages chiffrés sans savoir qui est connecté.</string>
-    <string name="why_built_p4">Pas une meilleure serrure sur la porte de quelqu\'un d\'autre. Pas un propriétaire plus attentionné qui respecte votre vie privée, mais conserve toujours le registre de tous les visiteurs. Vous n\'êtes pas un invité. Vous êtes chez vous. Aucun roi ne peut y entrer — vous êtes souverain.</string>
-    <string name="why_built_p5">Vos conversations vous appartiennent, comme c\'était toujours le cas avant Internet. Le réseau n\'est pas un lieu que vous visitez. C\'est un lieu que vous créez et possédez. Et personne ne peut vous l\'enlever, que vous le rendiez privé ou public.</string>
     <string name="group_invitations">Invitations de groupe</string>
-    <string name="why_built_p6">La plus ancienne liberté humaine : parler à une autre personne sans être surveillé — bâtie sur une infrastructure qui ne peut la trahir.</string>
-    <string name="why_built_tagline">Soyez libre dans votre réseau.</string>
     <string name="onboarding_conditions_by_using_you_agree">Vous vous engagez à :\n- Ne publier que du contenu légal dans les groupes publics\n- Respecter les autres utilisateurs — pas de spam</string>
     <string name="onboarding_conditions_accept">Accepter</string>
     <string name="onboarding_network_routers_cannot_know">Les routeurs du réseau ne peuvent savoir\nqui parle à qui</string>

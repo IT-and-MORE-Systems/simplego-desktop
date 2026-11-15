@@ -108,7 +108,6 @@
     <string name="attach">Прикріпити</string>
     <string name="audio_video_calls">Аудіо/відео дзвінки</string>
     <string name="calls_prohibited_with_this_contact">Аудіо/відео дзвінки заборонені.</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="both_you_and_your_contact_can_make_calls">Як ви, так і ваш контакт можуть здійснювати дзвінки.</string>
     <string name="thousand_abbreviation">тис.</string>
     <string name="connect_via_contact_link">Підключитися через адресу контакту?</string>
@@ -2463,9 +2462,6 @@
     <string name="no_names_servers_enabled">Немає серверів для розпізнавання імен.</string>
     <string name="app_update_required">Потрібно оновити додаток</string>
     <string name="badge_unknown_key_title">Значок неможливо перевірити</string>
-    <string name="why_built_p7">Тому що ми знищили здатність дізнатися, хто ти є. Щоб твою силу ніколи не можна було відібрати.</string>
-    <string name="onboarding_be_free">Будь вільним\nв твоій мережі</string>
-    <string name="why_built_tagline">Будь вільним у твоїй мережі.</string>
     <string name="block_subscriber_for_all_question">Заблокувати підписника для усіх?</string>
     <string name="one_hand_ui_bottom_bar">Нижня панель</string>
     <string name="compose_view_broadcast">Трансляція</string>

@@ -9,7 +9,6 @@
     <string name="images_limit_desc">Possono essere inviate solo 10 immagini alla volta</string>
     <string name="image_will_be_received_when_contact_is_online">L\'immagine verrà ricevuta quando il tuo contatto sarà in linea, aspetta o controlla più tardi!</string>
     <string name="waiting_for_image">In attesa dell\'immagine</string>
-    <string name="app_name" translatable="false">SimpleX</string>
     <string name="thousand_abbreviation">k</string>
     <string name="connect_via_invitation_link">Connettere via link una tantum?</string>
     <string name="connect_via_group_link">Entrare nel gruppo?</string>
@@ -2629,15 +2628,6 @@
     <string name="v6_5_safe_web_links">Link web sicuri</string>
     <string name="v6_5_security">Sicurezza: solo i proprietari hanno le chiavi del canale.</string>
     <string name="v6_5_invite_friends_descr">Abbiamo semplificato la connessione per i nuovi utenti.</string>
-    <string name="why_built_heading">Sei nato senza un account.</string>
-    <string name="why_built_p1">Nessuno monitorava le tue conversazioni. Nessuno disegnava una mappa delle tue posizioni. La privacy non era mai stata una caratteristica, era uno stile di vita.</string>
-    <string name="why_built_p2">Poi ci siamo trasferiti online e ogni piattaforma ha chiesto un pezzo di noi: il nome, il numero, gli amici. Abbiamo accettato che il prezzo da pagare per comunicare con gli altri fosse quello di far sapere a qualcuno con chi parliamo. Ogni generazione, sia di persone che di tecnologia, ha funzionato così: telefono, email, messenger, social media. Sembrava l\'unico modo possibile.</string>
-    <string name="why_built_p3">C\'è un\'altra via. Una rete senza numeri di telefono. Senza nomi utente. Senza account. Senza identificatori utente di alcun tipo. Una rete che connette le persone e trasferisce messaggi crittografati senza sapere chi è connesso.</string>
-    <string name="why_built_p4">Non una serratura migliore sulla porta di qualcun altro. Non un padrone di casa più gentile che rispetta la tua privacy, ma che continua a tenere traccia di tutti i visitatori. Non sei un ospite. Sei a casa tua. Nessun re può entrarvi: sei tu il sovrano.</string>
-    <string name="why_built_p5">Le tue conversazioni appartengono a te, come è sempre stato prima dell\'avvento di internet. La rete non è un luogo che visiti. È un luogo che crei e possiedi. E nessuno può portartelo via, che tu lo renda privato o pubblico.</string>
-    <string name="why_built_p6">La più antica libertà umana, parlare con un\'altra persona senza essere osservati, si basa su un\'infrastruttura che non può tradirla.</string>
-    <string name="why_built_p7">Perché abbiamo distrutto il potere di sapere chi sei. In modo che il tuo potere non possa mai esserti sottratto.</string>
-    <string name="why_built_tagline">Vivi libero nella tua rete.</string>
     <!-- channel preferences (subscribers) -->
     <string name="group_reports_subscriber_reports">Segnalazioni degli iscritti</string>
     <string name="allow_direct_messages_channel">Permetti l\'invio di messaggi diretti agli iscritti.</string>
@@ -2657,7 +2647,6 @@
     <string name="recent_history_is_not_sent_to_new_members_channel">La cronologia non viene inviata ai nuovi iscritti.</string>
     <string name="allow_chat_with_admins">Consenti ai membri di chattare con gli amministratori.</string>
     <string name="allow_chat_with_admins_channel">Consenti agli iscritti di chattare con gli amministratori.</string>
-    <string name="onboarding_be_free">Vivi libero\nnella tua rete</string>
     <string name="chat_with_admins_is_prohibited">Le chat con gli amministratori sono vietate.</string>
     <string name="chat_with_admins_relay_note">Le chat con amministratori in canali pubblici non hanno crittografia E2E: usale solo con relay di chat fidati.</string>
     <string name="support_chats_disabled">Le chat con i membri sono disattivate</string>
@@ -2673,13 +2662,10 @@
     <string name="onboarding_no_account">Nessun account. Nessun telefono. Nessuna email. Nessun identificatore.\nLa crittografia più sicura.</string>
     <string name="onboarding_on_your_phone">Sul tuo telefono, non sui server.</string>
     <string name="open_external_link_title">Aprire il link esterno?</string>
-    <string name="onboarding_private_and_secure">Messaggistica privata e sicura.</string>
     <string name="prohibit_chat_with_admins">Vieta le chat con gli amministratori.</string>
     <string name="onboarding_configure_notifications">Configura le notifiche</string>
     <string name="onboarding_configure_routers">Configura gli instradatori</string>
     <string name="members_can_chat_with_admins_channel">Gli iscritti possono chattare con gli amministratori.</string>
-    <string name="onboarding_first_network">La prima rete in cui possiedi\ni tuoi contatti e i tuoi gruppi.</string>
-    <string name="why_simplex_is_built">Perché costruiamo SimpleX.</string>
     <string name="onboarding_your_network">La tua rete</string>
     <string name="onboarding_your_profile">Il tuo profilo</string>
     <string name="get_started">Cominciamo</string>
