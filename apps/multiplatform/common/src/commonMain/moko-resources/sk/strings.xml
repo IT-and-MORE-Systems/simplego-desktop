@@ -417,7 +417,6 @@
     <string name="switch_receiving_address">Zmeniť prijímaciu adresu</string>
     <string name="switch_receiving_address_question">Zmeniť prijímaciu adresu?</string>
     <string name="change_self_destruct_mode">Zmeniť režim sebazničenia</string>
-    <string name="channel_simplex_name">SimpleX meno kanálu</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Kanál bude vymazaný u všetkých odberateľov – toto je nezvratné!</string>
     <string name="delete_channel_for_self_cannot_undo_warning">Kanál bude odstránený u vás – toto je nezvratné!</string>
     <string name="channel_will_start_with_relays">Kanál začne pracovať s %1$d z %2$d relé. Pokračovať?</string>
@@ -1305,7 +1304,6 @@
     <string name="error_saving_file">Chyba pri ukladaní súboru</string>
     <string name="error_saving_group_profile">Chyba pri ukladaní profilu skupiny</string>
     <string name="error_saving_ICE_servers">Chyba pri ukladaní ICE serverov</string>
-    <string name="error_saving_simplex_name">Chyba pri ukladaní mena</string>
     <string name="network_proxy_incorrect_config_title">Chyba pri ukladaní proxy</string>
     <string name="failed_to_save_servers">Chyba pri ukladaní serverov</string>
     <string name="prefs_error_saving_settings">Chyba pri ukladaní nastavení</string>
@@ -1415,7 +1413,6 @@
     <string name="smp_save_servers_question">Uložiť servery?</string>
     <string name="save_settings_question">Uložiť nastavenia?</string>
     <string name="save_auto_accept_settings">Uložiť nastavenia SimpleX adresy</string>
-    <string name="save_simplex_name_question">Uložiť SimpleX meno?</string>
     <string name="save_welcome_message_question">Uložiť uvítaciu správu?</string>
     <string name="your_ICE_servers">Vaše ICE servery</string>
     <string name="enter_one_ICE_server_per_line">ICE servery (jeden na riadok)</string>

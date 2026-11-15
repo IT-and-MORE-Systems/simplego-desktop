@@ -806,7 +806,6 @@
     <string name="restart_chat_button">Siḧbetê ji nû ve veke</string>
     <string name="migrate_from_device_stopping_chat">Siḧbet tê sekinandin</string>
     <string name="migrate_from_device_start_chat">Siḧbetê bide destpêkirin</string>
-    <string name="countdown_hrs_min_sec">%1$02d st %2$02d dq %3$02d sn</string>
     <string name="chat_link_from_owner">(ji xwedî)</string>
     <string name="only_stored_on_members_devices">(tenê ji endamên komê tê qeydkirin)</string>
     <string name="callstate_received_answer">cewab stand…</string>
@@ -854,9 +853,6 @@
     <string name="voice_messages_prohibited">Mesajên deng nayên qebûlkirin!</string>
     <string name="send_disappearing_message_send">Bişîne</string>
     <string name="send_verb">Bişîne</string>
-    <string name="verify_simplex_name_action">Nav tesdîq bike</string>
-    <string name="verify_simplex_names">Navên SimpleXê tesdîq bike</string>
-    <string name="your_simplex_name">Navê te yî SimpleXê</string>
     <string name="save_servers_button">Qeyd bike</string>
     <string name="network_socks_proxy">Proxya SOCKSê</string>
     <string name="network_socks_proxy_settings">Eyarên proxya SOCKSê</string>
@@ -945,7 +941,6 @@
     <string name="report_archive_alert_title">Gilîkirinê arşîv bike?</string>
     <string name="report_archive_alert_title_nth">%d gilîkirinan arşîv bike?</string>
     <string name="report_archive_alert_title_all">Ḧemû gilîkirinan arşîv bike?</string>
-    <string name="channel_simplex_name">Navê qenalê ê SimpleXê</string>
     <string name="content_filter_all_messages">Ḧemû mesaj</string>
     <string name="archive_verb">Arşîv bike</string>
     <string name="archive_report">Gilîkirinê arşîv bike</string>

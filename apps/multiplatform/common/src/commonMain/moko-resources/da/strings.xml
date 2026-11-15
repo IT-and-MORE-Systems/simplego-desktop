@@ -901,18 +901,8 @@
     <string name="network_error_unknown_ca">Fingeraftrykket i serveradressen matcher ikke certifikatet: %1$s.</string>
     <string name="proxy_destination_error_unknown_ca">Fingeraftrykket i destinations-serveradressen matcher ikke certifikatet: %1$s.</string>
     <string name="error_marking_member_support_chat_read">Fejl ved markering som læst</string>
-    <string name="simplex_name_error">Fejl i SimpleX-navn</string>
-    <string name="simplex_name_no_servers_desc">Ingen af dine servere er sat op til at slå SimpleX-navne op. Konfigurer serverne, eller anvend et forbindelseslink.</string>
-    <string name="simplex_name_not_found">Navn ikke fundet</string>
-    <string name="simplex_name_not_found_desc">Dette SimpleX-navn er ikke registreret. Kontrollér navnet.</string>
-    <string name="simplex_name_no_valid_link">Intet gyldigt link</string>
-    <string name="simplex_name_no_valid_link_desc">SimpleX-navnet %1$s er registreret, men det har ikke et gyldigt link.</string>
-    <string name="simplex_name_unconfirmed">Ubekræftet navn</string>
-    <string name="simplex_name_unconfirmed_desc">SimpleX-navnet %1$s er registreret, men ikke tilføjet til profil. Tilføj det til din adresse eller kanal-profil, hvis du er indehaveren.</string>
     <string name="channel_temporarily_unavailable">Kanal midlertidigt utilgængelig</string>
     <string name="channel_no_active_relays_try_later">Kanalen har ingen aktive relays. Vent og prøv igen senere.</string>
     <string name="group_link_requires_newer_version">Denne gruppe kræver en nyere version af appen. Opdater appen for at kunne deltage.</string>
     <string name="error_deleting_message">Fejl ved sletning af meddelelse</string>
-    <string name="save_simplex_name_question">Gem SimpleX-navn?</string>
-    <string name="get_simplex_name_beta">Anskaf SimpleX-navn (BETA)</string>
 </resources>

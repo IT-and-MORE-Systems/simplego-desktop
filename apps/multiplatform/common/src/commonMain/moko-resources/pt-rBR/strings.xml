@@ -2377,7 +2377,6 @@
     <string name="channel_preferences">Preferências do canal</string>
     <string name="snd_channel_event_channel_profile_updated">perfil do canal atualizado</string>
     <string name="chat_list_channels">Canais</string>
-    <string name="channel_simplex_name">Nome SimpleX do canal</string>
     <string name="channel_temporarily_unavailable">Canal temporariamente indisponível</string>
     <string name="channel_webpage">Página do canal</string>
     <string name="channel_will_start_with_relays">O canal começará a funcionar com %1$d de %2$d relays. Continuar?</string>
@@ -2473,7 +2472,6 @@
     <string name="error_rejecting_contact_request">Erro ao recusar solicitação de contato</string>
     <string name="rcv_msg_error_parse">erro: %s</string>
     <string name="error_saving_channel_profile">Erro ao salvar perfil do canal</string>
-    <string name="error_saving_simplex_name">Erro ao salvar nome</string>
     <string name="error_sharing_address">Erro ao compartilhar endereço</string>
     <string name="error_sharing_channel">Erro ao compartilhar canal</string>
     <string name="member_info_member_failed">falhou</string>
@@ -2491,14 +2489,12 @@
     <string name="chat_link_from_owner">(do proprietário)</string>
     <string name="full_link_button_text">Link completo</string>
     <string name="relay_test_step_get_link">Obter link</string>
-    <string name="get_simplex_name_beta">Obter nome SimpleX (BETA)</string>
     <string name="get_started">Iniciar</string>
     <string name="chat_banner_group">Grupo</string>
     <string name="cant_send_message_group_deleted">o grupo foi excluído</string>
     <string name="chat_link_group">Link do grupo</string>
     <string name="group_webpage">Página web do grupo</string>
     <string name="help_and_support">Ajuda e suporte</string>
-    <string name="register_test_name">Como registrar um nome de teste</string>
     <string name="web_page_url_placeholder">https://</string>
     <string name="close_behavior_dialog_text">Se você escolher Fechar, as mensagens não serão recebidas.\nVocê pode alterar isso posteriormente nas configurações de Aparência.</string>
     <string name="down_migration_warning_chat_relays">Se você entrou ou criou canais, eles deixarão de funcionar permanentemente.</string>
@@ -2515,8 +2511,6 @@
     <string name="button_leave_channel">Sair do canal</string>
     <string name="leave_channel_question">Sair do canal?</string>
     <string name="v6_4_message_delivery_descr">Menos tráfego nas redes móveis.</string>
-    <string name="set_user_simplex_name_footer">Permita que as pessoas se conectem com você pelo nome registrado no seu endereço SimpleX.</string>
-    <string name="set_channel_simplex_name_footer">Permita que as pessoas entrem pelo nome registrado neste link do canal.</string>
     <string name="let_someone_connect_to_you">Permita que alguém se conecte com você</string>
     <string name="action_button_channel_link">Link</string>
     <string name="link_previews_alert_desc_socks">A prévia do link será solicitada por meio de um proxy SOCKS. A consulta DNS ainda poderá ocorrer localmente pelo seu resolvedor DNS.</string>
@@ -2542,7 +2536,6 @@
     <string name="no_chat_relays">Nenhum relay de chat</string>
     <string name="no_chat_relays_enabled">Nenhum relay de chat ativado.</string>
     <string name="no_support_chats">Nenhuma conversa com membros</string>
-    <string name="simplex_name_no_servers_desc">Nenhum dos seus servidores está configurado para resolver nomes SimpleX. Configure os servidores ou use um link de conexão.</string>
     <string name="v6_5_non_profit_governance">Governança sem fins lucrativos</string>
     <string name="private_routing_no_session">Nenhuma sessão de roteamento privado</string>
     <string name="relay_bar_no_relays">Nenhum relay</string>
@@ -2551,7 +2544,6 @@
     <string name="server_no_sub">sem assinatura</string>
     <string name="not_all_relays_connected">Nem todos os relays estão conectados</string>
     <string name="more_privacy">Mais privacidade</string>
-    <string name="simplex_name_not_found">Nome não encontrado</string>
     <string name="onboarding_network_commitments">Compromissos de rede</string>
     <string name="network_error">Erro de rede</string>
     <string name="onboarding_network_routers_cannot_know">Roteadores de rede não podem saber\nquem fala com quem</string>
@@ -2564,7 +2556,6 @@
     <string name="relay_bar_no_active_relays">Nenhum relay ativo</string>
     <string name="no_available_relays">Nenhum relay disponível</string>
     <string name="cant_send_message_contact_not_synchronized">não está sincronizado</string>
-    <string name="simplex_name_no_valid_link">Link inválido</string>
     <string name="member_criteria_off">desativado</string>
     <string name="network_smp_web_port_off">Desativado</string>
     <string name="chat_link_one_time">Link de uso único</string>
@@ -2600,7 +2591,6 @@
     <string name="v6_5_public_channels">Canais públicos - fale livremente 🚀</string>
     <string name="v7_0_simplex_names_descr">Nomes públicos para o seu canal ou negócio.</string>
     <string name="share_via_chat">Enviar pelo chat</string>
-    <string name="set_simplex_name">Definir nome SimpleX</string>
     <string name="address_welcome_message">Mensagem de boas-vindas</string>
     <string name="sign_message_desc">A assinatura comprova que você é o autor desta mensagem e não poderá negar isso posteriormente.</string>
     <string name="one_hand_ui_top_bar">Barra superior</string>
@@ -2623,7 +2613,6 @@
     <string name="admission_stage_review">Revisar membros</string>
     <string name="admission_stage_review_descr">Revisar novos membros antes de admiti-los.</string>
     <string name="set_member_admission">Configurar admissão de membros</string>
-    <string name="remove_name">Remover nome</string>
     <string name="button_remove_relay">Remover relay</string>
     <string name="button_remove_relay_question">Remover relay?</string>
     <string name="button_remove_subscriber">Remover inscrito</string>
@@ -2638,7 +2627,6 @@
     <string name="cant_send_message_request_is_sent">solicitação enviada</string>
     <string name="cant_send_message_rejected">solicitação para entrar recusada</string>
     <string name="require_message_signatures">Exigir mensagens assinadas.</string>
-    <string name="simplex_name_resolver_error_desc">Erro no resolvedor: %1$s</string>
     <string name="group_member_status_pending_review_short">em análise</string>
     <string name="reviewed_by_admins">analisado pelos administradores</string>
     <string name="v6_4_review_members">Analisar membros do grupo</string>
@@ -2646,7 +2634,6 @@
     <string name="tray_quit">Sair do SimpleX</string>
     <string name="v6_4_role_moderator_descr">Remove mensagens e bloqueia membros.</string>
     <string name="save_channel_profile">Salvar perfil do canal</string>
-    <string name="save_simplex_name_question">Salvar nome SimpleX?</string>
     <string name="placeholder_search_files">Pesquisar arquivos</string>
     <string name="placeholder_search_images">Pesquisar imagens</string>
     <string name="placeholder_search_links">Pesquisar links</string>
@@ -2658,7 +2645,6 @@
     <string name="compose_view_send_request">Enviar solicitação</string>
     <string name="compose_view_send_request_without_message">Enviar solicitação sem mensagem</string>
     <string name="onboarding_send_1_time_link">Envie o link por qualquer aplicativo de mensagens - é seguro. Peça para colar no SimpleX.</string>
-    <string name="simplex_name_server_no_resolver_desc">O servidor %1$s não suporta resolução de nomes. Configure os servidores ou use um link de conexão.</string>
     <string name="error_relay_test_server_auth">O servidor requer autorização para se conectar ao relay; verifique a senha.</string>
     <string name="server_warning">Aviso do servidor</string>
     <string name="v6_4_1_welcome_contacts_descr">Definir biografia do perfil e mensagem de boas-vindas.</string>
@@ -2682,8 +2668,6 @@
     <string name="sign_messages">Assinar mensagens</string>
     <string name="tray_tooltip">SimpleX</string>
     <string name="simplex_link_channel">Link do canal SimpleX</string>
-    <string name="simplex_name_error">Erro no nome SimpleX</string>
-    <string name="simplex_name_not_verified">Nome SimpleX não verificado</string>
     <string name="v7_0_simplex_names">Nomes públicos SimpleX (BETA)</string>
     <string name="simplex_link_relay">Endereço do relay SimpleX</string>
     <string name="badge_invested">%s contribuiu com o financiamento coletivo do SimpleX Chat.</string>
@@ -2719,15 +2703,10 @@
     <string name="content_filter_videos">Vídeos</string>
     <string name="voice_recording_not_supported">Seu dispositivo não tem suporte para gravação de áudio</string>
     <string name="unsupported_connection_link">Link de conexão não suportado</string>
-    <string name="simplex_name_unconfirmed">Nome não confirmado</string>
     <string name="your_public_address">Seu endereço público</string>
-    <string name="simplex_name_unconfirmed_desc">O nome SimpleX %1$s está registrado, mas não está associado ao perfil. Se você for o proprietário, adicione-o ao perfil do endereço ou canal.</string>
     <string name="not_connected_to_server_to_receive_messages_no_sub">Você não está conectado ao servidor usado para receber mensagens desta conexão (sem assinatura).</string>
     <string name="link_requires_newer_app_version_please_upgrade">Este link requer uma versão mais recente do aplicativo. Atualize o aplicativo ou peça ao contato um link compatível.</string>
     <string name="group_link_requires_newer_version">Este grupo requer uma versão mais recente do aplicativo. Atualize-o para participar.</string>
-    <string name="simplex_name_owner_no_address">O nome SimpleX %1$s está registrado sem um endereço SimpleX. Adicione seu endereço SimpleX ao nome pela página de registro.</string>
-    <string name="simplex_name_no_valid_link_desc">O nome SimpleX %1$s está registrado, mas não possui um link válido.</string>
-    <string name="simplex_name_not_found_desc">Este nome SimpleX não está registrado. Verifique o nome.</string>
     <string name="to_verify_channel_member_key">Para verificar as chaves com este inscrito, compare ou escaneie o código nos seus dispositivos.</string>
     <string name="you_will_stop_receiving_messages_from_this_channel_chat_history_will_be_preserved">Você deixará de receber mensagens deste canal. O histórico da conversa será preservado.</string>
     <string name="onboarding_post_address">Use este endereço no perfil das suas redes sociais, site ou na assinatura de e-mail.</string>
@@ -2738,10 +2717,6 @@
     <string name="report_sent_alert_msg_view_in_support_chat">Você pode ver suas denúncias no chat com administradores.</string>
     <string name="signature_missing_alert_desc">Enviada antes de o canal começar a assinar, ou falsa.</string>
     <string name="the_sender_will_not_be_notified">O remetente NÃO será notificado.</string>
-    <string name="verify_simplex_name_action">Verificar nome</string>
-    <string name="verify_simplex_names">Verificar nomes SimpleX</string>
-    <string name="your_simplex_name">Seu nome SimpleX</string>
-    <string name="simplex_name_owner_no_channel_link">O nome SimpleX %1$s está registrado sem um link de canal. Adicione o link do canal ao nome pela página de registro.</string>
     <string name="context_user_picker_your_profile">Seu perfil</string>
     <string name="context_user_picker_cant_change_profile_alert_message">Para usar outro perfil após uma tentativa de conexão, exclua o chat e use o link novamente.</string>
     <string name="share_profile_via_link">Atualizar endereço?</string>
@@ -2789,7 +2764,6 @@
     <string name="badge_unverified_desc">Não foi possível verificar este selo, que pode não ser legítimo.</string>
     <string name="badge_unknown_key_desc">O selo é assinado com uma chave que esta versão do aplicativo não reconhece. Atualize o aplicativo para verificar este selo.</string>
     <string name="group_invitations">Convites em grupo</string>
-    <string name="countdown_hrs_min_sec">%1$02d hrs %2$02d min %3$02d seg</string>
     <string name="badges_price_monthly">%1$s/mês</string>
     <string name="badges_price_annual">%1$s/ano</string>
     <string name="badges_period_one_month">1 mês</string>
@@ -2822,7 +2796,6 @@
     <string name="badges_shown_on_your_profile">exibido no seu perfil</string>
     <string name="badges_support_simplex_body">Obtenha um selo para enviar arquivos maiores (2-5 GB) que ficam disponíveis por mais tempo (7-21 dias) e para exibi-lo no seu perfil.</string>
     <string name="badges_how_it_works_p2">Para provar a um contato ou servidor que você possui um selo, o aplicativo gera uma nova prova que revela apenas o tipo de selo e a data de expiração, arredondada para uma semana.</string>
-    <string name="simplex_name_sales_footer">Investidores que apoiam o projeto por meio de financiamento coletivo podem reservar nomes antes do início das vendas:</string>
     <string name="info_row_file_expires">Arquivo disponível até</string>
     <string name="file_expired">Arquivo expirado</string>
     <string name="large_file_incognito">Não é possível enviar arquivos com mais de %1$s em conversas anônimas.</string>
@@ -2837,7 +2810,6 @@
     <string name="badges_remind_me_later">Lembrar mais tarde</string>
     <string name="badges_billing_footer_subscribe">Renova em %1$s. Cancele quando quiser.</string>
     <string name="badges_savings">Economize %1$s</string>
-    <string name="simplex_name_sales">A venda de nomes no SimpleX começa em</string>
     <string name="badges_support_ended">Seu selo expirou</string>
     <string name="badges_level_supporter">Apoiador</string>
     <string name="supporter_badge">selo de apoiador</string>
@@ -2858,8 +2830,6 @@
     <string name="badges_error_code_invalid">Este código não foi reconhecido.</string>
     <string name="badges_error_already_active">Este perfil já tem um selo.</string>
     <string name="badges_error_rate_limited">Muitas tentativas. Tente novamente mais tarde.</string>
-    <string name="until_register_simplex_domain">até que você possa registrar um domínio SimpleX</string>
-    <string name="update_app_register_simplex_domain">Atualize o aplicativo para registrar um domínio SimpleX.</string>
     <string name="badges_why_simplex_is_built">Por que o SimpleX foi criado.</string>
     <string name="badges_banner_dismiss_message">Você pode apoiar o SimpleX mais tarde, nas configurações.</string>
     <string name="large_file_requires_badge">Você precisa de %1$s para enviar arquivos com mais de %2$s.</string>

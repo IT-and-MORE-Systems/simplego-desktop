@@ -123,7 +123,6 @@ class AppPreferences {
   val privacyProtectScreen = mkBoolPreference(SHARED_PREFS_PRIVACY_PROTECT_SCREEN, true)
   val privacyAcceptImages = mkBoolPreference(SHARED_PREFS_PRIVACY_ACCEPT_IMAGES, true)
   val privacyLinkPreviews = mkBoolPreference(SHARED_PREFS_PRIVACY_LINK_PREVIEWS, true)
-  val privacyVerifySimplexNames = mkBoolPreference(SHARED_PREFS_PRIVACY_VERIFY_SIMPLEX_NAMES, false)
   val privacyLinkPreviewsShowAlert = mkBoolPreference(SHARED_PREFS_PRIVACY_LINK_PREVIEWS_SHOW_ALERT, true)
   val privacySanitizeLinks = mkBoolPreference(SHARED_PREFS_PRIVACY_SANITIZE_LINKS, false)
   // TODO remove
@@ -409,7 +408,6 @@ class AppPreferences {
     private const val SHARED_PREFS_PRIVACY_ACCEPT_IMAGES = "PrivacyAcceptImages"
     private const val SHARED_PREFS_PRIVACY_TRANSFER_IMAGES_INLINE = "PrivacyTransferImagesInline"
     private const val SHARED_PREFS_PRIVACY_LINK_PREVIEWS = "PrivacyLinkPreviews"
-    private const val SHARED_PREFS_PRIVACY_VERIFY_SIMPLEX_NAMES = "PrivacyVerifySimplexNames"
     private const val SHARED_PREFS_PRIVACY_LINK_PREVIEWS_SHOW_ALERT = "PrivacyLinkPreviewsShowAlert"
     private const val SHARED_PREFS_PRIVACY_SANITIZE_LINKS = "PrivacySanitizeLinks"
     private const val SHARED_PREFS_PRIVACY_CHAT_LIST_OPEN_LINKS = "ChatListOpenLinks" // TODO remove
@@ -1597,46 +1595,6 @@ object ChatController {
           generalGetString(MR.strings.link_requires_newer_app_version_please_upgrade)
         )
       }
-      r is API.Error && r.err is ChatError.ChatErrorChat
-          && r.err.errorType is ChatErrorType.SimplexDomainNotReady -> {
-        val domain = r.err.errorType.simplexDomain.fullDomainName
-        if (r.err.errorType.simplexDomainError is SimplexDomainError.NoValidLink) {
-          AlertManager.shared.showAlertMsg(
-            generalGetString(MR.strings.simplex_name_no_valid_link),
-            generalGetString(MR.strings.simplex_name_no_valid_link_desc).format(domain)
-          )
-        } else {
-          AlertManager.shared.showAlertMsg(
-            generalGetString(MR.strings.simplex_name_unconfirmed),
-            generalGetString(MR.strings.simplex_name_unconfirmed_desc).format(domain)
-          )
-        }
-      }
-      r is API.Error && r.err is ChatError.ChatErrorAgent
-          && r.err.agentError is AgentErrorType.NO_NAME_SERVERS -> {
-        AlertManager.shared.showAlertMsg(
-          generalGetString(MR.strings.simplex_name_error),
-          generalGetString(MR.strings.simplex_name_no_servers_desc)
-        )
-      }
-      r is API.Error && r.err is ChatError.ChatErrorAgent
-          && r.err.agentError is AgentErrorType.SMP
-          && r.err.agentError.smpErr is SMPErrorType.NAME -> {
-        when (val nameErr = r.err.agentError.smpErr.nameErr) {
-          is NameErrorType.NOT_FOUND -> AlertManager.shared.showAlertMsg(
-            generalGetString(MR.strings.simplex_name_not_found),
-            generalGetString(MR.strings.simplex_name_not_found_desc)
-          )
-          is NameErrorType.NO_RESOLVER -> AlertManager.shared.showAlertMsg(
-            generalGetString(MR.strings.simplex_name_error),
-            generalGetString(MR.strings.simplex_name_server_no_resolver_desc).format(r.err.agentError.serverAddress)
-          )
-          is NameErrorType.RESOLVER -> AlertManager.shared.showAlertMsg(
-            generalGetString(MR.strings.simplex_name_error),
-            generalGetString(MR.strings.simplex_name_resolver_error_desc).format(nameErr.resolverErr)
-          )
-        }
-      }
       r is API.Error && r.err is ChatError.ChatErrorAgent
           && r.err.agentError is AgentErrorType.SMP
           && r.err.agentError.smpErr is SMPErrorType.AUTH -> {
@@ -1677,29 +1635,11 @@ object ChatController {
     }
   }
 
-  // owner-specific wording for setting one's own/channel name; null for other errors (handled by apiConnectResponseAlert)
-  fun simplexNameOwnerError(err: ChatError, isChannel: Boolean): String? =
-    if (err is ChatError.ChatErrorChat && err.errorType is ChatErrorType.SimplexDomainNotReady && err.errorType.simplexDomainError is SimplexDomainError.NoValidLink) {
-      val domain = err.errorType.simplexDomain.fullDomainName
-      if (isChannel) generalGetString(MR.strings.simplex_name_owner_no_channel_link).format(domain)
-      else generalGetString(MR.strings.simplex_name_owner_no_address).format(domain)
-    } else null
-
   fun connErrorText(e: ChatError): String = when {
     e is ChatError.ChatErrorChat && e.errorType is ChatErrorType.InvalidConnReq ->
       generalGetString(MR.strings.invalid_connection_link)
     e is ChatError.ChatErrorChat && e.errorType is ChatErrorType.UnsupportedConnReq ->
       generalGetString(MR.strings.unsupported_connection_link)
-    e is ChatError.ChatErrorChat && e.errorType is ChatErrorType.SimplexDomainNotReady ->
-      if (e.errorType.simplexDomainError is SimplexDomainError.NoValidLink)
-        generalGetString(MR.strings.simplex_name_no_valid_link)
-      else generalGetString(MR.strings.simplex_name_unconfirmed)
-    e is ChatError.ChatErrorAgent && e.agentError is AgentErrorType.NO_NAME_SERVERS ->
-      generalGetString(MR.strings.simplex_name_error)
-    e is ChatError.ChatErrorAgent && e.agentError is AgentErrorType.SMP && e.agentError.smpErr is SMPErrorType.NAME ->
-      if (e.agentError.smpErr.nameErr is NameErrorType.NOT_FOUND)
-        generalGetString(MR.strings.simplex_name_not_found)
-      else generalGetString(MR.strings.simplex_name_error)
     e is ChatError.ChatErrorAgent && e.agentError is AgentErrorType.SMP && e.agentError.smpErr is SMPErrorType.AUTH ->
       generalGetString(MR.strings.connection_error_auth)
     e is ChatError.ChatErrorAgent && e.agentError is AgentErrorType.SMP && e.agentError.smpErr is SMPErrorType.BLOCKED ->
@@ -1875,38 +1815,6 @@ object ChatController {
         throw Exception("failed to set profile address: ${r.responseType} ${r.details}")
       }
     }
-  }
-
-  // name is the encoded SimplexName (e.g. "@alice.simplex"); null clears it. Throws on rejection.
-  suspend fun apiSetUserDomain(rh: Long?, simplexDomain: String?): User {
-    val userId = currentUserId("apiSetUserDomain")
-    val r = sendCmd(rh, CC.ApiSetUserDomain(userId, simplexDomain))
-    return when {
-      r is API.Result && r.res is CR.UserProfileUpdated -> r.res.user.updateRemoteHostId(rh)
-      r is API.Result && r.res is CR.UserProfileNoChange -> r.res.user.updateRemoteHostId(rh)
-      else -> {
-        if (r is API.Error) {
-          val ownerMsg = simplexNameOwnerError(r.err, isChannel = false)
-          if (ownerMsg != null) AlertManager.shared.showAlertMsg(generalGetString(MR.strings.error_saving_simplex_name), ownerMsg)
-          else apiConnectResponseAlert(r)
-        }
-        throw Exception("failed to set SimpleX name: ${r.responseType} ${r.details}")
-      }
-    }
-  }
-
-  suspend fun apiVerifyContactDomain(rh: Long?, contactId: Long): Pair<Contact, String?>? {
-    val r = sendCmd(rh, CC.ApiVerifyContactDomain(contactId))
-    if (r is API.Result && r.res is CR.ContactDomainVerified) return r.res.contact to r.res.verificationFailure
-    Log.e(TAG, "apiVerifyContactDomain bad response: ${r.responseType} ${r.details}")
-    return null
-  }
-
-  suspend fun apiVerifyGroupDomain(rh: Long?, groupId: Long): Pair<GroupInfo, String?>? {
-    val r = sendCmd(rh, CC.ApiVerifyGroupDomain(groupId))
-    if (r is API.Result && r.res is CR.GroupDomainVerified) return r.res.groupInfo to r.res.verificationFailure
-    Log.e(TAG, "apiVerifyGroupDomain bad response: ${r.responseType} ${r.details}")
-    return null
   }
 
   suspend fun apiSetContactPrefs(rh: Long?, contactId: Long, prefs: ChatPreferences): Contact? {
@@ -2455,9 +2363,7 @@ object ChatController {
     return when {
       r is API.Result && r.res is CR.GroupUpdated -> r.res.toGroup
       r is API.Error -> {
-        val ownerMsg = simplexNameOwnerError(r.err, isChannel = true)
-        if (ownerMsg != null) AlertManager.shared.showAlertMsg(generalGetString(MR.strings.error_saving_simplex_name), ownerMsg)
-        else apiConnectResponseAlert(r)
+        apiConnectResponseAlert(r)
         null
       }
       else -> {

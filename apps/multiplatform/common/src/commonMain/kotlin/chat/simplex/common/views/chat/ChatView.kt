@@ -2395,12 +2395,6 @@ fun BoxScope.ChatItemsList(
           modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
         )
 
-        when (chatInfo) {
-          is ChatInfo.Direct -> ContactSimplexNameView(chatInfo.contact, verifiable = false)
-          is ChatInfo.Group -> GroupSimplexNameView(chatInfo.groupInfo, verifiable = false)
-          else -> {}
-        }
-
         val contextStr = chatContext()
         if (contextStr != null) {
           Text(
