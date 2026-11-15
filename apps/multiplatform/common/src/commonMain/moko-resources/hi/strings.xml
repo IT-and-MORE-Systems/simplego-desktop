@@ -24,7 +24,6 @@
     <string name="whats_new">नया क्या है</string>
     <string name="chat_item_ttl_day">1 दिन</string>
     <string name="chat_item_ttl_week">1 सप्ताह</string>
-    <string name="about_simplex">सिंपलएक्स के बारे में</string>
     <string name="about_simplex_chat">बारे में सिंप्लेक्स चैट</string>
     <string name="accept_call_on_lock_screen">स्वीकार करना</string>
     <string name="accept">स्वीकार करना</string>
@@ -279,7 +278,7 @@
     <string name="connect_plan_open_chat">चैट खोलें</string>
     <string name="connect_plan_open_new_group">नया ग्रुप खोलें</string>
     <string name="error_parsing_uri_title">यह लिंक मान्य नहीं है</string>
-    <string name="error_parsing_uri_desc">कृपया जांच लें कि SimpleX लिंक सही है।</string>
+    <string name="error_parsing_uri_desc">कृपया जांच लें कि SENTINEL X लिंक सही है।</string>
     <string name="opening_database">डेटाबेस खुल रहा है…</string>
     <string name="database_migration_in_progress">डेटाबेस माइग्रेशन जारी है।\nइसमें कुछ मिनट लग सकते हैं।</string>
     <string name="non_content_uri_alert_title">अमान्य फ़ाइल पथ</string>

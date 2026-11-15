@@ -66,7 +66,7 @@
     <string name="notification_preview_somebody">Kontakti piilotettu:</string>
     <string name="notification_contact_connected">Yhdistetty</string>
     <string name="delete_member_message__question">Poista jäsenviesti?</string>
-    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Laitteen todennus ei ole käytössä. Voit ottaa SimpleX Lockin käyttöön asetuksista, kun olet ottanut laitteen todennuksen käyttöön.</string>
+    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Laitteen todennus ei ole käytössä. Voit ottaa SENTINEL X Lockin käyttöön asetuksista, kun olet ottanut laitteen todennuksen käyttöön.</string>
     <string name="chat_with_developers">Keskustele kehittäjien kanssa</string>
     <string name="maximum_supported_file_size">Nykyinen tuettu enimmäistiedostokoko on %1$s.</string>
     <string name="delete_contact_question">Poista kontakti?</string>
@@ -96,11 +96,10 @@
     <string name="simplex_link_mode_description">Kuvaus</string>
     <string name="smp_server_test_connect">Yhdistä</string>
     <string name="turning_off_service_and_periodic">Akun optimointi on päällä ja se poistaa taustapalvelun käytöstä sekä säännölliset päivitykset uusista viesteistä. Voit ottaa ne uudelleen käyttöön asetuksista.</string>
-    <string name="auth_disable_simplex_lock">Poista SimpleX Lock käytöstä</string>
+    <string name="auth_disable_simplex_lock">Poista SENTINEL X Lock käytöstä</string>
     <string name="copy_verb">Kopioi</string>
     <string name="image_decoding_exception_title">Dekoodauksen virhe</string>
     <string name="icon_descr_cancel_link_preview">peruuta linkin esikatselu</string>
-    <string name="about_simplex">Tietoja SimpleX:stä</string>
     <string name="icon_descr_audio_off">Ääni pois päältä</string>
     <string name="change_role">Vaihda rooli</string>
     <string name="full_deletion">Poista kaikilta</string>
@@ -127,7 +126,7 @@
     <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Se voidaan poistaa käytöstä asetuksista</b> – ilmoitukset näkyvät edelleen, kun sovellus on käynnissä.]]></string>
     <string name="notifications_mode_periodic_desc">Tarkistaa uudet viestit 10 minuutin välein enintään 1 minuutin ajan</string>
     <string name="auth_confirm_credential">Vahvista kirjautumistietosi</string>
-    <string name="auth_device_authentication_is_disabled_turning_off">Laitteen todennus on poistettu käytöstä. SimpleX Lock kytketään pois päältä.</string>
+    <string name="auth_device_authentication_is_disabled_turning_off">Laitteen todennus on poistettu käytöstä. SENTINEL X Lock kytketään pois päältä.</string>
     <string name="delete_verb">Poista</string>
     <string name="delete_message__question">Poista viesti?</string>
     <string name="group_connection_pending">yhdistää…</string>
@@ -179,7 +178,7 @@
     <string name="configure_ICE_servers">Määritä ICE-palvelimet</string>
     <string name="add_address_to_your_profile">Lisää osoite profiiliisi, jotta kontaktisi voivat jakaa sen muiden kanssa. Profiilipäivitys lähetetään kontakteillesi.</string>
     <string name="all_your_contacts_will_remain_connected_update_sent">Kaikki kontaktisi pysyvät yhteydessä. Profiilipäivitys lähetetään kontakteillesi.</string>
-    <string name="create_simplex_address">Luo SimpleX-osoite</string>
+    <string name="create_simplex_address">Luo SENTINEL X-osoite</string>
     <string name="accept_call_on_lock_screen">Hyväksy</string>
     <string name="settings_audio_video_calls">Ääni- ja videopuhelut</string>
     <string name="call_on_lock_screen">Puhelut lukitusnäytöllä:</string>
@@ -191,7 +190,6 @@
     <string name="connection_local_display_name">yhteys %1$d</string>
     <string name="smp_server_test_compare_file">Vertaa tiedostoa</string>
     <string name="alert_title_contact_connection_pending">Kontaktia ei ole vielä yhdistetty!</string>
-    <string name="learn_more_about_address">Tietoja SimpleX osoitteesta</string>
     <string name="chat_console">Keskustelukonsoli</string>
     <string name="contribute">Osallistu</string>
     <string name="appearance_settings">Ulkonäkö</string>
@@ -249,7 +247,7 @@
     <string name="delete_pending_connection__question">Poistetaanko odottava yhteys?</string>
     <string name="connection_request_sent">Yhteyspyyntö lähetetty!</string>
     <string name="connect_via_link">Yhdistä linkin kautta</string>
-    <string name="about_simplex_chat">Tietoja SimpleX Chatistä</string>
+    <string name="about_simplex_chat">Tietoja SENTINEL Xistä</string>
     <string name="database_passphrase_and_export">Tietokannan tunnuslause ja vienti</string>
     <string name="create_profile">Luo profiili</string>
     <string name="no_call_on_lock_screen">Poista käytöstä</string>
@@ -353,7 +351,7 @@
     <string name="simplex_link_mode_full">Koko linkki</string>
     <string name="error_setting_network_config">Virhe verkkoasetuksia päivitettäessä</string>
     <string name="failed_to_parse_chat_title">Keskustelun lataaminen epäonnistui</string>
-    <string name="auth_enable_simplex_lock">Ota SimpleX Lock käyttöön</string>
+    <string name="auth_enable_simplex_lock">Ota SENTINEL X Lock käyttöön</string>
     <string name="edit_verb">Muokkaa</string>
     <string name="group_preview_join_as">liity nimellä %s</string>
     <string name="icon_descr_server_status_error">Virhe</string>
@@ -451,11 +449,10 @@
     <string name="error_deleting_contact">Virhe kontaktin poistamisessa</string>
     <string name="smp_server_test_download_file">Lataa tiedosto</string>
     <string name="error_setting_address">Virhe osoitteen asettamisessa</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jos sait SimpleX Chat -kutsulinkin, voit avata sen selaimessasi:</string>
+    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jos sait SENTINEL X -kutsulinkin, voit avata sen selaimessasi:</string>
     <string name="smp_servers_enter_manually">Syötä palvelin manuaalisesti</string>
     <string name="enter_welcome_message_optional">Kirjoita tervetuloviesti... (valinnainen)</string>
     <string name="invite_friends">Kutsu ystäviä</string>
-    <string name="email_invite_body">Hei! \nOta minuun yhteyttä SimpleX Chatin kautta: %s</string>
     <string name="edit_image">Muokkaa kuvaa</string>
     <string name="exit_without_saving">Poistu tallentamatta</string>
     <string name="error_saving_user_password">Virhe käyttäjän salasanan tallentamisessa</string>
@@ -489,7 +486,7 @@
     <string name="icon_descr_help">apua</string>
     <string name="incorrect_code">Väärä turvakoodi!</string>
     <string name="error_sending_message">Virhe viestin lähettämisessä</string>
-    <string name="turn_off_battery_optimization"><![CDATA[Käyttääksesi sitä, <b> salli SimpleX:n toimia taustalla </b> seuraavassa ikkunassa. Muutoin ilmoitukset poistetaan käytöstä.]]></string>
+    <string name="turn_off_battery_optimization"><![CDATA[Käyttääksesi sitä, <b> salli SENTINEL X:n toimia taustalla </b> seuraavassa ikkunassa. Muutoin ilmoitukset poistetaan käytöstä.]]></string>
     <string name="notification_preview_mode_hidden">Piilotettu</string>
     <string name="la_immediately">Heti</string>
     <string name="la_enter_app_passcode">Syötä pääsykoodi</string>
@@ -552,8 +549,8 @@
     <string name="notification_preview_mode_message">Viestin teksti</string>
     <string name="notification_preview_mode_contact_desc">Näytä vain kontakti</string>
     <string name="notification_preview_new_message">uusi viesti</string>
-    <string name="la_notice_title_simplex_lock">SimpleX Lock</string>
-    <string name="auth_simplex_lock_turned_on">SimpleX Lock päällä</string>
+    <string name="la_notice_title_simplex_lock">SENTINEL X Lock</string>
+    <string name="auth_simplex_lock_turned_on">SENTINEL X Lock päällä</string>
     <string name="auth_open_chat_console">Avaa keskustelukonsoli</string>
     <string name="message_delivery_error_title">Viestin toimitusvirhe</string>
     <string name="auth_stop_chat">Lopeta keskustelu</string>
@@ -573,8 +570,7 @@
     <string name="image_descr_profile_image">profiilikuva</string>
     <string name="reject">Hylkää</string>
     <string name="set_passcode">Aseta pääsykoodi</string>
-    <string name="simplex_link_mode">SimpleX-linkit</string>
-    <string name="simplex_link_mode_browser_warning">Linkin avaaminen selaimessa voi heikentää yhteyden yksityisyyttä ja turvallisuutta. Epäluotetut SimpleX-linkit näkyvät punaisina.</string>
+    <string name="simplex_link_mode">SENTINEL X-linkit</string>
     <string name="sender_cancelled_file_transfer">Lähettäjä peruutti tiedoston siirron.</string>
     <string name="periodic_notifications">Säännölliset ilmoitukset</string>
     <string name="simplex_service_notification_text">Viestejä vastaanotetaan…</string>
@@ -668,7 +664,7 @@
     <string name="only_your_contact_can_delete">Vain kontaktisi voi poistaa viestejä peruuttamattomasti (voit merkitä ne poistettavaksi).</string>
     <string name="la_no_app_password">Ei sovelluksen pääsykoodia</string>
     <string name="la_lock_mode_passcode">Pääsykoodin syöttö</string>
-    <string name="la_lock_mode">SimpleX Lock -tila</string>
+    <string name="la_lock_mode">SENTINEL X Lock -tila</string>
     <string name="la_lock_mode_system">Järjestelmän todennus</string>
     <string name="smp_servers_preset_address">Esiasetettu palvelimen osoite</string>
     <string name="rcv_group_event_changed_member_role">%s:n rooli muutettu: %s:</string>
@@ -722,9 +718,9 @@
     <string name="sending_files_not_yet_supported">tiedostojen lähettämistä ei vielä tueta</string>
     <string name="live">LIVE</string>
     <string name="moderated_description">moderoitu</string>
-    <string name="simplex_link_contact">SimpleX-yhteystiedot</string>
-    <string name="simplex_link_group">SimpleX-ryhmän linkki</string>
-    <string name="simplex_link_invitation">SimpleX-kertakutsu</string>
+    <string name="simplex_link_contact">SENTINEL X-yhteystiedot</string>
+    <string name="simplex_link_group">SENTINEL X-ryhmän linkki</string>
+    <string name="simplex_link_invitation">SENTINEL X-kertakutsu</string>
     <string name="contact_developers">Päivitä sovellus ja ota yhteyttä kehittäjiin.</string>
     <string name="network_error_desc">Tarkista verkkoyhteytesi %1$s ja yritä uudelleen.</string>
     <string name="error_smp_test_server_auth">Palvelin vaatii valtuutuksen jonojen luomiseen, tarkista salasana</string>
@@ -736,7 +732,7 @@
     <string name="set_contact_name">Aseta kontaktin nimi</string>
     <string name="connection_you_accepted_will_be_cancelled">Hyväksymäsi yhteys peruuntuu!</string>
     <string name="mark_code_verified">Merkitse vahvistetuksi</string>
-    <string name="simplex_address">SimpleX-osoite</string>
+    <string name="simplex_address">SENTINEL X-osoite</string>
     <string name="chat_lock">Simplex Lock</string>
     <string name="is_not_verified">%s ei ole vahvistettu</string>
     <string name="smp_servers_test_server">Testipalvelin</string>
@@ -752,14 +748,12 @@
     <string name="stop_sharing_address">Lopeta osoitteen jakaminen?</string>
     <string name="save_auto_accept_settings">Tallenna automaattisen hyväksynnän asetukset</string>
     <string name="save_settings_question">Tallenna asetukset?</string>
-    <string name="email_invite_subject">Jutellaan SimpleX Chatissa</string>
     <string name="callstate_received_confirmation">vahvistus saatu…</string>
     <string name="onboarding_notifications_mode_periodic">Säännölliset</string>
     <string name="paste_the_link_you_received">Liitä vastaanotettu linkki</string>
     <string name="relay_server_protects_ip">Välityspalvelin suojaa IP-osoitteesi, mutta se voi tarkkailla puhelun kestoa.</string>
     <string name="open_simplex_chat_to_accept_call">Avaa SimpleX Chat hyväksyäksesi puhelun</string>
     <string name="status_no_e2e_encryption">ei e2e-salausta</string>
-    <string name="settings_section_title_support">TUE SIMPLEX CHATia</string>
     <string name="settings_section_title_messages">Viestit ja tiedostot</string>
     <string name="share_address">Jaa osoite</string>
     <string name="users_delete_data_only">Vain paikalliset profiilitiedot</string>
@@ -791,7 +785,7 @@
     <string name="database_backup_can_be_restored">Tietokannan tunnuslauseen muuttamista ei suoritettu loppuun.</string>
     <string name="database_migrations">Siirrot: %s</string>
     <string name="whats_new_read_more">Lue lisää</string>
-    <string name="lock_not_enabled">SimpleX Lock ei ole käytössä!</string>
+    <string name="lock_not_enabled">SENTINEL X Lock ei ole käytössä!</string>
     <string name="icon_descr_sent_msg_status_send_failed">lähetys epäonnistui</string>
     <string name="icon_descr_sent_msg_status_sent">lähetetty</string>
     <string name="share_invitation_link">Jaa kertakäyttölinkki</string>
@@ -811,7 +805,7 @@
     <string name="observer_cant_send_message_desc">Ota yhteyttä ryhmän ylläpitäjään.</string>
     <string name="switch_receiving_address_question">Vaihda vastaanotto-osoite?</string>
     <string name="ask_your_contact_to_enable_voice">Pyydä kontaktiasi sallimaan ääniviestien lähettäminen.</string>
-    <string name="thank_you_for_installing_simplex">Kiitos SimpleX Chatin asentamisesta!</string>
+    <string name="thank_you_for_installing_simplex">Kiitos SENTINEL Xin asentamisesta!</string>
     <string name="icon_descr_settings">Asetukset</string>
     <string name="icon_descr_more_button">Lisää</string>
     <string name="onboarding_notifications_mode_title">Yksityiset ilmoitukset</string>
@@ -884,7 +878,7 @@
     <string name="muted_when_inactive">Mykistetty ei-aktiivisena!</string>
     <string name="chat_preferences_off">pois</string>
     <string name="chat_preferences_on">päällä</string>
-    <string name="theme_simplex">SimpleX</string>
+    <string name="theme_simplex">SENTINEL X</string>
     <string name="language_system">Järjestelmä</string>
     <string name="tap_to_activate_profile">Aktivoi profiili napauttamalla.</string>
     <string name="feature_off">pois</string>
@@ -908,7 +902,7 @@
     <string name="connection_error_auth_desc">Ellei yhteyshenkilösi poistanut yhteyttä tai tämä linkki oli jo käytössä, se voi olla virhe - ilmoita siitä. \nJos haluat muodostaa yhteyden, pyydä kontaktiasi luomaan toinen yhteyslinkki ja tarkista, että verkkoyhteytesi on vakaa.</string>
     <string name="enter_passphrase_notification_desc">Jos haluat saada ilmoituksia, kirjoita tietokannan tunnuslause</string>
     <string name="la_notice_turn_on">Kytke päälle</string>
-    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Suojaa tietosi ottamalla SimpleX Lock käyttöön. \nSinua kehotetaan suorittamaan todennus loppuun, ennen kuin tämä ominaisuus otetaan käyttöön.</string>
+    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Suojaa tietosi ottamalla SENTINEL X Lock käyttöön. \nSinua kehotetaan suorittamaan todennus loppuun, ennen kuin tämä ominaisuus otetaan käyttöön.</string>
     <string name="moderate_message_will_be_deleted_warning">Viesti poistetaan kaikilta jäseniltä.</string>
     <string name="personal_welcome">Tervetuloa %1$s!</string>
     <string name="observer_cant_send_message_title">Et voi lähettää viestejä!</string>
@@ -954,7 +948,7 @@
     <string name="your_chats">Keskustelusi</string>
     <string name="network_enable_socks">Käytä SOCKS-välityspalvelinta?</string>
     <string name="your_current_profile">Nykyinen profiilisi</string>
-    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Profiilisi tallennetaan laitteeseesi ja jaetaan vain kontaktiesi kanssa. SimpleX -palvelimet eivät näe profiiliasi.</string>
+    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Profiilisi tallennetaan laitteeseesi ja jaetaan vain kontaktiesi kanssa. SENTINEL X -palvelimet eivät näe profiiliasi.</string>
     <string name="settings_section_title_themes">Teemat</string>
     <string name="messages_section_description">Tämä asetus koskee nykyisen keskusteluprofiilisi viestejä</string>
     <string name="delete_files_and_media_desc">Tätä toimintoa ei voi kumota - kaikki vastaanotetut ja lähetetyt tiedostot ja media poistetaan. Matalan resoluution kuvat säilyvät.</string>
@@ -1030,13 +1024,12 @@
     <string name="this_string_is_not_a_connection_link">Tämä merkkijono ei ole yhteyslinkki!</string>
     <string name="settings_section_title_you">Sinä</string>
     <string name="upgrade_and_open_chat">Päivitä ja avaa keskustelu</string>
-    <string name="you_can_turn_on_lock">Voit ottaa SimpleX Lockin käyttöön Asetusten kautta.</string>
+    <string name="you_can_turn_on_lock">Voit ottaa SENTINEL X Lockin käyttöön Asetusten kautta.</string>
     <string name="icon_descr_received_msg_status_unread">lukematon</string>
     <string name="image_descr_simplex_logo">SimpleX Logo</string>
-    <string name="icon_descr_simplex_team">SimpleX Tiimi</string>
     <string name="your_chat_profiles">Keskusteluprofiilisi</string>
     <string name="smp_server_test_upload_file">Lataa tiedosto</string>
-    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Yksityisyytesi säilyttämiseksi sovelluksessa on push-ilmoitusten sijaan <b>SimpleX-taustapalvelu</b> – se kuluttaa muutaman prosentin akusta päivässä.]]></string>
+    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Yksityisyytesi säilyttämiseksi sovelluksessa on push-ilmoitusten sijaan <b>SENTINEL X-taustapalvelu</b> – se kuluttaa muutaman prosentin akusta päivässä.]]></string>
     <string name="auth_unlock">Avaa</string>
     <string name="you_are_observer">olet tarkkailija</string>
     <string name="connect_plan_you_are_observer">Olet tarkkailija</string>
@@ -1051,7 +1044,7 @@
     <string name="you_will_be_connected_when_group_host_device_is_online">Sinut yhdistetään ryhmään, kun ryhmän isännän laite on online-tilassa, odota tai tarkista myöhemmin!</string>
     <string name="you_will_be_connected_when_your_connection_request_is_accepted">Sinut yhdistetään, kun yhteyspyyntösi on hyväksytty, odota tai tarkista myöhemmin!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Sinut yhdistetään, kun kontaktisi laite on online-tilassa, odota tai tarkista myöhemmin!</string>
-    <string name="your_simplex_contact_address">SimpleX-osoitteesi</string>
+    <string name="your_simplex_contact_address">SENTINEL X-osoitteesi</string>
     <string name="smp_servers_use_server_for_new_conn">Käytä uusiin yhteyksiin</string>
     <string name="network_socks_toggle_use_socks_proxy">Käytä SOCKS-välityspalvelinta</string>
     <string name="network_session_mode_transport_isolation">Kuljetuksen eristäminen</string>
@@ -1072,7 +1065,6 @@
     <string name="you_invited_a_contact">Kutsuit kontaktisi</string>
     <string name="call_connection_via_relay">releellä</string>
     <string name="database_downgrade_warning">Varoitus: saatat menettää joitain tietoja!</string>
-    <string name="icon_descr_address">SimpleX Osoite</string>
     <string name="callstate_waiting_for_answer">odottaa vastaamista…</string>
     <string name="callstate_waiting_for_confirmation">odottaa vahvistusta…</string>
     <string name="alert_text_decryption_error_too_many_skipped">%1$d viestit ohitettu.</string>
@@ -1110,7 +1102,7 @@
     <string name="turn_off_battery_optimization_button">Salli</string>
     <string name="disable_notifications_button">Poista ilmoitukset käytöstä</string>
     <string name="turn_off_system_restriction_button">Avaa asetukset</string>
-    <string name="system_restricted_background_desc">SimpleX ei toimi tausta-ajossa. Saat ilmoitukset ainostaan, kun sovellus on käynnissä.</string>
+    <string name="system_restricted_background_desc">SENTINEL X ei toimi tausta-ajossa. Saat ilmoitukset ainostaan, kun sovellus on käynnissä.</string>
     <string name="system_restricted_background_warn"><![CDATA[Ilmoitusten sallimiseksi valitse <b> Sovelluksen akun käyttö </b> / <b> rajoittamaton </b> sovellusasetuksista.]]></string>
     <string name="system_restricted_background_in_call_title">Ei taustapuheluita</string>
     <string name="system_restricted_background_in_call_desc">Sovellus voi sulkeutua 1 minuutin jälkeen tausta-ajossa.</string>
@@ -1220,10 +1212,10 @@
     <string name="session_code">Istuntokoodi</string>
     <string name="migrate_from_device_verify_database_passphrase">Vahvista tietokannan tunnuslause</string>
     <string name="connect_plan_this_is_your_link_for_group_vName"><![CDATA[Tämä on linkkisi ryhmään <b>%1$s</b>!]]></string>
-    <string name="connect_plan_this_is_your_own_simplex_address">Tämä on oma SimpleX-osoitteesi!</string>
+    <string name="connect_plan_this_is_your_own_simplex_address">Tämä on oma SENTINEL X-osoitteesi!</string>
     <string name="migrate_from_device_verify_passphrase">Vahvista tunnuslause</string>
     <string name="connect_plan_you_are_already_in_group_vName"><![CDATA[Olet jo ryhmässä <b>%1$s</b>.]]></string>
-    <string name="allow_to_send_simplex_links">Salli SimpleX-linkkien lähettäminen.</string>
+    <string name="allow_to_send_simplex_links">Salli SENTINEL X-linkkien lähettäminen.</string>
     <string name="add_contact_tab">Lisää kontakti</string>
     <string name="or_show_this_qr_code">Tai näytä tämä koodi</string>
     <string name="migrate_to_device_download_failed">Lataus epäonnistui</string>
@@ -1261,10 +1253,10 @@
     <string name="verify_connections">Vahvista yhteydet</string>
     <string name="theme_destination_app_theme">Sovelluksen teema</string>
     <string name="chat_theme_apply_to_all_modes">Kaikki väritilat</string>
-    <string name="group_members_can_send_simplex_links">Ryhmäjäsenet voivat lähettää SimpleX-linkkejä.</string>
+    <string name="group_members_can_send_simplex_links">Ryhmäjäsenet voivat lähettää SENTINEL X-linkkejä.</string>
     <string name="new_desktop"><![CDATA[<i>(uusi)</i>]]></string>
     <string name="cannot_share_message_alert_title">VIestiä ei voi lähettää</string>
-    <string name="simplex_links_not_allowed">SimpleX-linkit eivät ole sallittuja</string>
+    <string name="simplex_links_not_allowed">SENTINEL X-linkit eivät ole sallittuja</string>
     <string name="loading_remote_file_title">Ladataan tiedostoa</string>
     <string name="clear_note_folder_warning">Kaikki viestit poistetaan - tätä ei voi perua!</string>
     <string name="invalid_name">Virheellinen nimi!</string>
@@ -1315,7 +1307,7 @@
     <string name="settings_section_title_profile_images">Profiilikuvat</string>
     <string name="group_member_status_unknown_short">tuntematon</string>
     <string name="remove_member_button">Poista jäsen</string>
-    <string name="simplex_links">SimpleX-linkit</string>
+    <string name="simplex_links">SENTINEL X-linkit</string>
     <string name="enter_this_device_name">Kirjoita tämän laitteen nimi…</string>
     <string name="verify_connection">Vahvista yhteys</string>
     <string name="desktop_devices">Työpöytälaitteet</string>
