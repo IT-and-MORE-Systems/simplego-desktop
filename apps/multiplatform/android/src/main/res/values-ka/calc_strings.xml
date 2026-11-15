@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher label taken verbatim from the "app_name" string of the GrapheneOS
+  ExactCalculator app (Apache License 2.0), so the disguised launcher entry
+  matches the system calculator in every language. See THIRD_PARTY_NOTICES.md.
+-->
+<resources>
+    <string name="calculator_label">"კალკულატორი"</string>
+</resources>

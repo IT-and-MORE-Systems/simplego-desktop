@@ -41,7 +41,8 @@
       android:name="SimplexApp"
       android:allowBackup="false"
       android:fullBackupOnly="false"
-      android:icon="@mipmap/icon"
+      android:icon="@mipmap/calc_launcher"
+      android:roundIcon="@mipmap/calc_launcher_round"
       android:label="${app_name}"
       android:largeHeap="true"
       android:extractNativeLibs="${extract_native_libs}"
@@ -142,7 +143,8 @@
     <activity-alias
         android:name=".MainActivity_default"
         android:exported="true"
-        android:icon="@mipmap/icon"
+        android:icon="@mipmap/calc_launcher"
+        android:roundIcon="@mipmap/calc_launcher_round"
         android:enabled="true"
         android:targetActivity=".MainActivity">
       <intent-filter>

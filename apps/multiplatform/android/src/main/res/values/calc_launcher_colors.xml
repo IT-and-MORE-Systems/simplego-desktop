@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Modified from res/values/ic_launcher_background.xml of the GrapheneOS
+  ExactCalculator app (Apache License 2.0): color renamed.
+  See THIRD_PARTY_NOTICES.md.
+-->
+<resources>
+    <color name="calc_launcher_background">#FFFFFF</color>
+</resources>
