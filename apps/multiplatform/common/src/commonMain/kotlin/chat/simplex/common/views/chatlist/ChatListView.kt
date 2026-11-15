@@ -185,8 +185,6 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
     val showWhatsNew = shouldShowWhatsNew(chatModel)
     val showUpdatedConditions = chatModel.conditions.value.conditionsAction?.shouldShowNotice ?: false
     if (showWhatsNew || showUpdatedConditions) {
-      // Requested here, so that the country is known by the time the modal opens
-      platform.androidLoadPlayStoreCountry()
       delay(1000L)
       noticesShown = true
       ModalManager.center.showCustomModal { close -> WhatsNewView(close = close, updatedConditions = showUpdatedConditions) }
@@ -744,7 +742,7 @@ fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
     chatModel.appOpenUrl.value = rhId to uri
   } else if (isAppLink(uri)) {
     // branched on the scheme before the connection dispatch, which an app link must never reach
-    openAppLink(rhId, uri)
+    openAppLink(uri)
   } else {
     withBGApi {
       chatModel.appOpenUrlConnecting.value = true
@@ -765,7 +763,7 @@ fun isConnectionLink(uri: String): Boolean =
   uri.startsWith("$connectionLinkScheme:", ignoreCase = true)
 
 // a link type added in a later version reaches this build too, so an unknown path asks for an update
-private fun openAppLink(rhId: Long?, uri: String) {
+private fun openAppLink(uri: String) {
   // a link that does not parse is dropped, as iOS never receives one; any app link that parses
   // has no known path in this build, so it is an unknown link that asks for an update
   uriCreateOrNull(uri) ?: return

@@ -5,7 +5,6 @@ import SectionDividerSpaced
 import SectionView
 import android.app.Activity
 import androidx.compose.desktop.ui.tooling.preview.Preview
-import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable

@@ -19,7 +19,6 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
@@ -217,7 +216,7 @@ fun badgeTypeName(t: BadgeType): String = when (t) {
   is BadgeType.Unknown -> t.type
 }
 
-fun showBadgeInfoAlert(name: String, badge: LocalBadge, uriHandler: UriHandler) {
+fun showBadgeInfoAlert(name: String, badge: LocalBadge) {
   // a verified badge's type is signed and can't be faked, so the real (possibly unknown) type name is the title
   val title = badgeTypeName(badge.badge.badgeType)
   when {
