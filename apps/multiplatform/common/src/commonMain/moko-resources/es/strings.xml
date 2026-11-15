@@ -615,9 +615,7 @@
     <string name="send_verb">Enviar</string>
     <string name="icon_descr_profile_image_placeholder">Espacio reservado para la imagen del perfil</string>
     <string name="image_descr_qr_code">Código QR</string>
-    <string name="chat_with_the_founder">Consultas y sugerencias</string>
     <string name="smp_servers_preset_address">Dirección predefinida del servidor</string>
-    <string name="send_us_an_email">Contacta vía email</string>
     <string name="rate_the_app">Valora la aplicación</string>
     <string name="save_servers_button">Guardar</string>
     <string name="callstate_received_answer">respuesta recibida…</string>
@@ -811,7 +809,6 @@
     <string name="webrtc_ice_servers">Servidores WebRTC ICE</string>
     <string name="contact_wants_to_connect_via_call">%1$s quiere conectarse contigo mediante</string>
     <string name="failed_to_create_user_duplicate_desc">Ya tienes un perfil con este nombre mostrado. Por favor, selecciona otro nombre.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Puedes <font color="#0088ff">ponerte en contacto con los desarrolladores de SimpleX Chat para consultas y para recibir actualizaciones</font>.]]></string>
     <string name="observer_cant_send_message_title">eres observador</string>
     <string name="you_can_use_markdown_to_format_messages__prompt">Puedes usar la sintaxis markdown para dar formato a tus mensajes:</string>
     <string name="you_must_use_the_most_recent_version_of_database">Debes usar la versión más reciente de tu base de datos ÚNICAMENTE en un dispositivo, de lo contrario podrías dejar de recibir mensajes de algunos contactos.</string>
@@ -2700,7 +2697,6 @@
     <string name="tray_tooltip">SimpleX</string>
     <string name="tray_tooltip_unread">SimpleX — %d no leído</string>
     <string name="last_active_relay_warning">Este es el último servidor activo. Si lo eliminas los mensajes no llegarán a los suscriptores.</string>
-    <string name="settings_section_title_contact">Contacto</string>
     <string name="group_member_role_member_channel">colaborador</string>
     <string name="copy_code">Copiar código</string>
     <string name="webpage_info">Crea una página web para mostrar la vista previa de tu canal a las visitas antes de suscribirse. Alójala tú mismo o usa cualquier servicio de alojamiento estático.</string>

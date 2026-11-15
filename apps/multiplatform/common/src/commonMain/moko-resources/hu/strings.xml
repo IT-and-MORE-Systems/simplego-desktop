@@ -977,7 +977,6 @@
     <string name="unblock_member_button">Tag feloldása</string>
     <string name="scan_QR_code">QR-kód beolvasása</string>
     <string name="smp_servers_test_server">Kiszolgáló tesztelése</string>
-    <string name="send_us_an_email">Küldjön nekünk e-mailt</string>
     <string name="conn_stats_section_title_servers">Kiszolgálók</string>
     <string name="smp_servers_test_servers">Kiszolgálók tesztelése</string>
     <string name="la_lock_mode_passcode">Jelkód bevitele</string>
@@ -1233,7 +1232,6 @@
     <string name="connect__your_profile_will_be_shared">A(z) %1$s nevű profilja meg lesz osztva.</string>
     <string name="you_are_already_connected_to_vName_via_this_link">Ön már kapcsolódott a következőhöz: %1$s.</string>
     <string name="your_current_chat_database_will_be_deleted_and_replaced_with_the_imported_one">A jelenlegi csevegési adatbázis TÖRÖLVE és CSERÉLVE lesz az importáltra!\nEz a művelet nem vonható vissza – profiljai, partnerei, csevegési üzenetei és fájljai véglegesen törölve lesznek.</string>
-    <string name="chat_with_the_founder">Ötletek és javaslatok</string>
     <string name="database_downgrade_warning">Figyelmeztetés: néhány adat elveszhet!</string>
     <string name="waiting_for_desktop">Várakozás a számítógép-alkalmazásra…</string>
     <string name="update_network_settings_question">Módosítja a hálózati beállításokat?</string>
@@ -1347,7 +1345,6 @@
     <string name="you_can_start_chat_via_setting_or_by_restarting_the_app">A csevegés elindítható az alkalmazás „Beállítások / Adatbázis” menüjében vagy az alkalmazás újraindításával.</string>
     <string name="verify_code_on_mobile">Kód ellenőrzése a hordozható eszközön</string>
     <string name="youve_accepted_group_invitation_connecting_to_inviting_group_member">Ön csatlakozott ehhez a csoporthoz. Kapcsolódás a meghívó csoporttaghoz.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Kapcsolatba léphet <font color="#0088ff">a SimpleX Chat fejlesztőivel, akiktől bármit kérdezhet és értesülhet a friss hírekről</font>.]]></string>
     <string name="v4_2_auto_accept_contact_requests_desc">Nem kötelező üdvözlőüzenettel.</string>
     <string name="unknown_database_error_with_info">Ismeretlen adatbázishiba: %s</string>
     <string name="you_can_hide_or_mute_user_profile">Elrejtheti vagy lenémíthatja a felhasználóprofiljait – koppintson (vagy számítógép-alkalmazásban kattintson) hosszan a profilra a felugró menühöz.</string>
@@ -2708,7 +2705,6 @@
     <string name="another_instance_not_responding">Lehet, hogy egy másik alkalmazáspéldány fut, vagy nem zárult be megfelelően. Így is elindítja?</string>
     <string name="app_update_required">Alkalmazásfrissítés szükséges</string>
     <string name="group_link_requires_newer_version">Ehhez a csoporthoz az alkalmazás újabb verziója szükséges. A csatlakozáshoz frissítse az alkalmazást.</string>
-    <string name="settings_section_title_contact">Kapcsolat</string>
     <string name="settings_section_title_support_project">A projekt támogatása</string>
     <string name="chat_data">Csevegési adatok</string>
     <string name="help_and_support">Súgó és támogatás</string>
@@ -2895,7 +2891,6 @@
     <string name="markdown_formatted_view">Formázott nézet</string>
     <string name="markdown_text_view">Szöveges nézet</string>
     <string name="markdown_file_bidi_warning">Ez a fájl szövegirányt jelölő karaktereket tartalmaz. A szöveg az írásmódtól eltérő sorrendben jelenhet meg.</string>
-    <string name="follow_simplex_network_news">Kövesse a SimpleX Network híreit</string>
     <string name="storage">Tárhely</string>
     <string name="storage_total">Összesen</string>
     <string name="callstate_reconnecting">újrakapcsolódás…</string>

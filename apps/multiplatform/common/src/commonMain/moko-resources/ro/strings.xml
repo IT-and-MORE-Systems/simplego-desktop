@@ -272,7 +272,6 @@
     <string name="sent_message">Mesaj trimis</string>
     <string name="scan_QR_code">Scanează cod QR</string>
     <string name="send_disappearing_message_send">Trimite</string>
-    <string name="chat_with_the_founder">Trimite întrebări și idei</string>
     <string name="show_developer_options">Afișează opțiunile pentru dezvoltatori</string>
     <string name="network_option_seconds_label">sec</string>
     <string name="v4_4_disappearing_messages_desc">Mesajele trimise vor fi șterse după ora setată.</string>
@@ -304,7 +303,6 @@
     <string name="icon_descr_settings">Setări</string>
     <string name="scan_code">Scanează codul</string>
     <string name="security_code">Cod de securitate</string>
-    <string name="send_us_an_email">Trimiteți-ne un e-mail</string>
     <string name="smp_servers_scan_qr">Scanați codul QR al serverului</string>
     <string name="share_with_contacts">Partajează cu contactele</string>
     <string name="show_call_on_lock_screen">Afișează</string>
@@ -2248,7 +2246,6 @@
     <string name="acknowledged">Confirmat</string>
     <string name="acknowledgement_errors">Erori de confirmare</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">Vi se va solicita să vă autentificați când porniți sau reluați aplicația după 30 de secunde în fundal.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Poți <font color="#0088ff">să te conectezi la dezvoltatorii SimpleX Chat pentru a le adresa orice întrebări și pentru a primi actualizări</font>.]]></string>
     <string name="button_add_friends">Adaugă prieteni</string>
     <string name="button_add_team_members">Adaugă membri echipei</string>
     <string name="connect_plan_chat_already_exists">Conversația există deja!</string>

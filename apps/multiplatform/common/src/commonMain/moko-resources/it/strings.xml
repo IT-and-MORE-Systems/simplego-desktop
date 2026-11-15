@@ -513,7 +513,6 @@
     <string name="to_connect_via_link_title">Per connettersi via link</string>
     <string name="to_start_a_new_chat_help_header">Per iniziare una nuova chat</string>
     <string name="use_camera_button">Fotocamera</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Puoi <font color="#0088ff">connetterti con gli sviluppatori di SimpleX Chat per porre domande e ricevere aggiornamenti</font>.]]></string>
     <string name="invalid_contact_link">Link non valido!</string>
     <string name="image_descr_link_preview">immagine di anteprima link</string>
     <string name="mark_read">Segna come già letto</string>
@@ -551,8 +550,6 @@
     <string name="scan_code_from_contacts_app">Scansiona il codice di sicurezza dall\'app del tuo contatto.</string>
     <string name="smp_servers_scan_qr">Scansiona codice QR del server</string>
     <string name="security_code">Codice di sicurezza</string>
-    <string name="chat_with_the_founder">Invia domande e idee</string>
-    <string name="send_us_an_email">Inviaci un\'email</string>
     <string name="smp_servers_test_failed">Test del server fallito!</string>
     <string name="share_invitation_link">Condividi link una tantum</string>
     <string name="chat_lock">SimpleX Lock</string>
@@ -2719,7 +2716,6 @@
     <string name="badge_unknown_key_title">Il distintivo non può essere verificato</string>
     <string name="channel_webpage">Pagina web del canale</string>
     <string name="chat_data">Dati della chat</string>
-    <string name="settings_section_title_contact">Contatto</string>
     <string name="group_member_role_member_channel">collaboratore</string>
     <string name="copy_code">Copia codice</string>
     <string name="webpage_info">Crea una pagina web per mostrare l\'anteprima del tuo canale ai visitatori prima che si iscrivano. Ospitala da solo o usa un qualsiasi hosting statico.</string>
@@ -2905,7 +2901,6 @@
     <string name="badges_level_supporter_file_size">File fino a 2 GB</string>
     <string name="badges_level_legend_file_size">File fino a 5 GB</string>
     <string name="emoji_category_flags">Bandiere</string>
-    <string name="follow_simplex_network_news">Segui SimpleX Network News</string>
     <string name="badges_ledger">Registro dei distintivi</string>
     <string name="badges_ledger_balance_start">Inizio del saldo</string>
     <string name="emoji_category_food">Cibo e bevande</string>

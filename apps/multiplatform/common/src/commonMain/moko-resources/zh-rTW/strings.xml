@@ -57,7 +57,6 @@
     <string name="clear_chat_menu_action">清除</string>
     <string name="clear_chat_button">清除聊天</string>
     <string name="share_invitation_link">分享一次性連結</string>
-    <string name="chat_with_the_founder">傳送問題和想法給開發者</string>
     <string name="how_to_use_simplex_chat">如何使用</string>
     <string name="install_simplex_chat_for_terminal">使用終端機安裝 SimpleX Chat</string>
     <string name="app_version_title">應用程式版本</string>
@@ -486,7 +485,6 @@
     <string name="exit_without_saving">退出並且不儲存記錄</string>
     <string name="create_profile">建立個人檔案</string>
     <string name="callstate_received_confirmation">已確認回應…</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[你可以透過 <font color="#0088ff">連接到 SimpleX Chat 開發人員提出任何問題並同意更新</font>。]]></string>
     <string name="to_start_a_new_chat_help_header">開啟新的對話</string>
     <string name="set_contact_name">設定聯絡人名稱</string>
     <string name="you_invited_a_contact">你已邀請了你的聯絡人</string>
@@ -504,7 +502,6 @@
     <string name="your_simplex_contact_address">你的 SimpleX 聯絡地址</string>
     <string name="your_chat_profiles">你的個人檔案</string>
     <string name="database_passphrase_and_export">資料庫密碼和匯出</string>
-    <string name="send_us_an_email">傳送電郵</string>
     <string name="chat_lock">SimpleX 鎖定</string>
     <string name="smp_servers_preset_address">預設伺服器地址</string>
     <string name="smp_servers_test_server">測試伺服器</string>
@@ -2382,7 +2379,6 @@
     <string name="privacy_chat_list_open_clean_web_link">開啟乾淨連結</string>
     <string name="settings_section_title_delivery_receipts">傳送送達回條給</string>
     <string name="settings_section_title_contact_requests_from_groups">來自群組的聯絡請求</string>
-    <string name="settings_section_title_contact">聯絡</string>
     <string name="settings_section_title_support_project">支持此專案</string>
     <string name="chat_data">聊天數據</string>
     <string name="help_and_support">說明與支援</string>

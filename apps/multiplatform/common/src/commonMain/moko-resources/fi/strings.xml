@@ -733,7 +733,6 @@
     <string name="group_member_role_member">jäsen</string>
     <string name="markdown_help">Markdown-ohje</string>
     <string name="markdown_in_messages">Markdown viesteissä</string>
-    <string name="send_us_an_email">Lähetä meille sähköpostia</string>
     <string name="star_on_github">Tähti GitHubissa</string>
     <string name="open_chat">Avoin keskustelu</string>
     <string name="save_passphrase_and_open_chat">Tallenna tunnuslause ja avaa keskustelu</string>
@@ -780,7 +779,6 @@
     <string name="read_more_in_user_guide_with_link"><![CDATA[Lue lisää <font color="#0088ff">Käyttöoppaasta</font>.]]></string>
     <string name="mark_code_verified">Merkitse vahvistetuksi</string>
     <string name="simplex_address">SimpleX-osoite</string>
-    <string name="chat_with_the_founder">Lähetä kysymyksiä ja ideoita</string>
     <string name="chat_lock">Simplex Lock</string>
     <string name="is_not_verified">%s ei ole vahvistettu</string>
     <string name="smp_servers_test_server">Testipalvelin</string>
@@ -1115,7 +1113,6 @@
     <string name="waiting_for_video">Odottaa videota</string>
     <string name="switch_receiving_address_desc">Vastaanotto-osoite vaihdetaan toiseen palvelimeen. Osoitteenmuutos tehdään sen jälkeen, kun lähettäjä tulee verkkoon.</string>
     <string name="you_need_to_allow_to_send_voice">Sinun on sallittava kontaktiesi lähettää ääniviestejä, jotta voit lähettää niitä.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Voit <font color="#0088ff">olla yhteydessä SimpleX Chatin -kehittäjiin kysyäksesi kysymyksiä ja saadaksesi päivityksiä</font>.]]></string>
     <string name="you_will_be_connected_when_group_host_device_is_online">Sinut yhdistetään ryhmään, kun ryhmän isännän laite on online-tilassa, odota tai tarkista myöhemmin!</string>
     <string name="you_will_be_connected_when_your_connection_request_is_accepted">Sinut yhdistetään, kun yhteyspyyntösi on hyväksytty, odota tai tarkista myöhemmin!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Sinut yhdistetään, kun kontaktisi laite on online-tilassa, odota tai tarkista myöhemmin!</string>

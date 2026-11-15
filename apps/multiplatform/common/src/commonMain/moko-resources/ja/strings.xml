@@ -764,7 +764,6 @@
     <string name="icon_descr_settings">設定</string>
     <string name="icon_descr_simplex_team">SimpleX開発チーム</string>
     <string name="this_string_is_not_a_connection_link">このストリングは接続リンクではありません！</string>
-    <string name="chat_with_the_founder">質問やアイデアを送る</string>
     <string name="star_on_github">GithubでStar</string>
     <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">あなたのプロフィールはご自分の端末に保存され、あなたの連絡先のみに共有されます。 SimpleXのサーバには開示されません。</string>
     <string name="your_calls">あなたの通話</string>
@@ -798,7 +797,6 @@
     <string name="contact_sent_large_file">相手が上限を超える容量のファイルを送ろうとしました (%1$s)。</string>
     <string name="voice_messages_prohibited">音声メッセージは使用禁止です！</string>
     <string name="add_contact_or_create_group">新しいチャットを始める</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[<font color="#0088ff">SimpleX Chatの開発者と繋がれば、質問したり、速報を受けたりすることができます</font>。]]></string>
     <string name="to_start_a_new_chat_help_header">新しいチャットを始めるには</string>
     <string name="chat_help_tap_button">ボタンをタップ</string>
     <string name="unmute_chat">ミュート解除</string>
@@ -831,7 +829,6 @@
     <string name="restore_database_alert_confirm">復元</string>
     <string name="restore_database_alert_title">データベースを復元しますか？</string>
     <string name="save_and_notify_group_members">保存してグループのメンバーに知らせる</string>
-    <string name="send_us_an_email">メールを送る</string>
     <string name="share_image">メディア共有…</string>
     <string name="simplex_link_mode">SimpleXリンク</string>
     <string name="settings_section_title_support">SimpleX Chatを支援</string>

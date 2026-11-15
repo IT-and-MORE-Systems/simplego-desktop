@@ -516,7 +516,6 @@
     <string name="servers_info_subscriptions_connections_pending">Na čekanju</string>
     <string name="servers_info_detailed_statistics_sent_messages_header">Poslane poruke</string>
     <string name="security_code">Bezbednostni kod</string>
-    <string name="chat_with_the_founder">Poslati pitanja i ideje</string>
     <string name="migrate_to_device_repeat_import">Ponoviti uvoz</string>
     <string name="service_notifications">Trenutna obaveštenja!</string>
     <string name="icon_descr_send_message">Poslati Poruku</string>
@@ -1020,7 +1019,6 @@
     <string name="feature_enabled">omogućeno</string>
     <string name="incognito_random_profile">Vaš nasumičan profil</string>
     <string name="please_try_later">Molimo pokušajte kasnije.</string>
-    <string name="send_us_an_email">Pošaljite nam email</string>
     <string name="share_text_moderated_at">Moderirano u: %s</string>
     <string name="migrate_from_device_confirm_upload">Potvrditi otpremanje</string>
     <string name="wallpaper_scale_fill">Popuniti</string>

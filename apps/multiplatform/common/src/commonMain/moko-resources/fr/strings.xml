@@ -272,7 +272,6 @@
     <string name="toast_permission_denied">Autorisation refusée !</string>
     <string name="use_camera_button">Appareil\nphoto</string>
     <string name="thank_you_for_installing_simplex">Merci d\'avoir installé SimpleX Chat !</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Vous pouvez <font color="#0088ff">vous connecter aux développeurs de SimpleX Chat pour leur poser des questions et recevoir des réponses :</font>.]]></string>
     <string name="above_then_preposition_continuation">ci-dessus, puis :</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Si vous choisissez de la rejeter, l\'expéditeur·rice NE sera PAS notifié·e.</string>
     <string name="accept_contact_button">Accepter</string>
@@ -364,8 +363,6 @@
     <string name="is_not_verified">%s n\'est pas vérifié·e</string>
     <string name="your_simplex_contact_address">Votre adresse SimpleX</string>
     <string name="database_passphrase_and_export">Phrase secrète et exportation de la base de données</string>
-    <string name="chat_with_the_founder">Envoyez vos questions et idées</string>
-    <string name="send_us_an_email">Envoyez nous un e-mail</string>
     <string name="smp_servers_preset_address">Adresse du serveur prédéfinie</string>
     <string name="smp_servers_test_server">Tester le serveur</string>
     <string name="smp_servers_test_failed">Échec du test du serveur !</string>
@@ -2548,7 +2545,6 @@
     <string name="alert_text_msg_reception_error">L\'application a supprimé ce message après %1$d tentatives de réception.</string>
     <string name="sanitize_links_toggle">Supprimer le suivi des liens</string>
     <string name="settings_section_title_contact_requests_from_groups">Demandes de contact dans les groupes</string>
-    <string name="settings_section_title_contact">Contact</string>
     <string name="settings_section_title_support_project">Soutenir le projet</string>
     <string name="help_and_support">Aide et support</string>
     <string name="more_privacy">Plus de confidentialité</string>
@@ -2894,7 +2890,6 @@
     <string name="markdown_formatted_view">Vue mise en forme</string>
     <string name="markdown_text_view">Vue texte</string>
     <string name="markdown_file_bidi_warning">Ce fichier contient des caractères de direction du texte. Le texte peut être affiché dans un ordre différent de celui dans lequel il est écrit.</string>
-    <string name="follow_simplex_network_news">Suivre les actualités du réseau SimpleX</string>
     <string name="storage">Stockage</string>
     <string name="storage_total">Total</string>
     <string name="callstate_reconnecting">reconnexion…</string>

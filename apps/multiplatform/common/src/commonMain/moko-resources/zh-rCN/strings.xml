@@ -721,7 +721,6 @@
     <string name="connection_you_accepted_will_be_cancelled">你接受的连接将被取消！</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">你与之共享此链接的联系人将无法连接！</string>
     <string name="show_QR_code">显示二维码</string>
-    <string name="chat_with_the_founder">发送问题和想法</string>
     <string name="strikethrough_text">删去</string>
     <string name="paste_the_link_you_received">粘贴你收到的链接</string>
     <string name="alert_title_skipped_messages">已跳过消息</string>
@@ -743,7 +742,6 @@
     <string name="v4_5_transport_isolation">传输隔离</string>
     <string name="share_invitation_link">分享一次性链接</string>
     <string name="this_string_is_not_a_connection_link">此字符串不是连接链接！</string>
-    <string name="send_us_an_email">给我们发电子邮件</string>
     <string name="sending_files_not_yet_supported">尚不支持发送文件</string>
     <string name="trying_to_connect_to_server_to_receive_messages">尝试连接到用于从该连接接收消息的服务器。</string>
     <string name="receiving_files_not_yet_supported">尚不支持接收文件</string>
@@ -819,7 +817,6 @@
     <string name="chat_preferences_yes">是</string>
     <string name="you_will_be_connected_when_group_host_device_is_online">你将在群主设备上线时连接到该群，请稍等或稍后再检查！</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">当你启动应用或在应用程序驻留后台超过30 秒后，你将需要进行身份验证。</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[你可以 <font color="#0088ff"> 连接到 \u0020SimpleX Chat \u0020开发者提出任何问题并接收更新 </font>。]]></string>
     <string name="you_accepted_connection">你已接受连接</string>
     <string name="integrity_msg_skipped">%1$d 条已跳过消息</string>
     <string name="ttl_s">%ds</string>
@@ -2714,7 +2711,6 @@
     <string name="badge_unknown_key_title">无法验证徽章</string>
     <string name="channel_webpage">频道网页</string>
     <string name="chat_data">聊天数据</string>
-    <string name="settings_section_title_contact">联系人</string>
     <string name="group_member_role_member_channel">贡献者</string>
     <string name="copy_code">复制代码</string>
     <string name="enter_webpage_url">输入网页 URL</string>

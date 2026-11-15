@@ -1128,8 +1128,6 @@
     <string name="color_sent_message">Nusiųsta žinutė</string>
     <string name="v5_2_message_delivery_receipts_descr">Antra varnelė kurios mums trūko! ✅</string>
     <string name="simplex_address">SimpleX adresas</string>
-    <string name="chat_with_the_founder">Siųsti klausimus ir idėjas</string>
-    <string name="send_us_an_email">Siųsti mums el. laišką</string>
     <string name="terminal_always_visible">Rodyti konsolę naujame lange</string>
     <string name="send_link_previews">Siųsti nuorodų peržiūras</string>
     <string name="alert_text_msg_bad_id">Sekančios žinutės ID yra neteisingas (mažesnis arba lygus ankstesniam). \nTaip gali nutikti dėl tam tikros klaidos arba kai ryšys yra sukompromisuotas.</string>
@@ -1411,7 +1409,6 @@
     <string name="v4_2_auto_accept_contact_requests_desc">Su nebūtina sveikinimo žinute.</string>
     <string name="v5_5_message_delivery_descr">Su sumažintu akumuliatoriaus naudojimu.</string>
     <string name="you_are_invited_to_group">Esate kviečiami į grupę</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Galite <font color="#0088ff">prisijungti prie SimpleX Chat kūrėjų, kad klausti klausimus ir gauti atnaujinimus</font>.]]></string>
     <string name="linked_desktop_options">Susieto darbastalio parinktys</string>
     <string name="connect_plan_you_are_already_in_group_vName"><![CDATA[Jau esate grupėje <b>%1$s</b>.]]></string>
     <string name="user_unmute">Pašalinti nutildymą</string>

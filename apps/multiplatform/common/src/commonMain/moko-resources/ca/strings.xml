@@ -535,7 +535,6 @@
     <string name="chunks_downloaded">Blocs descarregats</string>
     <string name="error_saving_file">Error en desar el fitxer</string>
     <string name="switch_receiving_address_question">Canviar l\'adreça de recepció?</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Podeu <font color="#0088ff">connectar amb els desenvolupadors de SimpleX Chat per fer qualsevol pregunta i rebre actualitzacions</font>.]]></string>
     <string name="error_saving_ICE_servers">Error en desar els servidors ICE</string>
     <string name="network_proxy_incorrect_config_title">Error en desar el servidor intermediari</string>
     <string name="chat_database_section">Base de dades dels xats</string>
@@ -1788,8 +1787,6 @@
     <string name="message_servers">Servidors de missatges</string>
     <string name="smp_servers_new_server">Nou servidor</string>
     <string name="smp_servers_preset_address">Adreça predeterminada del servidor</string>
-    <string name="chat_with_the_founder">Preguntes i idees</string>
-    <string name="send_us_an_email">Contacta via email</string>
     <string name="smp_servers_test_failed">La prova del servidor ha fallat!</string>
     <string name="chat_lock">Bloqueig SimpleX</string>
     <string name="is_not_verified">%s no està verificat</string>

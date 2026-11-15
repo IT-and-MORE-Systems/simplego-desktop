@@ -965,7 +965,6 @@
     <string name="scan_code">Сканирай код</string>
     <string name="scan_code_from_contacts_app">Сканирайте кода за сигурност от приложението на вашия контакт.</string>
     <string name="security_code">Код за сигурност</string>
-    <string name="chat_with_the_founder">Изпрати въпроси и идеи</string>
     <string name="smp_save_servers_question">Запази сървърите?</string>
     <string name="saved_ICE_servers_will_be_removed">Запазените WebRTC ICE сървъри ще бъдат премахнати.</string>
     <string name="save_servers_button">Запази</string>
@@ -1014,7 +1013,6 @@
     <string name="reset_verb">Нулиране</string>
     <string name="send_verb">Изпрати</string>
     <string name="add_contact_or_create_group">Започни нов чат</string>
-    <string name="send_us_an_email">Изпрати ни мейл</string>
     <string name="smp_servers_test_some_failed">Някои сървъри не минаха теста:</string>
     <string name="shutdown_alert_question">Изключване?</string>
     <string name="secret_text">таен</string>
@@ -1244,7 +1242,6 @@
     <string name="connect_plan_you_are_admin">Вие сте админ</string>
     <string name="connect_plan_you_are_owner">Вие сте собственик</string>
     <string name="gallery_video_button">Видео</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Можете да <font color="#0088ff">се свържете с разработчиците на SimpleX Chat, за да задавате въпроси и да получавате актуализации</font>;.]]></string>
     <string name="contact_wants_to_connect_with_you">иска да се свърже с вас!</string>
     <string name="your_current_profile">Вашият текущ профил</string>
     <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Вашият профил се съхранява на вашето устройство и се споделя само с вашите контакти. SimpleX сървърите не могат да видят вашия профил.</string>

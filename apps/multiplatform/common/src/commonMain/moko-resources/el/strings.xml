@@ -487,7 +487,6 @@
     <string name="connect_plan_you_are_already_in_group_vName"><![CDATA[Είσαι ήδη στην ομάδα <b>%1$s</b>.]]></string>
     <string name="connect_plan_you_are_already_joining_the_group_vName"><![CDATA[Ήδη προσπαθείς να μπεις στην ομάδα <b>%1$s</b>.]]></string>
     <string name="migrate_from_device_you_must_not_start_database_on_two_device"><![CDATA[Δεν <b>πρέπει να</b> χρησιμοποιείς την ίδια βάση δεδομένων σε δύο συσκευές.]]></string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Μπορείς να <font color="#0088ff">συνδεθείς με τους δημιουργούς του SimpleX Chat για να κάνεις ερωτήσεις και να λαμβάνεις ενημερώσεις</font>.]]></string>
     <string name="compose_view_send_contact_request_alert_text"><![CDATA[Θα μπορείς να στέλνεις μηνύματα <b>μόνο αφού γίνει αποδεκτό το αίτημά σου</b>.]]></string>
     <string name="change_automatic_deletion_question">Να αλλάξεις την αυτόματη διαγραφή μηνυμάτων;</string>
     <string name="auth_open_chat_profiles">Αλλαγή των προφίλ συνομιλίας</string>
@@ -2056,13 +2055,11 @@
     <string name="network_smp_proxy_fallback_allow_description">Στείλε μηνύματα απευθείας όταν ο διακομιστής σου ή ο διακομιστής προορισμού δεν υποστηρίζει ιδιωτική δρομολόγηση.</string>
     <string name="cant_call_member_send_message_alert_text">Στείλε μήνυμα για να ενεργοποιήσεις τις κλήσεις.</string>
     <string name="v6_3_reports">Αποστολή ιδιωτικών αναφορών</string>
-    <string name="chat_with_the_founder">Στείλε ερωτήσεις και ιδέες</string>
     <string name="send_receipts">Αποστολή αναφορών</string>
     <string name="compose_view_send_request">Αποστολή αιτήματος</string>
     <string name="compose_view_send_request_without_message">Αποστολή αιτήματος χωρίς μήνυμα</string>
     <string name="member_contact_send_direct_message">αποστολή για σύνδεση</string>
     <string name="enable_sending_recent_history">Αποστολή εώς και 100 τελευταίων μηνυμάτων σε νέα μέλη.</string>
-    <string name="send_us_an_email">Στείλε μας ένα mail</string>
     <string name="v6_4_support_chat_descr">Στείλε τα προσωπικά σου σχόλια στις ομάδες.</string>
     <string name="icon_descr_sent_msg_status_sent">στάλθηκε</string>
     <string name="info_row_sent_at">Στάλθηκε στις</string>

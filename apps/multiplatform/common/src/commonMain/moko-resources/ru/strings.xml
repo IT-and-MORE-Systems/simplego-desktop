@@ -249,7 +249,6 @@
     <string name="choose_file">Файл</string>
     <!-- help - ChatHelpView.kt -->
     <string name="thank_you_for_installing_simplex">Спасибо, что установили SimpleX Chat!</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Вы можете <font color="#0088ff">соединиться с разработчиками</font>, чтобы задать любые вопросы или получать уведомления о новых версиях.]]></string>
     <string name="to_start_a_new_chat_help_header">Чтобы начать новый чат</string>
     <string name="chat_help_tap_button">Нажмите кнопку</string>
     <string name="above_then_preposition_continuation">сверху, затем:</string>
@@ -325,8 +324,6 @@
     <string name="how_to_use_simplex_chat">Как использовать</string>
     <string name="markdown_help">Форматирование сообщений</string>
     <string name="markdown_in_messages">Форматирование сообщений</string>
-    <string name="chat_with_the_founder">Вопросы и предложения</string>
-    <string name="send_us_an_email">Написать нам письмо</string>
     <string name="chat_lock">Блокировка SimpleX</string>
     <string name="chat_console">Консоль</string>
     <string name="smp_servers_preset_address">Адрес сервера по умолчанию</string>
@@ -2782,7 +2779,6 @@
     <string name="channel_webpage">Веб-страница канала</string>
     <string name="num_relays_selected">Выбрано %d релеев</string>
     <string name="chat_data">Данные чата</string>
-    <string name="settings_section_title_contact">Контакт</string>
     <string name="group_member_role_member_channel">соавтор</string>
     <string name="group_member_role_observer_channel">подписчик</string>
     <string name="button_remove_relay">Удалить релей</string>

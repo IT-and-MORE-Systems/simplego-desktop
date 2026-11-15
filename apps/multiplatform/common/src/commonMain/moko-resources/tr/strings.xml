@@ -854,7 +854,6 @@
     <string name="alert_text_connection_pending_they_need_to_be_online_can_delete_and_retry">Bağlantının tamamlanması için kişinizin çevrimiçi olması gerekir. \nBu bağlantıyı iptal edebilir ve kişiyi kaldırabilirsiniz (ve daha sonra yeni bir bağlantıyla deneyebilirsiniz).</string>
     <string name="contact_sent_large_file">Kişiniz desteklenen maksimum boyuttan (%1$s) daha büyük bir dosya gönderdi.</string>
     <string name="video_will_be_received_when_contact_completes_uploading">Kişiniz yüklemeyi tamamladığında video alınacaktır.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Soru sormak ve güncellemeleri almak için <font color="#0088ff">SimpleX Chat geliştiricilerine bağlanabilirsiniz</font>.]]></string>
     <string name="you_can_hide_or_mute_user_profile">Bir kullanıcının profilini gizleyebilir veya sessize alabilirsiniz - menü için basılı tutun.</string>
     <string name="you_must_use_the_most_recent_version_of_database">Sohbet veritabanınızın en son sürümünü SADECE bir cihazda kullanmalısınız, aksi takdirde bazı kişilerden daha fazla mesaj alamayabilirsiniz.</string>
     <string name="wrong_passphrase">Yanlış veritabanı parolası</string>
@@ -1029,7 +1028,6 @@
     <string name="only_your_contact_can_make_calls">Sadece senin kişin arama yapabilir.</string>
     <string name="desktop_address">Masaüstü adresi</string>
     <string name="smp_servers_test_some_failed">Bazı sunucular testi geçemedi:</string>
-    <string name="chat_with_the_founder">Sorularınızı ve fikirlerinizi gönderin</string>
     <string name="delete_files_and_media_desc">Bu eylem geri alınamaz - tüm alınan ve gönderilen dosyalar ve medyalar silinecek. Düşük çözünürlükteki resimlar kalacaktır.</string>
     <string name="encrypt_local_files">Yerel dosyaları şifrele</string>
     <string name="ntf_channel_calls">SimpleX Chat aramaları</string>
@@ -1067,7 +1065,6 @@
     <string name="share_address_with_contacts_question">SimpleX kişileriyle adres paylaşılsın mı?</string>
     <string name="system_restricted_background_in_call_desc">Uygulama arka planda 1 dakika kaldıktan sonra kapatılabilir.</string>
     <string name="text_field_set_contact_placeholder">Kişi ismini ayarla…</string>
-    <string name="send_us_an_email">Bize e-posta gönder</string>
     <string name="v4_2_security_assessment_desc">SimpleX Chat\'in güvenliği Trail of Bits tarafından denetlenmiştir.</string>
     <string name="simplex_service_notification_title">SimpleX Chat hizmeti</string>
     <string name="is_verified">%s onaylı</string>
@@ -2487,7 +2484,6 @@
     <string name="relay_conn_status_connecting">bağlanılıyor</string>
     <string name="info_row_connection_failed">Bağlantı başarısız</string>
     <string name="connect_via_link_or_qr_code">Bağlantı veya kare kod ile bağlanın</string>
-    <string name="settings_section_title_contact">İletişim</string>
     <string name="chat_link_contact_address">İletişim adresi</string>
     <string name="settings_section_title_contact_requests_from_groups">Gruplardan gelen iletişim talepleri</string>
     <string name="group_member_role_member_channel">katkıda bulunan</string>

@@ -509,7 +509,6 @@
     <string name="simplex_service_notification_title">Serviço do SimpleX Chat</string>
     <string name="large_file">Ficheiro grande!</string>
     <string name="icon_descr_image_snd_complete">Imagem enviada</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Pode <font color="#0088ff">ligar-se aos programadores do SimpleX Chat para colocar quaisquer dúvidas e receber atualizações</font>.]]></string>
     <string name="gallery_image_button">Imagem</string>
     <string name="gallery_video_button">Vídeo</string>
     <string name="icon_descr_address">Endereço SimpleX</string>
@@ -1708,9 +1707,6 @@
     <string name="how_to_use_simplex_chat">Como utilizar</string>
     <string name="markdown_help">Ajuda de Markdown</string>
     <string name="markdown_in_messages">Markdown nas mensagens</string>
-    <string name="chat_with_the_founder">Enviar perguntas e ideias</string>
-    <string name="send_us_an_email">Envie-nos um e-mail</string>
-    <string name="follow_simplex_network_news">Siga as notícias da rede SimpleX</string>
     <string name="chat_lock">Bloqueio SimpleX</string>
     <string name="message_servers">Servidores de mensagens</string>
     <string name="smp_servers_preset_address">Endereço do servidor predefinido</string>
@@ -1950,7 +1946,6 @@
     <string name="settings_section_title_files">Ficheiros</string>
     <string name="settings_section_title_delivery_receipts">Enviar recibos de entrega para</string>
     <string name="settings_section_title_contact_requests_from_groups">Pedidos de contacto em grupos</string>
-    <string name="settings_section_title_contact">Contacto</string>
     <string name="chat_data">Dados das conversas</string>
     <string name="help_and_support">Ajuda &amp; suporte</string>
     <string name="more_privacy">Mais privacidade</string>

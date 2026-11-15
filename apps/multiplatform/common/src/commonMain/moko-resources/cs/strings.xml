@@ -319,7 +319,6 @@
     <string name="notification_new_contact_request">Žádost o nový kontakt</string>
     <string name="delete_message_cannot_be_undone_warning">Zpráva bude smazána - nelze to vzít zpět!</string>
     <string name="confirm_verb">Potvrdit</string>
-    <string name="send_us_an_email">Pošlete nám e-mail</string>
     <string name="chat_lock">Zámek SimpleX</string>
     <string name="install_simplex_chat_for_terminal">Instalovat SimpleX Chat terminál</string>
     <string name="star_on_github">Hvězdu na GitHubu</string>
@@ -357,7 +356,6 @@
     <string name="your_simplex_contact_address">Vaše SimpleX adresa</string>
     <string name="database_passphrase_and_export">Přístupová fráze k databázi a export</string>
     <string name="your_chat_profiles">Profily chatu</string>
-    <string name="chat_with_the_founder">Zaslat otázky a nápady</string>
     <string name="smp_servers_test_server">Test serveru</string>
     <string name="enter_one_ICE_server_per_line">Servery ICE (jeden na řádek)</string>
     <string name="network_use_onion_hosts_required_desc">Pro připojení budou vyžadováni Onion hostitelé. \nVezměte prosím na vědomí: nebudete mít možnost připojení k serverům bez adresy .onion.</string>
@@ -542,7 +540,6 @@
     <string name="send_live_message">Odeslat živou zprávu</string>
     <string name="live_message">Živá zpráva!</string>
     <string name="thank_you_for_installing_simplex">Děkujeme za instalaci SimpleX Chat!</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Můžete se <font color="#0088ff">připojit k SimpleX Chat vývojářům, položit jim případné dotazy a získat aktualizace</font>.]]></string>
     <string name="to_connect_via_link_title">Připojení prostřednictvím odkazu</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Pokud jste dostali SimpleX Chat pozvánku, můžete ji otevřít v prohlížeči:</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Pokud zvolíte odmítnutí, odesílatel NEBUDE upozorněn.</string>

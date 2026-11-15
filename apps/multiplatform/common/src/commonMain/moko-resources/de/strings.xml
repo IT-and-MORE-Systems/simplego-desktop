@@ -249,7 +249,6 @@
     <string name="gallery_video_button">Video</string>
     <!-- help - ChatHelpView.kt -->
     <string name="thank_you_for_installing_simplex">Danke, dass Sie SimpleX Chat installiert haben!</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Sie können sich <font color="#0088ff">mit den SimpleX-Chat-Entwicklern verbinden, um Fragen zu stellen und aktuelle Informationen zu erhalten</font>.]]></string>
     <string name="to_start_a_new_chat_help_header">Um einen neuen Chat zu starten</string>
     <string name="chat_help_tap_button">Schaltfläche tippen</string>
     <string name="above_then_preposition_continuation">Danach die gewünschte Aktion auswählen:</string>
@@ -329,8 +328,6 @@
     <string name="how_to_use_simplex_chat">Wie man SimpleX nutzt</string>
     <string name="markdown_help">Markdown-Hilfe</string>
     <string name="markdown_in_messages">Markdown in Nachrichten</string>
-    <string name="chat_with_the_founder">Senden Sie Fragen und Ideen</string>
-    <string name="send_us_an_email">Senden Sie uns eine E-Mail</string>
     <string name="chat_lock">SimpleX-Sperre</string>
     <string name="chat_console">Chat-Konsole</string>
     <string name="smp_servers_preset_address">Voreingestellte Serveradresse</string>
@@ -2803,7 +2800,6 @@
     <string name="badge_unknown_key_title">Badge ist nicht verifizierbar</string>
     <string name="channel_webpage">Kanal-Webseite</string>
     <string name="chat_data">Chat-Daten</string>
-    <string name="settings_section_title_contact">Kontakt</string>
     <string name="group_member_role_member_channel">Mitwirkender</string>
     <string name="copy_code">Code kopieren</string>
     <string name="webpage_info">Erstellen Sie eine Webseite, die Besuchern Ihren Kanal als Vorschau zeigt, bevor sie ihn abonnieren. Hosten Sie die Seite selbst oder nutzen Sie beliebiges statisches Hosting.</string>
@@ -2992,7 +2988,6 @@
     <string name="badges_level_supporter_file_size">Dateien bis zu 2 GB</string>
     <string name="badges_level_legend_file_size">Dateien bis zu 5 GB</string>
     <string name="emoji_category_flags">Flaggen</string>
-    <string name="follow_simplex_network_news">Folgen Sie den SimpleX-Netzwerk-Neuigkeiten</string>
     <string name="emoji_category_food">Speisen und Getränke</string>
     <string name="group_invitation_for_member_only">Nur für %1$s</string>
     <string name="markdown_formatted_view">Formatierte Ansicht</string>

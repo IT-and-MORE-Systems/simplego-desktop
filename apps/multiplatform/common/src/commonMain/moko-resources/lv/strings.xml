@@ -312,7 +312,6 @@
     <string name="gallery_image_button">Galerijas attēla poga</string>
     <string name="gallery_video_button">Galerijas video poga</string>
     <string name="thank_you_for_installing_simplex">Paldies, ka instalējāt SimpleX</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Jūs varat sazināties ar SimpleX čata dibinātāju]]></string>
     <string name="to_start_a_new_chat_help_header">Lai sāktu jaunu čatu, palīdzības virsraksts</string>
     <string name="chat_help_tap_button">Čata palīdzības pieskāriena poga</string>
     <string name="keep_unused_invitation_question">Saglabāt neizmantoto uzaicinājuma jautājumu</string>
@@ -351,8 +350,6 @@
     <string name="how_to_use_simplex_chat">Kā lietot SimpleX Chat</string>
     <string name="markdown_help">Markdown palīdzība</string>
     <string name="markdown_in_messages">Markdown ziņās</string>
-    <string name="chat_with_the_founder">Čats ar dibinātāju</string>
-    <string name="send_us_an_email">Sūtiet mums e-pastu</string>
     <string name="chat_lock">Čata slēdzene</string>
     <string name="chat_console">Čata konsole</string>
     <string name="message_servers">Ziņojumu serveri</string>

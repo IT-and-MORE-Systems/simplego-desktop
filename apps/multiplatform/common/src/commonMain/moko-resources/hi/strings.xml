@@ -138,8 +138,6 @@
     <string name="hide_verb">छिपाना</string>
     <string name="both_you_and_your_contacts_can_delete">आप और आपका संपर्क दोनों भेजे गए संदेशों को अपरिवर्तनीय रूप से हटा सकते हैं।</string>
     <string name="message_deletion_prohibited">इस चैट में अपरिवर्तनीय संदेश हटाना प्रतिबंधित है।</string>
-    <string name="chat_with_the_founder">प्रश्न और विचार भेजें</string>
-    <string name="send_us_an_email">हमें ईमेल भेजें</string>
     <string name="display_name">प्रदर्शित होने वाला नाम</string>
     <string name="confirm_verb">पुष्टि करना</string>
     <string name="you_accepted_connection">आपने कनेक्शन स्वीकार किया</string>

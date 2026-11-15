@@ -902,7 +902,6 @@
     <string name="network_option_seconds_label">ثانية</string>
     <string name="sender_may_have_deleted_the_connection_request">حذف المُرسل طلب الاتصال.</string>
     <string name="scan_QR_code">امسح رمز QR</string>
-    <string name="send_us_an_email">أرسل لنا بريداً</string>
     <string name="scan_code_from_contacts_app">مسح رمز الأمان من تطبيق جهة الاتصال</string>
     <string name="share_invitation_link">مشاركة رابط ذو استخدام واحد</string>
     <string name="stop_snd_file__message">سيتم إيقاف إرسال الملف.</string>
@@ -934,7 +933,6 @@
     <string name="save_profile_password">حفظ كلمة مرور ملف التعريف</string>
     <string name="self_destruct">تدمير ذاتي</string>
     <string name="scan_code">مسح الرمز</string>
-    <string name="chat_with_the_founder">أرسل أسئلة وأفكار</string>
     <string name="share_address_with_contacts_question">مشاركة العنوان مع جهات اتصال SimpleX؟</string>
     <string name="share_address">شارك العنوان…</string>
     <string name="save_welcome_message_question">حفظ رسالة الترحيب؟</string>
@@ -1237,7 +1235,6 @@
     <string name="observer_cant_send_message_title">أنت المراقب!</string>
     <string name="you_need_to_allow_to_send_voice">تحتاج إلى السماح لجهة اتصالك بإرسال رسائل صوتية لتتمكن من إرسالها.</string>
     <string name="contact_sent_large_file">أرسلت جهة اتصالك ملفًا أكبر من الحجم الأقصى المعتمد حاليًا (%1$s).</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[يمكنك <font color="#0088ff">الاتصال بمطوِّري SimpleX Chat لطرح أي أسئلة وتلقي التحديثات</font>.]]></string>
     <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">يُخزن ملف تعريفك على جهازك ومشاركته فقط مع جهات اتصالك. لا تستطيع خوادم SimpleX رؤية ملف تعريفك.</string>
     <string name="icon_descr_video_off">الفيديو مقفل</string>
     <string name="icon_descr_video_on">الفيديو مُشغَّل</string>
@@ -2711,7 +2708,6 @@
     <string name="allow_anyone_to_embed">اسمح لأي شخص بالتضمين</string>
     <string name="embed_any_webpage_can_show">يمكن لأي صفحة ويب عرض المعاينة.</string>
     <string name="chat_data">بيانات الدردشة</string>
-    <string name="settings_section_title_contact">تواصل</string>
     <string name="group_member_role_member_channel">مساهم</string>
     <string name="copy_code">انسخ الرمز</string>
     <string name="webpage_info">أنشئ صفحة ويب لعرض معاينة قناتك للزوار قبل اشتراكهم. يمكنك استضافتها بنفسك أو استخدام أي خدمة استضافة ثابتة.</string>

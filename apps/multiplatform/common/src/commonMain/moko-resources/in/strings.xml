@@ -666,8 +666,6 @@
     <string name="switching_profile_error_title">Kesalahan saat mengganti profil</string>
     <string name="tap_to_paste_link">Ketuk untuk tempel tautan</string>
     <string name="switching_profile_error_message">Koneksi Anda dipindahkan ke %s tetapi gagal saat mengarahkan Anda ke profil.</string>
-    <string name="send_us_an_email">Kirim kami email</string>
-    <string name="chat_with_the_founder">Kirim pertanyaan dan ide</string>
     <string name="chat_lock">Kunci SimpleX</string>
     <string name="markdown_help">Bantuan Markdown</string>
     <string name="media_and_file_servers">Server media &amp; berkas</string>
@@ -1351,7 +1349,6 @@
     <string name="confirm_delete_contact_question">Konfirmasi hapus kontak?</string>
     <string name="send_disappearing_message_custom_time">Waktu kustom</string>
     <string name="choose_file_title">Pilih berkas</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Anda dapat <font color="#0088ff">terhubung ke pengembang SimpleX Chat untuk mengajukan pertanyaan dan menerima pembaruan</font>.]]></string>
     <string name="clear_chat_question">Hapus obrolan?</string>
     <string name="network_proxy_auth_mode_no_auth">Jangan gunakan kredensial dengan proxy.</string>
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[Atur <i>Gunakan host .onion</i> ke Tidak jika proxy SOCKS tidak mendukung.]]></string>
@@ -2512,7 +2509,6 @@
     <string name="relay_conn_status_connecting">menghubungkan</string>
     <string name="info_row_connection_failed">Koneksi gagal</string>
     <string name="connect_via_link_or_qr_code">Hubungkan melalui tautan atau kode QR</string>
-    <string name="settings_section_title_contact">Kontak</string>
     <string name="chat_link_contact_address">Alamat kontak</string>
     <string name="group_member_role_member_channel">kontributor</string>
     <string name="copy_code">Salin kode</string>

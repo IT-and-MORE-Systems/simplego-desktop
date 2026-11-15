@@ -581,7 +581,6 @@
     <string name="your_chat_profiles">Ваші профілі</string>
     <string name="database_passphrase_and_export">Пароль бази даних та експорт</string>
     <string name="markdown_in_messages">Markdown у повідомленнях</string>
-    <string name="chat_with_the_founder">Надсилайте питання та ідеї</string>
     <string name="smp_servers_enter_manually">Ввести сервер вручну</string>
     <string name="smp_servers_your_server_address">Адреса вашого сервера</string>
     <string name="smp_servers_per_user">Сервери для нових підключень до вашого поточного профілю</string>
@@ -955,7 +954,6 @@
     <string name="clear_verification">Скинути підтвердження</string>
     <string name="is_verified">%s перевірено</string>
     <string name="is_not_verified">%s не перевірено</string>
-    <string name="send_us_an_email">Написати нам ел. листа</string>
     <string name="smp_servers_test_server">Тестовий сервер</string>
     <string name="smp_save_servers_question">Зберегти сервери?</string>
     <string name="your_ICE_servers">Ваші сервери ICE</string>
@@ -1115,7 +1113,6 @@
     <string name="stop_file__action">Зупинити відправлення файлу</string>
     <string name="stop_snd_file__title">Зупинити відправлення файлу?</string>
     <string name="create_group">Створити секретну групу</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Ви можете <font color="#0088ff">підключитися до розробників SimpleX Chat, щоб задати будь-які питання і отримувати оновлення</font>.]]></string>
     <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 на комп\'ютері: скануйте відображений QR-код з додатка за допомогою <b>Сканувати QR-код</b>.]]></string>
     <string name="icon_descr_address">Адреса SimpleX</string>
     <string name="show_QR_code">Показати QR-код</string>
@@ -2508,7 +2505,6 @@
     <string name="relay_conn_status_connecting">підключення</string>
     <string name="info_row_connection_failed">Підключення не вдалося</string>
     <string name="connect_via_link_or_qr_code">Підключитися через посилання або QR код</string>
-    <string name="settings_section_title_contact">Контакт</string>
     <string name="chat_link_contact_address">Адреса контакту</string>
     <string name="group_member_role_member_channel">автор</string>
     <string name="copy_code">Скопіювати код</string>

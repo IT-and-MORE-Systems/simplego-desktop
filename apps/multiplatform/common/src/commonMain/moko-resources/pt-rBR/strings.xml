@@ -436,7 +436,6 @@
     <string name="icon_descr_address">Endereço SimpleX</string>
     <string name="feature_offered_item_with_param">ofereceu %s: %2s</string>
     <string name="new_in_version">Novo em %s</string>
-    <string name="send_us_an_email">Envie-nos um email</string>
     <string name="smp_servers_scan_qr">Escanear QR Code do servidor</string>
     <string name="chat_item_ttl_none">nunca</string>
     <string name="restore_database_alert_title">Restaurar backup do banco de dados?</string>
@@ -542,7 +541,6 @@
     <string name="your_chats">Conversas</string>
     <string name="paste_button">Colar</string>
     <string name="one_time_link">Link de convite de uso único</string>
-    <string name="chat_with_the_founder">Enviar perguntas e ideias</string>
     <string name="smp_servers_invalid_address">Endereço de servidor inválido!</string>
     <string name="saved_ICE_servers_will_be_removed">Os servidores WebRTC ICE salvos serão removidos.</string>
     <string name="save_and_notify_contacts">Salvar e notificar contatos</string>
@@ -893,7 +891,6 @@
     <string name="user_unhide">Mostrar</string>
     <string name="user_unmute">Ativar som</string>
     <string name="v4_3_voice_messages">Mensagens de voz</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Você pode <font color="#0088ff">se conectar aos desenvolvedores do SimpleX Chat para fazer qualquer pergunta e receber atualizações</font>.]]></string>
     <string name="connection_you_accepted_will_be_cancelled">A conexão que você aceitou será cancelada!</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">O contato com o qual você compartilhou este link NÃO será capaz de se conectar!</string>
     <string name="icon_descr_simplex_team">Equipe SimpleX</string>
@@ -2416,7 +2413,6 @@
     <string name="relay_conn_status_connecting">conectando</string>
     <string name="info_row_connection_failed">A conexão falhou</string>
     <string name="connect_plan_connect_to_name">Conectar-se a %s</string>
-    <string name="settings_section_title_contact">Contato</string>
     <string name="chat_link_contact_address">Endereço do contato</string>
     <string name="cant_send_message_contact_disabled">contato desativado</string>
     <string name="cant_send_message_contact_not_ready">o contato não está pronto</string>
@@ -2907,7 +2903,6 @@
     <string name="badges_level_supporter_file_size">Arquivos de até 2 GB</string>
     <string name="badges_level_legend_file_size">Arquivos de até 5 GB</string>
     <string name="emoji_category_flags">Bandeiras</string>
-    <string name="follow_simplex_network_news">Acompanhe as novidades da rede SimpleX</string>
     <string name="emoji_category_food">Comidas e bebidas</string>
     <string name="group_invitation_for_member_only">Apenas para %1$s</string>
     <string name="group_invitation_for_you_only">Apenas para você</string>

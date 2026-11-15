@@ -1334,7 +1334,6 @@
     <string name="connect_plan_this_is_your_link_for_group_vName"><![CDATA[Đây là đường dẫn của bạn cho nhóm <b>%1$s</b>!]]></string>
     <string name="connect_plan_you_are_already_joining_the_group_vName"><![CDATA[Bạn đã tham gia nhóm <b>%1$s</b> rồi.]]></string>
     <string name="onboarding_choose_server_operators">Các bên vận hành máy chủ</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Bạn có thể <font color="#0088ff">kết nối với các nhà phát triển SimpleX Chat để hỏi bất kỳ câu hỏi nào và nhận thông tin cập nhật</font>.]]></string>
     <string name="migrate_from_device_you_must_not_start_database_on_two_device"><![CDATA[Bạn <b>không được</b> sử dụng cùng một cơ sở dữ liệu trên hai thiết .]]></string>
     <string name="error_accepting_operator_conditions">Lỗi chấp nhận điều kiện</string>
     <string name="failed_to_save_servers">Lỗi lưu máy chủ</string>
@@ -1647,14 +1646,12 @@
     <string name="servers_info">Thông tin các máy chủ</string>
     <string name="error_smp_test_server_auth">Máy chủ yêu cầu xác thực để tạo hàng đợi, kiểm tra mật khẩu</string>
     <string name="stop_snd_file__message">Việc gửi tệp sẽ bị dừng lại.</string>
-    <string name="send_us_an_email">Gửi thư điện tử cho chúng tôi</string>
     <string name="share_text_sent_at">Đã gửi vào: %s</string>
     <string name="server_added_to_operator__name">Máy chủ đã được thêm cho bên vận hành %s.</string>
     <string name="srv_error_host">Địa chỉ máy chủ không tương thích với cài đặt mạng.</string>
     <string name="srv_error_version">Phiên bản máy chủ không tương thích với cài đặt mạng.</string>
     <string name="icon_descr_sent_msg_status_sent">đã gửi</string>
     <string name="icon_descr_settings">Cài đặt</string>
-    <string name="chat_with_the_founder">Gửi các câu hỏi và ý tưởng</string>
     <string name="v5_0_app_passcode_descr">Đặt nó thay vì sử dụng xác thực hệ thống.</string>
     <string name="sent_message">Đã gửi tin nhắn</string>
     <string name="set_password_to_export">Đặt mật khẩu để xuất</string>
@@ -2360,7 +2357,6 @@
     <string name="relay_conn_status_connecting">đang kết nối</string>
     <string name="info_row_connection_failed">Kết nối thất bại</string>
     <string name="connect_via_link_or_qr_code">Kết nối bằng đường dẫn hoặc mã QR</string>
-    <string name="settings_section_title_contact">Liên hệ</string>
     <string name="chat_link_contact_address">Địa chỉ liên hệ</string>
     <string name="relay_test_step_decode_link">Giải mã liên kết</string>
     <string name="button_delete_channel">Xoá kênh</string>

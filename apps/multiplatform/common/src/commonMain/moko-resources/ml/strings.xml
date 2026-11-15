@@ -258,7 +258,6 @@
     <string name="icon_descr_cancel_live_message">തത്സമയ സന്ദേശം റദ്ദാക്കുക</string>
     <string name="callstatus_calling">വിളിക്കുന്നു…</string>
     <string name="live_message">തത്സമയ സന്ദേശം!</string>
-    <string name="send_us_an_email">ഞങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കുക</string>
     <string name="icon_descr_sent_msg_status_sent">അയച്ചു</string>
     <string name="smp_servers_your_server_address">നിങ്ങളുടെ സെർവർ വിലാസം</string>
     <string name="info_row_sent_at">എന്ന വിലാസത്തിൽ അയച്ചു</string>
@@ -288,7 +287,6 @@
     <string name="icon_descr_send_message">സന്ദേശം അയയ്ക്കുക</string>
     <string name="send_live_message">തത്സമയ സന്ദേശം അയയ്ക്കുക</string>
     <string name="is_not_verified">%s സ്ഥിരീകരിച്ചിട്ടില്ല</string>
-    <string name="chat_with_the_founder">ചോദ്യങ്ങളും ആശയങ്ങളും അയയ്ക്കുക</string>
     <string name="save_servers_button">സംരക്ഷിക്കുക</string>
     <string name="network_use_onion_hosts_prefer">ലഭ്യമാകുമ്പോൾ</string>
     <string name="network_session_mode_transport_isolation">ഗതാഗത ഒറ്റപ്പെടൽ</string>

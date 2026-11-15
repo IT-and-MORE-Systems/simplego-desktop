@@ -862,8 +862,6 @@
     <string name="scan_code">สแกนรหัส</string>
     <string name="scan_code_from_contacts_app">สแกนรหัสความปลอดภัยจากแอปของผู้ติดต่อของคุณ</string>
     <string name="security_code">รหัสความปลอดภัย</string>
-    <string name="chat_with_the_founder">ส่งคําถามและความคิด</string>
-    <string name="send_us_an_email">ส่งอีเมลถึงเรา</string>
     <string name="smp_servers_save">บันทึกเซิร์ฟเวอร์</string>
     <string name="smp_servers_test_failed">การทดสอบเซิร์ฟเวอร์ล้มเหลว!</string>
     <string name="smp_servers_scan_qr">สแกนคิวอาร์โค้ดของเซิร์ฟเวอร์</string>
@@ -987,7 +985,6 @@
     <string name="contact_wants_to_connect_via_call">%1$s ต้องการเชื่อมต่อกับคุณผ่านทาง</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">การ decrypt %1$d ข้อความล้มเหลว</string>
     <string name="group_info_section_title_num_members">%1$s สมาชิก</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[คุณสามารถ <font color="#0088ff">เชื่อมต่อกับ SimpleX Chat นักพัฒนาแอปเพื่อถามคำถามและรับการอัปเดต</font>]]></string>
     <string name="snd_conn_event_switch_queue_phase_completed">คุณเปลี่ยนที่อยู่</string>
     <string name="snd_group_event_changed_role_for_yourself">คุณเปลี่ยนบทบาทของตัวเองเป็น %s</string>
     <string name="your_current_profile">โปรไฟล์ปัจจุบันของคุณ</string>

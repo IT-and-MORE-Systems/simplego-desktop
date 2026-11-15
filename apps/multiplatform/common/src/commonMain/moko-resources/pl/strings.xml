@@ -297,8 +297,6 @@
     <string name="smp_servers_save">Zapisz serwery</string>
     <string name="smp_save_servers_question">Zapisać serwery?</string>
     <string name="smp_servers_scan_qr">Zeskanuj kod QR serwera</string>
-    <string name="chat_with_the_founder">Wyślij pytania i pomysły</string>
-    <string name="send_us_an_email">Wyślij do nas email</string>
     <string name="smp_servers_test_failed">Test serwera nie powiódł się!</string>
     <string name="chat_lock">Blokada SimpleX</string>
     <string name="is_not_verified">%s nie jest zweryfikowany</string>
@@ -952,7 +950,6 @@
     <string name="simplex_service_notification_title">serwis SimpleX Chat</string>
     <string name="contact_wants_to_connect_via_call">%1$s chce się z Tobą połączyć przez</string>
     <string name="you_are_already_connected_to_vName_via_this_link">Jesteś już połączony z %1$s.</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[Możesz <font color="#0088ff">połączyć się z deweloperami SimpleX Chat aby zadać wszelkie pytania i otrzymywać aktualizacje</font>.]]></string>
     <string name="you_can_share_group_link_anybody_will_be_able_to_connect">Możesz udostępnić link lub kod QR - każdy będzie mógł dołączyć do grupy. Nie stracisz członków grupy, jeśli później ją usuniesz.</string>
     <string name="you_must_use_the_most_recent_version_of_database">Musisz używać najnowszej wersji bazy danych czatu TYLKO na jednym urządzeniu, w przeciwnym razie możesz przestać otrzymywać wiadomości od niektórych kontaktów.</string>
     <string name="you_can_start_chat_via_setting_or_by_restarting_the_app">Możesz rozpocząć czat poprzez Ustawienia aplikacji / Bazę danych lub poprzez ponowne uruchomienie aplikacji.</string>

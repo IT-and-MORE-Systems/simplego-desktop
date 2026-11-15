@@ -479,7 +479,6 @@
     <string name="connection_timeout">Časový limit pripojenia vypršal</string>
     <string name="remote_ctrl_error_bad_state">Pripojenie k PC je v zlom stave</string>
     <string name="remote_host_error_bad_state"><![CDATA[Pripojenie k mobilu <b>%s</b> je v zlom stave]]></string>
-    <string name="settings_section_title_contact">Kontakt</string>
     <string name="profile_update_event_contact_name_changed">kontakt %1$s zmenený na %2$s</string>
     <string name="chat_link_contact_address">Adresa kontaktu</string>
     <string name="chat_preferences_contact_allows">Kontakt povoľuje</string>

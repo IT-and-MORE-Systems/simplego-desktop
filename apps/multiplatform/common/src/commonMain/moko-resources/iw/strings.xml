@@ -859,14 +859,12 @@
     <string name="current_version_timestamp">%s (נוכחי)</string>
     <string name="save_group_profile">שמור פרופיל קבוצה</string>
     <string name="network_option_seconds_label">שניות</string>
-    <string name="send_us_an_email">שלחו לנו מייל</string>
     <string name="info_row_sent_at">נשלח</string>
     <string name="send_live_message">שלח הודעה חיה</string>
     <string name="accept_feature_set_1_day">הגדר יום אחד</string>
     <string name="v4_4_disappearing_messages_desc">הודעות שנשלחו יימחקו לאחר הזמן שנקבע.</string>
     <string name="sent_message">הודעה שנשלחה</string>
     <string name="icon_descr_sent_msg_status_sent">נשלח</string>
-    <string name="chat_with_the_founder">שלחו שאלות ורעיונות</string>
     <string name="smp_servers_test_failed">בדיקת השרתים נכשלה!</string>
     <string name="share_text_sent_at">נשלח ב: %s</string>
     <string name="text_field_set_contact_placeholder">הגדרת שם איש קשר…</string>
@@ -1073,7 +1071,6 @@
     <string name="voice_message_send_text">הודעה קולית…</string>
     <string name="you_need_to_allow_to_send_voice">עליכם לאפשר לאיש הקשר שלכם לשלוח הודעות קוליות כדי שתוכלו לשלוח אותן.</string>
     <string name="gallery_video_button">סרטון</string>
-    <string name="you_can_connect_to_simplex_chat_founder"><![CDATA[באפשרותך <font color="#0088ff">להתחבר למפתחי SimpleX Chat כדי לשאול כל שאלה ולקבל עדכונים</font>.]]></string>
     <string name="webrtc_ice_servers">שרתי WebRTC ICE</string>
     <string name="integrity_msg_skipped">%1$d הודעות שדולגו</string>
     <string name="custom_time_unit_weeks">שבועות</string>
