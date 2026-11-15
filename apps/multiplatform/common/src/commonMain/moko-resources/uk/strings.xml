@@ -2437,19 +2437,15 @@
     <string name="add_relay_button">Додати перемикач</string>
     <string name="add_relays_title">Додати перемикачі</string>
     <string name="relay_bar_owner_no_delivery">Додайте перемикачі для відновлення доставки повідомлень.</string>
-    <string name="webpage_code_footer">Додайте цей код на свою веб-сторінку. Він відобразить попередній перегляд вашого каналу / групи.</string>
-    <string name="advanced_options">Розширені параметри</string>
     <string name="advanced_settings">Розширені налаштування</string>
     <string name="a_link_for_one_person">Посилання на одну особу для звʼязку</string>
     <string name="content_filter_all_messages">Усі повідомлення</string>
-    <string name="allow_anyone_to_embed">Дозволити будь-кому вбудовувати</string>
     <string name="allow_chat_with_admins">Дозволити користувачам переписуватись з адміністраторами.</string>
     <string name="allow_direct_messages_channel">Дозволити надсилати прямі повідомлення підписникам.</string>
     <string name="allow_chat_with_admins_channel">Дозволити підписникам переписуватись з адміністраторами.</string>
     <string name="relay_bar_all_relays_failed">Усі перемикачі вийшли з ладу</string>
     <string name="relay_bar_all_relays_removed">Усі перемикачі видалені</string>
     <string name="another_instance_not_responding">Можливо, інший екземпляр програми вже працює або не завершив роботу належним чином. Все одно запустити?</string>
-    <string name="embed_any_webpage_can_show">Будь-яка веб-сторінка може відображати попередній огляд.</string>
     <string name="another_instance_title">Додаток вже запущено</string>
     <string name="no_names_servers_enabled">Немає серверів для розпізнавання імен.</string>
     <string name="app_update_required">Потрібно оновити додаток</string>
@@ -2475,7 +2471,6 @@
     <string name="snd_channel_event_channel_profile_updated">профіль каналу оновлено</string>
     <string name="chat_list_channels">Канали</string>
     <string name="channel_temporarily_unavailable">Канали тимчасово недоступні</string>
-    <string name="channel_webpage">Веб-сторінка каналу</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Канал буде видалено для всіх підписників — цю дію неможливо скасувати!</string>
     <string name="delete_channel_for_self_cannot_undo_warning">Канал буде видалено для вас — цю дію неможливо скасувати!</string>
     <string name="channel_will_start_with_relays">Канал почне працювати з %1$d з %2$d реле. Продовжити?</string>
@@ -2502,8 +2497,6 @@
     <string name="connect_via_link_or_qr_code">Підключитися через посилання або QR код</string>
     <string name="chat_link_contact_address">Адреса контакту</string>
     <string name="group_member_role_member_channel">автор</string>
-    <string name="copy_code">Скопіювати код</string>
-    <string name="webpage_info">Створіть веб-сторінку, на якій відвідувачам буде показано попередній перегляд вашого каналу ще до того, як вони підпишуться. Розмістіть її на власному хостингу або скористайтеся будь-яким сервісом статичного хостингу.</string>
     <string name="create_channel_title">Створити публічний канал</string>
     <string name="create_channel_button">Створити публічний канал</string>
     <string name="connect_with_someone">Створити своє посилання</string>
@@ -2518,7 +2511,6 @@
     <string name="button_delete_member_messages">Видалити повідомлення учасників</string>
     <string name="button_delete_member_messages_question">Видалити повідомлення учасників?</string>
     <string name="delete_member_messages_confirmation">Видалити повідомлення</string>
-    <string name="enter_webpage_url">Введіть URL веб-сторінки</string>
     <string name="error_prefix">Помилка</string>
     <string name="error_deleting_message">Помилка видалення повідомлення</string>
     <string name="rcv_msg_error_parse">помилка: %s</string>
@@ -2553,10 +2545,8 @@
     <string name="relay_test_step_get_link">Отримати посилання</string>
     <string name="get_started">Початок роботи</string>
     <string name="chat_link_group">Посилання групи</string>
-    <string name="group_webpage">Вебсторінка групи</string>
     <string name="help_and_support">Підтримка та допомога</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">Історію не буде надіслано новим підписникам.</string>
-    <string name="web_page_url_placeholder">https://</string>
     <string name="close_behavior_dialog_text">Якщо ви оберете «Закрити», повідомлення не будуть отримані.\nВи зможете змінити це згодом у Налаштуваннях зовнішнього вигляду.</string>
     <string name="down_migration_warning_chat_relays">Якщо ви доєднувалися до каналів або створювали канали, вони остаточно припинять працювати.</string>
     <string name="content_filter_images">Зображення</string>
@@ -2565,7 +2555,6 @@
     <string name="invalid_relay_name">Невірна назва реле!</string>
     <string name="relay_status_invited">запрошено</string>
     <string name="invite_someone_privately">Запросіть когось приватно</string>
-    <string name="webpage_url_footer">Воно буде показано підписникам і використано для надання дозволу на завантаження попереднього перегляду.</string>
     <string name="compose_view_join_channel">Приєднатися до каналу</string>
     <string name="button_leave_channel">Залишити канал</string>
     <string name="leave_channel_question">Залишити канал?</string>

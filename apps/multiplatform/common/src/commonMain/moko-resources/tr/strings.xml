@@ -2413,12 +2413,9 @@
     <string name="add_relay_button">Röle ekle</string>
     <string name="add_relays_title">Röleler ekle</string>
     <string name="relay_bar_owner_no_delivery">Mesaj iletimini geri yüklemek için röle ekleyin.</string>
-    <string name="webpage_code_footer">Bu kodu web sayfanıza ekleyin. Kanal veya grubunuzun önizlemesini görüntüler.</string>
-    <string name="advanced_options">Gelişmiş seçenekler</string>
     <string name="advanced_settings">Gelişmiş ayarlar</string>
     <string name="a_link_for_one_person">Bir kişi için bağlantı</string>
     <string name="content_filter_all_messages">Tüm mesajlar</string>
-    <string name="allow_anyone_to_embed">Herkese gömme izni ver</string>
     <string name="allow_files_and_media_only_if">Dosya ve medya paylaşımına yalnızca kişiniz izin verirse izin verin.</string>
     <string name="allow_chat_with_admins">Üyelerin yöneticilerle sohbet etmesine izin ver.</string>
     <string name="allow_direct_messages_channel">Abonelere doğrudan mesaj gönderilmesine izin ver.</string>
@@ -2427,7 +2424,6 @@
     <string name="relay_bar_all_relays_failed">Tüm röleler başarısız oldu</string>
     <string name="relay_bar_all_relays_removed">Tüm röleler kaldırıldı</string>
     <string name="another_instance_not_responding">Uygulamanın başka bir oturumu açık olabilir veya düzgün kapatılmamış. Yine de devam edilsin mi?</string>
-    <string name="embed_any_webpage_can_show">Herhangi bir web sayfası önizleme gösterebilir.</string>
     <string name="another_instance_title">Uygulama zaten çalışıyor.</string>
     <string name="app_update_required">Uygulama güncelleme gerektiriyor.</string>
     <string name="badge_unknown_key_title">Rozet doğrulanamadı</string>
@@ -2454,7 +2450,6 @@
     <string name="snd_channel_event_channel_profile_updated">kanal profili güncellendi</string>
     <string name="chat_list_channels">Kanallar</string>
     <string name="channel_temporarily_unavailable">Kanal geçici olarak kullanılamıyor</string>
-    <string name="channel_webpage">Kanal web sayfası</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Kanal tüm aboneler için silinecektir - bu geri alınamaz!</string>
     <string name="delete_channel_for_self_cannot_undo_warning">Kanal sizin için silinecektir - bu geri alınamaz!</string>
     <string name="channel_will_start_with_relays">Kanal %2$d rölenin %1$d\'si ile çalışmaya başlayacaktır. Devam edecek mi?</string>
@@ -2482,8 +2477,6 @@
     <string name="chat_link_contact_address">İletişim adresi</string>
     <string name="settings_section_title_contact_requests_from_groups">Gruplardan gelen iletişim talepleri</string>
     <string name="group_member_role_member_channel">katkıda bulunan</string>
-    <string name="copy_code">Kodu kopyala</string>
-    <string name="webpage_info">Abone olmadan önce ziyaretçilere kanalınızın önizlemesini göstermek için bir web sayfası oluşturun. Kendiniz barındırın veya herhangi bir statik barındırma kullanın.</string>
     <string name="create_channel_title">Herkese açık kanal oluşturun</string>
     <string name="create_channel_button">Herkese açık kanal oluşturun</string>
     <string name="v6_4_1_short_address_create">Adresinizi oluşturun</string>
@@ -2516,7 +2509,6 @@
     <string name="link_previews_alert_title">Bağlantı önizlemelerini etkinleştirin mi?</string>
     <string name="enter_profile_name">Profil adını girin…</string>
     <string name="enter_relay_name">Aktarıcı adını girin…</string>
-    <string name="enter_webpage_url">Web sayfası URL\'sini girin</string>
     <string name="error_prefix">Hata</string>
     <string name="error_adding_relay">Aktarıcı ekleme hatası</string>
     <string name="error_adding_relays">Aktarıcı ekleme hatası</string>
@@ -2540,10 +2532,8 @@
     <string name="relay_test_step_get_link">Bağlantı al</string>
     <string name="get_started">Başlayın</string>
     <string name="chat_link_group">Grup bağlantısı</string>
-    <string name="group_webpage">Grup web sayfası</string>
     <string name="help_and_support">Yardım ve destek</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">Geçmiş yeni abonelere gönderilmez.</string>
-    <string name="web_page_url_placeholder">https://</string>
     <string name="close_behavior_dialog_text">Kapat\'ı seçerseniz mesajlar alınmaz.\nBunu daha sonra Görünüm ayarlarından değiştirebilirsiniz.</string>
     <string name="down_migration_warning_chat_relays">Kanallara katıldıysanız veya kanallar oluşturduysanız, bunlar kalıcı olarak çalışmayı durduracaktır.</string>
     <string name="content_filter_images">Görüntüler</string>
@@ -2552,7 +2542,6 @@
     <string name="invalid_relay_name">Geçersiz aktarıcı adı!</string>
     <string name="relay_status_invited">davet edildi</string>
     <string name="invite_someone_privately">Birini özel olarak davet edin</string>
-    <string name="webpage_url_footer">Abonelere gösterilecek ve önizlemenin yüklenmesine izin vermek için kullanılacaktır.</string>
     <string name="compose_view_join_channel">Kanala katılın</string>
     <string name="v6_4_1_keep_chats_clean">Sohbetlerinizi temiz tutun</string>
     <string name="button_leave_channel">Kanaldan ayrılın</string>
@@ -2590,7 +2579,6 @@
     <string name="only_channel_owners_can_change_prefs">Kanal tercihlerini yalnızca kanal sahipleri değiştirebilir.</string>
     <string name="only_you_can_send_files">Yalnızca siz dosya ve medya gönderebilirsiniz.</string>
     <string name="only_your_contact_can_send_files">Yalnızca irtibat kişiniz dosya ve medya gönderebilir.</string>
-    <string name="embed_only_your_page">Yalnızca yukarıdaki sayfanız önizlemeyi gösterebilir.</string>
     <string name="onboarding_on_your_phone">Telefonunuzda, sunucularda değil.</string>
     <string name="connect_plan_open_channel">Açık kanal</string>
     <string name="privacy_chat_list_open_clean_web_link">Temiz bağlantıyı aç</string>
@@ -2704,11 +2692,9 @@
     <string name="rcv_channel_event_updated_channel_profile">güncellenen kanal profili</string>
     <string name="v6_4_1_short_address_update">Adresinizi güncelleyin</string>
     <string name="recent_history_is_sent_to_new_members_channel">Yeni abonelere en fazla son 100 mesaj gönderilir.</string>
-    <string name="relays_no_web_support">Kullanılan sohbet aktarıcıları web sayfalarını desteklemez.</string>
     <string name="use_for_new_channels">Yeni kanallar için kullanın</string>
     <string name="wait_verb">Bekle</string>
     <string name="relay_test_step_wait_response">Yanıt bekleniyor</string>
-    <string name="webpage_code">Web sayfası kodu</string>
     <string name="v6_4_1_welcome_contacts">Kişilerinizi karşılayın 👋</string>
     <string name="v6_5_invite_friends_descr">Yeni kullanıcılar için bağlantı kurmayı kolaylaştırdık.</string>
     <string name="channel_member_you">sen</string>

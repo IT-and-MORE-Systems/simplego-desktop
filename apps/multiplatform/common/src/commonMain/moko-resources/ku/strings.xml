@@ -880,8 +880,6 @@
     <string name="group_member_status_unknown">statusa nenas</string>
     <string name="group_member_status_invited">dewetkirî</string>
     <string name="button_welcome_message">Mesaja xêrhatinê</string>
-    <string name="web_page_url_placeholder">https://</string>
-    <string name="relays_no_web_support">Relayên siḧbetê ên şuxilandî pişt nadin rûpelên webê.</string>
     <string name="message_queue_info_none">vala</string>
     <string name="group_welcome_title">Mesaja xêrhatinê</string>
     <string name="welcome_message_is_too_long">Mesaja xêrhatinê zêde dirêj e</string>
@@ -1005,9 +1003,6 @@
     <string name="delete_channel_question">Qenalê jê bibe?</string>
     <string name="delete_chat_for_all_members_cannot_undo_warning">Siḧbet wê ji bo ḧemû endaman bê jêbirin - ev nikare were betalkirin/vegerandin!</string>
     <string name="channel_link">Lînka qenalê</string>
-    <string name="channel_webpage">Rûpelê webê ê qenalê</string>
-    <string name="advanced_options">Eyarên pêşketî</string>
-    <string name="copy_code">Kodê kopî bike</string>
     <string name="all_group_members_will_remain_connected">Ḧemû endamên komê wê girêdayî bimînin.</string>
     <string name="button_channel_relays">Relayên siḧbetê</string>
     <string name="button_delete_member_messages_question">Mesajên endam jê bibe?</string>

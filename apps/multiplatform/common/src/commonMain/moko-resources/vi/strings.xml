@@ -2320,9 +2320,7 @@
     <string name="cant_send_message_alert_title">Bạn không thể gửi tin nhắn!</string>
     <string name="report_sent_alert_msg_view_in_support_chat">Bạn có thể xem các báo cáo của mình trong Cuộc trò chuyện với các quản trị viên.</string>
     <string name="cant_send_message_you_left">bạn đã rời đi</string>
-    <string name="advanced_options">Tuỳ chọn nâng cao</string>
     <string name="content_filter_all_messages">Tất cả tin nhắn</string>
-    <string name="allow_anyone_to_embed">Cho phép bất kỳ ai nhúng</string>
     <string name="allow_chat_with_admins_channel">Cho phép người đăng kí trò chuyện với quản trị viên</string>
     <string name="allow_your_contacts_to_send_files_and_media">Cho phép liên hệ của bạn gửi tệp và phương tiện</string>
     <string name="relay_bar_all_relays_failed">Tất cả các lượt chuyển tiếp thất bại</string>
@@ -2412,7 +2410,6 @@
     <string name="channel_subscriber_count_plural">%1$d người theo dõi</string>
     <string name="badge_supported_simplex">%1$s đã hỗ trợ SimpleX Chat. Huy hiệu đã hết hạn vào %2$s.</string>
     <string name="v6_4_1_new_interface_languages">4 ngôn ngữ giao diện mới</string>
-    <string name="webpage_code_footer">Hãy thêm đoạn mã này vào trang web của bạn. Nó sẽ hiển thị bản xem trước (preview) cho kênh hoặc nhóm của bạn.</string>
     <string name="advanced_settings">Cài đặt nâng cao</string>
     <string name="a_link_for_one_person">Một đường dẫn cho một người kết nối</string>
     <string name="allow_files_and_media_only_if">Chỉ cho phép tệp và phương tiện nếu người liên hệ của bạn cho phép họ làm điều đó.</string>
@@ -2420,7 +2417,6 @@
     <string name="allow_direct_messages_channel">Cho phép gửi tin nhắn trực tiếp cho người theo dõi.</string>
     <string name="relay_bar_all_relays_removed">Toàn bộ thiết bị đã bị xóa</string>
     <string name="another_instance_not_responding">Một phiên bản khác của ứng dụng có thể đang chạy hoặc chưa thoát đúng cách. Bạn có muốn tiếp tục không?</string>
-    <string name="embed_any_webpage_can_show">Bất kỳ trang web nào cũng có thể hiển thị bản xem trước.</string>
     <string name="another_instance_title">Ứng dụng đang được mở</string>
     <string name="no_names_servers_enabled">Không có máy chủ để phân giải tên.</string>
     <string name="badge_unknown_key_title">Không thể xác nhận huy hiệu</string>

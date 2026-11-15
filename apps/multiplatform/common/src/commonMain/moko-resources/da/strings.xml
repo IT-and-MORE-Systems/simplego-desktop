@@ -857,8 +857,6 @@
     <string name="add_relay_button">Tilføj relay</string>
     <string name="add_relays_title">Tilføj relays</string>
     <string name="relay_bar_owner_no_delivery">Tilføj relays for at genoprette beskedleveringen.</string>
-    <string name="webpage_code_footer">Tilføj denne kode til din hjemmeside. Den viser en forhåndsvisning af din kanal eller gruppe.</string>
-    <string name="advanced_options">Avancerede indstillinger</string>
     <string name="advanced_settings">Avancerede indstillinger</string>
     <string name="another_instance_title">Appen kører allerede</string>
     <string name="app_update_required">App\'en skal opdateres</string>
@@ -885,7 +883,6 @@
     <string name="allow_chat_with_admins_channel">Tillad abonnenter at chatte med admins.</string>
     <string name="relay_bar_all_relays_failed">Alle relays fejlede</string>
     <string name="relay_bar_all_relays_removed">Alle relays fjernet</string>
-    <string name="embed_any_webpage_can_show">Enhver hjemmeside kan vise forhåndsvisningen.</string>
     <string name="badge_unknown_key_title">Mærke kan ikke bekræftes</string>
     <string name="v7_0_channels">Bedre kanaler 📢</string>
     <string name="block_subscriber_for_all_question">Blokér abonnent for alle?</string>

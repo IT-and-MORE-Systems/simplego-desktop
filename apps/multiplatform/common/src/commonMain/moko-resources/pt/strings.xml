@@ -1018,7 +1018,6 @@
     <string name="button_add_team_members">Adicionar membros da equipa</string>
     <string name="add_to_list">Adicionar à lista</string>
     <string name="add_your_team_members_to_conversations">Adicione os membros da sua equipa às conversas.</string>
-    <string name="advanced_options">Opções avançadas</string>
     <string name="advanced_settings">Definições avançadas</string>
     <string name="a_link_for_one_person">Um link para uma pessoa se ligar</string>
     <string name="member_criteria_all">todos</string>
@@ -1052,7 +1051,6 @@
     <string name="badges_period_annual">Anual</string>
     <string name="another_instance_not_responding">Poderá existir outra instância da aplicação aberta ou esta não foi encerrada corretamente. Deseja iniciar mesmo assim?</string>
     <string name="report_reason_other">Outro motivo</string>
-    <string name="embed_any_webpage_can_show">Qualquer página web pode mostrar a pré-visualização.</string>
     <string name="settings_section_title_app">Aplicação</string>
     <string name="onboarding_notifications_mode_service_desc_short">A aplicação é executada sempre em segundo plano</string>
     <string name="v5_6_app_data_migration">Migração de dados da aplicação</string>
@@ -1125,7 +1123,6 @@
     <string name="open_verb">Abrir</string>
     <string name="snd_group_event_group_profile_updated">perfil do grupo atualizado</string>
     <string name="chat_list_groups">Grupos</string>
-    <string name="group_webpage">Página web do grupo</string>
     <string name="v4_6_group_welcome_message">Mensagem de boas-vindas do grupo</string>
     <string name="icon_descr_hang_up">Desligar</string>
     <string name="audio_device_wired_headphones">Auscultadores com fios</string>
@@ -2059,17 +2056,6 @@
     <string name="button_edit_channel_profile">Editar perfil do canal</string>
     <string name="button_welcome_message">Mensagem de boas-vindas</string>
     <string name="channel_link">Link do canal</string>
-    <string name="channel_webpage">Página web do canal</string>
-    <string name="web_page_url_placeholder">https://</string>
-    <string name="allow_anyone_to_embed">Permitir que qualquer pessoa incorpore</string>
-    <string name="enter_webpage_url">Introduza o URL da página web</string>
-    <string name="webpage_url_footer">Será mostrado aos subscritores e usado para permitir o carregamento da pré-visualização.</string>
-    <string name="webpage_code">Código da página web</string>
-    <string name="webpage_code_footer">Adicione este código à sua página web. Irá apresentar a pré-visualização do seu canal / grupo.</string>
-    <string name="copy_code">Copiar código</string>
-    <string name="webpage_info">Crie uma página web para mostrar a pré-visualização do seu canal aos visitantes antes de se subscreverem. Aloje-a por conta própria ou use qualquer alojamento estático.</string>
-    <string name="relays_no_web_support">Os servidores de retransmissão usados não suportam páginas web.</string>
-    <string name="embed_only_your_page">Apenas a sua página acima pode mostrar a pré-visualização.</string>
     <string name="you_can_share_group_link_anybody_will_be_able_to_connect">Pode partilhar um link ou um código QR - qualquer pessoa poderá juntar-se ao grupo. Não perderá os membros do grupo se o eliminar mais tarde.</string>
     <string name="you_can_share_channel_link_anybody_will_be_able_to_connect">Pode partilhar um link ou um código QR - qualquer pessoa poderá juntar-se ao canal.</string>
     <string name="error_creating_member_contact">Erro ao criar contacto do membro</string>

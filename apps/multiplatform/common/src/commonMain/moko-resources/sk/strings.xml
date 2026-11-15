@@ -100,7 +100,6 @@
     <string name="smp_servers_add">Pridať server</string>
     <string name="v4_3_improved_server_configuration_desc">Pridať servery skenovaním QR kódov.</string>
     <string name="button_add_team_members">Pridať členov tímu</string>
-    <string name="webpage_code_footer">Pridajte tento kód na vašu webovú stránku. Zobrazí ukážku vášho kanálu / skupiny.</string>
     <string name="smp_servers_add_to_another_device">Pridať do iného zariadenia</string>
     <string name="add_to_list">Pridať na zoznam</string>
     <string name="button_add_welcome_message">Pridať uvítaciu správu</string>
@@ -110,7 +109,6 @@
     <string name="v5_6_safer_groups_descr">Správcovia môžu zablokovať člena pre všetkých.</string>
     <string name="v4_2_group_links_desc">Správcovia môžu vytvárať odkazy pre pripojenie ku skupinám.</string>
     <string name="network_settings">Pokročilé nastavenia siete</string>
-    <string name="advanced_options">Pokročilé možnosti</string>
     <string name="network_settings_title">Pokročilé nastavenia</string>
     <string name="advanced_settings">Pokročilé nastavenia</string>
     <string name="wallpaper_advanced_settings">Pokročilé nastavenia</string>
@@ -308,7 +306,6 @@
     <string name="rcv_group_event_member_accepted">prijal %1$s</string>
     <string name="acknowledgement_errors">Chyby potvrdenia</string>
     <string name="add_address_to_your_profile">Pridajte adresu na váš profil, aby ju vaše SimpleX kontakty mohli zdieľať s ostatnými ľudmi. Aktualizácia profilu bude odoslaná vašim kontaktom.</string>
-    <string name="embed_any_webpage_can_show">Každá webová stránka môže zobraziť náhľad.</string>
     <string name="full_backup">Zálohovať dáta aplikácie</string>
     <string name="v5_6_app_data_migration">Migrácia dát aplikácie</string>
     <string name="report_item_archived_by">%s archivoval hlásenie</string>
@@ -358,7 +355,6 @@
     <string name="channel_preferences">Vlastnosti kanálu</string>
     <string name="chat_list_channels">Kanály</string>
     <string name="channel_temporarily_unavailable">Kanál je dočasne nedostupný</string>
-    <string name="channel_webpage">Webová stránka kanálu</string>
     <string name="info_row_chat">Chat</string>
     <string name="connect_plan_chat_already_exists">Chat už existuje!</string>
     <string name="settings_section_title_chat_colors">Farby chatu</string>
@@ -382,7 +378,6 @@
     <string name="v6_4_support_chat">Chat so správcami</string>
     <string name="button_support_chat_member">Chat s členom</string>
     <string name="chat_with_developers">Chat s vývojármi</string>
-    <string name="allow_anyone_to_embed">Povoliť každému vložiť</string>
     <string name="icon_descr_asked_to_receive">Požiadané o prijatie obrázku</string>
     <string name="icon_descr_video_asked_to_receive">Požiadané o prijatie videa</string>
     <string name="attach">Pripojiť</string>
@@ -499,7 +494,6 @@
     <string name="conversation_deleted">Konverzácia vymazaná!</string>
     <string name="copied">Skopírované do schránky</string>
     <string name="copy_verb">Kopírovať</string>
-    <string name="copy_code">Kopírovať kód</string>
     <string name="copy_error">Kopírovať chybu</string>
     <string name="core_version">Verzia jadra: v%s</string>
     <string name="settings_message_shape_corner">Roh</string>
@@ -849,7 +843,6 @@
     <string name="blocking_reason_content">Obsah porušuje podmienky používania</string>
     <string name="icon_descr_context">Kontextová ikona</string>
     <string name="v6_0_connection_servers_status">Kontrolujte svoju sieť</string>
-    <string name="webpage_info">Vytvorte webovú stránku aby ste zobrazili náhľad vášho kanálu pre návštevníkov predtým, ako začnú odoberať. Hostujte si ju sami alebo použite akékoľvek statické hostovanie.</string>
     <string name="v7_0_channels_previews">Vytvoriť webový náhľad.</string>
     <string name="color_mode_dark">Tmavý</string>
     <string name="theme_dark">Tmavý</string>
@@ -1142,7 +1135,6 @@
     <string name="group_link">Odkaz skupiny</string>
     <string name="snd_group_event_group_profile_updated">profil skupiny aktualizovaný</string>
     <string name="chat_list_groups">Skupiny</string>
-    <string name="group_webpage">Webová stránka skupiny</string>
     <string name="audio_device_wired_headphones">Slúchadlá</string>
     <string name="icon_descr_help">pomoc</string>
     <string name="settings_section_title_help">Pomoc</string>
@@ -1162,7 +1154,6 @@
     <string name="custom_time_unit_hours">hodín</string>
     <string name="onboarding_notifications_mode_subtitle">Ako to ovplyvňuje batériu</string>
     <string name="how_it_helps_privacy">Ako to pomáha súkromiu</string>
-    <string name="web_page_url_placeholder">https://</string>
     <string name="ignore">Ignorovať</string>
     <string name="image_descr">Obrázok</string>
     <string name="gallery_image_button">Obrázok</string>

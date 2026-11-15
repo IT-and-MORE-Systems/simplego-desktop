@@ -2347,7 +2347,6 @@
     <string name="snd_channel_event_channel_profile_updated">profil du canal mis à jour</string>
     <string name="chat_list_channels">Canaux</string>
     <string name="channel_temporarily_unavailable">Canal temporairement indisponible</string>
-    <string name="channel_webpage">Page web du canal</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Le canal sera supprimé pour tous les abonnés — cette action est irréversible !</string>
     <string name="action_button_channel_link">Lien</string>
     <string name="chat_banner_bot">Bot</string>
@@ -2425,7 +2424,6 @@
     <string name="chat_data">Données de conversation</string>
     <string name="down_migration_warning_chat_relays">Si vous avez rejoint ou créé des canaux, ils cesseront de fonctionner définitivement.</string>
     <string name="you_will_stop_receiving_messages_from_this_channel_chat_history_will_be_preserved">Vous ne recevrez plus de messages de ce canal. L’historique de la conversation sera conservé.</string>
-    <string name="relays_no_web_support">Les relais de messagerie utilisés ne prennent pas en charge les pages web.</string>
     <string name="button_support_chat">Discuter avec les admins</string>
     <string name="button_channel_relays">Relais de messagerie</string>
     <string name="button_support_chat_member">Discuter avec un membre</string>
@@ -2540,18 +2538,6 @@
     <string name="delete_channel_for_self_cannot_undo_warning">Le canal sera supprimé pour vous — cette action est irréversible !</string>
     <string name="button_leave_channel">Quitter le canal</string>
     <string name="button_edit_channel_profile">Modifier le profil du canal</string>
-    <string name="group_webpage">Site web du groupe</string>
-    <string name="advanced_options">Options avancées</string>
-    <string name="web_page_url_placeholder">https://</string>
-    <string name="allow_anyone_to_embed">Autoriser tout le monde à intégrer</string>
-    <string name="enter_webpage_url">Saisir l\'URL du site web</string>
-    <string name="webpage_url_footer">Elle sera affichée aux abonnés et utilisée pour autoriser le chargement de l\'aperçu.</string>
-    <string name="webpage_code">Code de la page web</string>
-    <string name="webpage_code_footer">Ajoutez ce code à votre page web. Il affichera l\'aperçu de votre canal / groupe.</string>
-    <string name="copy_code">Copier le code</string>
-    <string name="webpage_info">Créez une page web pour montrer l\'aperçu de votre canal aux visiteurs avant qu\'ils ne s\'abonnent. Hébergez-la vous-même ou utilisez n\'importe quel hébergement statique.</string>
-    <string name="embed_any_webpage_can_show">N\'importe quelle page web peut afficher l\'aperçu.</string>
-    <string name="embed_only_your_page">Seule la page ci-dessus peut afficher l\'aperçu.</string>
     <string name="you_can_share_channel_link_anybody_will_be_able_to_connect">Vous pouvez partager un lien ou un QR code — n\'importe qui pourra rejoindre le canal.</string>
     <string name="only_channel_owners_can_change_prefs">Seuls les propriétaires du canal peuvent modifier ses préférences.</string>
     <string name="info_row_file_servers">Serveurs de fichiers</string>

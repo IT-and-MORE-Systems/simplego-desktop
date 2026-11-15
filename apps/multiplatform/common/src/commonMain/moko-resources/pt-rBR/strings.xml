@@ -2301,12 +2301,9 @@
     <string name="add_relay_button">Adicionar relay</string>
     <string name="add_relays_title">Adicionar relays</string>
     <string name="relay_bar_owner_no_delivery">Adicionar relays para restaurar a entrega das mensagens.</string>
-    <string name="webpage_code_footer">Adicione este código à sua página da web. Ele exibirá a prévia do seu canal/grupo.</string>
-    <string name="advanced_options">Opções avançadas</string>
     <string name="advanced_settings">Configurações avançadas</string>
     <string name="a_link_for_one_person">Link para uma pessoa se conectar</string>
     <string name="content_filter_all_messages">Todas as mensagens</string>
-    <string name="allow_anyone_to_embed">Permitir que qualquer pessoa insira</string>
     <string name="allow_files_and_media_only_if">Permitir arquivos e mídias apenas se seu contato permitir.</string>
     <string name="allow_chat_with_admins">Permitir que os membros conversem com os administradores.</string>
     <string name="allow_direct_messages_channel">Permitir o envio de mensagens diretas para os inscritos.</string>
@@ -2317,7 +2314,6 @@
     <string name="direct_messages_are_prohibited_channel">Mensagens diretas entre os inscritos são proibidas.</string>
     <string name="disable_sending_recent_history_channel">Não enviar o histórico para novos inscritos.</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">O histórico não é enviado aos novos inscritos.</string>
-    <string name="webpage_url_footer">A URL será exibida aos inscritos e usada para permitir o carregamento da prévia.</string>
     <string name="v6_5_privacy">Privacidade: para proprietários e inscritos.</string>
     <string name="prohibit_direct_messages_channel">Proibir o envio de mensagens diretas para os inscritos.</string>
     <string name="save_and_notify_channel_subscribers">Salvar e notificar os inscritos do canal</string>
@@ -2341,7 +2337,6 @@
     <string name="relay_bar_all_relays_failed">Todos os relays falharam</string>
     <string name="relay_bar_all_relays_removed">Todos os relays foram removidos</string>
     <string name="another_instance_not_responding">Outra instância do aplicativo pode estar em execução ou não ter sido encerrada corretamente. Iniciar mesmo assim?</string>
-    <string name="embed_any_webpage_can_show">Qualquer página da web poderá exibir a prévia.</string>
     <string name="another_instance_title">O aplicativo já está em execução</string>
     <string name="app_update_required">É necessário atualizar o aplicativo</string>
     <string name="badge_unknown_key_title">Não foi possível verificar o selo</string>
@@ -2378,7 +2373,6 @@
     <string name="snd_channel_event_channel_profile_updated">perfil do canal atualizado</string>
     <string name="chat_list_channels">Canais</string>
     <string name="channel_temporarily_unavailable">Canal temporariamente indisponível</string>
-    <string name="channel_webpage">Página do canal</string>
     <string name="channel_will_start_with_relays">O canal começará a funcionar com %1$d de %2$d relays. Continuar?</string>
     <string name="chat_data">Dados do chat</string>
     <string name="chat_relay">Relay de chat</string>
@@ -2413,8 +2407,6 @@
     <string name="settings_section_title_contact_requests_from_groups">Solicitações de contato em grupos</string>
     <string name="contact_should_accept">o contato deve aceitar…</string>
     <string name="group_member_role_member_channel">colaborador</string>
-    <string name="copy_code">Copiar código</string>
-    <string name="webpage_info">Crie uma página da web para mostrar a prévia do seu canal aos visitantes antes deles entrarem. Hospede-a você mesmo ou use qualquer serviço de hospedagem.</string>
     <string name="create_channel_title">Criar canal público</string>
     <string name="create_channel_button">Criar canal público</string>
     <string name="v7_0_channels_previews">Criar prévia na web.</string>
@@ -2457,7 +2449,6 @@
     <string name="enter_description_optional">Insira uma descrição (opcional)</string>
     <string name="enter_profile_name">Insira o nome de perfil…</string>
     <string name="enter_relay_name">Insira o nome do relay…</string>
-    <string name="enter_webpage_url">Insira a URL da página web</string>
     <string name="error_prefix">Erro</string>
     <string name="error_accepting_member">Erro ao aceitar membro</string>
     <string name="error_adding_relay">Erro ao adicionar relay</string>
@@ -2493,9 +2484,7 @@
     <string name="chat_banner_group">Grupo</string>
     <string name="cant_send_message_group_deleted">o grupo foi excluído</string>
     <string name="chat_link_group">Link do grupo</string>
-    <string name="group_webpage">Página web do grupo</string>
     <string name="help_and_support">Ajuda e suporte</string>
-    <string name="web_page_url_placeholder">https://</string>
     <string name="close_behavior_dialog_text">Se você escolher Fechar, as mensagens não serão recebidas.\nVocê pode alterar isso posteriormente nas configurações de Aparência.</string>
     <string name="down_migration_warning_chat_relays">Se você entrou ou criou canais, eles deixarão de funcionar permanentemente.</string>
     <string name="content_filter_images">Imagens</string>
@@ -2532,7 +2521,6 @@
     <string name="message_signatures_are_required">A assinatura das mensagens é obrigatória.</string>
     <string name="e2ee_info_no_e2ee"><![CDATA[As mensagens neste canal <b>não são criptografadas de ponta a ponta</b>. Os relays de chat podem ver essas mensagens.]]></string>
     <string name="migrate">Migrar</string>
-    <string name="relays_no_web_support">Os relays de chat utilizados não suportam páginas da web.</string>
     <string name="no_chat_relays">Nenhum relay de chat</string>
     <string name="no_chat_relays_enabled">Nenhum relay de chat ativado.</string>
     <string name="no_support_chats">Nenhuma conversa com membros</string>
@@ -2562,7 +2550,6 @@
     <string name="only_channel_owners_can_change_prefs">Apenas os proprietários do canal podem alterar as preferências do canal.</string>
     <string name="only_you_can_send_files">Apenas você pode enviar arquivos e mídias.</string>
     <string name="only_your_contact_can_send_files">Apenas o seu contato pode enviar arquivos e mídias.</string>
-    <string name="embed_only_your_page">Apenas a sua página acima pode exibir a prévia.</string>
     <string name="onboarding_on_your_phone">No seu celular, não em servidores.</string>
     <string name="connect_plan_open_channel">Abrir canal</string>
     <string name="connect_plan_open_chat">Abrir conversa</string>
@@ -2728,7 +2715,6 @@
     <string name="alert_text_msg_reception_error">O aplicativo removeu esta mensagem após %1$d tentativas de recebê-la.</string>
     <string name="rcv_channel_event_updated_channel_profile">perfil do canal atualizado</string>
     <string name="snd_group_event_member_accepted">você aceitou este membro</string>
-    <string name="webpage_code">Código da página da web</string>
     <string name="operator_use_for_names">Para resolver nomes</string>
     <string name="time_to_disappear_is_set_only_for_new_contacts">O tempo para desaparecer é definido apenas para novos contatos.</string>
     <string name="v6_4_support_chat_descr">Envie seu feedback privado aos grupos.</string>

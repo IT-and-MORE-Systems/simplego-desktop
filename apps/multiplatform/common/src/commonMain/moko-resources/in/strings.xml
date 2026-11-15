@@ -2447,19 +2447,15 @@
     <string name="add_relay_button">Tambah relay</string>
     <string name="add_relays_title">Tambah relay</string>
     <string name="relay_bar_owner_no_delivery">Tambahkan relay untuk memulihkan pengiriman pesan.</string>
-    <string name="webpage_code_footer">Tambahkan kode ini ke halaman web Anda. Kode ini akan menampilkan pratinjau channel/grup Anda.</string>
-    <string name="advanced_options">Opsi lanjutan</string>
     <string name="advanced_settings">Setelan lanjutan</string>
     <string name="a_link_for_one_person">Link untuk satu orang terhubung</string>
     <string name="content_filter_all_messages">Semua pesan</string>
-    <string name="allow_anyone_to_embed">Izinkan semua orang menyematkan</string>
     <string name="allow_chat_with_admins">Izinkan anggota mengobrol dengan admin.</string>
     <string name="allow_direct_messages_channel">Izinkan mengirim pesan langsung ke pelanggan.</string>
     <string name="allow_chat_with_admins_channel">Izinkan pelanggan mengobrol dengan admin.</string>
     <string name="relay_bar_all_relays_failed">Semua relay gagal</string>
     <string name="relay_bar_all_relays_removed">Semua relay dihapus</string>
     <string name="another_instance_not_responding">Mungkin ada instance aplikasi lain yang sedang berjalan atau tidak keluar dengan benar. Tetap mulai?</string>
-    <string name="embed_any_webpage_can_show">Halaman web mana pun dapat menampilkan pratinjau.</string>
     <string name="another_instance_title">Aplikasi sudah berjalan</string>
     <string name="app_update_required">Pembaruan aplikasi diperlukan</string>
     <string name="badge_unknown_key_title">Lencana tidak dapat diverifikasi</string>
@@ -2479,7 +2475,6 @@
     <string name="snd_channel_event_channel_profile_updated">Profil saluran diperbarui</string>
     <string name="chat_list_channels">Saluran</string>
     <string name="channel_temporarily_unavailable">Saluran untuk sementara tidak tersedia</string>
-    <string name="channel_webpage">Halaman web saluran</string>
     <string name="delete_channel_for_all_subscribers_cannot_undo_warning">Saluran akan dihapus untuk semua pelanggan - ini tidak dapat dibatalkan!</string>
     <string name="delete_channel_for_self_cannot_undo_warning">Saluran akan dihapus untuk Anda - ini tidak dapat dibatalkan!</string>
     <string name="channel_will_start_with_relays">Saluran akan mulai berfungsi dengan %1$d dari %2$d relai. Lanjutkan?</string>
@@ -2506,8 +2501,6 @@
     <string name="connect_via_link_or_qr_code">Hubungkan melalui tautan atau kode QR</string>
     <string name="chat_link_contact_address">Alamat kontak</string>
     <string name="group_member_role_member_channel">kontributor</string>
-    <string name="copy_code">Salin kode</string>
-    <string name="webpage_info">Buat halaman web untuk menampilkan pratinjau saluran Anda kepada pengunjung sebelum mereka berlangganan. Anda dapat menghostingnya sendiri atau menggunakan layanan hosting statis apa pun.</string>
     <string name="create_channel_title">Buat saluran publik</string>
     <string name="create_channel_button">Buat saluran publik</string>
     <string name="connect_with_someone">Buat tautan Anda</string>
@@ -2539,7 +2532,6 @@
     <string name="link_previews_alert_title">Aktifkan pratinjau tautan?</string>
     <string name="enter_profile_name">Masukkan nama profil…</string>
     <string name="enter_relay_name">Masukkan nama relai…</string>
-    <string name="enter_webpage_url">Masukkan URL halaman web</string>
     <string name="error_prefix">Galat</string>
     <string name="error_adding_relay">Galat saat menambahkan relai</string>
     <string name="error_adding_relays">Galat saat menambahkan relai</string>
@@ -2558,10 +2550,8 @@
     <string name="relay_test_step_get_link">Dapatkan tautan</string>
     <string name="get_started">Mulai</string>
     <string name="chat_link_group">Tautan grup</string>
-    <string name="group_webpage">Halaman web grup</string>
     <string name="help_and_support">Bantuan &amp; dukungan</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">Riwayat tidak dikirim ke pelanggan baru.</string>
-    <string name="web_page_url_placeholder">https://</string>
     <string name="close_behavior_dialog_text">Jika Anda memilih Tutup, pesan tidak akan diterima.\nAnda dapat mengubahnya nanti di pengaturan Tampilan.</string>
     <string name="down_migration_warning_chat_relays">Jika Anda bergabung atau membuat saluran, saluran tersebut akan berhenti bekerja secara permanen.</string>
     <string name="content_filter_images">Gambar</string>
@@ -2570,7 +2560,6 @@
     <string name="invalid_relay_name">Nama relai tidak valid!</string>
     <string name="relay_status_invited">diundang</string>
     <string name="invite_someone_privately">Undang seseorang secara pribadi</string>
-    <string name="webpage_url_footer">Ini akan ditampilkan kepada pelanggan dan digunakan untuk memungkinkan pemuatan pratinjau.</string>
     <string name="compose_view_join_channel">Gabung saluran</string>
     <string name="button_leave_channel">Keluar saluran</string>
     <string name="leave_channel_question">Keluar dari saluran?</string>
