@@ -42,7 +42,6 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.views.call.Call
 import chat.simplex.common.views.chat.item.*
 import chat.simplex.common.views.chat.topPaddingToContent
-import chat.simplex.common.views.badges.*
 import chat.simplex.common.views.newchat.*
 import chat.simplex.common.views.onboarding.*
 import chat.simplex.common.views.usersettings.*
@@ -745,8 +744,7 @@ fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
     chatModel.appOpenUrl.value = rhId to uri
   } else if (isAppLink(uri)) {
     // branched on the scheme before the connection dispatch, which an app link must never reach
-    // an app link must not tear down a redemption in flight
-    if (!isBadgeLinkIssuing()) openAppLink(rhId, uri)
+    openAppLink(rhId, uri)
   } else {
     withBGApi {
       chatModel.appOpenUrlConnecting.value = true
@@ -758,7 +756,6 @@ fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
 // the app's own scheme, for every link that is not a connection link, which stays on simplex:
 internal const val appLinkScheme = "simplexchat"
 internal const val connectionLinkScheme = "simplex"
-private const val badgeLinkPath = "/badge/code/"
 
 // the prefix of the raw text, not a parsed URI: a link that does not parse is still an app link
 fun isAppLink(uri: String): Boolean =
@@ -769,15 +766,10 @@ fun isConnectionLink(uri: String): Boolean =
 
 // a link type added in a later version reaches this build too, so an unknown path asks for an update
 private fun openAppLink(rhId: Long?, uri: String) {
-  // a link that does not parse is dropped, as iOS never receives one; one that parses without
-  // a path, such as simplexchat:badge/code/X, is an unknown link on both platforms
-  val parsed = uriCreateOrNull(uri) ?: return
-  val path = parsed.path ?: ""
-  if (path.startsWith(badgeLinkPath)) {
-    openBadgeLink(rhId, path.removePrefix(badgeLinkPath))
-  } else {
-    AlertManager.shared.showAlertMsg(title = generalGetString(MR.strings.app_link_not_supported))
-  }
+  // a link that does not parse is dropped, as iOS never receives one; any app link that parses
+  // has no known path in this build, so it is an unknown link that asks for an update
+  uriCreateOrNull(uri) ?: return
+  AlertManager.shared.showAlertMsg(title = generalGetString(MR.strings.app_link_not_supported))
 }
 
 @Composable

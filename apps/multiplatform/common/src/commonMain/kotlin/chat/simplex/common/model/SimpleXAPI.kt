@@ -27,8 +27,6 @@ import chat.simplex.common.model.SMPProxyMode.Always
 import dev.icerock.moko.resources.compose.painterResource
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
-import chat.simplex.common.views.badges.BadgeStore
-import chat.simplex.common.views.badges.BadgeStoreError
 import chat.simplex.common.views.call.*
 import chat.simplex.common.views.chat.item.contentModerationPostLink
 import chat.simplex.common.views.chat.item.showContentBlockedAlert
@@ -198,7 +196,6 @@ class AppPreferences {
   val showHiddenProfilesNotice = mkBoolPreference(SHARED_PREFS_SHOW_HIDDEN_PROFILES_NOTICE, true)
   val oneHandUICardShown = mkBoolPreference(SHARED_PREFS_ONE_HAND_UI_CARD_SHOWN, false)
   val addressCreationCardShown = mkBoolPreference(SHARED_PREFS_ADDRESS_CREATION_CARD_SHOWN, false)
-  val supporterBannerShown = mkBoolPreference(SHARED_PREFS_SUPPORTER_BANNER_SHOWN, false)
   val showMuteProfileAlert = mkBoolPreference(SHARED_PREFS_SHOW_MUTE_PROFILE_ALERT, true)
   val showReportsInSupportChatAlert = mkBoolPreference(SHARED_PREFS_SHOW_REPORTS_IN_SUPPORT_CHAT_ALERT, true)
   val appLanguage = mkStrPreference(SHARED_PREFS_APP_LANGUAGE, null)
@@ -285,7 +282,6 @@ class AppPreferences {
     hintPref(laNoticeShown, false),
     hintPref(oneHandUICardShown, false),
     hintPref(addressCreationCardShown, false),
-    hintPref(supporterBannerShown, false),
     hintPref(liveMessageAlertShown, false),
     hintPref(signMessageAlertShown, false),
     hintPref(showHiddenProfilesNotice, true),
@@ -478,7 +474,6 @@ class AppPreferences {
     private const val SHARED_PREFS_SHOW_HIDDEN_PROFILES_NOTICE = "ShowHiddenProfilesNotice"
     private const val SHARED_PREFS_ONE_HAND_UI_CARD_SHOWN = "OneHandUICardShown"
     private const val SHARED_PREFS_ADDRESS_CREATION_CARD_SHOWN = "AddressCreationCardShown"
-    private const val SHARED_PREFS_SUPPORTER_BANNER_SHOWN = "SupporterBannerShown"
     private const val SHARED_PREFS_SHOW_MUTE_PROFILE_ALERT = "ShowMuteProfileAlert"
     private const val SHARED_PREFS_SHOW_REPORTS_IN_SUPPORT_CHAT_ALERT = "ShowReportsInSupportChatAlert"
     private const val SHARED_PREFS_STORE_DB_PASSPHRASE = "StoreDBPassphrase"
@@ -576,121 +571,6 @@ object ChatController {
 
   suspend fun resetAgentServersStats(rh: Long?): Boolean = sendCommandOkResp(rh, CC.ResetAgentServersStats())
 
-  // log = false because the code is a bearer secret until it is redeemed - it is in the command.
-  // null when the user cancels the retry alert.
-  suspend fun apiRedeemBadgeCode(rh: Long?, userId: Long, code: String): BadgeRedeemResult? {
-    val r = sendCmdWithRetry(rh, CC.ApiRedeemBadgeCode(userId, code), log = false) ?: return null
-    return when {
-      // redeemedBadge is dropped: the user's profile carries what is shown
-      r is API.Result && r.res is CR.BadgeRedeemed -> BadgeRedeemResult.Redeemed(r.res.user.updateRemoteHostId(rh), r.res.newBadge, r.res.badgeState)
-      r is API.Error -> BadgeRedeemResult.Failed(r.err)
-      else -> {
-        // the response type alone - it names a case or a JSON key, never the service's message
-        Log.e(TAG, "apiRedeemBadgeCode: unexpected ${r.responseType}")
-        BadgeRedeemResult.Failed(null)
-      }
-    }
-  }
-
-  // log = false because a store receipt is a bearer secret, like a badge code - it is in the command.
-  suspend fun apiPurchaseBadge(rh: Long?, userId: Long, echoedInvoiceId: String?, origin: StoreReceiptOrigin, payment: ServicePayment): BadgePurchaseResult {
-    val r = sendCmd(rh, CC.ApiPurchaseBadge(userId, echoedInvoiceId, origin, payment), log = false)
-    return when {
-      r is API.Result && r.res is CR.BadgeStateR -> BadgePurchaseResult.Held(r.res.user, r.res.badgeState, r.res.storePurchases)
-      r is API.Result && r.res is CR.BadgeRedeemed -> BadgePurchaseResult.Credited(r.res.user.updateRemoteHostId(rh), r.res.badgeState)
-      r is API.Result && r.res is CR.StoreReceiptNotRecorded -> BadgePurchaseResult.NotRecorded
-      r is API.Error -> BadgePurchaseResult.Failed(r.err)
-      else -> {
-        // the response type alone - it names a case or a JSON key, never the service's message
-        Log.e(TAG, "apiPurchaseBadge: unexpected ${r.responseType}")
-        BadgePurchaseResult.Failed(null)
-      }
-    }
-  }
-
-  // the device store's view of a subscription it charges, which changes what is shown and alerted, and retires its badge once ended
-  suspend fun apiSetBadgeSubscriptionStatus(rh: Long?, status: BadgeSubscriptionState, payment: ServicePayment) {
-    val r = sendCmd(rh, CC.ApiSetBadgeSubscriptionStatus(status, payment), log = false)
-    if (r is API.Result && r.res is CR.CmdOk) return
-    if (r is API.Error) throw BadgeStoreError.ApiError(r.err)
-    throw Exception("apiSetBadgeSubscriptionStatus: unexpected ${r.responseType}")
-  }
-
-  suspend fun apiCreateBadgeInvoice(rh: Long?, userId: Long): String {
-    val r = sendCmd(rh, CC.ApiCreateBadgeInvoice(userId))
-    if (r is API.Result && r.res is CR.BadgeInvoice) return r.res.invoiceId
-    if (r is API.Error) throw BadgeStoreError.ApiError(r.err)
-    throw Exception("apiCreateBadgeInvoice: unexpected ${r.responseType}")
-  }
-
-  // localized where the user can act on it; otherwise the error itself, so a screenshot says what happened
-  fun redeemErrorText(err: ChatError?, purchase: Boolean): String {
-    if (err is ChatError.ChatErrorChat && err.errorType is ChatErrorType.CEBadgeRedeemError) {
-      when (val e = err.errorType.badgeRedeemError) {
-        is BadgeRedeemError.InvalidCode -> return generalGetString(MR.strings.badges_error_invalid_code)
-        is BadgeRedeemError.InvalidReceipt -> {}
-        is BadgeRedeemError.ServiceNotConfigured ->
-          return generalGetString(if (purchase) MR.strings.badges_error_service_not_configured_purchase else MR.strings.badges_error_service_not_configured)
-        is BadgeRedeemError.BadgeActive ->
-          return generalGetString(if (purchase) MR.strings.badges_error_already_active_purchase else MR.strings.badges_error_already_active)
-        is BadgeRedeemError.StorePurchaseOpen ->
-          return generalGetString(if (purchase) MR.strings.badges_error_store_purchase_open_purchase else MR.strings.badges_error_store_purchase_open)
-        is BadgeRedeemError.ServiceError -> badgeServiceErrorText(e.serviceError)?.let { return it }
-        is BadgeRedeemError.InvalidResponse -> return String.format(generalGetString(MR.strings.badges_error_bad_service_response), e.message)
-        is BadgeRedeemError.UnknownKeyIndex, is BadgeRedeemError.CredentialNotVerified -> return generalGetString(MR.strings.badges_error_credential_not_verified)
-      }
-    }
-    return "${generalGetString(MR.strings.error_prefix)}: ${err?.string ?: generalGetString(MR.strings.badges_error_unknown)}"
-  }
-
-  suspend fun apiGetBadgeState(rh: Long?, userId: Long): Pair<BadgeState?, List<OpenStorePurchase>> {
-    val r = sendCmd(rh, CC.ApiGetBadgeState(userId))
-    if (r is API.Result && r.res is CR.BadgeStateR) return r.res.badgeState to r.res.storePurchases
-    throw Exception("apiGetBadgeState: unexpected ${r.responseType}")
-  }
-
-  suspend fun apiGetBadgeLedger(rh: Long?, userId: Long, badgePurchaseId: Long): List<StatementEntry> {
-    val r = sendCmd(rh, CC.ApiGetBadgeLedger(userId, badgePurchaseId))
-    if (r is API.Result && r.res is CR.BadgeLedger) return r.res.badgeLedger
-    throw Exception("apiGetBadgeLedger: unexpected ${r.responseType}")
-  }
-
-  suspend fun apiAckBadgeAlert(rh: Long?, userId: Long, badgePurchaseId: Long, alertKind: BadgeAlertKind, snooze: Boolean, episode: String): BadgeState? {
-    val r = sendCmd(rh, CC.ApiAckBadgeAlert(userId, badgePurchaseId, alertKind, snooze, episode))
-    if (r is API.Result && r.res is CR.BadgeStateR) return r.res.badgeState
-    throw Exception("apiAckBadgeAlert: unexpected ${r.responseType}")
-  }
-
-  // An API call and not a stored flag: the ack is kept on the purchase in core, which then stops
-  // raising this occurrence on every pass and across restarts, or until a snooze lapses.
-  suspend fun ackBadgeAlert(snooze: Boolean) {
-    val rhId = BadgeModel.rhId.value
-    val userId = BadgeModel.userId.value ?: return
-    val purchaseId = BadgeModel.badgeState.value?.badgePurchaseId ?: return
-    val alert = BadgeModel.alert.value ?: return
-    try {
-      val badgeState = apiAckBadgeAlert(rhId, userId, purchaseId, alert.kind, snooze = snooze, episode = alert.episode)
-      withContext(Dispatchers.Main) { BadgeModel.set(rhId, userId, badgeState) }
-    } catch (e: Exception) {
-      Log.e(TAG, "ackBadgeAlert: ${e.message}")
-    }
-  }
-
-  // Not thrown: a failed badge read must not stop the app starting, and the model is left alone
-  // rather than set to nil, which would read as "no badge".
-  suspend fun loadBadgeState(rhId: Long?) {
-    try {
-      val userId = currentUserId("loadBadgeState")
-      val (badgeState, storePurchases) = apiGetBadgeState(rhId, userId)
-      withContext(Dispatchers.Main) {
-        BadgeModel.set(rhId, userId, badgeState)
-        BadgeStore.setStorePurchases(rhId, userId, storePurchases)
-      }
-    } catch (e: Exception) {
-      Log.e(TAG, "loadBadgeState: ${e.message}")
-    }
-  }
-
   private suspend fun currentUserId(funcName: String): Long = changingActiveUserMutex.withLock {
     val userId = chatModel.currentUser.value?.userId
     if (userId == null) {
@@ -730,7 +610,6 @@ object ChatController {
       }
       apiStartChat()
       appPrefs.chatStopped.set(false)
-      withLongRunningApi { BadgeStore.presentUnfinished() }
       if (appPrefs.shouldDeleteDatabaseBackups.get()) {
         deleteDatabaseBackups()
         appPrefs.shouldDeleteDatabaseBackups.set(false)
@@ -800,7 +679,6 @@ object ChatController {
     chatModel.users.clear()
     chatModel.users.addAll(users)
     getUserChatData(rhId, keepingChatId = keepingChatId)
-    withLongRunningApi { BadgeStore.presentUnfinished() }
     val invitation = chatModel.callInvitations.values.firstOrNull { inv -> inv.user.userId == toUserId }
     if (invitation != null && currentUser != null) {
       chatModel.callManager.reportNewIncomingCall(invitation.copy(user = currentUser))
@@ -818,7 +696,6 @@ object ChatController {
     chatModel.userTags.value = if (hasUser) apiGetChatTags(rhId) ?: emptyList() else emptyList()
     chatModel.activeChatTagFilter.value = null
     chatModel.updateChatTags(rhId)
-    if (hasUser) loadBadgeState(rhId)
   }
 
   // Spec: spec/api.md#startReceiver
@@ -3634,21 +3511,8 @@ object ChatController {
           withContext(Dispatchers.Main) {
             // read by core after retiring or presenting, so it carries the profile badge as changed
             chatModel.updateUser(r.user.updateRemoteHostId(rhId))
-            if (active(r.user)) {
-              BadgeModel.set(rhId, r.user.userId, r.badgeState)
-            }
           }
         }
-      is CR.BadgeAlertR ->
-        if (active(r.user)) {
-          withContext(Dispatchers.Main) {
-            BadgeModel.setAlert(rhId, r.user.userId, r.badgeAlert)
-          }
-        }
-      is CR.StorePurchaseCredited ->
-        withLongRunningApi { BadgeStore.storePurchaseCredited(rhId, r.user, r.invoiceId) }
-      is CR.StorePurchaseRefused ->
-        withLongRunningApi { BadgeStore.storePurchaseRefused(rhId, r.user, r.invoiceId, r.refusal) }
       else ->
         Log.d(TAG , "unsupported event: ${msg.responseType}")
     }
@@ -3980,24 +3844,8 @@ class SharedPreference<T>(val get: () -> T, set: (T) -> Unit) {
   }
 }
 
-sealed class BadgeRedeemResult {
-  class Redeemed(val user: User, val newBadge: Boolean, val badgeState: BadgeState?): BadgeRedeemResult()
-  // err is null for a response of an unexpected type, which is logged where it is received
-  class Failed(val err: ChatError?): BadgeRedeemResult()
-}
-
 @Serializable
 data class OpenStorePurchase(val invoiceId: String? = null, val transactionRef: String? = null, val creditError: BadgeIssueFailure? = null)
-
-// a refusal is Failed, with the code in BREServiceError
-sealed class BadgePurchaseResult {
-  class Held(val user: UserRef, val badgeState: BadgeState?, val storePurchases: List<OpenStorePurchase>): BadgePurchaseResult()
-  class Credited(val user: User, val badgeState: BadgeState?): BadgePurchaseResult()
-  // listed, and no record here has it: another device's purchase on the same Google account
-  object NotRecorded: BadgePurchaseResult()
-  // err is null for a response of an unexpected type, which is logged where it is received
-  class Failed(val err: ChatError?): BadgePurchaseResult()
-}
 
 // ChatCommand
 // Spec: spec/api.md#CC

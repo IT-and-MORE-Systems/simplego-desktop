@@ -102,34 +102,6 @@ object ChannelRelaysModel {
   }
 }
 
-// The badge of whichever profile it was last loaded for, kept current by the badgeChanged event so
-// that a screen already open shows what the renewal worker did with no command behind it.
-object BadgeModel {
-  val rhId = mutableStateOf<Long?>(null)
-  val userId = mutableStateOf<Long?>(null)
-  val badgeState = mutableStateOf<BadgeState?>(null)
-  val alert = mutableStateOf<BadgeAlert?>(null)
-
-  // alert follows the state: getUserBadgeState derives it on every read, so a badgeChanged is
-  // never staler than the alert it carries - the invariant a new alert kind must keep
-  fun set(rhId: Long?, userId: Long, badgeState: BadgeState?) {
-    this.rhId.value = rhId
-    this.userId.value = userId
-    this.badgeState.value = badgeState
-    alert.value = badgeState?.alert
-  }
-
-  fun setAlert(rhId: Long?, userId: Long, alert: BadgeAlert) {
-    if (isCurrent(rhId, userId)) {
-      this.alert.value = alert
-      badgeState.value = badgeState.value?.copy(alert = alert)
-    }
-  }
-
-  fun isCurrent(rhId: Long?, userId: Long?): Boolean =
-    this.rhId.value == rhId && this.userId.value == userId
-}
-
 data class FileToOpen(val fileId: Long, val inChatList: Boolean)
 
 /*
