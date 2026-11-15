@@ -153,18 +153,6 @@
       </intent-filter>
     </activity-alias>
 
-    <activity-alias
-        android:name=".MainActivity_dark_blue"
-        android:exported="true"
-        android:icon="@mipmap/icon_dark_blue"
-        android:enabled="false"
-        android:targetActivity=".MainActivity">
-      <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LAUNCHER" />
-      </intent-filter>
-    </activity-alias>
-
     <activity android:name=".views.call.CallActivity"
         android:showOnLockScreen="true"
         android:exported="false"
