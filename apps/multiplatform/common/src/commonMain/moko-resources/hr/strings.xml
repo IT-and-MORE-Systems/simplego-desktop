@@ -67,7 +67,6 @@
     <string name="call_service_notification_end_call">Prekini razgovor</string>
     <string name="edit_history">Istorija</string>
     <string name="permissions_grant">Dodeliti dozvolu(e) za uspostavljanje poziva</string>
-    <string name="how_it_works">Kako radi</string>
     <string name="group_info_section_title_num_members">%1$s ČLANOVI</string>
     <string name="group_display_name_field">Upiši ime grupe:</string>
     <string name="enter_one_ICE_server_per_line">ICE serveri (jedan po liniji)</string>

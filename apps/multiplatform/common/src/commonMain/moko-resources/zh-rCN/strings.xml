@@ -368,7 +368,6 @@
     <string name="feature_enabled_for_you">为你启用</string>
     <string name="group_members_can_send_disappearing">成员可以发送限时消息。</string>
     <string name="create_profile">创建个人资料</string>
-    <string name="how_it_works">工作原理</string>
     <string name="alert_title_no_group">未找到群！</string>
     <string name="error_creating_link_for_group">创建群链接错误</string>
     <string name="group_member_status_introduced">连接中（已介绍）</string>

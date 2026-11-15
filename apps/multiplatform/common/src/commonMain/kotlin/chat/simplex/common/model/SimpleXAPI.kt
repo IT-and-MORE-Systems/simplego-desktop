@@ -28,8 +28,6 @@ import dev.icerock.moko.resources.compose.painterResource
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.call.*
-import chat.simplex.common.views.chat.item.contentModerationPostLink
-import chat.simplex.common.views.chat.item.showContentBlockedAlert
 import chat.simplex.common.views.chat.item.showQuotedItemDoesNotExistAlert
 import chat.simplex.common.views.chatlist.openGroupChat
 import chat.simplex.common.views.database.deleteDatabaseBackups
@@ -1658,7 +1656,7 @@ object ChatController {
       r is API.Error && r.err is ChatError.ChatErrorAgent
           && r.err.agentError is AgentErrorType.SMP
           && r.err.agentError.smpErr is SMPErrorType.BLOCKED -> {
-        showContentBlockedAlert(
+        AlertManager.shared.showAlertMsg(
           generalGetString(MR.strings.connection_error_blocked),
           generalGetString(MR.strings.connection_error_blocked_desc).format(r.err.agentError.smpErr.blockInfo.reason.text),
         )
@@ -8951,7 +8949,7 @@ enum class MsgType {
 }
 
 fun showClientNoticeAlert(server: String, preset: Boolean, expiresAt: Instant?) {
-  var message = "Server: $server.\nConditions of use violation notice received from ${if (preset) "preset" else "this"} server.\nNo ID shared, see How it works."
+  var message = "Server: $server.\nConditions of use violation notice received from ${if (preset) "preset" else "this"} server.\nNo ID shared."
   if (expiresAt != null) {
     val tz = TimeZone.currentSystemDefault()
     val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
@@ -8970,12 +8968,6 @@ fun showClientNoticeAlert(server: String, preset: Boolean, expiresAt: Instant?) 
         }) {
           Text(generalGetString(MR.strings.operator_conditions_of_use), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary)
         }
-      }
-      SectionItemView({
-        AlertManager.shared.hideAlert()
-        uriHandler.openUriCatching(contentModerationPostLink)
-      }) {
-        Text(generalGetString(MR.strings.how_it_works), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary)
       }
     }
   }

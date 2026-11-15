@@ -602,7 +602,6 @@
     <string name="voice_prohibited_in_this_chat">語音訊息於這個聊天室是禁用的。</string>
     <string name="v4_3_irreversible_message_deletion_desc">允許你的聯絡人可以完全刪除訊息。</string>
     <string name="create_your_profile">建立你的個人檔案</string>
-    <string name="how_it_works">這是如何運作</string>
     <string name="onboarding_notifications_mode_subtitle">它如何影響電池</string>
     <string name="make_private_connection">私下連接</string>
     <string name="ignore">忽略</string>

@@ -789,7 +789,6 @@
     <string name="share_address_with_contacts_question">Поділитися адресою з контактами SimpleX?</string>
     <string name="callstatus_connecting">підключення дзвінка…</string>
     <string name="callstate_waiting_for_answer">очікування відповіді…</string>
-    <string name="how_it_works">Як це працює</string>
     <string name="icon_descr_video_call">відеовиклик</string>
     <string name="show_call_on_lock_screen">Показати</string>
     <string name="no_call_on_lock_screen">Вимкнути</string>

@@ -567,7 +567,6 @@
     <string name="error_saving_user_password">Kullanıcı parolası kaydedilirken hata oluştu</string>
     <string name="hidden_profile_password">Gizli profil parolası</string>
     <string name="how_to_use_markdown">Markdown nasıl kullanılır</string>
-    <string name="how_it_works">Nasıl çalışıyor</string>
     <string name="icon_descr_hang_up">Çağırıyı bitir.</string>
     <string name="icon_descr_flip_camera">Kameranın karşı yüzüne geç</string>
     <string name="import_database_question">Konuşma veri tabanı içe aktarılsın mı?</string>

@@ -13,7 +13,6 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.call.*
 import chat.simplex.common.views.chat.*
-import chat.simplex.common.views.chat.item.contentModerationPostLink
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.migration.MigrationToDeviceState
@@ -4925,11 +4924,6 @@ sealed class FileError {
     is NoFile -> generalGetString(MR.strings.file_error_no_file)
     is Relay -> generalGetString(MR.strings.file_error_relay).format(srvError.errorInfo)
     is Other -> generalGetString(MR.strings.ci_status_other_error).format(fileError)
-  }
-
-  val moreInfoButton: Pair<String, String>? get() = when(this) {
-    is Blocked -> generalGetString(MR.strings.how_it_works) to contentModerationPostLink
-    else -> null
   }
 }
 

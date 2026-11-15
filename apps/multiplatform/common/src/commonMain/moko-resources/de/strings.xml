@@ -428,7 +428,6 @@
     <!-- SimpleXInfo -->
     <string name="create_your_profile">Ihr Profil erstellen</string>
     <string name="make_private_connection">Stellen Sie eine private Verbindung her</string>
-    <string name="how_it_works">Wie es funktioniert</string>
     <!-- How SimpleX Works -->
     <!-- MakeConnection -->
     <string name="paste_the_link_you_received">Fügen Sie den erhaltenen Link ein</string>

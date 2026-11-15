@@ -153,7 +153,6 @@
     <string name="create_address">Sukurti adresą</string>
     <string name="delete_address">Ištrinti adresą</string>
     <string name="error_saving_user_password">Klaida įrašant naudotojo slaptažodį</string>
-    <string name="how_it_works">Kaip tai veikia</string>
     <string name="incoming_audio_call">Gaunamas garso skambutis</string>
     <string name="incoming_video_call">Gaunamas vaizdo skambutis</string>
     <string name="reject">Atmesti</string>

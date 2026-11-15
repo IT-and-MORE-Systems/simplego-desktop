@@ -957,7 +957,6 @@
     <string name="display_name_cannot_contain_whitespace">Numele afișat nu poate conține spații albe.</string>
     <string name="invalid_name">Nume nevalid!</string>
     <string name="unable_to_open_browser_title">Eroare la deschiderea browserului</string>
-    <string name="how_it_works">Cum funcționează</string>
     <string name="app_check_for_updates_installed_successfully_title">Instalat cu succes</string>
     <string name="app_check_for_updates_notice_disable">Dezactivează</string>
     <string name="developer_options_section">Opțiuni dezvoltator</string>

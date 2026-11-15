@@ -2052,7 +2052,6 @@
     <string name="migrate_to_device_confirm_network_settings_footer">Confirmeu que la configuració de xarxa és correcta per a aquest dispositiu.</string>
     <string name="servers_info_previously_connected_servers_section_header">Servidors connectats prèviament</string>
     <string name="servers_info_proxied_servers_section_header">Servidors intermediats</string>
-    <string name="how_it_works">Com funciona</string>
     <string name="v5_5_new_interface_languages">IU en hongarès i turc</string>
     <string name="passcode_not_changed">Codi d\'accés no canviat!</string>
     <string name="v5_8_private_routing_descr">Protegiu la vostra adreça IP dels servidors de retransmissió de missatgeria escollits pels vostres contactes.\nActiva a la configuració de *Xarxa i servidors*.</string>

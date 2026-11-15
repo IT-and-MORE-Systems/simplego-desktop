@@ -304,7 +304,6 @@
     <string name="callstate_connected">接続中</string>
     <string name="callstatus_connecting">発信中…</string>
     <string name="callstate_ended">終了</string>
-    <string name="how_it_works">技術の説明</string>
     <string name="make_private_connection">プライベートな接続をする</string>
     <string name="onboarding_notifications_mode_title">プライベートな通知</string>
     <string name="encrypted_video_call">エンドツーエンド暗号化済みビデオ通話</string>

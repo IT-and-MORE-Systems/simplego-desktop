@@ -1536,7 +1536,6 @@
     <string name="create_your_profile">Izveidot savu profilu</string>
     <string name="make_private_connection">Izveidot privātu savienojumu</string>
     <string name="migrate_from_another_device">Migrēt no citas ierīces</string>
-    <string name="how_it_works">Kā tas darbojas</string>
     <string name="onboarding_notifications_mode_title">Ievada paziņojumu režīms</string>
     <string name="onboarding_notifications_mode_subtitle">Ievada paziņojumu režīma apakšvirsraksts</string>
     <string name="onboarding_notifications_mode_off">Ievada paziņojumu režīms izslēgts</string>

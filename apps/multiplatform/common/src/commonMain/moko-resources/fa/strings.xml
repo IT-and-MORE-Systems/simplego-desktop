@@ -734,7 +734,6 @@
     <string name="new_database_archive">آرشیو پایگاه داده جدید</string>
     <string name="old_database_archive">آرشیو پایگاه داده قدیمی</string>
     <string name="error_starting_chat">خطا در شروع چت</string>
-    <string name="how_it_works">چگونه کار می‌کند</string>
     <string name="icon_descr_video_call">تماس تصویری</string>
     <string name="audio_device_earpiece">گوشی</string>
     <string name="audio_device_speaker">بلندگو</string>

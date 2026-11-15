@@ -440,7 +440,6 @@
     <string name="error_changing_message_deletion">Virhe asetuksen muuttamisessa</string>
     <string name="settings_section_title_experimenta">Kokeellinen</string>
     <string name="hide_dev_options">Piilota:</string>
-    <string name="how_it_works">Kuinka se toimii</string>
     <string name="encrypted_video_call">e2e-salattu videopuhelu</string>
     <string name="files_and_media_section">Tiedostot ja media</string>
     <string name="v4_2_group_links">Ryhmälinkit</string>

@@ -398,7 +398,6 @@
     <string name="callstate_ended">terminé</string>
     <string name="create_your_profile">Créez votre profil</string>
     <string name="make_private_connection">Établir une connexion privée</string>
-    <string name="how_it_works">Comment ça fonctionne</string>
     <string name="onboarding_notifications_mode_periodic_desc"><![CDATA[<b>Batterie peu utilisée</b>. L\'app vérifie les messages toutes les 10 minutes. Vous risquez de manquer des appels ou des messages urgents.]]></string>
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b>Consomme davantage de batterie</b> ! L’application fonctionne toujours en arrière-plan — les notifications sont affichées instantanément.]]></string>
     <string name="integrity_msg_skipped">%1$d message(s) manqué(s)</string>

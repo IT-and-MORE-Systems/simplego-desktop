@@ -230,7 +230,6 @@
     <string name="display_name_cannot_contain_whitespace">Zobrazované jméno nesmí obsahovat bílé znaky.</string>
     <string name="bold_text">tučně</string>
     <string name="callstatus_in_progress">probíhající hovor</string>
-    <string name="how_it_works">Jak to funguje</string>
     <string name="onboarding_notifications_mode_title">Soukromé oznámení</string>
     <string name="onboarding_notifications_mode_periodic">Pravidelné</string>
     <string name="ignore">Ignorovat</string>

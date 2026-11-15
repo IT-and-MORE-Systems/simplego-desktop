@@ -481,7 +481,6 @@
     <string name="user_hide">إخفاء</string>
     <string name="incoming_audio_call">مكالمة صوتية واردة</string>
     <string name="conn_level_desc_indirect">غير مباشر (%1$s)</string>
-    <string name="how_it_works">آلية العمل</string>
     <string name="incoming_video_call">مكالمة فيديو واردة</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">إذا استلمت رابط دعوة SimpleX Chat، فيمكنك فتحه في متصفحك:</string>
     <string name="incognito_info_protects">يحمي وضع التخفي خصوصيتك بأستخدام ملف تعريف عشوائي جديد لكل جهة اتصال جديدة.</string>
