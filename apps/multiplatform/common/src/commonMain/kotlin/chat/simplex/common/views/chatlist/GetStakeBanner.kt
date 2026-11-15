@@ -27,57 +27,9 @@ import chat.simplex.common.views.helpers.fontSizeMultiplier
 import chat.simplex.common.views.newchat.darkStops
 import chat.simplex.common.views.newchat.gradientPoints
 import chat.simplex.common.views.newchat.lightStops
-import chat.simplex.common.views.onboarding.GetStakeView
 import chat.simplex.res.*
 
-// Spec: spec/client/chat-list.md#GetStakeBanner
-@Composable
-fun GetStakeBanner(showDismiss: Boolean, onTap: () -> Unit, onDismiss: () -> Unit) {
-  Box(Modifier.fillMaxWidth()) {
-    Row(
-      Modifier
-        .bannerCard(onTap)
-        .padding(start = 16.dp, end = if (showDismiss) 40.dp else 18.dp, top = 12.dp, bottom = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-          stringResource(MR.strings.invest_banner_title),
-          style = MaterialTheme.typography.body1,
-          fontWeight = FontWeight.SemiBold,
-          color = MaterialTheme.colors.primary,
-          maxLines = 2,
-          overflow = TextOverflow.Ellipsis
-        )
-        Text(
-          stringResource(MR.strings.invest_banner_subtitle),
-          style = MaterialTheme.typography.body2,
-          color = MaterialTheme.colors.onBackground,
-          maxLines = 2,
-          overflow = TextOverflow.Ellipsis
-        )
-      }
-      Image(
-        painterResource(if (isInDarkTheme()) MR.images.decentralized_light else MR.images.decentralized),
-        contentDescription = null,
-        modifier = Modifier.size(37.dp)
-      )
-    }
-
-    if (showDismiss) {
-      BannerDismissButton(Modifier.align(Alignment.TopEnd), onDismiss)
-    }
-  }
-}
-
-fun openGetStake(modalManager: ModalManager) {
-  appPrefs.getStakeBannerTapped.set(true)
-  modalManager.showModalCloseable(cardScreen = true) { close ->
-    GetStakeView(showFirstImage = true, inCenterOfWindow = modalManager === ModalManager.center, close = close)
-  }
-}
-
+// Shared banner helpers used by the chat list banners.
 @Composable
 fun Modifier.bannerCard(onTap: () -> Unit): Modifier {
   // grows linearly with system font but never shrinks below the default, and the card grows further

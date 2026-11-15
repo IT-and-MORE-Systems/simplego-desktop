@@ -64,63 +64,6 @@ sealed class ActiveFilter {
   data object Unread: ActiveFilter()
 }
 
-private fun renewalPrice(): String? {
-  val badgeState = BadgeModel.badgeState.value ?: return null
-  val subscription = badgeState.subscription ?: return null
-  return BadgeStore.subscriptionPrice(badgeState.badgeType, subscription.planMonths)
-}
-
-private fun renewalFailure(): String {
-  val issueError = BadgeModel.badgeState.value?.issueError ?: return generalGetString(MR.strings.badges_renewal_failed_unknown)
-  return issueError.reason.text
-}
-
-@Composable
-private fun BadgeAlertBanner(title: String, subtitle: String, warning: Boolean = false) {
-  SupportSimpleXBanner(
-    title = title,
-    subtitle = subtitle,
-    warning = warning,
-    onTap = { ModalManager.start.showCustomModal(id = ModalViewId.BADGES) { close -> BadgesView(ModalManager.start, close) } },
-    onDismiss = { showBadgeAlertDismissAlert(title) }
-  )
-}
-
-private fun showBadgeAlertDismissAlert(title: String) {
-  AlertManager.shared.showAlertDialogButtonsColumn(
-    title = title,
-    buttons = {
-      Column {
-        SectionItemView({
-          AlertManager.shared.hideAlert()
-          withBGApi { chatModel.controller.ackBadgeAlert(snooze = true) }
-        }) {
-          Text(stringResource(MR.strings.badges_remind_me_later), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary)
-        }
-        SectionItemView({
-          AlertManager.shared.hideAlert()
-          withBGApi { chatModel.controller.ackBadgeAlert(snooze = false) }
-        }) {
-          Text(stringResource(MR.strings.badges_dismiss), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary)
-        }
-        SectionItemView({
-          AlertManager.shared.hideAlert()
-        }) {
-          Text(stringResource(MR.strings.cancel_verb), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary)
-        }
-      }
-    }
-  )
-}
-
-private fun showSupportSimpleXDismissAlert() {
-  AlertManager.shared.showAlertMsg(
-    title = generalGetString(MR.strings.badges_banner_title),
-    text = generalGetString(MR.strings.badges_banner_dismiss_message),
-    onConfirm = { appPrefs.supporterBannerShown.set(true) }
-  )
-}
-
 private fun showNewChatSheet(oneHandUI: State<Boolean>) {
   connectProgressManager.cancelConnectProgress()
   ModalManager.start.closeModals()
@@ -1003,12 +946,6 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
   val oneHandUI = remember { appPrefs.oneHandUI.state }
   val oneHandUICardShown = remember { appPrefs.oneHandUICardShown.state }
   val addressCreationCardShown = remember { appPrefs.addressCreationCardShown.state }
-  val supporterBannerShown = remember { appPrefs.supporterBannerShown.state }
-  val supporterBannerTapped = remember { appPrefs.supporterBannerTapped.state }
-  val getStakeBannerTapped = remember { appPrefs.getStakeBannerTapped.state }
-  val getStakeBannerDismissed = remember { appPrefs.getStakeBannerDismissed.state }
-  // read here rather than in the LazyColumn: it launches an effect, so it needs a composable scope
-  val crowdfunding = crowdfundingAvailable()
   val activeFilter = remember { chatModel.activeChatTagFilter }
 
   LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
@@ -1095,61 +1032,6 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
     if (!oneHandUICardShown.value) {
       item {
         ToggleChatListCard()
-      }
-    }
-    // one slot: an alert about a badge the user paid for outranks the pitch to get one
-    val alert = bannerBadgeAlert()
-    if (alert != null) {
-      item {
-        SideEffect { chatModel.chatListBanner = ChatListBanner.BadgeAlert }
-        Box(Modifier.zIndex(1f).padding(16.dp)) {
-          when (alert.kind) {
-            is BadgeAlertKind.SupportEnded ->
-              BadgeAlertBanner(stringResource(MR.strings.badges_support_ended), String.format(stringResource(MR.strings.badges_support_ended_on), alert.dateText))
-            is BadgeAlertKind.IssueFailed ->
-              BadgeAlertBanner(stringResource(MR.strings.badges_renewal_failed), renewalFailure(), warning = true)
-            is BadgeAlertKind.SubscriptionEnded ->
-              BadgeAlertBanner(stringResource(MR.strings.badges_subscription_ended_title), String.format(stringResource(MR.strings.badges_subscription_ended_on), alert.dateText))
-            is BadgeAlertKind.PaymentIssue ->
-              BadgeAlertBanner(stringResource(MR.strings.badges_payment_problem_title), stringResource(MR.strings.badges_payment_problem_subtitle), warning = true)
-            is BadgeAlertKind.SubscriptionCancelled ->
-              BadgeAlertBanner(stringResource(MR.strings.badges_subscription_cancelled_title), String.format(stringResource(MR.strings.badges_stays_until), alert.dateText))
-            is BadgeAlertKind.RenewalApproaching -> {
-              val price = renewalPrice()
-              if (price != null) {
-                BadgeAlertBanner(stringResource(MR.strings.badges_renews_soon), String.format(stringResource(MR.strings.badges_renews_on_for), alert.dateText, price))
-              } else {
-                BadgeAlertBanner(stringResource(MR.strings.badges_renews_soon), String.format(stringResource(MR.strings.badges_renews_on), alert.dateText))
-              }
-            }
-            is BadgeAlertKind.PrepaidEnding, is BadgeAlertKind.Unknown -> {}
-          }
-        }
-      }
-    } else if (chatModel.bannerSlotFree(ChatListBanner.BadgePitch) && !supporterBannerShown.value && noShownBadge() && chatModel.chats.value.size > 3) {
-      item {
-        SideEffect { chatModel.chatListBanner = ChatListBanner.BadgePitch }
-        Box(Modifier.zIndex(1f).padding(16.dp)) {
-          SupportSimpleXBanner(
-            showDismiss = supporterBannerTapped.value,
-            onTap = {
-              appPrefs.supporterBannerTapped.set(true)
-              ModalManager.start.showCustomModal(id = ModalViewId.BADGES) { close -> BadgesView(ModalManager.start, close) }
-            },
-            onDismiss = ::showSupportSimpleXDismissAlert
-          )
-        }
-      }
-    } else if (chatModel.bannerSlotFree(ChatListBanner.GetStake) && crowdfunding && !getStakeBannerDismissed.value) {
-      item {
-        SideEffect { chatModel.chatListBanner = ChatListBanner.GetStake }
-        Box(Modifier.zIndex(1f).padding(16.dp)) {
-          GetStakeBanner(
-            showDismiss = getStakeBannerTapped.value && chatModel.chats.value.isNotEmpty(),
-            onTap = { openGetStake(ModalManager.start) },
-            onDismiss = { appPrefs.getStakeBannerDismissed.set(true) }
-          )
-        }
       }
     }
     itemsIndexed(chats, key = { _, chat -> chat.remoteHostId to chat.id }) { index, chat ->
