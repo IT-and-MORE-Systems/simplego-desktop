@@ -23,7 +23,6 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.OnboardingActionButton
 import chat.simplex.common.views.onboarding.TextButtonBelowOnboardingButton
-import chat.simplex.common.views.onboarding.WEFUNDER_URL
 import chat.simplex.res.*
 
 // TODO [badges]: replace with types produced by the badge purchase API when it lands.
@@ -154,8 +153,7 @@ fun BadgeInvestorOffer(level: BadgeLevel, shown: Boolean = true) {
     Text(
       stringResource(MR.strings.badges_investor_offer_learn_more),
       Modifier
-        .padding(top = 4.dp)
-        .clickable(enabled = shown) { uriHandler.openUriCatching(WEFUNDER_URL) },
+        .padding(top = 4.dp),
       style = MaterialTheme.typography.body1,
       color = MaterialTheme.colors.primary,
       textAlign = TextAlign.Center
