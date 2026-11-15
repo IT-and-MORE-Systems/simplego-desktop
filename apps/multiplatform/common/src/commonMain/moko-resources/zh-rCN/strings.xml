@@ -331,7 +331,6 @@
     <string name="hide_notification">隐藏</string>
     <string name="copy_verb">复制</string>
     <string name="hide_verb">隐藏</string>
-    <string name="how_to">如何</string>
     <string name="icon_descr_help">帮助</string>
     <string name="ttl_d">%dd</string>
     <string name="database_will_be_encrypted">数据库将被加密。</string>
@@ -397,7 +396,6 @@
     <string name="delete_group_for_self_cannot_undo_warning">将为你删除群——此操作无法撤消！</string>
     <string name="group_profile_is_stored_on_members_devices">群资料存储在成员的设备上，而不是服务器上。</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">如果你选择拒绝发件人，将不会收到通知。</string>
-    <string name="how_to_use_your_servers">如何使用你的服务器</string>
     <string name="network_disable_socks_info">如果你确认，消息服务器将能够看到你的 IP 地址和你的提供商——以及你正在连接的服务器。</string>
     <string name="image_descr">图片</string>
     <string name="icon_descr_image_snd_complete">图片已发送</string>
@@ -1113,7 +1111,6 @@
     <string name="if_you_cant_meet_in_person">如果你不能亲自见面，可以在视频通话中展示二维码，或分享链接。</string>
     <string name="learn_more">了解更多</string>
     <string name="you_wont_lose_your_contacts_if_delete_address">如果你以后删除你的地址，你不会丢失你的联系人。</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[在<font color="#0088ff">用户指南</font>中阅读更多。]]></string>
     <string name="theme_colors_section_title">界面颜色</string>
     <string name="your_contacts_will_remain_connected">与你的联系人保持连接。</string>
     <string name="share_with_contacts">与联系人分享</string>

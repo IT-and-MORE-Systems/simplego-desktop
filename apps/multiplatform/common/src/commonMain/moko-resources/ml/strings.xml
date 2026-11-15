@@ -206,7 +206,6 @@
     <string name="clear_verb">വൃത്തിയാക്കുക</string>
     <string name="clear_chat_menu_action">വൃത്തിയാക്കുക</string>
     <string name="learn_more">കൂടുതലറിയുക</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[<font color="#0088ff">ഉപയോക്തൃ മാര്‍ഗ്ഗദര്‍ശിയിൽ</font> കൂടുതൽ വായിക്കുക.]]></string>
     <string name="smp_servers_check_address">സെർവർ വിലാസം പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="network_session_mode_entity">ബന്ധം</string>
     <string name="stop_sharing_address">വിലാസം പങ്കിടുന്നത് നിർത്തണോ?</string>
@@ -335,7 +334,6 @@
     <string name="abort_switch_receiving_address_confirm">നിഷ്‌ഫലമാക്കുക</string>
     <string name="disappearing_message">അപ്രത്യക്ഷമാകുന്ന സന്ദേശം</string>
     <string name="smp_servers_delete_server">സെർവർ ഇല്ലാതാക്കുക</string>
-    <string name="how_to_use_your_servers">നിങ്ങളുടെ സെർവറുകൾ എങ്ങനെ ഉപയോഗിക്കാം</string>
     <string name="enter_welcome_message_optional">സ്വാഗത സന്ദേശം നൽകുക... (ഇച്ഛാനുസൃതമായ)</string>
     <string name="exit_without_saving">സംരക്ഷിക്കാതെ പുറത്ത് പോവുക</string>
     <string name="how_it_works">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു</string>
@@ -351,7 +349,6 @@
     <string name="icon_descr_instant_notifications">തൽക്ഷണ അറിയിപ്പുകൾ</string>
     <string name="delete_message__question">സന്ദേശം ഇല്ലാതാക്കണോ?</string>
     <string name="icon_descr_email">ഇമെയിൽ</string>
-    <string name="how_to">എങ്ങനെ</string>
     <string name="delete_messages">സന്ദേശങ്ങൾ ഇല്ലാതാക്കുക</string>
     <string name="icon_descr_expand_role">കര്‍ത്തവ്യം തിരഞ്ഞെടുക്കൽ വിപുലീകരിക്കുക</string>
     <string name="initial_member_role">പ്രാരംഭ കര്‍ത്തവ്യം</string>

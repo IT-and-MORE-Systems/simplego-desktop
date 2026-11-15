@@ -460,7 +460,6 @@
     <string name="database_passphrase_and_export">عبارت عبور و اکسپورت پایگاه داده</string>
     <string name="smp_servers_add_to_another_device">افزودن به دستگاه دیگر</string>
     <string name="smp_servers_delete_server">حذف سرور</string>
-    <string name="how_to_use_your_servers">چگونه از سرورهای خود استفاده کنید</string>
     <string name="image_descr_link_preview">تصویر پیش‌نمایش لینک</string>
     <string name="your_chat_profiles">پروفایل‌های چت شما</string>
     <string name="star_on_github">در GitHub ستاره بدهید</string>
@@ -502,7 +501,6 @@
     <string name="mark_code_verified">علامت‌گذاری به عنوان تایید شده</string>
     <string name="is_not_verified">%s تایید نشده است</string>
     <string name="to_verify_compare">برای تایید رمزنگاری انتها به انتها، روی دستگاه‌های خود، کد را با مخاطبتان مقایسه(یا اسکن) کنید.</string>
-    <string name="how_to">روش استفاده</string>
     <string name="using_simplex_chat_servers">در حال استفاده از سرورهای SimpleX Chat.</string>
     <string name="configure_ICE_servers">تنظیم سرورهای ICE</string>
     <string name="contact_wants_to_connect_with_you">می‌خواهد به شما متصل شود!</string>
@@ -535,7 +533,6 @@
     <string name="smp_servers_check_address">نشانی‌ سرور را بررسی و دوباره امتحان کنید.</string>
     <string name="alert_text_connection_pending_they_need_to_be_online_can_delete_and_retry">لازم است مخاطبتان آنلاین باشد تا اتصال کامل شود. \nمی‌توانید این اتصال را لغو و مخاطب را حذف کنید (و بعدا با یک لینک جدید امتحان کنید).</string>
     <string name="icon_descr_address">نشانی‌ SimpleX</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[مطالعه بیشتر در <font color="#0088ff">راهنمای کاربر</font>.]]></string>
     <string name="this_string_is_not_a_connection_link">این رشته متن، یک لینک اتصال نیست!</string>
     <string name="code_you_scanned_is_not_simplex_link_qr_code">کدی که اسکن کردید یک کد QR لینک SimpleX نیست.</string>
     <string name="scan_code">اسکن کد</string>

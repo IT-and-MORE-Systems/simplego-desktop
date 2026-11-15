@@ -70,7 +70,6 @@
     <string name="connect__a_new_random_profile_will_be_shared">Es compartirà un nou perfil aleatori.</string>
     <string name="one_time_link_can_be_used_with_one_contact_only"><![CDATA[l\'enllaç d\'un cop es pot utilitzar <i>només amb un contacte</i>: compartiu-lo en persona o mitjançant qualsevol missatger.]]></string>
     <string name="deleted_chats">Contactes arxivats</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Llegir més a la <font color="#0088ff">Guia de l\'usuari</font>.]]></string>
     <string name="network_settings">Configuració de xarxa avançada</string>
     <string name="network_settings_title">Configuració avançada</string>
     <string name="network_enable_socks_info">Accedir als servidors mitjançant el servidor SOCKS al port %d? S\'ha d\'iniciar abans d\'activar aquesta opció.</string>
@@ -1801,8 +1800,6 @@
     <string name="smp_servers_your_server_address">L\'adreça del teu servidor</string>
     <string name="your_settings">Configuració</string>
     <string name="your_simplex_contact_address">La teva adreça SimpleX</string>
-    <string name="how_to">Com</string>
-    <string name="how_to_use_your_servers">Com utilitzar els vostres servidors</string>
     <string name="enter_one_ICE_server_per_line">Servidors ICE (un per línia)</string>
     <string name="ensure_ICE_server_address_are_correct_format_and_unique">Assegureu-vos que les adreces del servidor WebRTC ICE estiguin en el format correcte, que estiguin separades per línies i que no estiguin duplicades.</string>
     <string name="rate_the_app">Valoreu l\'aplicació</string>

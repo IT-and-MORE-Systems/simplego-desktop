@@ -308,7 +308,6 @@
     <string name="star_on_github">Star sur GitHub</string>
     <string name="contribute">Contribuer</string>
     <string name="rate_the_app">Évaluer l\'app</string>
-    <string name="how_to_use_your_servers">Comment utiliser vos serveurs</string>
     <string name="saved_ICE_servers_will_be_removed">Les serveurs WebRTC ICE sauvegardés seront supprimés.</string>
     <string name="your_ICE_servers">Vos serveurs ICE</string>
     <string name="configure_ICE_servers">Configurer les serveurs ICE</string>
@@ -371,7 +370,6 @@
     <string name="smp_servers_invalid_address">Adresse de serveur invalide !</string>
     <string name="smp_servers_check_address">Vérifiez l\'adresse du serveur et réessayez.</string>
     <string name="using_simplex_chat_servers">Vous utilisez les serveurs SimpleX Chat.</string>
-    <string name="how_to">Comment faire</string>
     <string name="enter_one_ICE_server_per_line">Serveurs ICE (un par ligne)</string>
     <string name="error_saving_ICE_servers">Erreur lors de la sauvegarde des serveurs ICE</string>
     <string name="network_use_onion_hosts_prefer">Quand disponible</string>
@@ -1083,7 +1081,6 @@
     <string name="color_received_message">Message reçu</string>
     <string name="import_theme_error_desc">Assurez-vous que le fichier a une syntaxe YAML correcte. Exporter le thème pour avoir un exemple de la structure du fichier du thème.</string>
     <string name="profile_update_will_be_sent_to_contacts">La mise à jour du profil sera envoyée à vos contacts SimpleX.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Pour en savoir plus, consultez le <font color="#0088ff">Guide de l\'utilisateur</font>.]]></string>
     <string name="save_auto_accept_settings">Enregistrer les paramètres de l\'adresse SimpleX</string>
     <string name="scan_qr_to_connect_to_contact">Pour se connecter, votre contact peut scanner un QR code ou utiliser un lien dans l\'app.</string>
     <string name="app_passcode_replaced_with_self_destruct">Le code d\'accès de l\'application est remplacé par un code d\'autodestruction.</string>

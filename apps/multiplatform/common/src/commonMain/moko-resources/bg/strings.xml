@@ -675,7 +675,6 @@
     <string name="invalid_contact_link">Невалиден линк!</string>
     <string name="incorrect_code">Неправилен код за сигурност!</string>
     <string name="smp_servers_invalid_address">Невалиден адрес на сървъра!</string>
-    <string name="how_to_use_your_servers">Как да използвате вашите сървъри</string>
     <string name="enter_one_ICE_server_per_line">ICE сървъри (по един на ред)</string>
     <string name="host_verb">Хост</string>
     <string name="network_disable_socks_info">Ако потвърдите, сървърите за съобщения ще могат да виждат вашия IP адрес, а вашият интернет доставчик - към кои сървъри се свързвате.</string>
@@ -735,7 +734,6 @@
     <string name="info_menu">Информация</string>
     <string name="in_reply_to">В отговор на</string>
     <string name="gallery_image_button">Изображение</string>
-    <string name="how_to">Информация</string>
     <string name="how_it_works">Как работи</string>
     <string name="ignore">Игнорирай</string>
     <string name="button_add_members">Покани членове</string>
@@ -755,7 +753,6 @@
     <string name="mute_chat">Без звук</string>
     <string name="image_descr_qr_code">QR код</string>
     <string name="icon_descr_more_button">Повече</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Прочетете повече в <font color="#0088ff">Ръководство за потребителя</font>.]]></string>
     <string name="mark_code_verified">Маркирай като проверено</string>
     <string name="is_not_verified">%s не е потвърдено</string>
     <string name="is_verified">%s е потвърдено</string>

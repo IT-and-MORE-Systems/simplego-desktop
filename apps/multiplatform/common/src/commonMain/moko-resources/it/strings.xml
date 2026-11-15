@@ -313,8 +313,6 @@
     <string name="delete_address__question">Eliminare l\'indirizzo?</string>
     <string name="smp_servers_delete_server">Elimina server</string>
     <string name="error_saving_ICE_servers">Errore nel salvataggio dei server ICE</string>
-    <string name="how_to">Come si fa</string>
-    <string name="how_to_use_your_servers">Come usare i tuoi server</string>
     <string name="enter_one_ICE_server_per_line">Server ICE (uno per riga)</string>
     <string name="bold_text">grassetto</string>
     <string name="callstatus_ended">chiamata terminata %1$s</string>
@@ -1080,7 +1078,6 @@
     <string name="if_you_cant_meet_in_person">Se non potete incontrarvi di persona, mostra il codice QR in una videochiamata o condividi il link.</string>
     <string name="email_invite_subject">Parliamo in SimpleX Chat</string>
     <string name="profile_update_will_be_sent_to_contacts">L\'aggiornamento del profilo verrà inviato ai tuoi contatti di SimpleX.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Maggiori informazioni nella <font color="#0088ff">Guida per l\'utente</font>.]]></string>
     <string name="color_surface">Menu e avvisi</string>
     <string name="stop_sharing_address">Smettere di condividere l\'indirizzo?</string>
     <string name="save_settings_question">Salvare le impostazioni?</string>

@@ -371,7 +371,6 @@
     <string name="edit_verb">Muokkaa</string>
     <string name="group_preview_join_as">liity nimellä %s</string>
     <string name="icon_descr_server_status_error">Virhe</string>
-    <string name="how_to">Miten</string>
     <string name="full_name__field">Koko nimi:</string>
     <string name="how_to_use_markdown">Miten markdownia käytetään</string>
     <string name="incoming_audio_call">Saapuva äänipuhelu</string>
@@ -474,7 +473,6 @@
     <string name="error_setting_address">Virhe osoitteen asettamisessa</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jos sait SimpleX Chat -kutsulinkin, voit avata sen selaimessasi:</string>
     <string name="smp_servers_enter_manually">Syötä palvelin manuaalisesti</string>
-    <string name="how_to_use_your_servers">Miten käytät palvelimiasi</string>
     <string name="enter_welcome_message_optional">Kirjoita tervetuloviesti... (valinnainen)</string>
     <string name="invite_friends">Kutsu ystäviä</string>
     <string name="email_invite_body">Hei! \nOta minuun yhteyttä SimpleX Chatin kautta: %s</string>
@@ -775,7 +773,6 @@
     <string name="mark_unread">Merkitse lukemattomaksi</string>
     <string name="set_contact_name">Aseta kontaktin nimi</string>
     <string name="connection_you_accepted_will_be_cancelled">Hyväksymäsi yhteys peruuntuu!</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Lue lisää <font color="#0088ff">Käyttöoppaasta</font>.]]></string>
     <string name="mark_code_verified">Merkitse vahvistetuksi</string>
     <string name="simplex_address">SimpleX-osoite</string>
     <string name="chat_lock">Simplex Lock</string>

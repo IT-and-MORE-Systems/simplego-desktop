@@ -360,7 +360,6 @@
     <string name="auth_device_authentication_is_disabled_turning_off">A autenticação do dispositivo está desativada. Desativando o bloqueio SimpleX.</string>
     <string name="for_everybody">Para todos</string>
     <string name="notification_preview_mode_hidden">Oculto</string>
-    <string name="how_to_use_your_servers">Como usar seus servidores</string>
     <string name="import_database_confirmation">Importar</string>
     <string name="import_database_question">Importar banco de dados do chat?</string>
     <string name="group_display_name_field">Digite o nome de exibição do grupo:</string>
@@ -608,7 +607,6 @@
     <string name="set_contact_name">Definir nome do contato</string>
     <string name="invalid_contact_link">Link inválido!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Você será conectado quando o dispositivo do seu contato estiver online. Aguarde ou verifique mais tarde.</string>
-    <string name="how_to">Como</string>
     <string name="smp_servers_test_failed">Teste do servidor falhou!</string>
     <string name="network_use_onion_hosts_no_desc">Os hosts .onion não serão usados.</string>
     <string name="network_use_onion_hosts_required_desc">Os hosts .onion serão obrigatórios para a conexão.\nAtenção: você não conseguirá se conectar aos servidores sem um endereço .onion.</string>
@@ -1078,7 +1076,6 @@
     <string name="group_welcome_preview">Prévia</string>
     <string name="color_secondary">Secundária</string>
     <string name="import_theme">Importar tema</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Leia mais em <font color="#0088ff">Guia do Usuário</font>.]]></string>
     <string name="enter_welcome_message_optional">Digite a mensagem de boas-vindas... (opcional)</string>
     <string name="save_auto_accept_settings">Salvar configurações do endereço SimpleX</string>
     <string name="opening_database">Abrindo banco de dados…</string>

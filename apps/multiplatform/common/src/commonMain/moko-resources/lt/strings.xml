@@ -799,7 +799,6 @@
     <string name="ttl_hour">%d valanda</string>
     <string name="remote_ctrl_error_busy">Darbastalis yra užsiėmęs</string>
     <string name="how_to_use_simplex_chat">Kaip tai naudoti</string>
-    <string name="how_to_use_your_servers">Kaip naudoti savo serverius</string>
     <string name="hidden_profile_password">Paslėpto profilio slaptažodis</string>
     <string name="incorrect_passcode">Neteisingas prieigos kodas</string>
     <string name="if_you_enter_self_destruct_code">Jei įvesite savaiminio susinaikinimo prieigos kodą programėlės atidarymo metu:</string>
@@ -844,7 +843,6 @@
     <string name="clear_verification">Išvalyti patvirtinimą</string>
     <string name="chat_console">Pokalbių konsolė</string>
     <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 darbastalis: nuskanuokite rodomą QR kodą iš programėlės, su <b>Skanuoti QR kodą</b>.]]></string>
-    <string name="how_to">Kaip tai daryti</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Jei pasirinksite atmesti, siuntėjui nebus apie tai pranešta.</string>
     <string name="gallery_image_button">Nuotrauka</string>
     <string name="rate_the_app">Įvertinti programėlę</string>
@@ -938,7 +936,6 @@
     <string name="service_notifications">Momentiniai pranešimai!</string>
     <string name="service_notifications_disabled">Momentiniai pranešimai yra išjungti!</string>
     <string name="icon_descr_profile_image_placeholder">profilio nuotraukos vietos ženklas</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Skaitykite daugiau <font color="#0088ff">naudotojo vadove</font>.]]></string>
     <string name="if_you_cant_meet_in_person">Jei negalite susitikti asmeniškai, parodykite QR kodą vaizdo skambutyje, arba pasidalinkite nuoroda.</string>
     <string name="callstate_received_answer">gautas atsakas…</string>
     <string name="icon_descr_call_connecting">Jungiamas skambutis</string>

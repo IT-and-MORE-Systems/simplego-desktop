@@ -231,7 +231,6 @@
     <string name="smp_servers_use_server_for_new_conn">Використовувати для нових підключень</string>
     <string name="smp_servers_delete_server">Видалити сервер</string>
     <string name="star_on_github">Оцінити на GitHub</string>
-    <string name="how_to_use_your_servers">Як використовувати власні сервери</string>
     <string name="saved_ICE_servers_will_be_removed">Збережені сервери WebRTC ICE будуть видалені.</string>
     <string name="configure_ICE_servers">Налаштувати сервери ICE</string>
     <string name="network_and_servers">Мережа та сервери</string>
@@ -332,7 +331,6 @@
     <string name="contribute">Внести вклад</string>
     <string name="rate_the_app">Оцініть додаток</string>
     <string name="using_simplex_chat_servers">Використання серверів SimpleX Chat.</string>
-    <string name="how_to">Як користуватися</string>
     <string name="callstatus_calling">дзвінок…</string>
     <string name="callstatus_missed">пропущений виклик</string>
     <string name="callstatus_rejected">відхилений виклик</string>
@@ -948,7 +946,6 @@
     <string name="clear_verb">Очистити</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Підключення відбудеться, коли пристрій вашого контакту буде онлайн. Будь ласка, зачекайте або спробуйте пізніше!</string>
     <string name="you_wont_lose_your_contacts_if_delete_address">Ви не втратите свої контакти, якщо ви пізніше видалите свою адресу.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Докладніше читайте в <font color="#0088ff">Посібнику користувача</font>.]]></string>
     <string name="simplex_address">SimpleX-адреса</string>
     <string name="clear_verification">Скинути підтвердження</string>
     <string name="is_verified">%s перевірено</string>

@@ -464,7 +464,6 @@
     <string name="service_notifications_disabled">الإشعارات الفورية مُعطَّلة</string>
     <string name="service_notifications">إشعارات فورية!</string>
     <string name="notification_display_mode_hidden_desc">إخفاء جهة الاتصال والرسالة</string>
-    <string name="how_to">كيف</string>
     <string name="import_database">استيراد قاعدة بيانات</string>
     <string name="custom_time_unit_hours">ساعات</string>
     <string name="edit_history">السجل</string>
@@ -500,7 +499,6 @@
     <string name="incognito">التخفي</string>
     <string name="import_theme_error">خطأ في استيراد السمة</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">إذا اخترت رفض، فلن يعلم المرسل</string>
-    <string name="how_to_use_your_servers">كيفية استخدام خوادمك</string>
     <string name="initial_member_role">الدور الأولي</string>
     <string name="description_via_group_link_incognito">التخفي عبر رابط المجموعة</string>
     <string name="la_immediately">فورًا</string>
@@ -794,7 +792,6 @@
     <string name="onboarding_notifications_mode_title">الإشعارات خاصة</string>
     <string name="store_passphrase_securely_without_recover">يُرجى تخزين عبارة المرور بشكل آمن، فلن تتمكن من الوصول إلى الدردشة إذا فقدتها.</string>
     <string name="contact_developers">يُرجى تحديث التطبيق والتواصل مع المطوِّرين.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[اقرأ المزيد في <font color="#0088ff">دليل المستخدم</font>.]]></string>
     <string name="auth_open_chat_profiles">غيّر ملفات تعريف الدردشة</string>
     <string name="revoke_file__confirm">اسحب الوصول</string>
     <string name="reveal_verb">اكشف</string>

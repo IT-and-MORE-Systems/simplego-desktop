@@ -351,8 +351,6 @@
     <string name="rate_the_app">Bewerten Sie die App</string>
     <string name="use_simplex_chat_servers__question">Verwenden Sie SimpleX-Chat-Server?</string>
     <string name="using_simplex_chat_servers">Verwendung von SimpleX-Chat-Servern.</string>
-    <string name="how_to">Anleitung</string>
-    <string name="how_to_use_your_servers">Wie Sie Ihre Server nutzen</string>
     <string name="saved_ICE_servers_will_be_removed">Gespeicherte WebRTC-ICE-Server werden entfernt.</string>
     <string name="your_ICE_servers">Ihre ICE-Server</string>
     <string name="configure_ICE_servers">ICE-Server konfigurieren</string>
@@ -1167,7 +1165,6 @@
     <string name="continue_to_next_step">Weiter</string>
     <string name="dark_theme">Dunkles Design</string>
     <string name="if_you_cant_meet_in_person">Falls Sie sich nicht persönlich treffen können, zeigen Sie den QR-Code in einem Videoanruf oder teilen Sie den Link.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Lesen Sie mehr dazu in der <font color="#0088ff">Benutzeranleitung</font>.]]></string>
     <string name="import_theme_error_desc">Stellen Sie sicher, dass die Datei die korrekte YAML-Syntax hat. Exportieren Sie das Design, um ein Beispiel für die Dateistruktur des Designs zu erhalten.</string>
     <string name="auth_open_chat_profiles">Chat-Profile wechseln</string>
     <string name="all_app_data_will_be_cleared">Werden die App-Daten komplett gelöscht.</string>

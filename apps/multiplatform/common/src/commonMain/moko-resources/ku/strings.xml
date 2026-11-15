@@ -159,8 +159,6 @@
     <string name="markdown_help">Arîkariya Markdownê</string>
     <string name="smp_servers_use_server">Server bi kar bîne</string>
     <string name="using_simplex_chat_servers">Serverên SimpleX Chat tên şuxulandin.</string>
-    <string name="how_to">Çilo</string>
-    <string name="how_to_use_your_servers">Çilo yek serverên xwe dişuxulîne</string>
     <string name="network_use_onion_hosts_required">Mecbûrî</string>
     <string name="network_smp_proxy_mode_unprotected">Neparastî</string>
     <string name="network_smp_proxy_mode_never">Ne ti carî</string>

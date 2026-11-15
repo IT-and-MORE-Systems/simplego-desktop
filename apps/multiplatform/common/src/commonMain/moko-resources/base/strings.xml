@@ -952,7 +952,6 @@
   <string name="connection_security">Connection security</string>
   <string name="simplex_address_and_1_time_links_are_safe_to_share">SimpleX address and 1-time links are safe to share via any messenger.</string>
   <string name="to_protect_against_your_link_replaced_compare_codes">To protect against your link being replaced, you can compare contact security codes.</string>
-  <string name="read_more_in_user_guide_with_link"><![CDATA[Read more in <font color="#0088ff">User Guide</font>.]]></string>
   <string name="address_or_1_time_link">Address or 1-time link?</string>
 
   <!-- PasteToConnect.kt -->
@@ -1067,8 +1066,6 @@
   <string name="rate_the_app">Rate the app</string>
   <string name="use_simplex_chat_servers__question">Use SimpleX Chat servers?</string>
   <string name="using_simplex_chat_servers">Using SimpleX Chat servers.</string>
-  <string name="how_to">How to</string>
-  <string name="how_to_use_your_servers">How to use your servers</string>
   <string name="saved_ICE_servers_will_be_removed">Saved WebRTC ICE servers will be removed.</string>
   <string name="your_ICE_servers">Your ICE servers</string>
   <string name="configure_ICE_servers">Configure ICE servers</string>

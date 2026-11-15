@@ -788,7 +788,6 @@
     <string name="v5_7_network">Managementul rețelei</string>
     <string name="migrate_to_device_finalize_migration">Finalizează migrarea pe un alt dispozitiv.</string>
     <string name="not_compatible">Incompatibil!</string>
-    <string name="how_to_use_your_servers">Cum să utilizezi serverele tale</string>
     <string name="import_database_question">Importă baza de date a conversației?</string>
     <string name="delete_report">Ștergeți raportul</string>
     <string name="forward_multiple">Redirecționați mesajele…</string>
@@ -1523,7 +1522,6 @@
     <string name="only_owners_can_enable_files_and_media">Doar proprietarii grupului pot activa fișiere și media.</string>
     <string name="image_descr">Imagine</string>
     <string name="enable_camera_access">Permite accesul la cameră</string>
-    <string name="how_to">Cum să</string>
     <string name="ignore">Ignoră</string>
     <string name="message_queue_info">Informații despre coada de mesaje</string>
     <string name="group_is_decentralized">Complet descentralizat – vizibil doar pentru membri.</string>
@@ -2153,7 +2151,6 @@
     <string name="archive_report">Arhivare raport</string>
     <string name="delete_chat_for_self_cannot_undo_warning">Conversația va fi ștearsă doar pentru tine - această acțiune nu poate fi anulată!</string>
     <string name="system_restricted_background_warn"><![CDATA[Pentru a activa notificările, vă rugăm să alegeți <b>Utilizarea bateriei aplicației</b> / <b>Nerestricționat</b> în setările aplicației.]]></string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Află mai multe în <font color="#0088ff">Ghidul utilizatorului</font>.]]></string>
     <string name="youve_accepted_group_invitation_connecting_to_inviting_group_member">V-ați alăturat acestui grup. Se conectează la membrul invitat al grupului.</string>
     <string name="profile_will_be_sent_to_contact_sending_link">Profilul tău va fi trimis persoanei de contact de la care ai primit acest link.</string>
     <string name="you_will_join_group">Te vei conecta cu toți membrii grupului.</string>

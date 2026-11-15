@@ -470,7 +470,6 @@
     <string name="remote_host_error_disconnected"><![CDATA[Το κινητό <b>%s</b> έχει αποσυνδεθεί]]></string>
     <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 κινητό: πάτα <b>Άνοιγμα στην εφαρμογή κινητού</b>, μετά πάτα <b>Σύνδεση</b> μέσα στην εφαρμογή.]]></string>
     <string name="open_on_mobile_and_scan_qr_code"><![CDATA[Άνοιγμα <i>Χρήση από τον υπολογιστή</i> στην εφαρμογή του κινητού και σκάναρε τον QR κωδικό.]]></string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Διάβασε περισσότερα στον <font color="#0088ff">Οδηγό Χρήσης</font>.]]></string>
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[Ρύθμισε το <i>Χρήση .onion hosts</i> σε Όχι, αν ο διακομιστής μεσολάβησης SOCKS δεν τα υποστηρίζει.]]></string>
     <string name="operator_same_conditions_will_be_applied"><![CDATA[Οι ίδιες προϋποθέσεις θα ισχύσουν και για τον χειριστή <b>%s</b>.]]></string>
     <string name="operator_same_conditions_will_apply_to_operators"><![CDATA[Οι ίδιες προϋποθέσεις θα ισχύσουν και για τον/τους χειριστή/στές <b>%s</b>.]]></string>
@@ -978,10 +977,8 @@
     <string name="onboarding_notifications_mode_subtitle">Πως επηρεάζει τη μπαταρία</string>
     <string name="how_it_helps_privacy">Πως βοηθάει την ιδιωτικότητα</string>
     <string name="how_it_works">Πως δουλεύει</string>
-    <string name="how_to">Πως να</string>
     <string name="how_to_use_simplex_chat">Πως να το χρησιμοποιήσεις</string>
     <string name="how_to_use_markdown">Πως να χρησιμοποιήσεις markdown σύνταξη</string>
-    <string name="how_to_use_your_servers">Πως να χρησιμοποιήσεις τους διακομιστές σου</string>
     <string name="v5_5_new_interface_languages">Διεπαφή στα Ουγγρικά και Τουρκικά</string>
     <string name="enter_one_ICE_server_per_line">ICE διακομιστές (ένας σε κάθε γραμμή)</string>
     <string name="if_you_cant_meet_in_person">Αν δεν μπορείς να συναντηθείς προσωπικά, δείξε τον QR κωδικό σε μια βιντεοκλήση ή μοιράσου τον σύνδεσμο.</string>

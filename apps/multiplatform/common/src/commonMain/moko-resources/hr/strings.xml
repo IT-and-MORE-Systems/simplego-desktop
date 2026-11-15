@@ -55,7 +55,6 @@
     <string name="hide_dev_options">Sakriti:</string>
     <string name="hide_notification">Sakriti</string>
     <string name="forward_alert_forward_messages_without_files">Prosledi poruke bez datoteka?</string>
-    <string name="how_to">Kako da</string>
     <string name="accept_call_on_lock_screen">Prihvatiti</string>
     <string name="alert_text_decryption_error_too_many_skipped">%1$d poruke preskočene.</string>
     <string name="integrity_msg_skipped">%1$d preskočena poruka(e)</string>
@@ -71,7 +70,6 @@
     <string name="how_it_works">Kako radi</string>
     <string name="group_info_section_title_num_members">%1$s ČLANOVI</string>
     <string name="group_display_name_field">Upiši ime grupe:</string>
-    <string name="how_to_use_your_servers">Kako koristiti svoje servere</string>
     <string name="enter_one_ICE_server_per_line">ICE serveri (jedan po liniji)</string>
     <string name="abort_switch_receiving_address">Prekini menjanje adrese</string>
     <string name="found_desktop">Nadji Radnu Površinu</string>

@@ -439,8 +439,6 @@
     <string name="revoke_file__message">הקובץ יימחק מהשרתים.</string>
     <string name="icon_descr_flip_camera">הפוך מצלמה</string>
     <string name="icon_descr_help">עזרה</string>
-    <string name="how_to">איך</string>
-    <string name="how_to_use_your_servers">איך להשתמש בשרתים שלך</string>
     <string name="enter_one_ICE_server_per_line">שרתי ICE (אחד בכל שורה)</string>
     <string name="host_verb">לארח</string>
     <string name="hide_dev_options">מוסתר:</string>
@@ -753,7 +751,6 @@
     <string name="stop_rcv_file__message">קבלת הקובץ תופסק.</string>
     <string name="icon_descr_record_voice_message">הקלט הודעה קולית</string>
     <string name="reject_contact_button">דחיה</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[קראו עוד ב<font color="#0088ff">מדריך למשתמש</font>.]]></string>
     <string name="rate_the_app">דרגו את האפליקציה</string>
     <string name="relay_server_if_necessary">יבוצע שימוש בשרת ממסר רק במידת הצורך. גורם אחר יכול לצפות בכתובת ה־IP שלך.</string>
     <string name="relay_server_protects_ip">שרת ממסר מגן על כתובת ה־IP שלך, אך הוא יכול לראות את משך השיחה.</string>

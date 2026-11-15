@@ -286,7 +286,6 @@
     <string name="database_passphrase_and_export">Hasło do bazy danych i eksport</string>
     <string name="smp_servers_delete_server">Usuń serwer</string>
     <string name="smp_servers_enter_manually">Wprowadź serwer ręcznie</string>
-    <string name="how_to">Jak</string>
     <string name="how_to_use_simplex_chat">Jak korzystać</string>
     <string name="smp_servers_invalid_address">Nieprawidłowy adres serwera!</string>
     <string name="markdown_help">Pomoc markdown</string>
@@ -900,7 +899,6 @@
     <string name="group_members_can_send_disappearing">Członkowie mogą wysyłać znikające wiadomości.</string>
     <string name="group_members_can_send_voice">Członkowie mogą wysyłać wiadomości głosowe.</string>
     <string name="delete_group_for_all_members_cannot_undo_warning">Grupa zostanie usunięta dla wszystkich członków - nie można tego cofnąć!</string>
-    <string name="how_to_use_your_servers">Jak korzystać z Twoich serwerów</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Jeśli odrzucisz nadawca NIE zostanie powiadomiony.</string>
     <string name="description_via_contact_address_link_incognito">incognito poprzez link adresu kontaktowego</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jeśli otrzymałeś link do zaproszenia SimpleX Chat, możesz go otworzyć w swojej przeglądarce:</string>
@@ -1068,7 +1066,6 @@
     <string name="auth_open_chat_profiles">Zmień profile czatu</string>
     <string name="learn_more_about_address">O adresie SimpleX</string>
     <string name="one_time_link_short">link jednorazowy</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Przeczytaj więcej w <font color="#0088ff">Podręczniku Użytkownika</font>.]]></string>
     <string name="simplex_address">Adres SimpleX</string>
     <string name="you_wont_lose_your_contacts_if_delete_address">Nie stracisz kontaktów, jeśli później usuniesz swój adres.</string>
     <string name="customize_theme_title">Dostosuj motyw</string>

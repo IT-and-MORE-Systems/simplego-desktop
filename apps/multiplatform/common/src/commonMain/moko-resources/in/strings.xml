@@ -675,7 +675,6 @@
     <string name="smp_servers_per_user">Server untuk koneksi baru profil obrolan Anda saat ini</string>
     <string name="network_use_onion_hosts">Gunakan host .onion</string>
     <string name="network_socks_proxy">Proxy SOCKS</string>
-    <string name="how_to">Bagaimana</string>
     <string name="configure_ICE_servers">Konfigurasi server ICE</string>
     <string name="enter_one_ICE_server_per_line">Server ICE (satu per baris)</string>
     <string name="share_link">Bagikan tautan</string>
@@ -798,7 +797,6 @@
     <string name="smp_servers_delete_server">Hapus server</string>
     <string name="saved_ICE_servers_will_be_removed">Server WebRTC ICE yang disimpan akan dihapus.</string>
     <string name="your_ICE_servers">Server ICE Anda</string>
-    <string name="how_to_use_your_servers">Cara menggunakan server Anda</string>
     <string name="save_servers_button">Simpan</string>
     <string name="network_settings">Pengaturan jaringan lainnya</string>
     <string name="error_saving_ICE_servers">Gagal simpan server ICE</string>
@@ -1494,7 +1492,6 @@
     <string name="icon_descr_cancel_link_preview">batal pratinjau tautan</string>
     <string name="icon_descr_close_button">Tombol tutup</string>
     <string name="icon_descr_email">Email</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Lebih lanjut di <font color="#0088ff">Panduan Pengguna</font>.]]></string>
     <string name="enable_receipts_all">Aktifkan</string>
     <string name="onboarding_network_operators_cant_see_who_talks_to_whom">Ketika lebih dari satu operator diaktifkan, tidak satupun dari mereka memiliki metadata untuk mengetahui siapa yang berkomunikasi.</string>
     <string name="chat_is_running">Obrolan sedang berjalan</string>

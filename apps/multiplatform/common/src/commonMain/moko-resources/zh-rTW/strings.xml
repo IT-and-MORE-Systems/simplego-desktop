@@ -395,7 +395,6 @@
     <string name="network_session_mode_entity">連接</string>
     <string name="delete_address">刪除地址</string>
     <string name="colored_text">顏色</string>
-    <string name="how_to_use_your_servers">如何使用你的伺服器</string>
     <string name="to_connect_via_link_title">使用連結連接</string>
     <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 桌面版：在應用程式內掃描一個已存在的二維碼，透過 <b>掃描二維碼</b>。]]></string>
     <string name="icon_descr_settings">設定</string>
@@ -456,7 +455,6 @@
     <string name="smp_servers_per_user">此伺服器用於你目前的個人檔案</string>
     <string name="use_simplex_chat_servers__question">使用 SimpleX Chat 伺服器？</string>
     <string name="using_simplex_chat_servers">目前使用 SimpleX Chat 伺服器。</string>
-    <string name="how_to">如何</string>
     <string name="configure_ICE_servers">配置 ICE 伺服器</string>
     <string name="saved_ICE_servers_will_be_removed">已儲存的 WebRTC ICE 伺服器將移除。</string>
     <string name="error_saving_ICE_servers">儲存 ICE 伺服器時出錯</string>
@@ -1076,7 +1074,6 @@
     <string name="dark_theme">黑暗主題</string>
     <string name="error_setting_address">設定聯絡地址時出錯</string>
     <string name="auth_open_chat_profiles">變更聊天個人檔案</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[可在 <font color="#0088ff"> 內查看更多關於用戶指南的資料</font>。]]></string>
     <string name="self_destruct">自毁</string>
     <string name="enabled_self_destruct_passcode">啟用自毀密碼</string>
     <string name="change_self_destruct_passcode">修改自毀密碼</string>

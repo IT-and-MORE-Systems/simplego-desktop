@@ -213,8 +213,6 @@
     <string name="smp_servers_check_address">Zkontrolujte adresu serveru a zkuste to znovu.</string>
     <string name="smp_servers_delete_server">Smazat server</string>
     <string name="contribute">Přispět</string>
-    <string name="how_to">Jak</string>
-    <string name="how_to_use_your_servers">Jak používat servery</string>
     <string name="your_ICE_servers">Vaše servery ICE</string>
     <string name="configure_ICE_servers">Konfigurace serverů ICE</string>
     <string name="network_settings_title">Pokročilé nastavení</string>
@@ -1101,7 +1099,6 @@
     <string name="opening_database">Otevírání databáze…</string>
     <string name="error_setting_address">Chyba nastavení adresy</string>
     <string name="scan_qr_to_connect_to_contact">Pro připojení může váš kontakt naskenovat QR kód, nebo použít odkaz v aplikaci.</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Přečtěte si více v <font color="#0088ff">Uživatelské příručce</font>.]]></string>
     <string name="simplex_address">Adresa SimpleX</string>
     <string name="theme_colors_section_title">Barvy motivu</string>
     <string name="customize_theme_title">Přizpůsobit motiv</string>

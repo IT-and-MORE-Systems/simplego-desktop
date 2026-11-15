@@ -120,7 +120,6 @@
     <string name="file_saved">ファイルを保存しました</string>
     <string name="delete_contact_question">連絡先を削除しますか？</string>
     <string name="mark_code_verified">検証済みにマーク</string>
-    <string name="how_to">使い方</string>
     <string name="network_use_onion_hosts_required">必須</string>
     <string name="incoming_video_call">ビデオ通話着信</string>
     <string name="paste_the_link_you_received">受け取ったリンクを貼り付ける</string>
@@ -291,7 +290,6 @@
     <string name="paste_button">貼り付け</string>
     <string name="chat_console">チャットのコンソール</string>
     <string name="configure_ICE_servers">ICEサーバを設定</string>
-    <string name="how_to_use_your_servers">自分のサーバの使い方</string>
     <string name="enter_one_ICE_server_per_line">ICEサーバ (1行に1サーバ)</string>
     <string name="network_and_servers">ネットワークとサーバ</string>
     <string name="network_settings_title">高度な設定</string>
@@ -883,7 +881,6 @@
     <string name="dark_theme">ダークテーマ</string>
     <string name="gallery_image_button">画像</string>
     <string name="learn_more_about_address">SimpleXアドレスについて</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[<font color="#0088ff">ユーザーガイド</font>で詳細を見る]]></string>
     <string name="simplex_address">SimpleXアドレス</string>
     <string name="network_proxy_port">ポート %d</string>
     <string name="enter_welcome_message_optional">ウェルカムメッセージを入力…（任意）</string>

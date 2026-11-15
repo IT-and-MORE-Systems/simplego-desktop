@@ -387,7 +387,6 @@
     <string name="delete_contact_all_messages_deleted_cannot_undo_warning">O contacto e todas as mensagens serão eliminados - esta ação é irreversível!</string>
     <string name="image_descr_link_preview">imagem de pré-visualização do link</string>
     <string name="invalid_contact_link">Link inválido!</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Saiba mais no <font color="#0088ff">Guia do Utilizador</font>.]]></string>
     <string name="network_session_mode_entity">Ligação</string>
     <string name="save_and_notify_contact">Guardar e notificar contacto</string>
     <string name="save_and_notify_contacts">Guardar e notificar contactos</string>
@@ -1720,8 +1719,6 @@
     <string name="rate_the_app">Avaliar a aplicação</string>
     <string name="use_simplex_chat_servers__question">Usar os servidores do SimpleX Chat?</string>
     <string name="using_simplex_chat_servers">A utilizar os servidores do SimpleX Chat.</string>
-    <string name="how_to">Como</string>
-    <string name="how_to_use_your_servers">Como utilizar os seus servidores</string>
     <string name="saved_ICE_servers_will_be_removed">Os servidores WebRTC ICE guardados serão removidos.</string>
     <string name="enter_one_ICE_server_per_line">Servidores ICE (um por linha)</string>
     <string name="error_saving_ICE_servers">Erro ao guardar os servidores ICE</string>

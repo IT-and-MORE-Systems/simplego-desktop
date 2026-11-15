@@ -557,7 +557,6 @@
     <string name="icon_descr_help">yardım</string>
     <string name="how_to_use_simplex_chat">Nasıl kullanılır</string>
     <string name="incorrect_code">Yanlış güvenlik kodu!</string>
-    <string name="how_to_use_your_servers">Sunucuların nasıl kullanılır</string>
     <string name="enter_one_ICE_server_per_line">ICE sunucuları (her satır başı bir tane)</string>
     <string name="host_verb">Ana bilgisayar</string>
     <string name="hide_dev_options">Gizle:</string>
@@ -820,7 +819,6 @@
     <string name="view_security_code">Güvenlik kodunu görüntüle</string>
     <string name="you_need_to_allow_to_send_voice">Sesli mesaj gönderebilmeniz için kişinizin de sesli mesaj göndermesine izin vermeniz gerekir.</string>
     <string name="your_ICE_servers">ICE sunucularınız</string>
-    <string name="how_to">Nasıl</string>
     <string name="your_current_profile">Mevcut profiliniz</string>
     <string name="video_call_no_encryption">video arama (uçtan uca şifreli değil)</string>
     <string name="icon_descr_video_off">Video kapalı</string>
@@ -918,7 +916,6 @@
     <string name="ask_your_contact_to_enable_voice">Lütfen irtibat kişinizden sesli mesaj göndermeyi etkinleştirmesini isteyin.</string>
     <string name="live_message">Canlı mesaj!</string>
     <string name="to_connect_via_link_title">Link ile bağlanmak için</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Daha fazla bilgi için <font color="#0088ff">Kullanıcı Kılavuzu</font>.]]></string>
     <string name="paste_button">Yapıştır</string>
     <string name="this_string_is_not_a_connection_link">Bu dize bir bağlantı linki değil!</string>
     <string name="rate_the_app">Uygulamaya puan verin</string>

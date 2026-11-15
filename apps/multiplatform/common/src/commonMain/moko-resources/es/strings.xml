@@ -321,7 +321,6 @@
     <string name="file_with_path">Archivo: %s</string>
     <string name="failed_to_active_user_title">¡Error al cambiar perfil!</string>
     <string name="smp_servers_enter_manually">Añadir manualmente</string>
-    <string name="how_to_use_your_servers">Cómo usar tus servidores</string>
     <string name="error_stopping_chat">Error al parar SimpleX</string>
     <string name="enter_correct_passphrase">Introduce la contraseña correcta.</string>
     <string name="enter_passphrase">Introduce la contraseña…</string>
@@ -340,7 +339,6 @@
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Si has recibido un enlace de invitación a SimpleX Chat puedes abrirlo en tu navegador:</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Si seleccionas rechazar, el remitente NO será notificado.</string>
     <string name="invalid_contact_link">¡Enlace no válido!</string>
-    <string name="how_to">Cómo</string>
     <string name="ignore">Ignorar</string>
     <string name="error_deleting_database">Error al eliminar base de datos</string>
     <string name="encrypted_database">Base de datos cifrada</string>
@@ -1039,7 +1037,6 @@
     <string name="group_welcome_preview">Vista previa</string>
     <string name="opening_database">Abriendo base de datos…</string>
     <string name="error_setting_address">Error al introducir dirección</string>
-    <string name="read_more_in_user_guide_with_link"><![CDATA[Conoce más en la <font color="#0088ff">Guía de Usuario</font>.]]></string>
     <string name="one_time_link_short">Enlace de un solo uso</string>
     <string name="simplex_address">Dirección SimpleX</string>
     <string name="share_address">Compartir dirección…</string>
