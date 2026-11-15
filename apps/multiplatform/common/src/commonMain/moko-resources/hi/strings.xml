@@ -3,7 +3,6 @@
     <string name="share_image">चित्र साझा करें…</string>
     <string name="chat_preferences_off">बंद</string>
     <string name="accept_feature_set_1_day">1 दिन निर्धारित करें</string>
-    <string name="v4_3_improved_server_configuration_desc">क्यूआर संहिता स्कैन करके सर्वर जोड़ें।</string>
     <string name="group_preview_you_are_invited">आपको समूह में आमंत्रित किया जाता है</string>
     <string name="icon_descr_server_status_connected">जुड़े हुए</string>
     <string name="use_camera_button">कैमरे का प्रयोग करें</string>
@@ -23,7 +22,6 @@
     <string name="sending_via">माध्यम से भेजा जा रहा है</string>
     <string name="feature_off">बंद</string>
     <string name="whats_new">नया क्या है</string>
-    <string name="v4_2_group_links_desc">व्यवस्थापक समूहों में शामिल होने के लिए लिंक बना सकते हैं।</string>
     <string name="chat_item_ttl_day">1 दिन</string>
     <string name="chat_item_ttl_week">1 सप्ताह</string>
     <string name="about_simplex">सिंपलएक्स के बारे में</string>
@@ -85,7 +83,6 @@
     <string name="rcv_group_event_invited_via_your_group_link">आपके समूह लिंक के माध्यम से आमंत्रित किया गया</string>
     <string name="rcv_group_event_member_added">आमंत्रित %1$s</string>
     <string name="icon_descr_add_members">सदस्यों को आमंत्रित करो</string>
-    <string name="v4_3_irreversible_message_deletion">अपरिवर्तनीय संदेश विलोपन</string>
     <string name="button_add_members">सदस्यों को आमंत्रित करो</string>
     <string name="invite_to_group_button">समूह में आमंत्रित करें</string>
     <string name="message_deletion_prohibited_in_chat">इस समूह में अपरिवर्तनीय संदेश हटाना प्रतिबंधित है।</string>
@@ -107,7 +104,6 @@
     <string name="make_private_connection">एक निजी संबंध बनाओ</string>
     <string name="marked_deleted_description">मिटाया हुआ चिह्नित किया गया</string>
     <string name="mark_unread">अपठित को चिह्नित करें</string>
-    <string name="v4_3_voice_messages_desc">अधिकतम 40 सेकंड, तुरन्त प्राप्त हुआ।</string>
     <string name="you_sent_group_invitation">आपने समूह आमंत्रण भेजा</string>
     <string name="message_delivery_error_desc">सबसे अधिक संभावना है कि इस संपर्क ने आपके साथ संबंध हटा दिया है।</string>
     <string name="mute_chat">मूक</string>
@@ -152,7 +148,6 @@
     <string name="group_display_name_field">समूह प्रदर्शन नाम:</string>
     <string name="group_full_name_field">समूह का पूरा नाम:</string>
     <string name="group_invitation_expired">समूह आमंत्रण समाप्त हो गया</string>
-    <string name="v4_3_irreversible_message_deletion_desc">आपके संपर्क पूर्ण संदेश को हटाने की अनुमति दे सकते हैं।</string>
     <string name="new_in_version">%s में नया</string>
     <string name="icon_descr_group_inactive">समूह निष्क्रिय</string>
     <string name="delete_group_menu_action">मिटाना</string>
@@ -174,8 +169,6 @@
     <string name="clear_chat_menu_action">साफ़</string>
     <string name="icon_descr_audio_off">ऑडियो बंद</string>
     <string name="icon_descr_audio_on">ऑडियो चालू</string>
-    <string name="v4_4_disappearing_messages">गायब होने वाले संदेश</string>
-    <string name="v4_5_reduced_battery_usage_descr">अधिक सुधार जल्द ही आ रहे हैं!</string>
     <string name="copy_verb">नकलना</string>
     <string name="change_role">भूमिका बदलें</string>
     <string name="ttl_hour">%d घंटा</string>
@@ -202,7 +195,6 @@
     <string name="allow_your_contacts_to_send_voice_messages">अपने संपर्कों को ध्वनि संदेश भेजने की अनुमति दें।</string>
     <string name="ttl_day">%d दिन</string>
     <string name="ttl_hours">%d घंटे</string>
-    <string name="v4_6_chinese_spanish_interface">चीनी और स्पेनिश इंटरफ़ेस</string>
     <string name="simplex_link_mode_description">विवरण</string>
     <string name="notifications_mode_off_desc">ऐप केवल तभी सूचनाएं प्राप्त कर सकता है जब वह चल रहा हो, कोई पृष्ठभूमि सेवा प्रारंभ नहीं की जाएगी</string>
     <string name="edit_verb">संपादन करना</string>
@@ -237,7 +229,6 @@
     <string name="group_member_status_creator">रचनाकार</string>
     <string name="change_member_role_question">समूह भूमिका बदलें?</string>
     <string name="ttl_week">%d सप्ताह</string>
-    <string name="v4_2_auto_accept_contact_requests">संपर्क अनुरोधों को स्वत: स्वीकार करें</string>
     <string name="integrity_msg_bad_hash">खराब संदेश हैश</string>
     <string name="allow_voice_messages_only_if">ध्वनि संदेशों को केवल तभी अनुमति दें यदि आपका संपर्क उन्हें अनुमति देता है।</string>
     <string name="callstatus_calling">कॉल कर रहा है…</string>
@@ -258,8 +249,6 @@
     <string name="both_you_and_your_contact_can_send_voice">आप और आपका संपर्क दोनों ध्वनि संदेश भेज सकते हैं।</string>
     <string name="user_mute">आवाज़ बंद करना</string>
     <string name="allow_your_contacts_to_send_disappearing_messages">अपने संपर्कों को गायब होने वाले संदेश भेजने की अनुमति दें।</string>
-    <string name="v4_6_audio_video_calls">ऑडियो और वीडियो कॉल</string>
-    <string name="v4_6_reduced_battery_usage_descr">अधिक सुधार जल्द ही आ रहे हैं!</string>
     <string name="icon_descr_video_asked_to_receive">वीडियो प्राप्त करने के लिए कहा</string>
     <string name="delete_contact_all_messages_deleted_cannot_undo_warning">संपर्क और सभी संदेशों को हटा दिया जाएगा - इसे पूर्ववत नहीं किया जा सकता!</string>
     <string name="ok">ठीक है</string>

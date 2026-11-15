@@ -16,7 +16,6 @@
     <string name="color_primary_variant">Accent suplimentar</string>
     <string name="color_secondary_variant">Suplimentar secundar</string>
     <string name="accept_feature">Acceptă</string>
-    <string name="v5_3_new_interface_languages">6 noi limbi de interfață</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d mesaje nu au putut fi decriptate.</string>
     <string name="integrity_msg_skipped">%1$d mesaj(e) omis(e)</string>
     <string name="group_info_section_title_num_members">%1$s membri</string>
@@ -35,13 +34,10 @@
     <string name="callstatus_accepted">apel acceptat</string>
     <string name="users_add">Adaugă profil</string>
     <string name="address_section_title">Adresă</string>
-    <string name="v4_3_improved_server_configuration_desc">Adaugă servere prin scanarea codurilor QR.</string>
     <string name="smp_servers_add_to_another_device">Adaugă pe alt dispozitiv</string>
     <string name="button_add_welcome_message">Adaugă mesaj de bun venit</string>
     <string name="conn_event_ratchet_sync_started">se agreează criptarea…</string>
     <string name="snd_conn_event_ratchet_sync_started">se agreează criptarea pentru %s…</string>
-    <string name="v4_2_group_links_desc">Administratorii pot crea linkurile pentru a se alătura grupurilor.</string>
-    <string name="v5_2_more_things">Încă câteva lucruri</string>
     <string name="all_app_data_will_be_cleared">Toate datele aplicației sunt șterse.</string>
     <string name="abort_switch_receiving_address_desc">Schimbarea adresei va fi anulată. Vechea adresă de primire va fi folosită.</string>
     <string name="add_address_to_your_profile">Adaugă o adresă la profilul tău, pentru ca persoanele din lista ta de contacte să o poată partaja cu alții. Actualizarea profilului va fi trimisă contactelor tale.</string>
@@ -53,7 +49,6 @@
     <string name="allow_message_reactions_only_if">Permite reacții la mesaje doar dacă și contactul tău le permite.</string>
     <string name="allow_to_delete_messages">Permite ștergerea definitivă a mesajelor trimise. (24 de ore)</string>
     <string name="allow_to_send_files">Permite trimiterea de fișiere și media.</string>
-    <string name="v5_1_self_destruct_passcode_descr">Toate datele sunt șterse la introducerea lor.</string>
     <string name="all_group_members_will_remain_connected">Toți membrii grupului vor rămâne conectați.</string>
     <string name="clear_chat_warning">Toate mesajele vor fi șterse - această acțiune nu poate fi anulată! Mesajele vor fi șterse NUMAI pentru tine.</string>
     <string name="block_member_desc">Toate mesajele noi de la %s vor fi ascunse!</string>
@@ -74,7 +69,6 @@
     <string name="feature_roles_all_members">toți membrii</string>
     <string name="allow_to_send_simplex_links">Permite trimiterea linkurilor SimpleX.</string>
     <string name="feature_roles_admins">administratori</string>
-    <string name="v5_6_safer_groups_descr">Administratorii pot bloca un membru pentru toți.</string>
     <string name="chat_preferences_always">întotdeauna</string>
     <string name="app_version_name">Versiunea aplicației: v%s</string>
     <string name="allow_your_contacts_irreversibly_delete">Permite contactelor tale să șteargă ireversibil mesajele trimise. (24 de ore)</string>
@@ -99,7 +93,6 @@
     <string name="keychain_allows_to_receive_ntfs">Android Keystore va fi folosit pentru a stoca în siguranță parola după ce repornești aplicația sau schimbi parola — acest lucru va permite primirea de notificări.</string>
     <string name="settings_section_title_app">Aplicație</string>
     <string name="create_group_button">Creează grup</string>
-    <string name="v4_6_audio_video_calls">Apeluri audio și video</string>
     <string name="migrate_from_device_archive_and_upload">Arhivează și încarcă</string>
     <string name="migrate_from_device_archiving_database">Bază de date de arhivare</string>
     <string name="migrate_from_device_creating_archive_link">Se creează un link de arhivare</string>
@@ -126,13 +119,10 @@
     <string name="authentication_cancelled">Autentificare anulată</string>
     <string name="app_passcode_replaced_with_self_destruct">Cod de acces aplicație este înlocuit cu cod de acces de autodistrugere.</string>
     <string name="audio_video_calls">Apeluri audio/video</string>
-    <string name="v5_0_app_passcode">Cod de acces aplicație</string>
-    <string name="v5_6_app_data_migration">Migrare date aplicație</string>
     <string name="agent_critical_error_title">Eroare critică</string>
     <string name="migrate_to_device_apply_onion">Aplică</string>
     <string name="create_profile">Creează profil</string>
     <string name="create_another_profile_button">Creează profil</string>
-    <string name="v4_2_auto_accept_contact_requests">Acceptare automată a cererilor de contact</string>
     <string name="custom_time_picker_custom">personalizat</string>
     <string name="maximum_supported_file_size">În prezent dimensiunea maximă pentru fișiere este %1$s.</string>
     <string name="create_simplex_address">Creează adresă SimpleX</string>
@@ -145,10 +135,7 @@
     <string name="button_create_group_link">Creează link</string>
     <string name="group_member_status_creator">creator</string>
     <string name="color_background">Fundal</string>
-    <string name="v5_3_new_desktop_app_descr">Creează profil nou în aplicația desktop. 💻</string>
-    <string name="v5_3_encrypt_local_files_descr">Aplicația cifrează fișierele locale noi (cu excepția videoclipurilor).</string>
     <string name="group_member_role_author">autor</string>
-    <string name="v5_3_new_interface_languages_descr">Arabă, Bulgară, Finlandeză, Ebraică, Thailandeză și Ucraineană - mulțumită utilizatorilor și Weblate.</string>
     <string name="calls_prohibited_with_this_contact">Apelurile audio/video sunt interzise.</string>
     <string name="item_info_current">(actual)</string>
     <string name="profile_update_event_removed_picture">fotografia de profil a fost eliminată</string>
@@ -156,8 +143,6 @@
     <string name="group_member_status_removed">eliminat</string>
     <string name="theme_dark">Întunecată</string>
     <string name="profile_update_event_removed_address">adresa de contact eliminată</string>
-    <string name="v5_1_custom_themes_descr">Personalizează și distribuie teme colorate.</string>
-    <string name="v5_1_custom_themes">Teme personalizate</string>
     <string name="migrate_to_device_repeat_download">Repetă descărcarea</string>
     <string name="send_disappearing_message_custom_time">Timp personalizat</string>
     <string name="remove_member_button">Elimină membru</string>
@@ -178,8 +163,6 @@
     <string name="connect_plan_repeat_connection_request">Repetă cererea de conectare?</string>
     <string name="network_use_onion_hosts_required">Necesar</string>
     <string name="retry_verb">Reîncearcă</string>
-    <string name="v5_8_safe_files">Primiți fișiere în siguranță</string>
-    <string name="v5_6_safer_groups">Grupuri mai sigure</string>
     <string name="restore_database_alert_confirm">Restaurați</string>
     <string name="refresh_qr_code">Reîmprospătează</string>
     <string name="revoke_file__title">Revocați fișierul?</string>
@@ -260,13 +243,11 @@
     <string name="search_or_paste_simplex_link">Caută sau lipește linkul SimpleX</string>
     <string name="set_contact_name">Setează numele contactului</string>
     <string name="save_welcome_message_question">Salvezi mesajul de bun venit?</string>
-    <string name="v4_2_security_assessment">Evaluarea securității</string>
     <string name="scan_qr_code_from_desktop">Scanează codul QR de pe desktop</string>
     <string name="search_verb">Caută</string>
     <string name="send_live_message_desc">Trimiteți un mesaj live - acesta se va actualiza pentru destinatar(i) pe măsură ce îl tastați</string>
     <string name="share_link">Partajează link</string>
     <string name="enable_sending_recent_history">Trimiteți până la 100 de mesaje recente noilor membri.</string>
-    <string name="v5_5_simpler_connect_ui_descr">Bara de căutare acceptă linkuri de invitație.</string>
     <string name="custom_time_unit_seconds">secunde</string>
     <string name="scan_from_mobile">Scanează de pe mobil</string>
     <string name="sent_message">Mesaj trimis</string>
@@ -274,7 +255,6 @@
     <string name="send_disappearing_message_send">Trimite</string>
     <string name="show_developer_options">Afișează opțiunile pentru dezvoltatori</string>
     <string name="network_option_seconds_label">sec</string>
-    <string name="v4_4_disappearing_messages_desc">Mesajele trimise vor fi șterse după ora setată.</string>
     <string name="error_xftp_test_server_auth">Serverul necesită autorizare pentru a încărca fișiere. Verifică parola</string>
     <string name="notification_preview_mode_message_desc">Afișează contactul și mesajul</string>
     <string name="share_file">Partajează fișier…</string>
@@ -317,7 +297,6 @@
     <string name="settings_shutdown">Oprire</string>
     <string name="simplex_links">Linkuri SimpleX</string>
     <string name="simplex_links_are_prohibited_in_group">Linkurile SimpleX sunt interzise.</string>
-    <string name="v4_2_security_assessment_desc">Securitatea SimpleX Chat a fost auditată de Trail of Bits.</string>
     <string name="ntf_channel_messages">Mesaje SimpleX Chat</string>
     <string name="ntf_channel_calls">Apeluri SimpleX Chat</string>
     <string name="simplex_address">Adresă SimpleX</string>
@@ -331,8 +310,6 @@
     <string name="simplex_link_invitation">Invitație de unică folosință SimpleX</string>
     <string name="image_descr_simplex_logo">Logo SimpleX</string>
     <string name="receipts_section_groups">Grupuri mici (max 20)</string>
-    <string name="v5_3_simpler_incognito_mode">Mod incognito simplificat</string>
-    <string name="v5_7_shape_profile_images_descr">Pătrat, cerc, sau orice între.</string>
     <string name="is_not_verified">%s nu este verificat</string>
     <string name="is_verified">%s este verificat</string>
     <string name="rcv_group_event_n_members_connected">%s, %s și %d alți membri s-au conectat</string>
@@ -390,7 +367,6 @@
     <string name="change_verb">Schimbă</string>
     <string name="change_role">Schimbă rolul</string>
     <string name="chat_preferences_contact_allows">Contactul permite</string>
-    <string name="v5_4_better_groups">Grupuri îmbunătățite</string>
     <string name="connected_desktop">Desktop conectat</string>
     <string name="contact_preferences">Preferințe contact</string>
     <string name="connect_with_contact_name_question">Te conectezi cu %1$s?</string>
@@ -400,9 +376,6 @@
     <string name="member_info_member_blocked">blocat</string>
     <string name="chat_preferences">Preferințe conversație</string>
     <string name="chat_theme_apply_to_dark_mode">Mod întunecat</string>
-    <string name="v4_6_chinese_spanish_interface">Interfață chineză și spaniolă</string>
-    <string name="v5_4_incognito_groups_descr">Creează un grup folosind un profil aleatoriu.</string>
-    <string name="v5_4_block_group_members">Blochează membrii grupului</string>
     <string name="connected_mobile">Mobil conectat</string>
     <string name="connected_to_desktop">Conectat la desktop</string>
     <string name="migrate_from_device_cancel_migration">Anulează migrarea</string>
@@ -450,7 +423,6 @@
     <string name="icon_descr_cancel_live_message">Anulează mesajul live</string>
     <string name="your_contacts_will_remain_connected">Contactele tale vor rămâne conectate.</string>
     <string name="database_passphrase_will_be_updated">Parola pentru criptarea bazei de date va fi actualizată.</string>
-    <string name="v4_3_irreversible_message_deletion_desc">Contactele tale pot permite ștergerea totală a mesajelor.</string>
     <string name="you_need_to_allow_to_send_voice">Trebuie să îi permiți contactului tău să trimită mesaje vocale pentru a le putea trimite.</string>
     <string name="core_version">Versiunea de bază: v%s</string>
     <string name="rcv_group_event_member_blocked">%s blocat</string>
@@ -492,7 +464,6 @@
     <string name="block_member_question">Blocați membrul?</string>
     <string name="member_blocked_by_admin">Blocat de admin</string>
     <string name="both_you_and_your_contact_can_add_message_reactions">Atât tu, cât și contactul tău puteți adăuga reacții la mesaje.</string>
-    <string name="v5_1_better_messages">Mesaje îmbunătățite</string>
     <string name="blocked_item_description">blocat</string>
     <string name="blocked_by_admin_item_description">blocat de admin</string>
     <string name="database_initialization_error_title">Nu se poate inițializa baza de date</string>
@@ -514,7 +485,6 @@
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b>Folosește mai multă baterie</b>! \nServiciul în fundal rulează mereu – notificările sunt afișate imediat ce mesajele sunt disponibile.]]></string>
     <string name="cannot_share_message_alert_title">Nu se poate trimite mesajul</string>
     <string name="clear_contacts_selection_button">Șterge</string>
-    <string name="v5_8_safe_files_descr">Confirmați fișiere de la servere necunoscute.</string>
     <string name="rcv_conn_event_switch_queue_phase_completed">am schimbat adresa pentru tine</string>
     <string name="confirm_new_passphrase">Confirmă noua parolă…</string>
     <string name="connection_local_display_name">conexiune %1$d</string>
@@ -545,8 +515,6 @@
     <string name="group_member_status_connecting">se conectează</string>
     <string name="change_member_role_question">Schimbați rolul de grup?</string>
     <string name="color_mode">Modul color</string>
-    <string name="v4_5_transport_isolation_descr">După profilul de conversație (implicit) sau după conexiune (BETA).</string>
-    <string name="v4_4_verify_connection_security_desc">Compară codurile de securitate cu contactele tale.</string>
     <string name="remote_host_was_disconnected_title">Conexiune oprită</string>
     <string name="remote_ctrl_was_disconnected_title">Conexiune oprită</string>
     <string name="connect_to_desktop">Conectare la desktop</string>
@@ -654,7 +622,6 @@
     <string name="app_check_for_updates">Verifică pentru actualizări</string>
     <string name="profile_update_event_contact_name_changed">contactul %1$s s-a schimbat în %2$s</string>
     <string name="cant_call_contact_deleted_alert_text">Contactul este șters.</string>
-    <string name="v6_0_connection_servers_status">Controlează-ți rețeaua</string>
     <string name="database_encryption_will_be_updated">Parola pentru criptarea bazei de date va fi actualizată și stocată în Keystore.</string>
     <string name="database_passphrase">Parola bazei de date</string>
     <string name="set_password_to_export_desc">Baza de date este criptată folosind o parolă aleatorie. Trebuie schimbată înainte de exportare.</string>
@@ -666,7 +633,6 @@
     <string name="create_address_button">Creează</string>
     <string name="privacy_media_blur_radius">Estompează media</string>
     <string name="settings_section_title_chat_database">Bază de date conversație</string>
-    <string name="v6_0_connect_faster_descr">Conectează-te cu prietenii mai ușor.</string>
     <string name="attempts_label">încercări</string>
     <string name="completed">Finalizat</string>
     <string name="developer_options">ID-urile bazei de date și opțiunea de izolare a transportului.</string>
@@ -674,8 +640,6 @@
     <string name="share_text_database_id">ID bază de date: %d</string>
     <string name="connections">Conexiuni</string>
     <string name="created">Creat</string>
-    <string name="v6_0_privacy_blur">Estompează pentru o mai bună confidențialitate.</string>
-    <string name="v6_0_connection_servers_status_descr">Statusul conexiunii și al serverelor.</string>
     <string name="database_error">Eroare bază de date</string>
     <string name="contacts_can_mark_messages_for_deletion">Contactele pot marca mesajele pentru ștergere; tu le vei putea vizualiza.</string>
     <string name="database_downgrade">Downgrade al bazei de date</string>
@@ -710,8 +674,6 @@
     <string name="no_call_on_lock_screen">Dezactivează</string>
     <string name="allow_calls_question">Permiți apeluri?</string>
     <string name="callstate_ended">încheiat</string>
-    <string name="v5_7_call_sounds">Sunete la apel</string>
-    <string name="v6_1_better_calls">Apeluri îmbunătățite</string>
     <string name="incoming_audio_call">Apel audio primit</string>
     <string name="call_service_notification_end_call">Încheie apelul</string>
     <string name="marked_deleted_description">marcat ca șters</string>
@@ -783,9 +745,7 @@
     <string name="error_sending_message_contact_invitation">Eroare la trimiterea invitației</string>
     <string name="send_receipts_disabled">dezactivat</string>
     <string name="group_members_can_send_voice">Membrii pot trimite mesaje vocale.</string>
-    <string name="v5_2_favourites_filter_descr">Filtrează conversațiile necitite și favorite.</string>
     <string name="migrate_to_device_migrating">Migrare în curs</string>
-    <string name="v5_7_network">Managementul rețelei</string>
     <string name="migrate_to_device_finalize_migration">Finalizează migrarea pe un alt dispozitiv.</string>
     <string name="not_compatible">Incompatibil!</string>
     <string name="import_database_question">Importă baza de date a conversației?</string>
@@ -801,7 +761,6 @@
     <string name="section_title_for_console">Pentru consolă</string>
     <string name="info_row_moderated_at">Moderat la</string>
     <string name="fix_connection">Remediați conexiunea</string>
-    <string name="v4_5_multiple_chat_profiles">Profiluri de conversație multiple</string>
     <string name="notification_preview_mode_hidden">Ascuns</string>
     <string name="la_lock_mode_passcode">Introducere parolă</string>
     <string name="snd_error_proxy">Redirecționare server: %1$s\nEroare:%2$s</string>
@@ -830,16 +789,6 @@
     <string name="wallpaper_preview_hello_bob">Bună dimineaţa!</string>
     <string name="files_are_prohibited_in_group">Fișierele și conținutul media sunt interzise.</string>
     <string name="feature_roles_moderators">moderatori</string>
-    <string name="v4_3_voice_messages_desc">Max 40 de secunde, primit instantaneu.</string>
-    <string name="v4_3_improved_server_configuration">Configurație îmbunătățită a serverului</string>
-    <string name="v4_6_group_welcome_message">Mesaj de bun venit pentru grup</string>
-    <string name="v4_6_reduced_battery_usage">Reducerea suplimentară a consumului de baterie</string>
-    <string name="v5_5_join_group_conversation">Alătură-te conversațiilor de grup</string>
-    <string name="v5_5_message_delivery">Livrarea mesajelor îmbunătățită</string>
-    <string name="v5_7_new_interface_languages">Interfață lituaniană</string>
-    <string name="v5_8_chat_themes_descr">Fă-ți conversațiile să arate diferit!</string>
-    <string name="v6_3_mentions">Menționați membrii 👋</string>
-    <string name="v6_3_reports_descr">Ajutați administratorii să modereze grupurile lor.</string>
     <string name="only_one_device_can_work_at_the_same_time">Doar un singur dispozitiv poate funcționa în același timp</string>
     <string name="connect_plan_group_already_exists">Grupul exită deja!</string>
     <string name="migrate_to_device_downloading_archive">Se descarcă arhiva</string>
@@ -876,7 +825,6 @@
     <string name="server_error">eroare</string>
     <string name="error_parsing_uri_title">Link nevalid</string>
     <string name="file_will_be_received_when_contact_completes_uploading">Fișierul va fi primit după ce persoana de contact va finaliza încărcarea.</string>
-    <string name="v4_5_italian_interface">Interfață italiană</string>
     <string name="remote_ctrl_error_busy">Desktopul este ocupat</string>
     <string name="servers_info_reconnect_server_error">Eroare la reconectarea serverului</string>
     <string name="error_adding_members">Eroare la adăugarea membrului/membrilor</string>
@@ -893,8 +841,6 @@
     <string name="chat_preferences_no">nu</string>
     <string name="chat_preferences_off">oprit</string>`
   <string name="ttl_s">%ds</string>
-    <string name="v5_2_fix_encryption_descr">Repară criptarea după restaurarea backupurilor.</string>
-    <string name="v6_1_delete_many_messages_descr">Ștergeți sau moderați până la 200 de mesaje.</string>
     <string name="servers_info_subscriptions_section_header">Primirea mesajelor</string>
     <string name="servers_info_reset_stats_alert_error_title">Eroare la resetarea statisticilor</string>
     <string name="error_creating_message">Eroare la crearea mesajului</string>
@@ -935,8 +881,6 @@
     <string name="operator_use_for_messages_private_routing">Pentru rutare privată</string>
     <string name="network_option_enable_tcp_keep_alive">Activați funcția TCP keep-alive</string>
     <string name="muted_when_inactive">Fără sunet când este inactiv!</string>
-    <string name="v5_8_chat_themes">Teme noi pentru conversații</string>
-    <string name="v6_2_network_decentralization">Descentralizarea rețelei</string>
     <string name="other_label">altul</string>
     <string name="images_limit_desc">Doar 10 imagini pot fi trimise simultan</string>
     <string name="maximum_message_size_title">Mesajul este prea mare!</string>
@@ -967,7 +911,6 @@
     <string name="icon_descr_email">Email</string>
     <string name="error_saving_user_password">Eroare la salvarea parolei utilizatorului</string>
     <string name="error_saving_database">Eroare la salvarea bazei de date</string>
-    <string name="v5_4_link_mobile_desktop">Conectați aplicații mobile și desktop! 🔗</string>
     <string name="devices">Dispozitive</string>
     <string name="migrate_from_device_exported_file_doesnt_exist">Fișierul exportat nu există</string>
     <string name="migrate_from_device_or_share_this_file_link">Sau distribuiți în siguranță acest link pentru fișier</string>
@@ -975,7 +918,6 @@
     <string name="no_connected_mobile">Niciun telefon conectat</string>
     <string name="only_you_can_delete_messages">Doar tu poți șterge definitiv mesajele (contactul tău le poate marca pentru ștergere). (24 de ore)</string>
     <string name="only_your_contact_can_send_voice">Doar contactul tău poate trimite mesaje vocale.</string>
-    <string name="v5_2_favourites_filter">Găsește conversații mai rapid</string>
     <string name="theme_light">Luminos</string>
     <string name="privacy_chat_list_open_links_no">Nu</string>
     <string name="privacy_chat_list_open_web_link_question">Deschizi linkul web?</string>
@@ -1065,12 +1007,7 @@
     <string name="disappearing_prohibited_in_this_chat">Mesajele care dispar sunt interzise în această conversație.</string>
     <string name="only_you_can_send_disappearing">Numai tu poți trimite mesaje care dispar.</string>
     <string name="ttl_month">%d lună</string>
-    <string name="v4_6_reduced_battery_usage_descr">Mai multe îmbunătățiri vor veni în curând!</string>
-    <string name="v4_5_reduced_battery_usage_descr">Mai multe îmbunătățiri vor veni în curând!</string>
-    <string name="v5_8_message_delivery">Livrarea mesajelor îmbunătățită</string>
-    <string name="v5_7_network_descr">Conexiune mai fiabilă.</string>
     <string name="custom_time_unit_months">luni</string>
-    <string name="v6_1_customizable_message_descr">Forma mesaj personalizabilă.</string>
     <string name="remote_ctrl_error_bad_version">Versiunea pentru desktop nu este compatibilă. Asigurați-vă că utilizați aceeași versiune pe ambele dispozitive.</string>
     <string name="servers_info_detailed_statistics">Statistici detaliate</string>
     <string name="servers_info_downloaded">Descărcat</string>
@@ -1089,7 +1026,6 @@
     <string name="disable_automatic_deletion_question">Dezactivați ștergerea automată a mesajelor?</string>
     <string name="disable_sending_recent_history">Nu trimiteți istoricul noilor membri.</string>
     <string name="snd_conn_event_ratchet_sync_allowed">renegocierea criptării este permisă pentru %s</string>
-    <string name="v4_4_disappearing_messages">Mesaje care dispar</string>
     <string name="error_deleting_group">Eroare la ștergerea grupului</string>
     <string name="group_reports_active">%d rapoarte</string>
     <string name="servers_info_modal_error_title">Eroare</string>
@@ -1097,7 +1033,6 @@
     <string name="error_deleting_pending_contact_connection">Eroare la ștergerea conexiunii de contact în așteptare</string>
     <string name="snd_conn_event_ratchet_sync_agreed">criptare agreată pentru %s</string>
     <string name="enter_welcome_message_optional">Introduceți mesajul de bun venit… (opțional)</string>
-    <string name="v5_3_encrypt_local_files">Criptează fișierele și conținutul media stocat</string>
     <string name="error_accepting_operator_conditions">Eroare la acceptarea condițiilor</string>
     <string name="error_enabling_delivery_receipts">Eroare la activarea confirmărilor de livrare!</string>
     <string name="file_error">Eroare fișier</string>
@@ -1174,21 +1109,6 @@
     <string name="delete_member_support_chat_button">Șterge conversația</string>
     <string name="delete_member_support_chat_alert_title">Ștergi conversația cu membrul?</string>
     <string name="accept_pending_member_alert_question">Membru se va alătura grupului, acceptați membru?</string>
-    <string name="v4_3_improved_privacy_and_security_desc">Ascunde ecranul aplicației din aplicațiile recente.</string>
-    <string name="v4_5_multiple_chat_profiles_descr">Nume, avatare și izolare transport diferite.</string>
-    <string name="v4_4_french_interface">Interfață franceză</string>
-    <string name="v4_5_message_draft">Draft de mesaje</string>
-    <string name="v5_1_message_reactions_descr">În sfârșit, le avem! 🚀</string>
-    <string name="v5_4_better_groups_descr">Conectare mai rapidă și mesaje mai de încredere.</string>
-    <string name="v5_1_japanese_portuguese_interface">Interfață în japoneză și portugheză</string>
-    <string name="v5_5_new_interface_languages">Interfață de utilizator maghiară și turcă</string>
-    <string name="v5_7_forward">Redirecționează și salvează mesajele</string>
-    <string name="v6_2_network_decentralization_enable_flux">Activează Flux în setările Rețea și servere pentru o mai bună confidențialitate a metadatelor.</string>
-    <string name="v6_1_forward_many_messages_descr">Redirecționați până la 20 de mesaje simultan.</string>
-    <string name="v6_3_organize_chat_lists_descr">Nu rata mesajele importante.</string>
-    <string name="v6_3_organize_chat_lists">Organizează conversațiile în liste</string>
-    <string name="v6_3_faster_sending_messages">Trimitere mai rapidă a mesajelor.</string>
-    <string name="v6_3_faster_deletion_of_groups">Ștergere mai rapidă a grupurilor.</string>
     <string name="custom_time_unit_hours">ore</string>
     <string name="enable_receipts_all">Activați</string>
     <string name="linked_mobiles">Dispozitive mobile conectate</string>
@@ -1246,20 +1166,13 @@
     <string name="icon_descr_help">ajutor</string>
     <string name="item_info_no_text">niciun text</string>
     <string name="group_members_can_send_dms">Membrii pot trimite mesaje directe.</string>
-    <string name="v5_4_more_things_descr">- opțional, notificați contactele șterse.\n- nume de profil cu spații.\n- și multe altele!</string>
-    <string name="v5_6_quantum_resistant_encryption_descr">Activează în conversațiile directe (BETA)!</string>
-    <string name="v6_2_improved_chat_navigation">Navigare îmbunătățită în chat</string>
     <string name="network_session_mode_session_description">Noile acreditări SOCKS vor fi utilizate de fiecare dată când porniți aplicația.</string>
-    <string name="v6_0_private_routing_descr">Vă protejează adresa și conexiunile IP.</string>
     <string name="chat_theme_apply_to_light_mode">Mod luminos</string>
-    <string name="v5_7_forward_descr">Sursa mesajelor rămâne privată.</string>
-    <string name="v4_4_live_messages">Mesaje în direct</string>
     <string name="network_proxy_incorrect_config_desc">Asigurați-vă că configurația proxy este corectă.</string>
     <string name="message_delivery_error_desc">Cel mai probabil, această persoană a șters conexiunea cu tine.</string>
     <string name="message_delivery_warning_title">Avertizare de livrare a mesajelor</string>
     <string name="member_will_be_removed_from_chat_cannot_be_undone">Membrul va fi eliminat din chat - acest lucru nu poate fi anulat!</string>
     <string name="servers_info_messages_received">Mesaje primite</string>
-    <string name="v5_3_new_desktop_app">Noua aplicație pentru desktop!</string>
     <string name="no_chats_found">Nu s-au găsit conversații</string>
     <string name="no_history">Fără istoric</string>
     <string name="no_contacts_selected">Niciun contact selectat</string>
@@ -1271,7 +1184,6 @@
     <string name="network_use_onion_hosts_prefer_desc">Gazdele Onion vor fi folosite atunci când sunt disponibile.</string>
     <string name="only_you_can_add_message_reactions">Numai tu poți adăuga reacții la mesaje.</string>
     <string name="message_forwarded_desc">Încă nu există conexiune directă, mesajul a fost redirecționat de administrator.</string>
-    <string name="v6_2_improved_chat_navigation_descr">- Deschide conversația la primul mesaj necitit.\n- Mergi la mesajele citate.</string>
     <string name="privacy_media_blur_radius_off">Oprit</string>
     <string name="snd_conn_event_ratchet_sync_ok">criptare ok pentru %s</string>
     <string name="snd_group_event_group_profile_updated">profilul grupului a fost actualizat</string>
@@ -1284,7 +1196,6 @@
     <string name="delete_messages_cannot_be_undone_warning">Mesajele vor fi șterse - acest lucru nu poate fi anulat!</string>
     <string name="error_encrypting_database">Eroare la criptarea bazei de date</string>
     <string name="servers_info_files_tab">Fișiere</string>
-    <string name="v5_2_fix_encryption">Păstrează-ți conexiunile</string>
     <string name="member_inactive_title">Membru inactiv</string>
     <string name="videos_limit_desc">Doar 10 videoclipuri pot fi trimise simultan</string>
     <string name="icon_descr_image_snd_complete">Imagine trimisă</string>
@@ -1306,10 +1217,6 @@
     <string name="settings_section_title_network_connection">Conexiune de rețea</string>
     <string name="network_status">Statusul rețelei</string>
     <string name="import_theme_error_desc">Asigurați-vă că fișierul are sintaxa YAML corectă. Exportați tema pentru a avea un exemplu de structură de fișiere tematice.</string>
-    <string name="v5_4_incognito_groups">Grupuri incognito</string>
-    <string name="v6_0_new_chat_experience">Experiență nouă de conversație 🎉</string>
-    <string name="v6_0_new_media_options">Noi opțiuni media</string>
-    <string name="v6_3_mentions_descr">Primiți notificări când sunteți menționați.</string>
     <string name="migrate_from_device_migration_complete">Migrare completă</string>
     <string name="network_type_other">Altul</string>
     <string name="migrate_to_device_title">Migrați aici</string>
@@ -1318,8 +1225,6 @@
     <string name="if_you_enter_passcode_data_removed">Dacă introduceți această parolă la deschiderea aplicației, toate datele aplicației vor fi șterse ireversibil!</string>
     <string name="error_changing_message_deletion">Eroare la modificarea setării</string>
     <string name="group_invitation_item_description">invitație la grup %1$s</string>
-    <string name="v4_3_improved_privacy_and_security">Confidențialitate și securitate îmbunătățite</string>
-    <string name="v4_6_group_moderation">Moderarea grupului</string>
     <string name="migrate_to_device_file_delete_or_link_invalid">Fișierul a fost șters sau linkul este invalid</string>
     <string name="migrate_from_device_chat_should_be_stopped">Pentru a continua, conversația trebuie oprită.</string>
     <string name="expand_verb">Extinde</string>
@@ -1350,7 +1255,6 @@
     <string name="privacy_media_blur_radius_medium">Mediu</string>
     <string name="button_leave_chat">Părăsește conversația</string>
     <string name="no_support_chats">Fără conversații cu membrii</string>
-    <string name="v5_2_message_delivery_receipts">Confirmare de primire a mesajelor!</string>
     <string name="custom_time_unit_minutes">minute</string>
     <string name="link_a_mobile">Conectează un dispozitiv mobil</string>
     <string name="create_list">Creează listă</string>
@@ -1406,16 +1310,6 @@
     <string name="feature_off">oprit</string>
     <string name="feature_enabled_for_contact">activat pentru contact</string>
     <string name="feature_enabled_for_you">activat pentru tine</string>
-    <string name="v4_6_hidden_chat_profiles">Profiluri de conversație ascunse</string>
-    <string name="v4_6_group_moderation_descr">Acum administratorii pot:\n- șterge mesajele membrilor.\n- dezactiva membrii (rol de observator)</string>
-    <string name="v5_1_message_reactions">Reacții la mesaje</string>
-    <string name="v5_0_large_files_support_descr">Rapid și fără așteptare până când expeditorul este online!</string>
-    <string name="v5_3_discover_join_groups">Descoperă și alătură-te grupurilor</string>
-    <string name="v5_2_disappear_one_message_descr">Chiar și atunci când este dezactivat în conversație.</string>
-    <string name="v5_2_more_things_descr">- livrare mai stabilă a mesajelor.\n- grupuri mai bune.\n- și multe altele!</string>
-    <string name="v5_2_disappear_one_message">Fă un mesaj să dispară</string>
-    <string name="v5_6_app_data_migration_descr">Migrați către un alt dispozitiv prin codul QR.</string>
-    <string name="v6_0_delete_many_messages_descr">Ștergeți până la 20 de mesaje odată.</string>
     <string name="connect_plan_join_your_group">Vrei să te alături grupului tău?</string>
     <string name="network_type_no_network_connection">Fără conexiune la rețea</string>
     <string name="service_notifications">Notificări instant!</string>
@@ -1502,9 +1396,6 @@
     <string name="feature_roles_owners">proprietari</string>
     <string name="member_admission">Admiterea membrilor</string>
     <string name="member_criteria_off">oprit</string>
-    <string name="v4_2_group_links">Linkuri de grup</string>
-    <string name="v4_3_irreversible_message_deletion">Ștergere definitivă a mesajelor</string>
-    <string name="v6_0_increase_font_size">Măriți dimensiunea fontului.</string>
     <string name="disconnect_remote_host">Deconectează</string>
     <string name="remote_ctrl_disconnected_with_reason">Deconectat din motivul: %s</string>
     <string name="migrate_from_device_error_deleting_database">Eroare la ștergerea bazei de date</string>
@@ -1526,7 +1417,6 @@
     <string name="group_is_decentralized">Complet descentralizat – vizibil doar pentru membri.</string>
     <string name="group_display_name_field">Introduceți numele grupului:</string>
     <string name="wallpaper_scale_fill">Umple</string>
-    <string name="v6_0_upgrade_app_descr">Descărcați noi versiuni de pe GitHub.</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Dacă ai primit un link de invitație SimpleX Chat, îl poți deschide în browser-ul tău:</string>
     <string name="invalid_contact_link">Link nevalid!</string>
     <string name="network_use_onion_hosts_no">Nu</string>
@@ -1558,9 +1448,6 @@
     <string name="calls_prohibited_ask_to_enable_calls_alert_text">Vă rugăm să rugați persoana de contact să activeze apelurile.</string>
     <string name="network_smp_proxy_mode_private_routing">Rutare privată</string>
     <string name="network_error_desc">Vă rugăm să verificați conexiunea la rețea cu %1$s și să încercați din nou.</string>
-    <string name="v5_8_private_routing">Rutare mesaje private 🚀</string>
-    <string name="v6_0_reachable_chat_toolbar">Bara de instrumente pentru conversație, accesibilă</string>
-    <string name="v6_0_chat_list_media">Redă din lista de conversații.</string>
     <string name="please_try_later">Vă rugăm să încercați mai târziu.</string>
     <string name="whats_new_read_more">Citeşte mai mult</string>
     <string name="error_parsing_uri_desc">Te rog să verifici dacă linkul SimpleX este corect.</string>
@@ -1571,7 +1458,6 @@
     <string name="call_connection_peer_to_peer">peer-to-peer</string>
     <string name="app_check_for_updates_installed_successfully_desc">Vă rugăm să reporniți aplicația.</string>
     <string name="servers_info_detailed_statistics_received_messages_header">Mesaje primite</string>
-    <string name="v5_5_simpler_connect_ui">Lipește linkul pentru conectare!</string>
     <string name="prohibit_message_reactions_group">Interziceți reacțiile la mesaje.</string>
     <string name="prohibit_sending_simplex_links">Interzicerea trimiterii de linkuri SimpleX</string>
     <string name="ask_your_contact_to_enable_voice">Te rugăm să-i ceri persoanei tale de contact să activeze trimiterea de mesaje vocale.</string>
@@ -1585,8 +1471,6 @@
     <string name="settings_section_title_profile_images">Imagini de profil</string>
     <string name="store_passphrase_securely_without_recover">Te rugăm să stochezi parola în siguranță, altfel NU vei putea accesa conversația dacă o pierzi.</string>
     <string name="prohibit_sending_voice_messages">Interziceți trimiterea de mesaje vocale.</string>
-    <string name="v5_6_picture_in_picture_calls">Apeluri cu funcție picture-in-picture</string>
-    <string name="v5_8_persian_ui">Interfață persană</string>
     <string name="proxied">Prin proxy</string>
     <string name="users_delete_with_connections">Conexiuni de profil și server</string>
     <string name="callstate_received_answer">răspuns primit…</string>
@@ -1608,11 +1492,6 @@
     <string name="prohibit_sending_disappearing">Interziceți trimiterea de mesaje care dispar.</string>
     <string name="disable_sending_member_reports">Interziceți raportarea mesajelor către moderatori.</string>
     <string name="prohibit_sending_voice">Interziceți trimiterea de mesaje vocale.</string>
-    <string name="v4_5_message_draft_descr">Păstrează ultima schiță a mesajului, cu atașamente.</string>
-    <string name="v4_5_private_filenames">Nume de fișiere private</string>
-    <string name="v5_6_quantum_resistant_encryption">Criptare rezistentă cuantic</string>
-    <string name="v6_2_business_chats_descr">Confidențialitate pentru clienții tăi.</string>
-    <string name="v6_3_private_media_file_names">Nume de fișiere media private.</string>
     <string name="random_port">Aleatoriu</string>
     <string name="agent_critical_error_desc">Vă rugăm să raportați dezvoltatorilor:\n%s\n\nSe recomandă repornirea aplicației.</string>
     <string name="migrate_to_device_confirm_network_settings_footer">Vă rugăm să confirmați că setările de rețea sunt corecte pentru acest dispozitiv.</string>
@@ -1632,7 +1511,6 @@
     <string name="maximum_message_size_reached_non_text">Vă rugăm să reduceți dimensiunea mesajului sau să eliminați fișierul media și să îl trimiteți din nou.</string>
     <string name="protect_ip_address">Protejați adresa IP</string>
     <string name="color_received_message">Mesaj primit</string>
-    <string name="v5_5_private_notes">Note private</string>
     <string name="chat_bottom_bar">Bara de instrumente a conversației</string>
     <string name="settings_section_title_user_theme">Temă de profil</string>
     <string name="paste_the_link_you_received">Lipește linkul pe care l-ai primit</string>
@@ -1651,8 +1529,6 @@
     <string name="conn_event_enabled_pq">criptare e2e rezistentă cuantic</string>
     <string name="send_receipts_disabled_alert_title">Chitanțele sunt dezactivate</string>
     <string name="info_row_received_at">Primit la</string>
-    <string name="v5_0_polish_interface">Interfață poloneză</string>
-    <string name="v5_8_private_routing_descr">Protejează-ți adresa IP de releele de mesagerie alese de contactele tale.\nActivează din setările *Rețea și servere*.</string>
     <string name="received_message">Mesaj primit</string>
     <string name="loading_remote_file_desc">Vă rugăm să așteptați cât timp fișierul se încarcă de pe dispozitivul mobil conectat</string>
     <string name="image_descr_profile_image">imagine de profil</string>
@@ -1669,7 +1545,6 @@
     <string name="servers_info_previously_connected_servers_section_header">Servere conectate anterior</string>
     <string name="servers_info_subscriptions_connections_pending">În așteptare</string>
     <string name="callstate_received_confirmation">confirmare primită…</string>
-    <string name="v4_6_hidden_chat_profiles_descr">Protejează-ți profilurile de conversații cu o parolă!</string>
     <string name="please_check_correct_link_and_maybe_ask_for_a_new_one">Te rog să verifici dacă ai folosit linkul corect sau cere contactului tău să îți trimită unul nou.</string>
     <string name="private_routing_error">Eroare de rutare privată</string>
     <string name="group_member_status_rejected">respins</string>
@@ -1679,8 +1554,6 @@
     <string name="feature_received_prohibited">primit, interzis</string>
     <string name="app_check_for_updates_button_remind_later">Reamintește mai târziu</string>
     <string name="server_added_to_operator__name">Server adăugat la operatorul %s.</string>
-    <string name="v4_6_group_welcome_message_descr">Setați mesajul afișat noilor membri!</string>
-    <string name="v5_0_app_passcode_descr">Setați-l în locul autentificării sistemului.</string>
     <string name="set_password_to_export">Setează o parolă pentru export</string>
     <string name="report_compose_reason_header_illegal">Raportați conținutul: doar moderatorii grupului îl vor vedea.</string>
     <string name="server_address">Adresa serverului</string>
@@ -1709,7 +1582,6 @@
     <string name="group_member_status_pending_review_short">recenzie</string>
     <string name="error_server_operator_changed">Operatorul serverului s-a schimbat.</string>
     <string name="wallpaper_scale">Scalare</string>
-    <string name="v4_5_reduced_battery_usage">Utilizare redusă a bateriei</string>
     <string name="servers_info_detailed_statistics_sent_messages_header">Mesaje trimise</string>
     <string name="servers_info_detailed_statistics_received_total">Primit total</string>
     <string name="servers_info_detailed_statistics_receive_errors">Primiți erori</string>
@@ -1729,9 +1601,6 @@
     <string name="set_member_admission">Setați admiterea membrilor</string>
     <string name="reject_pending_member_button">Respinge</string>
     <string name="reject_pending_member_alert_title">Respingeți membrul?</string>
-    <string name="v4_4_live_messages_desc">Destinatarii văd actualizările pe măsură ce le tastați.</string>
-    <string name="v5_5_join_group_conversation_descr">Istoric recent și bot de directoare îmbunătățit.</string>
-    <string name="v6_3_set_message_expiration_in_chats">Setează expirarea mesajelor în conversații.</string>
     <string name="sending_delivery_receipts_will_be_enabled">Trimiterea confirmărilor de livrare va fi activată pentru toate contactele.</string>
     <string name="sending_delivery_receipts_will_be_enabled_all_profiles">Trimiterea confirmărilor de livrare va fi activată pentru toate contactele din toate profilurile de conversații vizibile.</string>
     <string name="secured">Securizat</string>
@@ -1746,7 +1615,6 @@
     <string name="cannot_share_message_alert_text">Preferințele conversației selectate interzic acest mesaj.</string>
     <string name="receipts_groups_override_enabled">Trimiterea confirmărilor este activată pentru %d grupuri</string>
     <string name="self_destruct_passcode">Parolă de autodistrugere</string>
-    <string name="v6_3_reports">Trimiteți rapoarte private</string>
     <string name="network_smp_proxy_fallback_allow_description">Trimite mesaje direct atunci când serverul tău sau cel de destinație nu acceptă rutarea privată.</string>
     <string name="cant_send_message_mem_removed">eliminat din grup</string>
     <string name="cant_send_message_rejected">cererea de înscriere a fost respinsă</string>
@@ -1758,7 +1626,6 @@
     <string name="info_row_updated_at">Înregistrare actualizată la</string>
     <string name="send_receipts">Trimite confirmări de citire</string>
     <string name="accept_feature_set_1_day">Setați 1 zi</string>
-    <string name="v5_1_self_destruct_passcode">Parolă de autodistrugere</string>
     <string name="servers_info_reconnect_servers_message">Reconectează toate serverele conectate pentru a forța livrarea mesajelor. Aceasta folosește trafic suplimentar.</string>
     <string name="simplex_service_notification_text">Se primesc mesaje…</string>
     <string name="report_reason_alert_title">Motivul raportării?</string>
@@ -1814,10 +1681,6 @@
     <string name="update_network_settings_confirmation">Actualizare</string>
     <string name="recent_history_is_sent_to_new_members">Până la 100 de mesaje recente sunt trimise noilor membri.</string>
     <string name="whats_new">Ce este nou</string>
-    <string name="v4_6_chinese_spanish_interface_descr">Mulțumim utilizatorilor – contribuiți prin Weblate!</string>
-    <string name="v5_0_polish_interface_descr">Mulțumim utilizatorilor – contribuiți prin Weblate!</string>
-    <string name="v5_5_message_delivery_descr">Cu un consum redus de energie al bateriei.</string>
-    <string name="v5_8_message_delivery_descr">Cu un consum redus de energie al bateriei.</string>
     <string name="servers_info_private_data_disclaimer">Începând cu %s.\nToate datele sunt păstrate confidențiale pe dispozitivul tău.</string>
     <string name="subscribed">Abonat</string>
     <string name="upload_errors">Erori de încărcare</string>
@@ -1834,7 +1697,6 @@
     <string name="color_mode_system">Sistem</string>
     <string name="trying_to_connect_to_server_to_receive_messages">Se încearcă conectarea la serverul folosit pentru a primi mesaje de la acest contact.</string>
     <string name="connected_to_server_to_receive_messages_from_contact">Ești conectat la serverul folosit pentru a primi mesaje de la acest contact.</string>
-    <string name="v4_5_italian_interface_descr">Mulțumim utilizatorilor – contribuiți prin Weblate!</string>
     <string name="migrate_to_device_try_again">Poți să încerci încă o dată.</string>
     <string name="you_are_already_connected_to_vName_via_this_link">Ești deja conectat la %1$s.</string>
     <string name="snd_error_auth">Cheie greșită sau conexiune necunoscută - cel mai probabil această conexiune este ștearsă.</string>
@@ -1855,7 +1717,6 @@
     <string name="operator_use_for_files">Utilizare pentru fișiere</string>
     <string name="operator_use_for_sending">Pentru a trimite</string>
     <string name="theme">Temă</string>
-    <string name="v6_0_reachable_chat_toolbar_descr">Utilizați aplicația cu o singură mână.</string>
     <string name="video_will_be_received_when_contact_completes_uploading">Videoclipul va fi primit după ce persoana de contact termină de încărcat.</string>
     <string name="video_will_be_received_when_contact_is_online">Videoclipul va fi primit atunci când persoana ta de contact este online. Te rugăm să aștepți sau să verifici mai târziu!</string>
     <string name="info_view_video_button">video</string>
@@ -1880,7 +1741,6 @@
     <string name="you_can_hide_or_mute_user_profile">Poți ascunde sau dezactiva notificările unui profil de utilizator – ține apăsat pentru meniu.</string>
     <string name="chat_preferences_you_allow">Ați permis</string>
     <string name="share_1_time_link_with_a_friend">Partajează link de unică folosință cu un prieten</string>
-    <string name="v4_3_voice_messages">Mesaje vocale</string>
     <string name="voice_message_send_text">Mesaj vocal…</string>
     <string name="network_socks_proxy_settings">Setări proxy SOCKS</string>
     <string name="profile_update_event_updated_profile">profil actualizat</string>
@@ -1928,10 +1788,6 @@
     <string name="unhide_chat_profile">Reafișează profilul de chat</string>
     <string name="color_title">Titlu</string>
     <string name="appearance_in_app_bars_alpha">Transparenţă</string>
-    <string name="v5_0_large_files_support">Videoclipuri și fișiere de până la 1 GB</string>
-    <string name="v5_3_simpler_incognito_mode_descr">Comută modul incognito la conectare.</string>
-    <string name="v5_7_shape_profile_images">Formă imagine de profil</string>
-    <string name="v6_1_switch_chat_profile_descr">Schimbă profilul de conversație pentru invitații de unică folosință.</string>
     <string name="you_can_enable_delivery_receipts_later">Puteți activa mai târziu prin Setări</string>
     <string name="custom_time_unit_weeks">săptămâni</string>
     <string name="connect_plan_this_is_your_own_one_time_link">Acesta este linkul tău unic, valabil o singură dată!</string>
@@ -1964,16 +1820,6 @@
     <string name="update_network_settings_question">Actualizați setările de rețea?</string>
     <string name="tap_to_activate_profile">Atingeți pentru a activa profilul.</string>
     <string name="language_system">Sistem</string>
-    <string name="v4_4_french_interface_descr">Mulțumim utilizatorilor – contribuiți prin Weblate!</string>
-    <string name="v4_4_verify_connection_security">Verifică securitatea conexiunii</string>
-    <string name="v4_5_transport_isolation">Izolarea transportului</string>
-    <string name="v4_5_private_filenames_descr">Pentru a proteja fusul orar, fișierele imagine/voce utilizează UTC.</string>
-    <string name="v5_1_better_messages_descr">- mesaje vocale de până la 5 minute.\n- timp personalizat de dispariție.\n- istoricul modificărilor.</string>
-    <string name="v5_4_block_group_members_descr">Pentru a ascunde mesajele nedorite.</string>
-    <string name="v5_4_link_mobile_desktop_descr">Prin protocol securizat de rezistență cuantică.</string>
-    <string name="v5_5_private_notes_descr">Cu fișiere și media criptate.</string>
-    <string name="v5_7_quantum_resistant_encryption_descr">Va fi activat în conversațiile directe!</string>
-    <string name="v6_2_network_decentralization_descr">Al doilea operator presetat din aplicație!</string>
     <string name="view_updated_conditions">Vizualizați condițiile actualizate</string>
     <string name="verify_connection">Verificați conexiunea</string>
     <string name="you_can_enable_delivery_receipts_later_alert">Le poți activa mai târziu din setările de Confidențialitate și securitate ale aplicației.</string>
@@ -2026,9 +1872,7 @@
     <string name="connection_error_auth_desc">Dacă persoana ta de contact nu a șters conexiunea sau dacă acest link a mai fost folosit, este posibil să fie o eroare. Te rugăm să o raportezi.\nPentru a te conecta, roagă persoana ta de contact să creeze un nou link și asigură-te că ai o conexiune stabilă la internet.</string>
     <string name="incognito_info_share">Când partajezi un profil incognito cu cineva, acest profil va fi folosit pentru grupurile la care te invită.</string>
     <string name="voice_message">Mesaj vocal</string>
-    <string name="v5_7_call_sounds_descr">La conectarea apelurilor audio și video.</string>
     <string name="send_receipts_disabled_alert_msg">Acest grup are peste %1$d membri, confirmările de livrare nu sunt trimise.</string>
-    <string name="v6_1_better_calls_descr">Comutați între audio și video în timpul apelului.</string>
     <string name="unlink_desktop_question">Deconectați desktopul?</string>
     <string name="waiting_for_desktop">Se așteaptă desktopul…</string>
     <string name="images_limit_title">Prea multe imagini!</string>
@@ -2045,7 +1889,6 @@
     <string name="call_connection_via_relay">prin releu</string>
     <string name="privacy_media_blur_radius_soft">Soft</string>
     <string name="privacy_media_blur_radius_strong">Puternic</string>
-    <string name="v5_2_message_delivery_receipts_descr">A doua ticăitură pe care am ratat-o! ✅</string>
     <string name="whats_new_thanks_to_users_contribute_weblate">Mulțumim utilizatorilor – contribuiți prin Weblate!</string>
     <string name="subscription_percentage">Afișează procentul</string>
     <string name="smp_servers_per_user">Serverele pentru noile conexiuni ale profilului tău de conversație actual</string>
@@ -2059,7 +1902,6 @@
     <string name="connect_plan_you_are_already_joining_the_group_via_this_link">Te alături deja grupului prin intermediul acestui link.</string>
     <string name="smp_server">Server SMP</string>
     <string name="network_smp_proxy_mode_unknown">Servere necunoscute</string>
-    <string name="v5_6_picture_in_picture_calls_descr">Folosește aplicația în timpul apelului.</string>
     <string name="this_device_name_shared_with_mobile">Numele dispozitivului va fi partajat cu clientul mobil conectat.</string>
     <string name="servers_info_uploaded">Încărcat</string>
     <string name="network_smp_web_port_preset_footer">Folosiți portul TCP 443 doar pentru serverele presetate.</string>
@@ -2079,8 +1921,6 @@
     <string name="system_mode_toast">Mod sistem</string>
     <string name="chat_preferences_yes">da</string>
     <string name="voice_prohibited_in_this_chat">Mesajele vocale sunt interzise în acest chat.</string>
-    <string name="v4_2_auto_accept_contact_requests_desc">Cu mesaj opțional de bun venit.</string>
-    <string name="v4_6_audio_video_calls_descr">Suportă Bluetooth și alte îmbunătățiri.</string>
     <string name="connect_plan_this_is_your_own_simplex_address">Aceasta este propria ta adresă SimpleX!</string>
     <string name="migrate_from_device_uploading_archive">Se încarcă arhiva</string>
     <string name="migrate_from_device_bytes_uploaded">%s a fost încărcat</string>
@@ -2115,7 +1955,6 @@
     <string name="operator_updated_conditions">Condiții actualizate</string>
     <string name="operator_use_for_messages">Utilizați pentru mesaje</string>
     <string name="voice_messages_are_prohibited">Mesajele vocale sunt interzise.</string>
-    <string name="v6_1_better_security_descr">Protocoalele SimpleX analizate de Trail of Bits.</string>
     <string name="remote_ctrl_connection_stopped_identity_desc">Acest link a fost utilizat cu un alt dispozitiv mobil, vă rugăm să creați un link nou pe desktop.</string>
     <string name="verify_connections">Verifică conexiunile</string>
     <string name="migrate_from_device_try_again">Poți să încerci încă o dată.</string>
@@ -2132,7 +1971,6 @@
     <string name="maximum_message_size_reached_forwarding">Puteți copia și micșora dimensiunea mesajului pentru a-l trimite.</string>
     <string name="callstate_waiting_for_answer">aștept răspunsul…</string>
     <string name="callstate_waiting_for_confirmation">aștept confirmarea…</string>
-    <string name="v6_0_upgrade_app">Actualizați aplicația automat</string>
     <string name="network_proxy_auth_mode_isolate_by_auth_user">Folosește acreditări proxy diferite pentru fiecare profil.</string>
     <string name="network_disable_socks">Folosești conexiune directă la internet?</string>
     <string name="you_can_still_send_messages_to_contact">Poți trimite mesaje către %1$s din contactele arhivate.</string>
@@ -2159,7 +1997,6 @@
     <string name="remote_host_error_bad_version"><![CDATA[Dispozitivul mobil <b>%s</b> are o versiune neacceptată. Asigurați-vă că utilizați aceeași versiune pe ambele dispozitive]]></string>
     <string name="connect_plan_you_are_already_connected_with_vName"><![CDATA[Sunteți deja conectat(ă) cu <b>%1$s</b>.]]></string>
     <string name="servers_info_subscriptions_connections_subscribed">Conexiuni active</string>
-    <string name="v6_2_business_chats">Conversații de afaceri</string>
     <string name="snd_group_event_member_unblocked">l-ai blocat pe %s</string>
     <string name="chunks_deleted">Bucăți șterse</string>
     <string name="your_ICE_servers">Serverele tale ICE</string>
@@ -2174,7 +2011,6 @@
     <string name="connection_error_blocked">Conexiune blocată</string>
     <string name="connection_error_blocked_desc">Conexiunea este blocată de operatorul serverului:\n%1$s.</string>
     <string name="appearance_app_toolbars">Bările de instrumente ale aplicației</string>
-    <string name="v6_1_better_security">Securitate îmbunătățită ✅</string>
     <string name="delete_chat_list_warning">Toate conversațiile vor fi eliminate din lista %s, iar lista va fi ștearsă</string>
     <string name="switching_profile_error_message">Conexiunea ta a fost mutată la %s, dar a apărut o eroare la schimbarea profilului.</string>
     <string name="chat_database_exported_migrate">Puteți migra baza de date exportată.</string>
@@ -2205,8 +2041,6 @@
     <string name="operator_conditions_will_be_accepted_on">Condițiile vor fi acceptate pe: %s.</string>
     <string name="operator_added_xftp_servers">Servere media și de fișiere adăugate</string>
     <string name="appearance_bars_blur_radius">Estompare</string>
-    <string name="v5_3_discover_join_groups_descr">- conectare la serviciul de directoare (BETA)!\n- confirmări de livrare (până la 20 de membri).\n- mai rapid și mai stabil.</string>
-    <string name="v6_0_your_contacts_descr">Arhivează contactele pentru a conversa mai târziu.</string>
     <string name="connect_plan_you_are_already_connecting_to_vName"><![CDATA[Vă conectați deja la <b>%1$s</b>.]]></string>
     <string name="non_content_uri_alert_text">Ai partajat o cale de fișier nevalidă. Raportează problema dezvoltatorilor aplicației.</string>
     <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobil: atinge <b>Deschide în aplicația mobilă</b>, apoi atinge <b>Conectare</b> în aplicație.]]></string>
@@ -2232,9 +2066,6 @@
     <string name="support_chat">Convorbire cu administratori</string>
     <string name="accept_pending_member_button">Acceptă</string>
     <string name="accept_pending_member_alert_title">Acceptă membru</string>
-    <string name="v6_1_message_dates_descr">Date de mesaj îmbunătățite.</string>
-    <string name="v6_3_better_groups_performance">Performanță îmbunătățită a grupurilor</string>
-    <string name="v6_3_better_privacy_and_security">Confidențialitate și securitate îmbunătățite</string>
     <string name="remote_host_error_inactive"><![CDATA[Telefonul <b>%s</b> este inactiv]]></string>
     <string name="remote_host_error_missing"><![CDATA[Telefonul <b>%s</b> lipsește]]></string>
     <string name="connect_plan_this_is_your_link_for_group_vName"><![CDATA[Acesta este linkul tău pentru grupul <b>%1$s</b>!]]></string>
@@ -2294,7 +2125,6 @@
     <string name="you_will_be_connected_when_group_host_device_is_online">Vei fi conectat la grup atunci când dispozitivul gazdei grupului va fi online, te rugăm să aștepți sau să verifici mai târziu!</string>
     <string name="you_will_be_connected_when_your_connection_request_is_accepted">Vei fi conectat când cererea ta de conectare va fi acceptată, te rugăm să aștepți sau să verifici mai târziu!</string>
     <string name="accept_pending_member_alert_confirmation_as_observer">Acceptați ca observator</string>
-    <string name="v6_1_better_user_experience">Experiență de utilizare îmbunătățită</string>
     <string name="group_new_support_chat_one">1 chat cu un membru</string>
     <string name="report_archive_alert_desc_all">Toate rapoartele vor fi arhivate pentru tine.</string>
     <string name="turn_off_battery_optimization"><![CDATA[<b>Permiteți</b> în următoarea fereastră de dialog să primească notificări instantaneu.]]></string>
@@ -2324,10 +2154,7 @@
     <string name="short_descr__field">Biografie:</string>
     <string name="bio_too_large">Biografie prea mare</string>
     <string name="context_user_picker_cant_change_profile_alert_title">Nu se poate modifica profilul</string>
-    <string name="v6_4_support_chat">Conversează cu administratorii</string>
-    <string name="v6_4_review_members_descr">Conversează cu membrii înainte ca aceștia să se alăture.</string>
     <string name="compose_view_connect">Conectează-te</string>
-    <string name="v6_4_connect_faster">Conectează-te mai rapid! 🚀</string>
     <string name="contact_should_accept">contactul ar trebui să accepte…</string>
     <string name="group_descr_too_large">Descriere prea lungă</string>
     <string name="error_changing_user">Eroare la modificarea profilului</string>
@@ -2336,8 +2163,6 @@
     <string name="connect_plan_join_name">Alătură-te canalului %s</string>
     <string name="connect_plan_connect_to_name">Conectează-te la %s</string>
     <string name="error_rejecting_contact_request">Eroare la respingerea cererii de contact</string>
-    <string name="v6_4_1_new_interface_languages">4 noi limbi de interfață</string>
-    <string name="v6_4_1_new_interface_languages_descr">Catalană, Indoneziană, Română și Vietnameză - mulțumită utilizatorilor noștri!</string>
     <string name="e2ee_info_e2ee"><![CDATA[Mesajele sunt protejate prin <b>criptare end-to-end</b>.]]></string>
     <string name="connect_plan_open_new_chat">Deschide o conversație nouă</string>
     <string name="connect_plan_open_new_group">Creează un grup nou</string>
@@ -2345,8 +2170,6 @@
     <string name="open_to_connect">Deschide pentru conectare</string>
     <string name="group_preview_open_to_join">Deschide pentru a te alătura</string>
     <string name="private_routing_timeout">Timp de așteptare depășit pentru rutarea privată</string>
-    <string name="v6_4_connect_faster_descr">Te poți conecta la conversație și poți trimite mesaje imediat ce apeși pe Conectare.</string>
-    <string name="v6_4_role_moderator">Rol nou în grup: Moderator</string>
     <string name="group_short_descr_field">Descriere scurtă:</string>
     <string name="share_profile_via_link">Actualizezi la o adresă permanentă?</string>
     <string name="address_welcome_message">Mesaj de bun venit</string>
@@ -2357,39 +2180,29 @@
     <string name="rcv_direct_event_group_inv_link_received">cerere de conectare din grupul %1$s</string>
     <string name="error_preparing_contact">Eroare la deschiderea conversației</string>
     <string name="error_preparing_group">Eroare la deschiderea grupului</string>
-    <string name="v6_4_message_delivery_descr">Mai puțin trafic pe rețelele mobile.</string>
     <string name="share_profile_via_link_alert_text">Adresa va fi scurtă, iar profilul tău va fi partajat prin intermediul acestei adrese.</string>
     <string name="share_profile_via_link_alert_confirm">Actualizează</string>
-    <string name="v6_4_1_short_address">Adresă SimpleX scurtă</string>
     <string name="chat_banner_connect_to_chat">Atinge Conectare pentru a începe conversația</string>
-    <string name="v6_4_1_short_address_create">Creează-ți adresa</string>
     <string name="chat_banner_accept_contact_request">Acceptă cererea de contact</string>
     <string name="compose_view_send_contact_request_alert_text"><![CDATA[Vei putea trimite mesaje <b>doar după ce cererea ta este acceptată</b>.]]></string>
     <string name="files_prohibited_in_this_chat">Fișierele și conținutul media sunt interzise în această conversație.</string>
-    <string name="v6_4_1_keep_chats_clean_descr">Activează implicit mesajele care dispar.</string>
     <string name="both_you_and_your_contact_can_send_files">Atât tu, cât și contactul tău puteți trimite fișiere și conținut media.</string>
     <string name="allow_your_contacts_to_send_files_and_media">Permite contactelor tale să trimită fișiere și conținut media.</string>
     <string name="chat_banner_business_connection">Conexiune de afaceri</string>
     <string name="member_is_deleted_cant_accept_request">Membrul a fost șters – nu poate accepta cererea</string>
     <string name="allow_files_and_media_only_if">Permite fișierele și conținutul media doar dacă persoana de contact le permite.</string>
     <string name="deprecated_options_section">Opțiuni depreciate</string>
-    <string name="v6_4_1_keep_chats_clean">Păstrează-ți conversațiile curate</string>
     <string name="private_routing_no_session">Nicio sesiune de rutare privată</string>
     <string name="privacy_chat_list_open_full_web_link">Deschide linkul complet</string>
     <string name="open_to_use_bot">Deschide pentru a folosi botul</string>
     <string name="prohibit_sending_files_and_media">Interzice trimiterea de fișiere și conținut media.</string>
     <string name="network_option_protocol_timeout_background">Timp de expirare protocol în fundal</string>
-    <string name="v6_4_review_members">Revizuiește membrii grupului</string>
     <string name="compose_view_send_contact_request_alert_question">Trimiți cerere de contact?</string>
     <string name="compose_view_send_request">Trimite cererea</string>
     <string name="compose_view_send_request_without_message">Trimite cererea fără mesaj</string>
-    <string name="v6_4_support_chat_descr">Trimite feedbackul tău privat grupurilor.</string>
-    <string name="v6_4_1_welcome_contacts_descr">Setează biografia și mesajul de bun venit al profilului.</string>
-    <string name="v6_4_1_short_address_share">Partajează-ți adresa</string>
     <string name="chat_banner_send_request_to_connect">Atinge Conectează-te pentru a trimite cererea</string>
     <string name="chat_banner_connect_to_use_bot">Atinge Conectează-te pentru a folosi botul</string>
     <string name="share_group_profile_via_link">Actualizezi linkul grupului?</string>
-    <string name="v6_4_1_welcome_contacts">Urează bun venit contactelor tale 👋</string>
     <string name="short_descr">Biografia ta:</string>
     <string name="chat_banner_your_business_contact">Contactul tău de afaceri</string>
     <string name="chat_banner_your_contact">Contactul tău</string>
@@ -2404,9 +2217,7 @@
     <string name="time_to_disappear_is_set_only_for_new_contacts">Timpul de dispariție este setat doar pentru contactele noi.</string>
     <string name="cant_send_commands_alert_text">Pentru a trimite comenzi, trebuie să fii conectat.</string>
     <string name="context_user_picker_cant_change_profile_alert_message">Pentru a folosi un alt profil după încercarea de conectare, șterge conversația și folosește din nou linkul.</string>
-    <string name="v6_4_1_short_address_update">Actualizează-ți adresa</string>
     <string name="sanitize_links_toggle">Elimină urmărirea linkurilor</string>
-    <string name="v6_4_role_moderator_descr">Șterge mesaje și blochează membri.</string>
     <string name="chat_banner_join_group">Atinge Alătură-te grupului</string>
     <string name="upgrade_group_link">Actualizează linkul grupului</string>
     <string name="context_user_picker_your_profile">Profilul tău</string>
@@ -2633,15 +2444,4 @@
     <string name="badges_investor_offer_supporter">Investește $100+ și primește o insignă gratuită.</string>
     <string name="badges_investor_offer_legend">Investește $1000+ și primește o insignă de legendă gratuită.</string>
     <string name="badges_investor_offer_learn_more">Află mai multe pe Wefunder</string>
-    <string name="v7_1_invest">Deține o parte din SimpleX Chat! 🚀</string>
-    <string name="v7_1_supporter_badge_title">Insigne de susținător</string>
-    <string name="v7_1_supporter_badge_descr">Fișiere mai mari, disponibile mai mult timp.</string>
-    <string name="v7_1_supporter_badge_get">Susține SimpleX și primește o insignă.</string>
-    <string name="v7_1_supporter_badge_have">Ai deja o insignă!</string>
-    <string name="v7_1_simplex_names">Nume publice SimpleX</string>
-    <string name="v7_1_simplex_names_descr">Vânzarea începe pe 12 decembrie.</string>
-    <string name="v7_1_channels">Canale mai sigure</string>
-    <string name="v7_1_channels_descr">Adaugă moderatori și semnează fiecare mesaj.</string>
-    <string name="v7_1_flat_layout">Aspect plat și marcare</string>
-    <string name="v7_1_flat_layout_descr">Activează din setările Aspect.</string>
 </resources>

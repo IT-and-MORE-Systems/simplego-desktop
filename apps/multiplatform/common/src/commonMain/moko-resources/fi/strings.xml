@@ -9,7 +9,6 @@
     <string name="chat_item_ttl_week">1 viikko</string>
     <string name="color_primary_variant">Lisäsävy</string>
     <string name="accept_connection_request__question">Hyväksy yhteyspyyntö?</string>
-    <string name="v4_2_group_links_desc">Ylläpitäjät voivat luoda linkkejä ryhmiin liittymiseen.</string>
     <string name="all_app_data_will_be_cleared">Kaikki sovelluksen tiedot poistetaan.</string>
     <string name="allow_voice_messages_question">Sallitaanko ääniviestit?</string>
     <string name="allow_verb">Salli</string>
@@ -25,7 +24,6 @@
     <string name="allow_voice_messages_only_if">Salli ääniviestit vain, jos kontaktisi sallii ne.</string>
     <string name="clear_chat_warning">Kaikki viestit poistetaan - tätä ei voi kumota! Viestit poistuvat VAIN sinulta.</string>
     <string name="color_primary">Sävy</string>
-    <string name="v4_3_improved_server_configuration_desc">Lisää palvelimia skannaamalla QR-koodeja.</string>
     <string name="smp_servers_add_to_another_device">Lisää palvelin toiseen laitteeseen</string>
     <string name="network_settings">Verkon lisäasetukset</string>
     <string name="group_member_role_admin">ylläpitäjä</string>
@@ -38,7 +36,6 @@
     <string name="allow_direct_messages">Salli yksityisviestien lähettäminen jäsenille.</string>
     <string name="allow_to_delete_messages">Salli lähetettyjen viestien peruuttamaton poistaminen.</string>
     <string name="allow_to_send_disappearing">Salli katoavien viestien lähettäminen.</string>
-    <string name="v5_1_self_destruct_passcode_descr">Kaikki tiedot poistetaan, kun se syötetään.</string>
     <string name="settings_section_title_icon">Sovelluksen kuvake</string>
     <string name="full_backup">Sovelluksen tietojen varmuuskopiointi</string>
     <string name="settings_section_title_calls">Puhelut</string>
@@ -124,8 +121,6 @@
     <string name="change_member_role_question">Vaihdetaanko ryhmäroolia?</string>
     <string name="color_secondary_variant">Toissijainen lisäsävy</string>
     <string name="color_background">Tausta</string>
-    <string name="v4_4_verify_connection_security_desc">Vertaa turvakoodeja kontaktiesi kanssa.</string>
-    <string name="v4_5_multiple_chat_profiles_descr">Eri nimet, avatarit ja kuljetuseristys.</string>
     <string name="num_contacts_selected">%d kontaktia valittu</string>
     <string name="custom_time_picker_custom">mukautettu</string>
     <string name="notifications_mode_service">Aina päällä</string>
@@ -227,16 +222,9 @@
     <string name="both_you_and_your_contact_can_send_disappearing">Sekä sinä että kontaktisi voitte lähettää katoavia viestejä.</string>
     <string name="chat_preferences_contact_allows">Kontakti sallii</string>
     <string name="chat_preferences_default">oletus (%s)</string>
-    <string name="v4_4_disappearing_messages">Katoavat viestit</string>
     <string name="copied">Kopioitu leikepöydälle</string>
     <string name="mtr_error_no_down_migration">tietokantaversio on uudempi kuin sovellus, mutta ei alaspäin siirtymistä: %s</string>
     <string name="mtr_error_different">erilainen siirto sovelluksessa/tietokannassa: %s / %s</string>
-    <string name="v4_2_auto_accept_contact_requests">Hyväksy yhteydenottopyynnöt automaattisesti</string>
-    <string name="v4_6_audio_video_calls">Ääni- ja videopuhelut</string>
-    <string name="v4_6_chinese_spanish_interface">Kiinan ja espanjan käyttöliittymä</string>
-    <string name="v5_1_custom_themes">Mukautetut teemat</string>
-    <string name="v5_1_better_messages">Parempia viestejä</string>
-    <string name="v5_1_custom_themes_descr">Mukauta ja jaa väriteemoja.</string>
     <string name="onboarding_notifications_mode_periodic_desc"><![CDATA[<b>Hyvä akulle</b>. Taustapalvelu tarkistaa viestit 10 minuutin välein. Saatat jättää vastaamatta puheluihin tai kiireellisiin viesteihin.]]></string>
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b>Käyttää enemmän akkua</b>! Taustapalvelu toimii aina – ilmoitukset näytetään heti, kun viestejä on saatavilla.]]></string>
     <string name="decryption_error">Salauksen purkuvirhe</string>
@@ -306,7 +294,6 @@
     <string name="button_create_group_link">Luo linkki</string>
     <string name="button_delete_group">Poista ryhmä</string>
     <string name="delete_link_question">Poista linkki?</string>
-    <string name="v5_0_app_passcode">Sovelluksen pääsykoodi</string>
     <string name="keychain_allows_to_receive_ntfs">Android Keystorea käytetään salalauseen turvalliseen tallentamiseen, kun käynnistät sovelluksen uudelleen tai vaihdat tunnuslausetta – se mahdollistaa ilmoitusten vastaanottamisen.</string>
     <string name="change_database_passphrase_question">Muutetaanko tietokannan tunnuslause?</string>
     <string name="database_downgrade">Tietokannan alentaminen</string>
@@ -331,7 +318,6 @@
     <string name="both_you_and_your_contacts_can_delete">Sekä sinä että kontaktisi voitte peruuttamattomasti poistaa lähetetyt viestit.</string>
     <string name="both_you_and_your_contact_can_make_calls">Sekä sinä että kontaktisi voitte soittaa puheluita.</string>
     <string name="direct_messages_are_prohibited_in_group">Yksityisviestit jäsenten välillä ovat kiellettyjä tässä ryhmässä.</string>
-    <string name="v4_5_transport_isolation_descr">Chat-profiilin (oletus) tai yhteyden (BETA) perusteella.</string>
     <string name="feature_cancelled_item">peruttu %s</string>
     <string name="ttl_day">%d päivä</string>
     <string name="delete_after">Poista jälkeen</string>
@@ -382,7 +368,6 @@
     <string name="incognito_info_protects">Incognito-tila suojaa yksityisyyttäsi käyttämällä uutta satunnaista profiilia jokaiselle kontaktille.</string>
     <string name="ttl_mth">%dmth</string>
     <string name="ttl_m">%dm</string>
-    <string name="v4_6_group_welcome_message">Ryhmän tervetuloviesti</string>
     <string name="enable_self_destruct">Ota itsetuho käyttöön</string>
     <string name="export_database">Vie tietokanta</string>
     <string name="import_database">Tuo tietokanta</string>
@@ -418,7 +403,6 @@
     <string name="if_you_enter_self_destruct_code">Jos syötät itsetuhoutuvan pääsykoodin sovelluksen avaamisen yhteydessä:</string>
     <string name="settings_experimental_features">Kokeelliset ominaisuudet</string>
     <string name="incompatible_database_version">Yhteensopimaton tietokantaversio</string>
-    <string name="v4_6_hidden_chat_profiles">Piilotetut keskusteluprofiilit</string>
     <string name="error_deleting_database">Virhe keskustelujen tietokannan poistamisessa</string>
     <string name="import_database_confirmation">Tuo</string>
     <string name="import_database_question">Tuo keskustelujen-tietokanta?</string>
@@ -433,7 +417,6 @@
     <string name="error_updating_link_for_group">Virhe ryhmälinkin päivittämisessä</string>
     <string name="error_changing_role">Virhe roolin vaihdossa</string>
     <string name="ttl_w">%dw</string>
-    <string name="v4_6_group_moderation">Ryhmän moderointi</string>
     <string name="display_name__field">Profiilin nimi:</string>
     <string name="error_starting_chat">Virhe käynnistettäessä keskustelua</string>
     <string name="error_stopping_chat">Virhe keskustelun lopettamisessa</string>
@@ -442,7 +425,6 @@
     <string name="hide_dev_options">Piilota:</string>
     <string name="encrypted_video_call">e2e-salattu videopuhelu</string>
     <string name="files_and_media_section">Tiedostot ja media</string>
-    <string name="v4_2_group_links">Ryhmälinkit</string>
     <string name="image_will_be_received_when_contact_is_online">Kuva vastaanotetaan, kun kontaktisi on verkossa, odota tai tarkista myöhemmin!</string>
     <string name="if_you_cant_meet_in_person">Jos et voi tavata henkilökohtaisesti, näytä QR-koodi videopuhelussa tai jaa linkki.</string>
     <string name="onboarding_notifications_mode_subtitle">Voit muuttaa sitä myöhemmin asetuksista.</string>
@@ -455,7 +437,6 @@
     <string name="incognito_info_allows">Se mahdollistaa useiden nimettömien yhteyksien muodostamisen yhdessä keskusteluprofiilissa ilman, että niiden välillä on jaettuja tietoja.</string>
     <string name="export_theme">Vie teema</string>
     <string name="group_members_can_send_disappearing">Ryhmän jäsenet voivat lähettää katoavia viestejä.</string>
-    <string name="v4_4_french_interface">Ranskalainen käyttöliittymä</string>
     <string name="invalid_chat">virheellinen keskustelu</string>
     <string name="invalid_data">virheelliset tiedot</string>
     <string name="invalid_message_format">virheellinen viestin muoto</string>
@@ -491,15 +472,12 @@
     <string name="ttl_min">%d min</string>
     <string name="ttl_month">%d kuukausi</string>
     <string name="ttl_s">%ds</string>
-    <string name="v4_3_irreversible_message_deletion">Peruuttamaton viestin poisto</string>
     <string name="for_everybody">Kaikille</string>
     <string name="how_to_use_simplex_chat">Kuinka sitä käytetään</string>
     <string name="enter_one_ICE_server_per_line">ICE-palvelimet (yksi per rivi)</string>
     <string name="error_saving_ICE_servers">Virhe ICE-palvelimien tallentamisessa</string>
     <string name="network_disable_socks_info">Jos vahvistat, viestipalvelimet näkevät IP-osoitteesi ja palveluntarjoajasi - mihin palvelimiin olet yhteydessä.</string>
     <string name="alert_text_skipped_messages_it_can_happen_when">Se voi tapahtua, kun: \n1. Viestit vanhenivat lähettävässä päätelaitteessa kahden päivän päästä tai palvelimessa 30 päivän kuluttua. \n2. Viestin salauksen purku epäonnistui, koska sinä tai kontaktisi käytitte vanhaa varmuuskopiota tietokannasta. \n3. Yhteys vaarantui.</string>
-    <string name="v4_3_improved_privacy_and_security">Parannettu yksityisyys ja turvallisuus</string>
-    <string name="v4_3_improved_server_configuration">Parannettu palvelimen kokoonpano</string>
     <string name="image_saved">Kuva tallennettu galleriaan</string>
     <string name="image_will_be_received_when_contact_completes_uploading">Kuva vastaanotetaan, kun kontaktisi on ladannut sen.</string>
     <string name="choose_file">Tiedosto</string>
@@ -507,11 +485,6 @@
     <string name="error_encrypting_database">Virhe tietokannan salauksessa</string>
     <string name="downgrade_and_open_chat">Alenna ja avaa chat</string>
     <string name="icon_descr_group_inactive">Ei-aktiivinen ryhmä</string>
-    <string name="v4_3_improved_privacy_and_security_desc">Piilota sovellusnäyttö viimeisimmissä sovelluksissa.</string>
-    <string name="v4_5_italian_interface">Italialainen käyttöliittymä</string>
-    <string name="v5_0_large_files_support_descr">Nopea ja ei odotusta, kunnes lähettäjä on online-tilassa!</string>
-    <string name="v4_6_reduced_battery_usage">Entisestä vähentynyt akun käyttö</string>
-    <string name="v5_1_japanese_portuguese_interface">Japanin ja portugalin käyttöliittymä</string>
     <string name="error_saving_file">Virhe tiedoston tallentamisessa</string>
     <string name="icon_descr_help">apua</string>
     <string name="incorrect_code">Väärä turvakoodi!</string>
@@ -566,7 +539,6 @@
     <string name="message_deletion_prohibited_in_chat">Viestien peruuttamaton poisto on kielletty tässä ryhmässä.</string>
     <string name="ttl_months">%d kuukautta</string>
     <string name="ttl_sec">%d sek</string>
-    <string name="v5_1_message_reactions_descr">Vihdoinkin meillä! 🚀</string>
     <string name="custom_time_unit_hours">tuntia</string>
     <string name="please_check_correct_link_and_maybe_ask_for_a_new_one">Tarkista, että käytit oikeaa linkkiä tai pyydä kontaktiasi lähettämään sinulle uusi linkki.</string>
     <string name="sender_may_have_deleted_the_connection_request">Lähettäjä on saattanut poistaa yhteyspyynnön.</string>
@@ -633,7 +605,6 @@
     <string name="save_and_notify_contacts">Tallenna ja ilmoita kontakteille</string>
     <string name="alert_title_skipped_messages">Ohitetut viestit</string>
     <string name="chat_preferences_no">ei</string>
-    <string name="v4_6_group_welcome_message_descr">Aseta uusille jäsenille näytettävä viesti!</string>
     <string name="self_destruct_new_display_name">Uusi näyttönimi:</string>
     <string name="self_destruct_passcode">Itsetuhoutuva pääsykoodi</string>
     <string name="restart_the_app_to_use_imported_chat_database">Käynnistä sovellus uudelleen käyttääksesi tuotua keskustelutietokantaa.</string>
@@ -659,8 +630,6 @@
     <string name="import_theme_error_desc">Varmista, että tiedostolla on oikea YAML-syntaksi. Vie teema saadaksesi esimerkin teematiedostorakenteesta.</string>
     <string name="color_surface">Valikot ja hälytykset</string>
     <string name="color_secondary">Toissijainen</string>
-    <string name="v4_5_message_draft">Viestiluonnos</string>
-    <string name="v4_5_multiple_chat_profiles">Useita keskusteluprofiileja</string>
     <string name="custom_time_picker_select">Valitse</string>
     <string name="error_smp_test_failed_at_step">Testi epäonnistui vaiheessa %s.</string>
     <string name="notifications_mode_periodic">Aloita säännöllisesti</string>
@@ -697,7 +666,6 @@
     <string name="network_options_reset_to_defaults">Palauta oletusasetukset</string>
     <string name="only_you_can_send_disappearing">Vain sinä voit lähettää katoavia viestejä.</string>
     <string name="only_your_contact_can_delete">Vain kontaktisi voi poistaa viestejä peruuttamattomasti (voit merkitä ne poistettavaksi).</string>
-    <string name="v4_3_voice_messages_desc">Enintään 40 sekuntia, vastaanotetaan välittömästi.</string>
     <string name="la_no_app_password">Ei sovelluksen pääsykoodia</string>
     <string name="la_lock_mode_passcode">Pääsykoodin syöttö</string>
     <string name="la_lock_mode">SimpleX Lock -tila</string>
@@ -715,8 +683,6 @@
     <string name="theme_light">Vaalea</string>
     <string name="only_you_can_delete_messages">Vain sinä voit poistaa viestejä peruuttamattomasti (kontaktisi voi merkitä ne poistettavaksi).</string>
     <string name="feature_offered_item">tarjottu %s</string>
-    <string name="v4_6_reduced_battery_usage_descr">Lisää parannuksia on tulossa pian!</string>
-    <string name="v4_6_group_moderation_descr">Nyt järjestelmänvalvojat voivat: \n- poistaa jäsenten viestit. \n- poista jäsenet käytöstä (tarkkailija rooli)</string>
     <string name="save_and_notify_group_members">Tallenna ja ilmoita ryhmän jäsenille</string>
     <string name="stop_chat_confirmation">Lopeta</string>
     <string name="stop_chat_to_export_import_or_delete_chat_database">Pysäytä keskustelut viedäksesi, tuodaksesi tai poistaaksesi keskustelujen tietokannan. Et voi vastaanottaa ja lähettää viestejä, kun keskustelut on pysäytetty.</string>
@@ -735,7 +701,6 @@
     <string name="show_developer_options">Näytä kehittäjävaihtoehdot</string>
     <string name="only_group_owners_can_change_prefs">Vain ryhmän omistajat voivat muuttaa ryhmän asetuksia.</string>
     <string name="new_in_version">Uutta %s:ssä</string>
-    <string name="v4_2_security_assessment">Turvallisuusarviointi</string>
     <string name="message_delivery_error_desc">Todennäköisesti tämä kontakti on poistanut yhteyden sinuun.</string>
     <string name="auth_open_chat_profiles">Avaa keskusteluprofiileja</string>
     <string name="icon_descr_send_message">Lähetä viesti</string>
@@ -750,8 +715,6 @@
     <string name="only_your_contact_can_send_voice">Vain kontaktisi voi lähettää ääniviestejä.</string>
     <string name="prohibit_sending_voice">Estä ääniviestien lähettäminen.</string>
     <string name="prohibit_message_deletion">Estä peruuttamaton viestien poistaminen.</string>
-    <string name="v4_4_french_interface_descr">Kiitos käyttäjille – osallistu Weblaten kautta!</string>
-    <string name="v4_5_reduced_battery_usage">Pienempi akun käyttö</string>
     <string name="opening_database">Avataan tietokantaa…</string>
     <string name="marked_deleted_description">merkitty poistetuksi</string>
     <string name="moderated_item_description">moderaattori %s</string>
@@ -802,8 +765,6 @@
     <string name="users_delete_data_only">Vain paikalliset profiilitiedot</string>
     <string name="color_received_message">Vastaanotettu viesti</string>
     <string name="color_sent_message">Lähetetty viesti</string>
-    <string name="v5_0_polish_interface">Puolalainen käyttöliittymä</string>
-    <string name="v5_0_polish_interface_descr">Kiitos käyttäjille – osallistu Weblaten kautta!</string>
     <string name="send_verb">Lähetä</string>
     <string name="toast_permission_denied">Lupa evätty!</string>
     <string name="chat_help_tap_button">Napauta -painike</string>
@@ -817,11 +778,9 @@
     <string name="network_use_onion_hosts_required_desc">Yhteyden muodostamiseen tarvitaan Onion-isäntiä. \nHuomioi: et voi muodostaa yhteyttä palvelimiin ilman .onion-osoitetta.</string>
     <string name="callstate_received_answer">vastaus saatu…</string>
     <string name="icon_descr_call_rejected">Hylätty puhelu</string>
-    <string name="v4_6_chinese_spanish_interface_descr">Kiitos käyttäjille – osallistu Weblaten kautta!</string>
     <string name="profile_password">Profiilin salasana</string>
     <string name="reset_color">Oletusvärit</string>
     <string name="prohibit_sending_voice_messages">Estä ääniviestien lähettäminen.</string>
-    <string name="v4_4_disappearing_messages_desc">Lähetetyt viestit poistetaan asetetun ajan kuluttua.</string>
     <string name="add_contact_or_create_group">Aloita uusi keskustelu</string>
     <string name="ok">OK</string>
     <string name="no_details">ei tietoja</string>
@@ -832,11 +791,6 @@
     <string name="database_backup_can_be_restored">Tietokannan tunnuslauseen muuttamista ei suoritettu loppuun.</string>
     <string name="database_migrations">Siirrot: %s</string>
     <string name="whats_new_read_more">Lue lisää</string>
-    <string name="v4_4_live_messages_desc">Vastaanottajat näkevät päivitykset, kun kirjoitat niitä.</string>
-    <string name="v4_5_reduced_battery_usage_descr">Lisää parannuksia on tulossa pian!</string>
-    <string name="v4_5_italian_interface_descr">Kiitos käyttäjille – osallistu Weblaten kautta!</string>
-    <string name="v5_0_app_passcode_descr">Aseta se järjestelmän todennuksen sijaan.</string>
-    <string name="v4_6_audio_video_calls_descr">Tukee bluetoothia ja muita parannuksia.</string>
     <string name="lock_not_enabled">SimpleX Lock ei ole käytössä!</string>
     <string name="icon_descr_sent_msg_status_send_failed">lähetys epäonnistui</string>
     <string name="icon_descr_sent_msg_status_sent">lähetetty</string>
@@ -845,8 +799,6 @@
     <string name="security_code">Turvakoodi</string>
     <string name="show_dev_options">Näytä:</string>
     <string name="alert_text_msg_bad_hash">Edellisen viestin tarkiste on erilainen.</string>
-    <string name="v4_4_live_messages">Live-viestit</string>
-    <string name="v4_6_hidden_chat_profiles_descr">Suojaa keskusteluprofiilisi salasanalla!</string>
     <string name="ntf_channel_messages">SimpleX Chat -viestit</string>
     <string name="ntf_channel_calls">SimpleX Chat -puhelut</string>
     <string name="notification_preview_mode_message_desc">Näytä kontakti ja viesti</string>
@@ -946,13 +898,8 @@
     <string name="only_you_can_add_message_reactions">Vain sinä voit lisätä viestireaktioita.</string>
     <string name="prohibit_sending_disappearing">Estä katoavien viestien lähettäminen.</string>
     <string name="prohibit_message_reactions_group">Estä viestireaktiot.</string>
-    <string name="v4_5_private_filenames">Yksityiset tiedostonimet</string>
-    <string name="v5_1_message_reactions">Viestireaktiot</string>
     <string name="message_reactions_are_prohibited">Viestireaktiot ovat kiellettyjä tässä ryhmässä.</string>
     <string name="feature_offered_item_with_param">tarjottu %s: %2s</string>
-    <string name="v4_5_message_draft_descr">Säilytä viimeinen viestiluonnos liitteineen.</string>
-    <string name="v5_1_self_destruct_passcode">Itsetuhoutuva pääsykoodi</string>
-    <string name="v4_2_security_assessment_desc">Trail of Bits on tarkastanut SimpleX Chatin tietoturvan.</string>
     <string name="custom_time_unit_minutes">minuuttia</string>
     <string name="custom_time_unit_months">kuukautta</string>
     <string name="custom_time_unit_seconds">sekuntia</string>
@@ -1002,7 +949,6 @@
     <string name="wrong_passphrase">Väärä tietokannan tunnuslause</string>
     <string name="you_are_invited_to_group_join_to_connect_with_group_members">Sinut on kutsuttu ryhmään. Liity ottaaksesi yhteyttä ryhmän jäseniin.</string>
     <string name="youve_accepted_group_invitation_connecting_to_inviting_group_member">Liityit tähän ryhmään. Muodostetaan yhteyttä ryhmän jäsenten kutsumiseksi.</string>
-    <string name="v4_4_verify_connection_security">Tarkista yhteyden suojaus</string>
     <string name="moderate_message_will_be_marked_warning">Viesti merkitään moderoiduksi kaikille jäsenille.</string>
     <string name="video_will_be_received_when_contact_completes_uploading">Video vastaanotetaan, kun kontaktisi on ladannut sen.</string>
     <string name="your_chats">Keskustelusi</string>
@@ -1013,7 +959,6 @@
     <string name="messages_section_description">Tämä asetus koskee nykyisen keskusteluprofiilisi viestejä</string>
     <string name="delete_files_and_media_desc">Tätä toimintoa ei voi kumota - kaikki vastaanotetut ja lähetetyt tiedostot ja media poistetaan. Matalan resoluution kuvat säilyvät.</string>
     <string name="unknown_error">Tuntematon virhe</string>
-    <string name="v4_3_irreversible_message_deletion_desc">Kontaktisi voivat sallia viestien täydellisen poistamisen.</string>
     <string name="your_current_chat_database_will_be_deleted_and_replaced_with_the_imported_one">Nykyinen keskustelut-tietokantasi poistetaan ja korvataan tuodulla tietokannalla. \nTätä toimenpidettä ei voi perua - profiilisi, yhteystietosi, viestisi ja tiedostosi menetetään peruuttamattomasti.</string>
     <string name="delete_chat_profile_action_cannot_be_undone_warning">Tätä toimintoa ei voi kumota - profiilisi, kontaktisi, viestisi ja tiedostosi poistuvat peruuttamattomasti.</string>
     <string name="you_can_hide_or_mute_user_profile">Voit piilottaa tai mykistää käyttäjäprofiilin - pidä sitä painettuna avataksesi valikon.</string>
@@ -1044,7 +989,6 @@
     <string name="member_role_will_be_changed_with_notification">Rooli muuttuu muotoon %s. Kaikille ryhmän jäsenille ilmoitetaan asiasta.</string>
     <string name="member_role_will_be_changed_with_invitation">Rooli muuttuu muotoon %s. Jäsen saa uuden kutsun.</string>
     <string name="voice_prohibited_in_this_chat">Ääniviestit ovat kiellettyjä tässä keskustelussa.</string>
-    <string name="v4_3_voice_messages">Ääniviestit</string>
     <string name="trying_to_connect_to_server_to_receive_messages">Yritetään muodostaa yhteys palvelimeen, jota käytetään viestien vastaanottamiseen tältä kontaktilta.</string>
     <string name="unknown_message_format">tuntematon viestimuoto</string>
     <string name="description_via_group_link">ryhmälinkillä</string>
@@ -1069,7 +1013,6 @@
     <string name="update_network_settings_question">Päivitä verkkoasetukset?</string>
     <string name="updating_settings_will_reconnect_client_to_all_servers">Asetusten päivittäminen yhdistää asiakkaan uudelleen kaikkiin palvelimiin.</string>
     <string name="color_title">Otsikko</string>
-    <string name="v4_2_auto_accept_contact_requests_desc">Valinnaisella tervetuloviestillä.</string>
     <string name="you_have_no_chats">Sinulla ei ole keskusteluja</string>
     <string name="images_limit_title">Liikaa kuvia!</string>
     <string name="your_ICE_servers">ICE-palvelimesi</string>
@@ -1087,9 +1030,6 @@
     <string name="this_string_is_not_a_connection_link">Tämä merkkijono ei ole yhteyslinkki!</string>
     <string name="settings_section_title_you">Sinä</string>
     <string name="upgrade_and_open_chat">Päivitä ja avaa keskustelu</string>
-    <string name="v4_5_private_filenames_descr">Aikavyöhykkeen suojaamiseksi kuva-/äänitiedostot käyttävät UTC:tä.</string>
-    <string name="v5_0_large_files_support">Videot ja tiedostot 1 Gt asti</string>
-    <string name="v5_1_better_messages_descr">- ääniviestejä enintään 5 minuuttia. \n- muokattava kesto katoaville. \n- muokkaushistoria.</string>
     <string name="you_can_turn_on_lock">Voit ottaa SimpleX Lockin käyttöön Asetusten kautta.</string>
     <string name="icon_descr_received_msg_status_unread">lukematon</string>
     <string name="image_descr_simplex_logo">SimpleX Logo</string>
@@ -1150,7 +1090,6 @@
     <string name="incognito_random_profile">Satunnainen profiilisi</string>
     <string name="update_network_settings_confirmation">Päivitä</string>
     <string name="voice_messages_are_prohibited">Ääniviestit ovat kiellettyjä tässä ryhmässä.</string>
-    <string name="v4_5_transport_isolation">Kuljetuksen eristäminen</string>
     <string name="custom_time_unit_weeks">viikkoa</string>
     <string name="shutdown_alert_desc">Ilmoitukset lakkaavat toimimasta, kunnes käynnistät sovelluksen uudelleen</string>
     <string name="settings_shutdown">Sulje</string>
@@ -1158,8 +1097,6 @@
     <string name="settings_restart_app">Käynnistä uudelleen</string>
     <string name="shutdown_alert_question">Sulje?</string>
     <string name="la_mode_off">Pois</string>
-    <string name="v5_2_message_delivery_receipts">Viestien toimituskuittaukset!</string>
-    <string name="v5_2_more_things_descr">- vakaampi viestien toimitus. \n- hieman paremmat ryhmät. \n- ja paljon muuta!</string>
     <string name="delivery_receipts_are_disabled">Toimituskuittaukset poissa käytöstä!</string>
     <string name="you_can_enable_delivery_receipts_later">Voit ottaa käyttöön myöhemmin asetusten kautta</string>
     <string name="you_can_enable_delivery_receipts_later_alert">Voit ottaa ne käyttöön myöhemmin sovelluksen Yksityisyys &amp; Turvallisuus -asetuksista.</string>
@@ -1216,8 +1153,6 @@
     <string name="send_receipts_disabled_alert_title">Kuittaukset pois käytöstä</string>
     <string name="send_receipts_disabled_alert_msg">Ryhmällä on yli %1$d jäsentä, toimituskuittauksia ei lähetetä.</string>
     <string name="recipient_colon_delivery_status">%s: %s</string>
-    <string name="v5_2_more_things">Muutama asia lisää</string>
-    <string name="v5_2_fix_encryption">Pidä kontaktisi</string>
     <string name="receipts_section_contacts">Kontaktit</string>
     <string name="receipts_contacts_disable_for_all">Poista käytöstä kaikilta</string>
     <string name="receipts_contacts_enable_for_all">Salli kaikille</string>
@@ -1243,9 +1178,6 @@
     <string name="fix_connection_question">Korjaa yhteys?</string>
     <string name="allow_to_send_files">Salli tiedostojen ja median lähettäminen.</string>
     <string name="prohibit_sending_files">Estä tiedostojen ja median lähettäminen.</string>
-    <string name="v5_2_disappear_one_message">Hävitä yksi viesti</string>
-    <string name="v5_2_fix_encryption_descr">Korjaa salaus varmuuskopioiden palauttamisen jälkeen.</string>
-    <string name="v5_2_disappear_one_message_descr">Jopa kun ei käytössä keskustelussa.</string>
     <string name="receipts_groups_disable_keep_overrides">Poista käytöstä (pidä ryhmäohitukset)</string>
     <string name="receipts_groups_enable_for_all">Salli kaikille ryhmille</string>
     <string name="receipts_groups_title_enable">Salli kuittaukset ryhmille?</string>
@@ -1262,10 +1194,7 @@
     <string name="connect_via_member_address_alert_desc">Yhteyspyyntö lähetetään tälle ryhmän jäsenelle.</string>
     <string name="delivery_receipts_title">Toimituskuittaukset!</string>
     <string name="enable_receipts_all">Salli</string>
-    <string name="v5_2_favourites_filter_descr">Suodata lukemattomia- ja suosikkikeskusteluja.</string>
-    <string name="v5_2_favourites_filter">Löydä keskustelut nopeammin</string>
     <string name="sending_delivery_receipts_will_be_enabled">Toimituskuittauksien lähettäminen otetaan käyttöön kaikille kontakteille.</string>
-    <string name="v5_2_message_delivery_receipts_descr">Toinen kuittaus, joka uupui! ✅</string>
     <string name="error_synchronizing_connection">Virhe yhteyden synkronoinnissa</string>
     <string name="no_history">Ei historiaa</string>
     <string name="database_will_be_encrypted_and_passphrase_stored_in_settings">Tietokanta salataan ja tunnuslause tallennetaan asetuksiin.</string>
@@ -1282,10 +1211,6 @@
     <string name="socks_proxy_setting_limitations"><![CDATA[<b> Huomioi </b>: Viesti- ja tiedostovälittimet yhdistetään SOCKS-proxyn kautta. Puhelut ja linkin esikatselut käyttävät suoraa yhteyttä.]]></string>
     <string name="encrypt_local_files">Salaa paikalliset tiedostot</string>
     <string name="rcv_group_event_open_chat">Avaa</string>
-    <string name="v5_3_new_desktop_app">Uusi työpöytäsovellus!</string>
-    <string name="v5_3_new_interface_languages">6 uutta käyttöliittymän kieltä</string>
-    <string name="v5_3_discover_join_groups">Löydä ryhmiä ja liity niihin</string>
-    <string name="v5_3_new_desktop_app_descr">Luo uusi profiili työpöytäsovelluksessa. 💻</string>
     <string name="invalid_file_link">Virheellinen linkki</string>
     <string name="invalid_qr_code">Virheellinen QR-koodi</string>
     <string name="network_type_no_network_connection">Ei verkkoyhteyttä</string>
@@ -1391,8 +1316,6 @@
     <string name="group_member_status_unknown_short">tuntematon</string>
     <string name="remove_member_button">Poista jäsen</string>
     <string name="simplex_links">SimpleX-linkit</string>
-    <string name="v5_6_quantum_resistant_encryption">Kvanttiturvallinen salaus</string>
-    <string name="v5_7_network">Verkon hallinta</string>
     <string name="enter_this_device_name">Kirjoita tämän laitteen nimi…</string>
     <string name="verify_connection">Vahvista yhteys</string>
     <string name="desktop_devices">Työpöytälaitteet</string>

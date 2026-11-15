@@ -3,7 +3,6 @@
     <string name="search_verb">Pretraži</string>
     <string name="la_mode_off">Isključeno</string>
     <string name="abort_switch_receiving_address_confirm">Prekini</string>
-    <string name="v6_1_forward_many_messages_descr">Prosledi do 20 poruka odjednom.</string>
     <string name="notification_display_mode_hidden_desc">Sakriti kontakt i poruku</string>
     <string name="n_file_errors">%1$d greska(e) datoteka:\n%2$s</string>
     <string name="forward_files_in_progress_desc">%1$d datoteka se i dalje preuzima.</string>
@@ -32,8 +31,6 @@
     <string name="settings_section_title_help">Pomoć</string>
     <string name="delete_group_for_self_cannot_undo_warning">Grupa će biti obrisana za Vas – ovo ne može da se poništi!</string>
     <string name="color_primary">Akcenat</string>
-    <string name="v4_2_group_links">Grupni linkovi</string>
-    <string name="v5_5_new_interface_languages">Madjarski i Turski UI</string>
     <string name="how_to_use_markdown">Kako koristiti markdown</string>
     <string name="from_gallery_button">Iz Galerije</string>
     <string name="group_reports_active_one">1 izveštaj</string>
@@ -48,8 +45,6 @@
     <string name="full_name__field">Celo Ime:</string>
     <string name="icon_descr_hang_up">Prekini poziv</string>
     <string name="accept_feature">Prihvatiti</string>
-    <string name="v4_4_french_interface">Francuski interfejs</string>
-    <string name="v4_3_improved_privacy_and_security_desc">Sakriti ekran aplikacije u nedavnim aplikacijama.</string>
     <string name="custom_time_unit_hours">sati</string>
     <string name="send_disappearing_message_30_seconds">30 sekundi</string>
     <string name="hide_dev_options">Sakriti:</string>
@@ -82,7 +77,6 @@
     <string name="group_member_status_group_deleted">grupa odstranjena</string>
     <string name="info_row_group">Grupa</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Ako izabereš da odbiješ pošiljalac NEĆE biti obavešten.</string>
-    <string name="v4_6_hidden_chat_profiles">Skriveni razgovori</string>
     <string name="delete_group_for_all_members_cannot_undo_warning">Grupa će biti obrisana za sve članove – ovo se ne može poništiti!</string>
     <string name="host_verb">Domaćin</string>
     <string name="onboarding_notifications_mode_subtitle">Kako utiče na bateriju</string>
@@ -95,7 +89,6 @@
     <string name="send_disappearing_message_1_minute">1 minut</string>
     <string name="accept_contact_button">Prihvatiti</string>
     <string name="wallpaper_preview_hello_bob">Dobro jutro!</string>
-    <string name="v4_6_reduced_battery_usage">Dodatno smanjena potrošnja baterije.</string>
     <string name="about_simplex">O SimpleX</string>
     <string name="display_name_accepted_invitation">prihvaćena pozivnica</string>
     <string name="info_view_message_button">poruka</string>
@@ -113,7 +106,6 @@
     <string name="share_text_sent_at">Poslano u: %s</string>
     <string name="update_network_settings_confirmation">Ažuriraj</string>
     <string name="profile_password">Šifra profila</string>
-    <string name="v5_6_safer_groups_descr">Administratori mogu da blokiraju.</string>
     <string name="servers_info_modal_error_title">Greška</string>
     <string name="create_1_time_link">Napravi jednokratnu poveznicu</string>
     <string name="paste_button">Nalepiti</string>
@@ -138,7 +130,6 @@
     <string name="messages_section_title">Poruke</string>
     <string name="group_member_role_admin">administrator</string>
     <string name="share_text_deleted_at">Odstranjeno u: %s</string>
-    <string name="v5_7_shape_profile_images">Oblikuj profilne slike</string>
     <string name="servers_info_subscriptions_connections_subscribed">Aktivne veze</string>
     <string name="smp_servers_add_to_another_device">Dodaj na drugi uredjaj</string>
     <string name="error">Greška</string>
@@ -177,7 +168,6 @@
     <string name="migrate_from_device_archive_and_upload">Arhiviraj i otpremi</string>
     <string name="button_delete_chat">Odstraniti razgovor</string>
     <string name="display_name__field">Ime profila:</string>
-    <string name="v4_3_improved_server_configuration_desc">Dodaj server skeniranjem QR koda.</string>
     <string name="update_database">Ažuriraj</string>
     <string name="color_primary_variant">Dodatni akcent</string>
     <string name="delete_group_menu_action">Odstraniti</string>
@@ -232,7 +222,6 @@
     <string name="network_settings_title">Napredna podešavanja</string>
     <string name="icon_descr_call_progress">Poziv u toku</string>
     <string name="settings_section_title_calls">Pozivi</string>
-    <string name="v5_4_block_group_members">Blokiraj članove grupe</string>
     <string name="file_not_approved_title">Nepoznati serveri!</string>
     <string name="icon_descr_file">Datoteka</string>
     <string name="choose_file">Datoteka</string>
@@ -245,7 +234,6 @@
     <string name="server_connecting">povezivanje</string>
     <string name="connected_mobile">Povezan telefon</string>
     <string name="settings_section_title_you">Vi</string>
-    <string name="v6_0_privacy_blur">Zamućeno za bolju privatnost.</string>
     <string name="ttl_months">%d meseca(i)</string>
     <string name="icon_descr_call_ended">Poziv završen</string>
     <string name="cancel_verb">Poništiti</string>
@@ -294,7 +282,6 @@
     <string name="network_session_mode_user">Profil Chata</string>
     <string name="app_check_for_updates_notice_disable">Onemogućiti</string>
     <string name="ttl_week">%d nedelja</string>
-    <string name="v5_4_more_things_descr">- neobavezno obavestiti o obrisanim kontaktima.\n- imena profila sa razmacima.\n- i još mnogo toga!\"</string>
     <string name="migrate_to_device_importing_archive">Uvoženje arhive</string>
     <string name="servers_info_files_tab">Datoteke</string>
     <string name="servers_info_uploaded">Otpremljeno</string>
@@ -312,7 +299,6 @@
     <string name="info_row_disappears_at">Nestaje u</string>
     <string name="files_and_media">Datoteke i medijski sadržaji</string>
     <string name="feature_roles_all_members">svi članovi</string>
-    <string name="v4_4_disappearing_messages">Poruke koje nestaju</string>
     <string name="member_info_member_disabled">onemogućeno</string>
     <string name="allow_calls_question">Dozvoliti pozive?</string>
     <string name="la_seconds">%d sekunde(i)</string>
@@ -393,7 +379,6 @@
     <string name="icon_descr_audio_on">Audio uključeno</string>
     <string name="theme_black">Crna</string>
     <string name="chat_preferences_off">isključeno</string>`
-  <string name="v4_5_italian_interface_descr">Zahvaljujući korisnicima – doprinesi pomoću Weblate!</string>
     <string name="migrate_from_device_start_chat">Započeti razgovor</string>
     <string name="italic_text">italic</string>
     <string name="edit_verb">Urediti</string>
@@ -424,12 +409,10 @@
     <string name="color_secondary">Sekundarni</string>
     <string name="receipts_section_contacts">Kontakti</string>
     <string name="privacy_media_blur_radius_off">Isključeno</string>
-    <string name="v5_0_polish_interface_descr">Zahvaljujući korisnicima – doprinesi pomoću Weblate!</string>
     <string name="enable_receipts_all">Omogućiti</string>
     <string name="your_servers">Vaši serveri</string>
     <string name="network_options_save">Sačuvati</string>
     <string name="network_option_seconds_label">sek</string>
-    <string name="v4_3_voice_messages">Glasovne poruke</string>
     <string name="ok">OK</string>
     <string name="call_service_notification_audio_call">Audio poziv</string>
     <string name="call_service_notification_video_call">Video poziv</string>
@@ -471,7 +454,6 @@
     <string name="back">Nazad</string>
     <string name="your_simplex_contact_address">Vaša SimpleX adresa</string>
     <string name="save_and_notify_contacts">Sačuvati i obavestiti kontakte</string>
-    <string name="v4_4_french_interface_descr">Zahvaljujući korisnicima – doprinesi pomoću Weblate!</string>
     <string name="icon_descr_edited">uređeno</string>
     <string name="privacy_chat_list_open_links_no">Ne</string>
     <string name="network_smp_proxy_fallback_prohibit">Ne</string>
@@ -482,7 +464,6 @@
     <string name="settings_section_title_experimenta">Eksperimentalno</string>
     <string name="chat_item_ttl_none">nikada</string>
     <string name="clear_contacts_selection_button">Očistiti</string>
-    <string name="v4_6_chinese_spanish_interface_descr">Zahvaljujući korisnicima – doprinesi pomoću Weblate!</string>
     <string name="encrypted_audio_call">e2e šifrovan zvučni poziv</string>
     <string name="icon_descr_video_call">video poziv</string>
     <string name="use_servers_of_operator_x">Koristi %s</string>
@@ -496,7 +477,6 @@
     <string name="icon_descr_audio_call">audio poziv</string>
     <string name="settings_audio_video_calls">Audio &amp; video pozivi</string>
     <string name="chat_database_exported_continue">Nastaviti</string>
-    <string name="v4_6_audio_video_calls">Audio i video pozivi</string>
     <string name="edit_chat_list_menu_action">Urediti</string>
     <string name="feature_off">isključeno</string>
     <string name="voice_prohibited_in_this_chat">Glasovne poruke su zabranjene u ovom razgovoru.</string>
@@ -549,7 +529,6 @@
     <string name="icon_descr_call_rejected">Odbijeni poziv</string>
     <string name="icon_descr_call_pending_sent">Poziv na čekanju</string>
     <string name="sent_message">Poslana poruka</string>
-    <string name="v5_4_incognito_groups">Anonimne grupe</string>
     <string name="custom_time_picker_select">Izabrati</string>
     <string name="invite_friends_short">Pozvati</string>
     <string name="report_item_archived_by">arhivirani izveštaj od %s</string>
@@ -565,7 +544,6 @@
     <string name="profile_update_event_member_name_changed">član %1$s promenjen u %2$s</string>
     <string name="button_welcome_message">Poruka dobrodošlice</string>
     <string name="theme_remove_image">Ukloniti sliku</string>
-    <string name="v5_5_private_notes">Privatne beleške</string>
     <string name="error_parsing_uri_title">Nevažeća veza</string>
     <string name="personal_welcome">Dobrodošli %1$s!</string>
     <string name="periodic_notifications">Periodična obaveštenja</string>
@@ -614,7 +592,6 @@
     <string name="reset_single_color">Obnoviti boju</string>
     <string name="chat_theme_apply_to_light_mode">Svetlosni režim</string>
     <string name="chat_theme_apply_to_dark_mode">Tamni režim</string>
-    <string name="v5_5_join_group_conversation">Pristupiti grupnoj konverzaciji</string>
     <string name="desktop_address">Adresa računara</string>
     <string name="connect_plan_join_your_group">Pristupiti Vašoj grupi?</string>
     <string name="service_notifications_disabled">Trenutna obaveštenja su onemogućena!</string>
@@ -636,7 +613,6 @@
     <string name="language_system">Sistem</string>
     <string name="theme_dark">Tamno</string>
     <string name="dark_theme">Tamna tema</string>
-    <string name="v6_0_increase_font_size">Povećati veličinu slova.</string>
     <string name="servers_info_details">Detalji</string>
     <string name="servers_info_reset_stats_alert_confirm">Obnoviti</string>
     <string name="servers_info_reset_stats">Obnoviti statistiku</string>
@@ -712,7 +688,6 @@
     <string name="smp_server">SMP server</string>
     <string name="invite_to_chat_button">Pozvati u razgovor</string>
     <string name="unblock_member_confirmation">Odblokirati</string>
-    <string name="v4_5_italian_interface">Italijanski interfejs</string>
     <string name="file_with_path">Datoteka: %s</string>
     <string name="join_group_incognito_button">Pristupiti anonimno</string>
     <string name="leave_group_question">Napustiti grupu?</string>
@@ -727,7 +702,6 @@
     <string name="button_remove_member_question">Ukloniti člana?</string>
     <string name="wallpaper_scale_repeat">Ponoviti</string>
     <string name="appearance_font_size">Veličina teksta</string>
-    <string name="v5_0_large_files_support">Videa i datoteke do 1gb</string>
     <string name="desktop_incompatible_version">Nekompatibilna verzija</string>
     <string name="migrate_to_device_repeat_download">Ponoviti preuzimanje</string>
     <string name="stop_chat_question">Zaustaviti razgovor?</string>
@@ -748,7 +722,6 @@
     <string name="encrypt_database">Šifrovati</string>
     <string name="info_row_created_at">Kreirano u</string>
     <string name="operator_open_conditions">Otvoriti uslove</string>
-    <string name="v6_0_connection_servers_status">Kontrolisanje vaše mreže</string>
     <string name="copied">Kopirano</string>
     <string name="message_too_large">Poruka je prevelika</string>
     <string name="smp_server_test_upload_file">Otpremiti datoteku</string>
@@ -761,7 +734,6 @@
     <string name="rcv_group_event_2_members_connected">%s i %s su povezani</string>
     <string name="create_group_button">Napraviti grupu</string>
     <string name="create_secret_group_title">Napraviti tajnu grupu</string>
-    <string name="v5_1_message_reactions_descr">Napokon ih imamo! 🚀</string>
     <string name="migrate_from_device_finalize_migration">Dovršiti migraciju</string>
     <string name="selected_chat_items_nothing_selected">Ništa nije izabrano</string>
     <string name="conversation_deleted">Konverzacija odstranjena!</string>
@@ -786,11 +758,8 @@
     <string name="info_row_received_at">Primljeno u</string>
     <string name="feature_cancelled_item">otkazano %s</string>
     <string name="callstate_received_confirmation">primljena potvrda…</string>
-    <string name="v5_4_better_groups">Bolje grupe</string>
     <string name="report_reason_other">Drugi razlog</string>
-    <string name="v6_0_your_contacts_descr">Arhivirati kontakte za kasniji razgovor.</string>
     <string name="servers_info_detailed_statistics_received_messages_header">Primljene poruke</string>
-    <string name="v6_1_better_security">Bolja sigurnost ✅</string>
     <string name="button_create_group_link">Napraviti vezu</string>
     <string name="received_message">Primljena poruka</string>
     <string name="contact_tap_to_connect">Dodirnuti za Povezivanje</string>
@@ -804,15 +773,12 @@
     <string name="icon_descr_call_connecting">Povezivanje poziva</string>
     <string name="answer_call">Odgovoriti na poziv</string>
     <string name="settings_section_title_network_connection">Mrežna veza</string>
-    <string name="v6_2_network_decentralization">Decentralizacija mreže</string>
-    <string name="v6_2_business_chats">Biznis razgovori</string>
     <string name="completed">Završeno</string>
     <string name="expand_verb">Proširiti</string>
     <string name="show_QR_code">Prikazati QR kod</string>
     <string name="smp_server_test_download_file">Preuzeti datoteku</string>
     <string name="create_group_link">Napraviti grupni link</string>
     <string name="chat_list_businesses">Biznisi</string>
-    <string name="v6_1_better_user_experience">Bolje korisničko iskustvo</string>
     <string name="possible_slow_function_title">Spora funkcija</string>
     <string name="button_edit_group_profile">Urediti profil grupe</string>
     <string name="tap_to_activate_profile">Dodirnuti za aktivaciju profila.</string>
@@ -821,7 +787,6 @@
     <string name="group_invitation_tap_to_join_incognito">Dodirnuti za anonimni pristup</string>
     <string name="share_address">Podeliti adresu</string>
     <string name="settings_message_shape_tail">Rep</string>
-    <string name="v6_1_better_calls">Bolji pozivi</string>
     <string name="business_address">Biznis adresa</string>
     <string name="color_received_message">Primljena poruka</string>
     <string name="group_member_status_complete">završiti</string>
@@ -836,18 +801,15 @@
     <string name="blocking_reason_spam">Spam</string>
     <string name="no_chats_found">Razgovori nisu pronađeni</string>
     <string name="icon_descr_speaker_on">Zvučnik uključen</string>
-    <string name="v5_6_safer_groups">Bezbednije grupe</string>
     <string name="reject_contact_button">Odbiti</string>
     <string name="reject">Odbiti</string>
     <string name="no_chats_in_list">Razgovori nisu u listi %s.</string>
     <string name="images_limit_title">Previše slika!</string>
     <string name="group_member_role_author">autor</string>
     <string name="export_theme">Izvesti temu</string>
-    <string name="v4_4_live_messages">Žive poruke</string>
     <string name="custom_time_unit_days">dani</string>
     <string name="compose_forward_messages_n">Prosleđivanje %1$s poruka</string>
     <string name="network_use_onion_hosts_prefer">Kada je dostupno</string>
-    <string name="v5_7_forward">Proslediti i sačuvati poruke</string>
     <string name="forwarded_chat_item_info_tab">Prosleđeno</string>
     <string name="snd_error_proxy">Server za prosleđivanje: %1$s\nGreška: %2$s</string>
     <string name="mark_read">Označiti da je pročitano</string>
@@ -862,11 +824,9 @@
     <string name="voice_message_send_text">Glasovna poruka…</string>
     <string name="connect_use_current_profile">Koristiti trenutni profil</string>
     <string name="paste_link">Nalepiti link</string>
-    <string name="v5_5_simpler_connect_ui">Nalepiti link za povezivanje!</string>
     <string name="live">ŽIVO</string>
     <string name="star_on_github">Zvezdica na GitHubu</string>
     <string name="wallpaper_scale">Razmera</string>
-    <string name="v4_4_verify_connection_security">Verifikovati bezbednost veze</string>
     <string name="current_user">Trenutni profil</string>
     <string name="button_delete_group">Odstraniti grupu</string>
     <string name="forwarded_description">prosleđeno</string>
@@ -896,7 +856,6 @@
     <string name="chat_preferences_yes">da</string>
     <string name="migrate_from_device_migration_complete">Migracija završena</string>
     <string name="network_smp_proxy_fallback_allow">Da</string>
-    <string name="v6_2_network_decentralization_enable_flux">Omogućiti flux</string>
     <string name="error_with_info">Greška: %s</string>
     <string name="error_stopping_chat">Greška u zaustavljanju razgovora</string>
     <string name="contribute">Doprinesite</string>
@@ -924,7 +883,6 @@
     <string name="icon_descr_sent_msg_status_send_failed">greška u slanju</string>
     <string name="smp_servers_delete_server">Odstraniti server</string>
     <string name="snd_group_event_member_blocked">blokirali ste %s</string>
-    <string name="v5_6_quantum_resistant_encryption">Kvantno otporno šifrovanje</string>
     <string name="receipts_groups_enable_for_all">Omogućiti svim grupama</string>
     <string name="dont_show_again">Ne prikazivati ponovo</string>
     <string name="custom_time_unit_minutes">minuti</string>
@@ -948,15 +906,12 @@
     <string name="delete_report">Odstraniti izveštaj</string>
     <string name="icon_descr_image_snd_complete">Poslana slika</string>
     <string name="confirm_verb">Potvrditi</string>
-    <string name="v5_2_more_things">Još nekoliko stvari</string>
     <string name="connect_via_invitation_link">Povezati pomoću jednokratnog linka?</string>
     <string name="la_mode_passcode">Pin kod</string>
     <string name="both_you_and_your_contact_can_send_disappearing">Vi i Vaš kontakt, možete da šaljete poruke koje nestaju.</string>
-    <string name="v5_7_call_sounds">Zvukovi u pozivu</string>
     <string name="conn_event_disabled_pq">standardno od kraja-do-kraja šifrovanje</string>
     <string name="group_member_role_moderator">moderator</string>
     <string name="chat_preferences_always">uvek</string>
-    <string name="v4_5_reduced_battery_usage">Smanjiti upotrebu baterije</string>
     <string name="servers_info_proxied_servers_section_header">Proxied(posrednički) serveri</string>
     <string name="smp_servers_new_server">Novi server</string>
     <string name="subscription_percentage">Prikazati procente</string>
@@ -974,7 +929,6 @@
     <string name="info_row_message_status">Status poruke</string>
     <string name="info_row_file_status">Status datoteke</string>
     <string name="chat_preferences_default">podrazumevano (%s)</string>
-    <string name="v5_8_persian_ui">Persijski UI</string>
     <string name="servers_info_reset_stats_alert_message">Statistika servera ce biti obnovljena - ovo se ne može poništiti!</string>
     <string name="la_change_app_passcode">Promeniti pin kod</string>
     <string name="icon_descr_waiting_for_image">Čekanje na sliku</string>
@@ -996,9 +950,6 @@
     <string name="rcv_group_event_changed_your_role">vaša uloga je promenjena u %s</string>
     <string name="snd_conn_event_switch_queue_phase_completed">promenili ste adresu</string>
     <string name="cant_call_contact_deleted_alert_text">Kontakt je odstranjen.</string>
-    <string name="v5_1_japanese_portuguese_interface">Japanski i Portugalski UI</string>
-    <string name="v5_1_self_destruct_passcode">Pin kod za samouništenje</string>
-    <string name="v5_3_discover_join_groups">Pronađite i pristupite grupama</string>
     <string name="for_me_only">Odstraniti za mene</string>
     <string name="image_decoding_exception_title">Greška u dekodiranju</string>
     <string name="icon_descr_server_status_disconnected">Prekinuta veza</string>
@@ -1042,8 +993,6 @@
     <string name="feature_enabled_for_you">Omogućeno za Vas</string>
     <string name="both_you_and_your_contact_can_send_voice">Vi i Vaš kontakt, možete da šaljete glasovne poruke.</string>
     <string name="feature_enabled_for">Omogućeno za</string>
-    <string name="v6_0_upgrade_app">Nadograditi aplikaciju automatski</string>
-    <string name="v5_7_new_interface_languages">Litvanski UI</string>
     <string name="servers_info_target">Prikazati informacije za</string>
     <string name="network_type_network_wifi">WiFi</string>
     <string name="in_developing_title">Uskoro!</string>
@@ -1067,7 +1016,6 @@
     <string name="status_contact_has_no_e2e_encryption">kontakt nema e2e šifrovanje</string>
     <string name="contact_deleted">Kontakt odstranjen!</string>
     <string name="invalid_qr_code">Nevažeći QR kod</string>
-    <string name="v4_2_security_assessment">Procena bezbednosti</string>
     <string name="smp_server_test_compare_file">Uporediti datoteku</string>
     <string name="delete_contact_all_messages_deleted_cannot_undo_warning">Kontakt i sve poruke biće odstranjene - ovo ne može biti vraćeno!</string>
     <string name="revoke_file__message">Datoteka će biti odstranjena sa servera.</string>
@@ -1108,8 +1056,6 @@
     <string name="incompatible_database_version">Nekompatibilna verzija baze podataka</string>
     <string name="network_status">Status mreže</string>
     <string name="operator_use_for_sending">Za slanje</string>
-    <string name="v4_5_message_draft">Koncept poruke</string>
-    <string name="v4_5_transport_isolation">Prenosna izolacija</string>
     <string name="enter_this_device_name">Uneti ime ovog uređaja…</string>
     <string name="servers_info_transport_sessions_section_header">Prenosne sesije</string>
     <string name="migrate_to_device_download_failed">Neuspešno preuzimanje</string>
@@ -1119,7 +1065,6 @@
     <string name="new_chat_share_profile">Podeliti profil</string>
     <string name="stop_sharing">Zaustaviti deljenje</string>
     <string name="privacy_show_last_messages">Prikazati poslednje poruke</string>
-    <string name="v6_0_delete_many_messages_descr">Odstraniti do 20 poruka odjednom.</string>
     <string name="remote_host_error_disconnected"><![CDATA[Mobilni <b>%s</b> prekinuta veza]]></string>
     <string name="connect_plan_this_is_your_own_simplex_address">Ovo je Vaša vlastita SimpleX adresa!</string>
     <string name="clear_verification">Očistiti verifikaciju</string>
@@ -1129,7 +1074,6 @@
     <string name="contact_wants_to_connect_with_you">želi da se poveze sa Vama!</string>
     <string name="private_routing_show_message_status">Prikazati status poruke</string>
     <string name="connection_not_ready">Veza nije spremna.</string>
-    <string name="v6_0_connect_faster_descr">Povežite se brže sa svojim prijateljima.</string>
     <string name="remote_host_was_disconnected_toast"><![CDATA[Mobilni <b>%s</b> prekinuta veza]]></string>
     <string name="migrate_to_device_file_delete_or_link_invalid">Datoteka je odstranjena ill je link neispravan</string>
     <string name="servers_info_detailed_statistics_sent_messages_total">Ukupno poslano</string>
@@ -1153,7 +1097,6 @@
     <string name="remote_host_error_busy"><![CDATA[Mobilni <b>%s</b> je zauzet]]></string>
     <string name="snd_conn_event_switch_queue_phase_changing">promena adrese…</string>
     <string name="recent_history_is_sent_to_new_members">Do 100 poslednjih poruka se šalje novim članovima.</string>
-    <string name="v5_1_better_messages">Bolje poruke</string>
     <string name="delete_messages_cannot_be_undone_warning">Poruke će biti odstranjene - ovo se ne može poništiti!</string>
     <string name="stop_snd_file__message">Slanje datoteke biće zaustavljeno.</string>
     <string name="stop_rcv_file__title">Zaustaviti primanje datoteke?</string>
@@ -1171,7 +1114,6 @@
     <string name="switch_receiving_address_question">Promeniti prijemnu adresu?</string>
     <string name="message_reactions">Reakcije na poruku</string>
     <string name="allow_message_reactions">Dozvoliti reakcije na poruku.</string>
-    <string name="v5_1_message_reactions">Reakcije na poruku</string>
     <string name="switch_receiving_address">Promeniti prijemnu adresu</string>
     <string name="message_deleted_or_not_received_error_title">Nema poruka</string>
     <string name="no_history">Nema istorije</string>
@@ -1247,8 +1189,6 @@
     <string name="allow_to_send_voice">Dozvoliti slanje glasovnih poruka.</string>
     <string name="allow_to_send_simplex_links">Dozvoliti slanje SimpleX veza.</string>
     <string name="simplex_links_are_prohibited_in_group">SimpleX veze su zabranjene.</string>
-    <string name="v5_4_incognito_groups_descr">Napraviti grupu koristeći nasumičan profil.</string>
-    <string name="v6_0_reachable_chat_toolbar_descr">Koristiti aplikaciju jednom rukom.</string>
     <string name="migrate_to_device_confirm_network_settings">Potvrditi mrežna podešavanja</string>
     <string name="error_saving_database">Greška pri čuvanju baze podataka</string>
     <string name="color_sent_quote">Poslan odgovor</string>
@@ -1269,9 +1209,6 @@
     <string name="simplex_link_connection">pomoću %1$s</string>
     <string name="error_changing_address">Greška pri promeni adrese</string>
     <string name="enter_passphrase_notification_title">Pristupnu frazu je potrebna</string>
-    <string name="v6_3_mentions">Spomenuti članove 👋</string>
-    <string name="v6_3_better_privacy_and_security">Bolja privatnost i bezbednost</string>
-    <string name="v6_3_organize_chat_lists_descr">Ne propustiti bitne poruke.</string>
     <string name="custom_time_picker_custom">prilagođen</string>
     <string name="discover_on_network">Otkriti pomoću lokalne mreže</string>
     <string name="migrate_to_device_enter_passphrase">Uneti pristupnu frazu</string>
@@ -1317,14 +1254,11 @@
     <string name="ntf_channel_messages">SimpleX Chat poruke</string>
     <string name="migrate_from_device_try_again">Možete pokušati ponovo.</string>
     <string name="migrate_from_device_error_saving_settings">Greška pri čuvanju podešavanja</string>
-    <string name="v4_6_group_welcome_message_descr">Postavi poruku koja će biti prikazana novim članovima!</string>
     <string name="failed_to_save_servers">Greška pri čuvanju servera</string>
     <string name="member_will_be_removed_from_chat_cannot_be_undone">Član će biti uklonjen iz razgovora – ovo se ne može poništiti!</string>
     <string name="profile_update_event_updated_profile">ažuriran profil</string>
     <string name="group_member_status_announced">povezivanje (najavljeno)</string>
     <string name="error_changing_role">Greška u promeni uloge</string>
-    <string name="v5_1_custom_themes">Prilagođena tema</string>
-    <string name="v5_2_favourites_filter">Pronaći razgovore brže</string>
     <string name="your_privacy">Vaša privatnost</string>
     <string name="past_member_vName">Bivši član %1$s</string>
     <string name="network_option_protocol_timeout_per_kb">Vremensko ograničenje protokola po KB</string>
@@ -1352,8 +1286,6 @@
     <string name="simplex_links">SimpleX veze</string>
     <string name="full_deletion">Odstraniti za sve</string>
     <string name="allow_to_send_disappearing">Dozvoliti slanje poruka koje nestaju.</string>
-    <string name="v5_0_app_passcode">Pin kod aplikacije</string>
-    <string name="v5_4_block_group_members_descr">Za sakrivanje neželjenih poruka.</string>
     <string name="prefs_error_saving_settings">Greška pri čuvanju podešavanja</string>
     <string name="invalid_name">Nevažeće ime!</string>
     <string name="chunks_uploaded">Komadi su otpremljeni</string>
@@ -1384,7 +1316,6 @@
     <string name="message_delivery_warning_title">Upozorenje pri isporuci poruke</string>
     <string name="failed_to_create_user_duplicate_desc">Već imate chat profil sa istim prikaznim imenom. Molimo vas da odaberete drugo ime.</string>
     <string name="la_auth_failed">Greška u autentifikaciji</string>
-    <string name="v4_3_improved_server_configuration">Unapređena konfiguracija servera</string>
     <string name="n_other_file_errors">%1$d ostale greška datoteke(a).</string>
     <string name="auth_unavailable">Autentifikacija nije dostupna</string>
     <string name="auto_accept_contact">Automatsko prihvatanje</string>
@@ -1397,17 +1328,13 @@
     <string name="connect_plan_you_are_moderator">Vi ste moderator</string>
     <string name="connect_plan_you_are_admin">Vi ste administrator</string>
     <string name="connect_plan_you_are_owner">Vi ste vlasnik</string>
-    <string name="v4_3_improved_privacy_and_security">Unapređena privatnost i bezbednost</string>
-    <string name="v5_6_app_data_migration_descr">Migriraj na drugi uređaj pomoću QR koda.</string>
     <string name="group_preview_rejected">odbijeno</string>
     <string name="new_passphrase">Nova pristupna fraza…</string>
-    <string name="v4_2_auto_accept_contact_requests">Automatsko prihvatanje zahteva za kontakt</string>
     <string name="only_your_contact_can_send_disappearing">Samo Vaši kontakti mogu slati poruke koje nestaju.</string>
     <string name="only_your_contact_can_send_voice">Samo Vaši kontakti mogu slati glasovne poruke.</string>
     <string name="chat_preferences_you_allow">Vi dozvoljavate</string>
     <string name="open_database_folder">Otvoriti fasciklu baze podataka</string>
     <string name="save_and_update_group_profile">Sačuvati i ažurirati grupni profil</string>
-    <string name="v5_8_message_delivery_descr">Uz smanjenu potrošnju baterije.</string>
     <string name="connection_error_auth">Greška u vezi</string>
     <string name="contact_developers">Ažurirajte aplikaciju i kontaktirajte programere.</string>
     <string name="non_fatal_errors_occured_during_import">Tokom uvoza došlo je do nekih nefatalnih grešaka:</string>
@@ -1417,7 +1344,6 @@
     <string name="only_your_contact_can_make_calls">Samo Vaši kontakti mogu upućivati pozive.</string>
     <string name="disable_sending_recent_history">Ne slati istoriju novim članovima.</string>
     <string name="group_members_can_send_voice">Članovi mogu da šalju glasovne poruke.</string>
-    <string name="v5_5_message_delivery_descr">Uz smanjenu potrošnju baterije.</string>
     <string name="migrate_to_device_error_downloading_archive">Greška pri preuzimanju arhive</string>
     <string name="delete_chat_list_warning">Svi razgovori biće uklonjeni sa liste %s, a lista odstranjena</string>
     <string name="connect_plan_already_connecting">Već se povezujete!</string>
@@ -1425,7 +1351,6 @@
     <string name="operator_open_changes">Otvoriti promene</string>
     <string name="no_info_on_delivery">Nema informacija o prijem</string>
     <string name="connect_via_link">Povezati se pomoću linka</string>
-    <string name="v5_2_fix_encryption">Zadržati Vaše konekcije</string>
     <string name="migrate_to_device_title">Migriraj ovde</string>
     <string name="connect_plan_connect_via_link">Povezati se pomoću linka?</string>
     <string name="network_smp_web_port_toggle">Koristiti web port</string>
@@ -1434,7 +1359,6 @@
     <string name="group_member_status_rejected">odbijeno</string>
     <string name="save_group_profile">Sačuvati grupni profil</string>
     <string name="only_you_can_send_disappearing">Samo vi možete slati poruke koje nestaju.</string>
-    <string name="v4_4_verify_connection_security_desc">Uporedite sigurnosne kodove sa vašim kontaktima.</string>
     <string name="auto_accept_images">Automatsko prihvatanje slika</string>
     <string name="color_title">Naslov</string>
     <string name="wrong_passphrase">Neispravna pristupna fraza baze podataka</string>
