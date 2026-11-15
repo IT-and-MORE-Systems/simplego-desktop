@@ -812,7 +812,6 @@
     <string name="chat_preferences_no">nem</string>
     <string name="v4_5_reduced_battery_usage_descr">Hamarosan további fejlesztések érkeznek!</string>
     <string name="feature_off">kikapcsolva</string>
-    <string name="install_simplex_chat_for_terminal">SimpleX Chat telepítése a terminálhoz</string>
     <string name="self_destruct_new_display_name">Új megjelenítendő név:</string>
     <string name="new_passphrase">Új jelmondat…</string>
     <string name="callstatus_missed">nem fogadott hívás</string>

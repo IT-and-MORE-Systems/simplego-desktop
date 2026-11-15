@@ -1715,7 +1715,6 @@
     <string name="smp_servers_per_user">Os servidores para novas ligações do seu perfil de conversa atual</string>
     <string name="media_and_file_servers">Servidores de multimédia e ficheiros</string>
     <string name="subscription_percentage">Mostrar percentagem</string>
-    <string name="install_simplex_chat_for_terminal">Instalar o SimpleX Chat para terminal</string>
     <string name="reset_all_hints">Repor todas as dicas</string>
     <string name="star_on_github">Dar uma estrela no GitHub</string>
     <string name="rate_the_app">Avaliar a aplicação</string>

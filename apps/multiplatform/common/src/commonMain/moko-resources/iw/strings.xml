@@ -513,7 +513,6 @@
     <string name="v4_3_irreversible_message_deletion">מחיקה בלתי הפיכה של הודעות</string>
     <string name="v4_5_italian_interface">ממשק איטלקית</string>
     <string name="smp_servers_invalid_address">כתובת שרת לא תקינה!</string>
-    <string name="install_simplex_chat_for_terminal">התקנת SimpleX Chat עבור מסוף הפקודה</string>
     <string name="invite_friends">הזמן חברים</string>
     <string name="italic_text">נטוי</string>
     <string name="invalid_chat">צ׳אט לא תקין</string>

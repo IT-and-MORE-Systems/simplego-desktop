@@ -329,7 +329,6 @@
     <string name="scan_code_from_contacts_app">Скануйте код безпеки з додатка вашого контакту.</string>
     <string name="smp_servers_invalid_address">Невірна адреса сервера!</string>
     <string name="smp_servers_check_address">Перевірте адресу сервера і спробуйте ще раз.</string>
-    <string name="install_simplex_chat_for_terminal">Встановити SimpleX Chat для терміналу</string>
     <string name="contribute">Внести вклад</string>
     <string name="rate_the_app">Оцініть додаток</string>
     <string name="using_simplex_chat_servers">Використання серверів SimpleX Chat.</string>

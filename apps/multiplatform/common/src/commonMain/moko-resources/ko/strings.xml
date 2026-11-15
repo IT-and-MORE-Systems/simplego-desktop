@@ -567,7 +567,6 @@
     <string name="incognito_random_profile">내 무작위 프로필</string>
     <string name="incoming_audio_call">음성 전화 옴</string>
     <string name="is_not_verified">%s은(는) 인증되지 않았어요.</string>
-    <string name="install_simplex_chat_for_terminal">터미널용 SimpleX Chat를 설치하세요</string>
     <string name="incoming_video_call">영상 통화 옴</string>
     <string name="invalid_migration_confirmation">잘못된 이전 확인</string>
     <string name="join_group_incognito_button">익명 모드로 참여</string>

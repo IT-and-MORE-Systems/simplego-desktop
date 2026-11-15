@@ -865,7 +865,6 @@
     <string name="smp_servers_check_address">Periksa alamat server dan coba lagi.</string>
     <string name="subscription_percentage">Tampilkan persentase</string>
     <string name="contribute">Kontribusi</string>
-    <string name="install_simplex_chat_for_terminal">Instal SimpleX Chat untuk terminal</string>
     <string name="incoming_video_call">Panggilan video masuk</string>
     <string name="rcv_group_event_member_added">mengundang %1$s</string>
     <string name="group_member_role_owner">pemilik</string>

@@ -1431,7 +1431,6 @@
     <string name="v5_2_fix_encryption">Zadržati Vaše konekcije</string>
     <string name="migrate_to_device_title">Migriraj ovde</string>
     <string name="connect_plan_connect_via_link">Povezati se pomoću linka?</string>
-    <string name="install_simplex_chat_for_terminal">Instaliraj SimpleX Chat za terminal</string>
     <string name="network_smp_web_port_toggle">Koristiti web port</string>
     <string name="only_you_can_make_calls">Samo Vi možete da upućujete pozive.</string>
     <string name="app_check_for_updates_button_open">Otvoriti lokaciju datoteke</string>

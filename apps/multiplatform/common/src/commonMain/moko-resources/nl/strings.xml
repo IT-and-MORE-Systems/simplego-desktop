@@ -484,7 +484,6 @@
     <string name="notifications">Meldingen</string>
     <string name="invalid_contact_link">Ongeldige link!</string>
     <string name="smp_servers_invalid_address">Ongeldig server adres!</string>
-    <string name="install_simplex_chat_for_terminal">Installeer SimpleX Chat voor terminal</string>
     <string name="how_to">Hoe</string>
     <string name="how_to_use_your_servers">Hoe u uw servers gebruikt</string>
     <string name="network_and_servers">Netwerk &amp; servers</string>

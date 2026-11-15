@@ -1804,7 +1804,6 @@
     <string name="how_to">Com</string>
     <string name="how_to_use_your_servers">Com utilitzar els vostres servidors</string>
     <string name="enter_one_ICE_server_per_line">Servidors ICE (un per línia)</string>
-    <string name="install_simplex_chat_for_terminal">Instal·lar SimpleX Chat per al terminal</string>
     <string name="ensure_ICE_server_address_are_correct_format_and_unique">Assegureu-vos que les adreces del servidor WebRTC ICE estiguin en el format correcte, que estiguin separades per línies i que no estiguin duplicades.</string>
     <string name="rate_the_app">Valoreu l\'aplicació</string>
     <string name="reset_all_hints">Restablir totes les pistes</string>

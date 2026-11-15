@@ -904,7 +904,6 @@
     <string name="switch_receiving_address_question">Pakeisti gavimo adresą?</string>
     <string name="or_show_this_qr_code">Arba parodykite šį kodą</string>
     <string name="enter_one_ICE_server_per_line">ICE serveriai (vienas per liniją)</string>
-    <string name="install_simplex_chat_for_terminal">Įdiegti SimpleX Chat terminalui</string>
     <string name="delete_image">Ištrinti nuotrauką</string>
     <string name="password_to_show">Rodyti slaptažodį</string>
     <string name="passcode_set">Prieigos kodas nustatytas!</string>

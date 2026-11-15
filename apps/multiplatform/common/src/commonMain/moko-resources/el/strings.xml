@@ -1034,7 +1034,6 @@
     <string name="migrate_from_device_chat_should_be_stopped">Για να συνεχίσεις, η συνομιλία θα πρέπει να σταματήσει.</string>
     <string name="in_reply_to">Σε απάντηση του</string>
     <string name="app_check_for_updates_installed_successfully_title">Εγκαταστάθηκε επιτυχημένα</string>
-    <string name="install_simplex_chat_for_terminal">Εγκατέστησε το SimpleX Chat για το τερματικό</string>
     <string name="app_check_for_updates_button_install">Εγκατάσταση αναβάθμισης</string>
     <string name="onboarding_notifications_mode_service">Άμεσα</string>
     <string name="icon_descr_instant_notifications">Άμεσες ειδοποιήσεις</string>

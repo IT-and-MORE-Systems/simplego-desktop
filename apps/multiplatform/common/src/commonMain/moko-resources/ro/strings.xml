@@ -1357,7 +1357,6 @@
     <string name="link_a_mobile">Conectează un dispozitiv mobil</string>
     <string name="create_list">Creează listă</string>
     <string name="delete_chat_list_menu_action">Șterge</string>
-    <string name="install_simplex_chat_for_terminal">Instalați SimpleX Chat pentru terminal</string>
     <string name="error_saving_ICE_servers">Eroare la salvarea serverelor ICE</string>
     <string name="theme_colors_section_title">Culorile interfeței</string>
     <string name="total_files_count_and_size">%d fișier(e) cu dimensiunea totală de %s</string>

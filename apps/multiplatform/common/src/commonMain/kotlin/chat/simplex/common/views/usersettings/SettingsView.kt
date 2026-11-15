@@ -223,18 +223,6 @@ fun ChatLockItem(
   }
 }
 
-@Composable fun InstallTerminalAppItem(uriHandler: UriHandler) {
-  SectionItemView({ uriHandler.openExternalLink("https://github.com/simplex-chat/simplex-chat") }) {
-    Icon(
-      painter = painterResource(MR.images.ic_github),
-      contentDescription = "GitHub",
-      tint = MaterialTheme.colors.secondary,
-    )
-    TextIconSpaced()
-    Text(generalGetString(MR.strings.install_simplex_chat_for_terminal), color = MaterialTheme.colors.primary)
-  }
-}
-
 @Composable fun ResetHintsItem(unchangedHints: MutableState<Boolean>) {
   SectionItemView({
     resetHintPreferences()

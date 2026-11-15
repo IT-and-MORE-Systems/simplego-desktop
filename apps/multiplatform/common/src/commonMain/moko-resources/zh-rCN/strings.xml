@@ -833,7 +833,6 @@
     <string name="alert_text_connection_pending_they_need_to_be_online_can_delete_and_retry">你的联系人需要在线才能完成连接。 \n你可以取消此连接并删除联系人（稍后尝试使用新链接）。</string>
     <string name="image_descr_simplex_logo">SimpleX 标志</string>
     <string name="your_simplex_contact_address">你的 SimpleX 地址</string>
-    <string name="install_simplex_chat_for_terminal">为终端安装 SimpleX Chat</string>
     <string name="use_simplex_chat_servers__question">使用 SimpleX Chat 服务器？</string>
     <string name="webrtc_ice_servers">WebRTC ICE 服务器</string>
     <string name="relay_server_protects_ip">中继服务器保护你的 IP 地址，但它可以观察通话的持续时间。</string>
