@@ -38,7 +38,8 @@ fun ComposeContextProfilePickerView(
 ) {
   val selectedUser = remember { mutableStateOf(currentUser) }
   val incognitoDefault = chatModel.controller.appPrefs.incognito.get()
-  val users = chatModel.users.map { it.user }.filter { u -> u.activeUser || !u.hidden }
+  // SENTINEL X: one chat profile only, the picker offers the profile and incognito
+  val users = chatModel.users.map { it.user }.filter { u -> u.activeUser }
   val listExpanded = remember { mutableStateOf(false) }
 
   val maxHeightInPx = with(LocalDensity.current) { windowHeight().toPx() }

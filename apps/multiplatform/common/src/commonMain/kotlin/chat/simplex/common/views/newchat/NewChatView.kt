@@ -298,8 +298,9 @@ fun ActiveProfilePicker(
   val selectedProfile by remember { chatModel.currentUser }
   val searchTextOrPassword = rememberSaveable { search }
   // Intentionally don't use derivedStateOf in order to NOT change an order after user was selected
+  // SENTINEL X: one chat profile only, no switching and no hidden profiles
   val filteredProfiles = remember(searchTextOrPassword.value) {
-    filteredProfiles(chatModel.users.map { it.user }.sortedBy { !it.activeUser }, searchTextOrPassword.value)
+    filteredProfiles(chatModel.users.map { it.user }.filter { it.activeUser }, searchTextOrPassword.value)
   }
 
   var progressByTimeout by rememberSaveable { mutableStateOf(false) }
@@ -532,7 +533,7 @@ private fun InviteView(rhId: Long?, connLinkInvitation: CreatedConnLink, contact
             val search = rememberSaveable { mutableStateOf("") }
             ModalView(
               { close() },
-              showSearch = true,
+              showSearch = false, // SENTINEL X: no search for hidden profiles
               searchAlwaysVisible = true,
               onSearchValueChanged = { search.value = it },
               content = {

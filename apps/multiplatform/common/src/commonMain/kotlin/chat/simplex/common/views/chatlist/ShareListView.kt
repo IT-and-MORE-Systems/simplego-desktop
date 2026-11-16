@@ -97,7 +97,8 @@ private fun ShareListToolbar(chatModel: ChatModel, stopped: Boolean, onSearchVal
   if (showSearch) {
     BackHandler(onBack = hideSearchOnBack)
   }
-  val users by remember { derivedStateOf { chatModel.users.filter { u -> u.user.activeUser || !u.user.hidden } } }
+  // SENTINEL X: one chat profile only, so no profile picker when sharing
+  val users by remember { derivedStateOf { chatModel.users.filter { u -> u.user.activeUser } } }
   val navButton: @Composable RowScope.() -> Unit = {
     val sharedContent = remember { chatModel.sharedContent }.value
     when {
