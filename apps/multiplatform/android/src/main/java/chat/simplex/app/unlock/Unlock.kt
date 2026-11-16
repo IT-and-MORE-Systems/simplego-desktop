@@ -33,7 +33,7 @@ import java.lang.ref.WeakReference
 /**
  * The app opens as the calculator, the root of the app task. The messenger ([MainActivity])
  * is started on top of it in the same task only after the unlock code was entered and "="
- * was pressed. It is locked again as soon as the app goes to the background or the screen
+ * was pressed, or once by the setup assistant right after it stored the unlock code. It is locked again as soon as the app goes to the background or the screen
  * turns off.
  */
 object Unlock {

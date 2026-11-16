@@ -120,9 +120,15 @@ class SetupActivity : ComponentActivity() {
     finish()
   }
 
-  /** The button on the finish page: back to the calculator in normal mode, no automatic unlock. */
+  /**
+   * The button on the finish page: the setup is done, the messenger opens unlocked on top of
+   * the calculator, without the detour through the calculator. It locks as always when the app
+   * is left or the screen turns off.
+   */
   private fun start() {
+    val committed = SetupSession.committed
     SetupSession.clear()
+    if (committed) Unlock.openMessenger(this)
     finish()
   }
 }
