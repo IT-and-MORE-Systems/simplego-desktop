@@ -905,23 +905,54 @@ public class Calculator extends Activity
         return KeyMaps.translateResult(".").charAt(0);
     }
 
+    private String mainFormula() {
+        return mEvaluator.getExpr(Evaluator.MAIN_INDEX).toSpannableStringBuilder(this).toString();
+    }
+
     /**
-     * Offer the formula to the hook on "=". If the hook consumes it, clear the formula
-     * without evaluating it and without adding it to the history.
+     * Offer the formula to the hook on "=". Return false to evaluate it as usual. If the hook
+     * consumes it, clear the formula without evaluating it and without adding it to the
+     * history. If the hook decides later, keep the formula unchanged until then; the decision
+     * is dropped if the formula changed meanwhile.
      */
-    private boolean consumedByFormulaHook() {
+    private boolean handledByFormulaHook() {
         final FormulaHook hook = FormulaHook.Registry.get();
         if (hook == null) {
             return false;
         }
-        final String formula = mEvaluator.getExpr(Evaluator.MAIN_INDEX)
-                .toSpannableStringBuilder(this).toString();
-        if (!hook.onEquals(this, formula, formulaGroupingSeparator(),
-                formulaDecimalSeparator())) {
-            return false;
+        final String formula = mainFormula();
+        final int decision = hook.onEquals(this, formula, formulaGroupingSeparator(),
+                formulaDecimalSeparator(), new FormulaHook.EqualsCallback() {
+                    @Override
+                    public void evaluate() {
+                        if (isUnchangedFormula(formula)) {
+                            cancelUnrequested();
+                            evaluateMain();
+                        }
+                    }
+
+                    @Override
+                    public void consume() {
+                        if (isUnchangedFormula(formula)) {
+                            onClearAnimationEnd();
+                        }
+                    }
+                });
+        if (decision == FormulaHook.CONSUMED) {
+            onClearAnimationEnd();
+            return true;
         }
-        onClearAnimationEnd();
-        return true;
+        return decision == FormulaHook.PENDING;
+    }
+
+    private boolean isUnchangedFormula(String formula) {
+        return !isDestroyed() && mCurrentState == CalculatorState.INPUT && !haveUnprocessed()
+                && formula.equals(mainFormula());
+    }
+
+    private void evaluateMain() {
+        setState(CalculatorState.EVALUATE);
+        mEvaluator.requireResult(Evaluator.MAIN_INDEX, this, mResultText);
     }
 
     @Override
@@ -1026,11 +1057,10 @@ public class Calculator extends Activity
                 setState(CalculatorState.EVALUATE);
                 onError(Evaluator.MAIN_INDEX, R.string.error_syntax);
             } else if (mEvaluator.getExpr(Evaluator.MAIN_INDEX).hasInterestingOps()) {
-                if (consumedByFormulaHook()) {
+                if (handledByFormulaHook()) {
                     return;
                 }
-                setState(CalculatorState.EVALUATE);
-                mEvaluator.requireResult(Evaluator.MAIN_INDEX, this, mResultText);
+                evaluateMain();
             }
         }
     }

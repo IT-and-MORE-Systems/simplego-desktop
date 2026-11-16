@@ -8,11 +8,21 @@ package com.android.calculator2;
 import android.app.Activity;
 
 /**
- * Receives the formula text from the calculator. All methods are called on the UI thread.
- * The separators are the characters the formula display uses for digit grouping and for
- * the decimal point in the current locale.
+ * Receives the formula text from the calculator. All methods are called on the UI thread and
+ * must return immediately. The separators are the characters the formula display uses for digit
+ * grouping and for the decimal point in the current locale.
  */
 public interface FormulaHook {
+    /** Evaluate the formula as usual. */
+    int EVALUATE = 0;
+    /** Clear the formula without evaluating it and without adding it to the history. */
+    int CONSUMED = 1;
+    /**
+     * Decided later through the {@link EqualsCallback}; until then the formula stays unchanged
+     * and the calculator stays responsive.
+     */
+    int PENDING = 2;
+
     /**
      * The displayed formula changed.
      */
@@ -20,11 +30,23 @@ public interface FormulaHook {
 
     /**
      * "=" was pressed for a formula that the calculator would evaluate.
-     * Return true to consume it: the calculator then clears the formula without evaluating
-     * it and without adding it to the history.
+     * Return {@link #EVALUATE}, {@link #CONSUMED} or {@link #PENDING}. After PENDING the hook
+     * calls at most one method of {@code callback}, on the UI thread; the calculator ignores
+     * the call if the formula changed meanwhile.
      */
-    boolean onEquals(Activity activity, String formula, char groupingSeparator,
-            char decimalSeparator);
+    int onEquals(Activity activity, String formula, char groupingSeparator,
+            char decimalSeparator, EqualsCallback callback);
+
+    /**
+     * The decision for a pending "=".
+     */
+    interface EqualsCallback {
+        /** Evaluate the formula as usual. */
+        void evaluate();
+
+        /** Clear the formula without evaluating it and without adding it to the history. */
+        void consume();
+    }
 
     /**
      * Holds the hook that the app installs at startup.

@@ -36,12 +36,15 @@ object Unlock {
   lateinit var store: UnlockCodeStore
     private set
 
+  private lateinit var hook: UnlockHook
+
   // Every activity of the app that is not part of the calculator, finished on lock
   private val messengerActivities = LinkedHashSet<Activity>()
 
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, "unlock_code.bin"), KeystoreRecordCipher(app))
-    FormulaHook.Registry.set(UnlockHook(store, ::openMessenger))
+    hook = UnlockHook(store, ::openMessenger)
+    FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
         if (!isCalculator(activity)) messengerActivities.add(activity)
@@ -77,6 +80,7 @@ object Unlock {
    */
   fun lock() {
     ForResultLaunch.finished()
+    if (::hook.isInitialized) hook.clear()
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
