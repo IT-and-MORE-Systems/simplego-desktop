@@ -25,7 +25,7 @@ fun SimpleXCreatedLinkQRCode(
   short: Boolean,
   modifier: Modifier = Modifier,
   padding: PaddingValues = PaddingValues(horizontal = DEFAULT_PADDING * 2f, vertical = DEFAULT_PADDING_HALF),
-  tintColor: Color = Color(0xff062d56),
+  tintColor: Color = SentinelOnGold,
   onShare: (() -> Unit)? = null,
 ) {
   QRCode(
@@ -43,7 +43,7 @@ fun SimpleXLinkQRCode(
   connReq: String,
   modifier: Modifier = Modifier,
   padding: PaddingValues = PaddingValues(horizontal = DEFAULT_PADDING * 2f, vertical = DEFAULT_PADDING_HALF),
-  tintColor: Color = Color(0xff062d56),
+  tintColor: Color = SentinelOnGold,
   onShare: (() -> Unit)? = null,
 ) {
   QRCode(
@@ -64,7 +64,7 @@ fun QRCode(
   small: Boolean = false,
   modifier: Modifier = Modifier,
   padding: PaddingValues = PaddingValues(horizontal = DEFAULT_PADDING * 2f, vertical = DEFAULT_PADDING_HALF),
-  tintColor: Color = Color(0xff062d56),
+  tintColor: Color = SentinelOnGold,
   onShare: (() -> Unit)? = null,
 ) {
   val scope = rememberCoroutineScope()

@@ -43,7 +43,7 @@ import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.painterResource
 import kotlinx.coroutines.*
 
-val SelectionHighlightColor = Color(0x4D0066FF)
+val SelectionHighlightColor = Color(0x4DD4AF37)
 
 data class ItemContext(
     val selectionIndex: Int = -1

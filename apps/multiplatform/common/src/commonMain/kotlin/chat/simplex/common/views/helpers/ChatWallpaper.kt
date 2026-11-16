@@ -136,72 +136,72 @@ enum class PresetWallpaper(
     )
   ),
   KIDS(MR.images.wallpaper_kids, "kids", 0.53f,
-    wallpaperBackgrounds(light = "#ffdbfdfb"),
+    wallpaperBackgrounds(light = "#ffF4F4F2"),
     tint = mapOf(
-      DefaultTheme.LIGHT to "#ffadeffc".colorFromReadableHex(),
-      DefaultTheme.DARK to "#ff16404B".colorFromReadableHex(),
-      DefaultTheme.SIMPLEX to "#ff184753".colorFromReadableHex(),
-      DefaultTheme.BLACK to "#ff16404B".colorFromReadableHex()
+      DefaultTheme.LIGHT to "#ffDEDEDB".colorFromReadableHex(),
+      DefaultTheme.DARK to "#ff2A2C30".colorFromReadableHex(),
+      DefaultTheme.SIMPLEX to "#ff252527".colorFromReadableHex(),
+      DefaultTheme.BLACK to "#ff1E1E20".colorFromReadableHex()
     ),
     mapOf(
       DefaultTheme.LIGHT to ThemeColors(
-        sentMessage = "#ffeafeff",
-        sentQuote = "#ffcbf4f7",
-        receivedMessage = "#fff3fafa",
-        receivedQuote = "#ffe4efef",
+        sentMessage = "#ffF6EFD9",
+        sentQuote = "#ffEDE2C0",
+        receivedMessage = "#ffFFFFFF",
+        receivedQuote = "#ffEDEDEF",
       ),
       DefaultTheme.DARK to ThemeColors(
-        sentMessage = "#ff16302F",
-        sentQuote = "#ff1a4a49",
-        receivedMessage = "#ff252626",
-        receivedQuote = "#ff373A39",
+        sentMessage = "#ff2A2416",
+        sentQuote = "#ff3A321C",
+        receivedMessage = "#ff22252B",
+        receivedQuote = "#ff2C3035",
       ),
       DefaultTheme.SIMPLEX to ThemeColors(
-        sentMessage = "#ff1a4745",
-        sentQuote = "#ff1d6b69",
-        receivedMessage = "#ff252626",
-        receivedQuote = "#ff373a39",
+        sentMessage = "#ff2A2416",
+        sentQuote = "#ff3A321C",
+        receivedMessage = "#ff1C1C1F",
+        receivedQuote = "#ff2A2A2D",
       ),
       DefaultTheme.BLACK to ThemeColors(
-        sentMessage = "#ff1a4745",
-        sentQuote = "#ff1d6b69",
-        receivedMessage = "#ff1e1f1f",
-        receivedQuote = "#ff262b29",
+        sentMessage = "#ff211C10",
+        sentQuote = "#ff2E2716",
+        receivedMessage = "#ff141415",
+        receivedQuote = "#ff202022",
       ),
     )
   ),
   SCHOOL(MR.images.wallpaper_school, "school", 0.53f,
-    wallpaperBackgrounds(light = "#ffE7F5FF"),
+    wallpaperBackgrounds(light = "#ffFBF8EF"),
     tint = mapOf(
-      DefaultTheme.LIGHT to "#ffCEEBFF".colorFromReadableHex(),
-      DefaultTheme.DARK to "#ff0F293B".colorFromReadableHex(),
-      DefaultTheme.SIMPLEX to "#ff112f43".colorFromReadableHex(),
-      DefaultTheme.BLACK to "#ff0F293B".colorFromReadableHex()
+      DefaultTheme.LIGHT to "#ffEFE5C6".colorFromReadableHex(),
+      DefaultTheme.DARK to "#ff262013".colorFromReadableHex(),
+      DefaultTheme.SIMPLEX to "#ff221D11".colorFromReadableHex(),
+      DefaultTheme.BLACK to "#ff1A160C".colorFromReadableHex()
     ),
     mapOf(
       DefaultTheme.LIGHT to ThemeColors(
-        sentMessage = "#ffeef9ff",
-        sentQuote = "#ffD6EDFA",
-        receivedMessage = "#ffF3F5F9",
-        receivedQuote = "#ffe4e8ee",
+        sentMessage = "#ffF6EFD9",
+        sentQuote = "#ffEDE2C0",
+        receivedMessage = "#ffFFFFFF",
+        receivedQuote = "#ffEDEDEF",
       ),
       DefaultTheme.DARK to ThemeColors(
-        sentMessage = "#ff172833",
-        sentQuote = "#ff1C3E4F",
-        receivedMessage = "#ff26282c",
-        receivedQuote = "#ff393c40",
+        sentMessage = "#ff2A2416",
+        sentQuote = "#ff3A321C",
+        receivedMessage = "#ff22252B",
+        receivedQuote = "#ff2C3035",
       ),
       DefaultTheme.SIMPLEX to ThemeColors(
-        sentMessage = "#ff1A3C5D",
-        sentQuote = "#ff235b80",
-        receivedMessage = "#ff26282c",
-        receivedQuote = "#ff393c40",
+        sentMessage = "#ff2A2416",
+        sentQuote = "#ff3A321C",
+        receivedMessage = "#ff1C1C1F",
+        receivedQuote = "#ff2A2A2D",
       ),
       DefaultTheme.BLACK to ThemeColors(
-        sentMessage = "#ff1A3C5D",
-        sentQuote = "#ff235b80",
-        receivedMessage = "#ff1d1e22",
-        receivedQuote = "#ff292b2f",
+        sentMessage = "#ff211C10",
+        sentQuote = "#ff2E2716",
+        receivedMessage = "#ff141415",
+        receivedQuote = "#ff202022",
       ),
     )
   ),
@@ -229,8 +229,8 @@ enum class PresetWallpaper(
       DefaultTheme.SIMPLEX to ThemeColors(
         sentMessage = "#ff3C255D",
         sentQuote = "#ff623485",
-        receivedMessage = "#ff26273B",
-        receivedQuote = "#ff3A394F",
+        receivedMessage = "#ff272528",
+        receivedQuote = "#ff3B373E",
       ),
       DefaultTheme.BLACK to ThemeColors(
         sentMessage = "#ff3C255D",
@@ -256,9 +256,9 @@ enum class PresetWallpaper(
 fun wallpaperBackgrounds(light: String): Map<DefaultTheme, Color> =
   mapOf(
     DefaultTheme.LIGHT to light.colorFromReadableHex(),
-    DefaultTheme.DARK to "#ff121212".colorFromReadableHex(),
-    DefaultTheme.SIMPLEX to "#ff111528".colorFromReadableHex(),
-    DefaultTheme.BLACK to "#ff070707".colorFromReadableHex()
+    DefaultTheme.DARK to "#ff111217".colorFromReadableHex(),
+    DefaultTheme.SIMPLEX to "#ff0A0A0B".colorFromReadableHex(),
+    DefaultTheme.BLACK to "#ff000000".colorFromReadableHex()
   )
 
 @Serializable
