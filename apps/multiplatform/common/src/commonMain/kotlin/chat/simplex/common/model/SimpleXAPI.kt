@@ -5001,6 +5001,10 @@ data class NetCfg(
         rcvConcurrency = 8,
         smpPingInterval = 1200_000_000
       )
+
+    // SENTINEL X defaults used by the reset actions: SOCKS proxy on (default proxy localhost:9050) and .onion hosts required.
+    // NetCfg.defaults stays as the core default.
+    val sentinelxDefaults: NetCfg = proxyDefaults.withOnionHosts(OnionHosts.REQUIRED)
   }
 
   val onionHosts: OnionHosts get() = when {

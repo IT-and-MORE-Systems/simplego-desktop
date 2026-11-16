@@ -141,8 +141,11 @@ fun ModalData.AdvancedNetworkSettingsView(showModal: (@Composable ModalData.() -
     }
   }
 
+  // the proxy address is kept, the SOCKS proxy settings have their own reset
+  fun resetCfg(): NetCfg = NetCfg.sentinelxDefaults.withProxy(controller.appPrefs.networkProxy.get())
+
   fun reset() {
-    val newCfg = if (currentCfg.value.useSocksProxy) NetCfg.proxyDefaults else NetCfg.defaults
+    val newCfg = resetCfg()
     updateView(newCfg)
     currentCfg.value = newCfg
   }
@@ -184,7 +187,7 @@ fun ModalData.AdvancedNetworkSettingsView(showModal: (@Composable ModalData.() -
       updateSMPProxyMode = { smpProxyMode.value = it; currentCfg.value = currentCfg.value.copy(smpProxyMode = it) },
       updateSMPProxyFallback = { smpProxyFallback.value = it; currentCfg.value = currentCfg.value.copy(smpProxyFallback = it) },
       showModal = showModal,
-      resetDisabled = if (currentCfg.value.useSocksProxy) buildCfg() == NetCfg.proxyDefaults else buildCfg() == NetCfg.defaults,
+      resetDisabled = buildCfg() == resetCfg(),
       reset = ::reset,
       saveDisabled = saveDisabled,
       save = {

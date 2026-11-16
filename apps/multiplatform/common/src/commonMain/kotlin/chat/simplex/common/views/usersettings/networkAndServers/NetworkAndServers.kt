@@ -449,7 +449,7 @@ fun SocksProxySettings(
         !validCredential(passwordUnsaved.value.text) ||
         !validHost(hostUnsaved.value.text) ||
         !validPort(portUnsaved.value.text)
-  val resetDisabled = hostUnsaved.value.text.trim() == "localhost" && portUnsaved.value.text.trim() == "9050" && proxyAuthRandomUnsaved.value && onionHosts.value == NetCfg.defaults.onionHosts
+  val resetDisabled = hostUnsaved.value.text.trim() == "localhost" && portUnsaved.value.text.trim() == "9050" && proxyAuthRandomUnsaved.value && onionHosts.value == NetCfg.sentinelxDefaults.onionHosts
   ModalView(
     close = {
       if (saveDisabled) {
@@ -532,7 +532,7 @@ fun SocksProxySettings(
           usernameUnsaved.value = TextFieldValue()
           passwordUnsaved.value = TextFieldValue()
           proxyAuthRandomUnsaved.value = true
-          onionHosts.value = NetCfg.defaults.onionHosts
+          onionHosts.value = NetCfg.sentinelxDefaults.onionHosts
         }, disabled = resetDisabled) {
           Text(stringResource(MR.strings.network_options_reset_to_defaults), color = if (resetDisabled) MaterialTheme.colors.secondary else MaterialTheme.colors.primary)
         }
