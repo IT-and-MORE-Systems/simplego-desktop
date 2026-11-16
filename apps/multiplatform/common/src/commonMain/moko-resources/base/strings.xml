@@ -2959,6 +2959,7 @@
   <string name="badges_investor_offer_learn_more">Learn more on Wefunder</string>
   <!-- SENTINEL X: chat list menu -->
   <string name="sx_menu">Menu</string>
+  <string name="sx_menu_start">Start</string>
   <string name="sx_menu_edit_profile">Edit profile</string>
   <string name="sx_menu_new_contact">New contact</string>
   <string name="sx_menu_create_one_time_link">Create one-time link</string>

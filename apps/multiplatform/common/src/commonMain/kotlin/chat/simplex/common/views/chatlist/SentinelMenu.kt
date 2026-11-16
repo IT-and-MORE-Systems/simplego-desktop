@@ -4,6 +4,7 @@ import SectionItemView
 import SectionView
 import TextIconSpaced
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,11 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.platform.*
@@ -41,20 +44,33 @@ private val MENU_CORNER = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
 
 @Composable
 fun SentinelMenuButton(onClick: () -> Unit) {
-  IconButton(onClick = onClick) {
-    Box(
-      contentAlignment = Alignment.Center,
-      modifier = Modifier
-        .background(SentinelGold, shape = CircleShape)
-        .size(37.dp * fontSizeSqrtMultiplier)
-    ) {
-      Icon(
-        painterResource(MR.images.ic_menu),
-        stringResource(MR.strings.sx_menu),
-        Modifier.size(20.dp * fontSizeSqrtMultiplier),
-        tint = SentinelOnGold
-      )
-    }
+  // The start button, centred in the chat list toolbar: a gold pill with the menu icon and
+  // "Start". The start padding balances the end padding of the centred title slot.
+  Row(
+    Modifier
+      .padding(start = DEFAULT_PADDING_HALF)
+      .height(48.dp)
+      .widthIn(min = 140.dp)
+      .clip(RoundedCornerShape(24.dp))
+      .background(SentinelGold)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 20.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Icon(
+      painterResource(MR.images.ic_menu),
+      stringResource(MR.strings.sx_menu),
+      Modifier.size(20.dp * fontSizeSqrtMultiplier),
+      tint = SentinelOnGold
+    )
+    Text(
+      stringResource(MR.strings.sx_menu_start),
+      color = SentinelOnGold,
+      fontSize = 16.sp,
+      fontWeight = FontWeight.SemiBold,
+      maxLines = 1
+    )
   }
 }
 

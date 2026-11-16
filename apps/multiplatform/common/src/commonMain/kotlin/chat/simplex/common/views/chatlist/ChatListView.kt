@@ -555,13 +555,30 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
   val clipboard = LocalClipboardManager.current
   val scope = rememberCoroutineScope()
   val canScrollToZero = remember { derivedStateOf { listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset != 0 } }
-  DefaultAppBar(
-    navigationButton = {
-      if (appPlatform.isAndroid) {
-        SentinelMenuButton {
-          userPickerState.value = AnimatedViewState.VISIBLE
+  val showServersSummary = {
+    ModalManager.start.closeModals()
+    val summary = serversSummary.value
+    ModalManager.start.showModalCloseable(
+      endButtons = {
+        if (summary != null) {
+          ShareButton {
+            val json = Json {
+              prettyPrint = true
+            }
+            val text = json.encodeToString(PresentedServersSummary.serializer(), summary)
+            clipboard.shareText(text)
+          }
         }
-      } else if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
+      }
+    ) { ServersSummaryView(chatModel.currentRemoteHost.value, serversSummary) }
+  }
+  // SENTINEL X: on Android the start button is the centred title, the server status moves to the end
+  if (appPlatform.isAndroid && !shouldShowOnboarding()) {
+    barButtons.add { SubscriptionStatusIndicator(click = showServersSummary) }
+  }
+  DefaultAppBar(
+    navigationButton = if (appPlatform.isAndroid) null else { {
+      if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
         NavigationButtonMenu {
           ModalManager.start.showModalCloseable(cardScreen = true) { close ->
             SettingsView(chatModel, setPerformLA, close)
@@ -576,34 +593,20 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
             userPickerState.value = AnimatedViewState.VISIBLE
         }
       }
-    },
+    } },
     title = {
-      if (!shouldShowOnboarding()) {
+      if (appPlatform.isAndroid) {
+        SentinelMenuButton {
+          userPickerState.value = AnimatedViewState.VISIBLE
+        }
+      } else if (!shouldShowOnboarding()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DEFAULT_SPACE_AFTER_ICON)) {
           Text(
             stringResource(MR.strings.your_chats),
             color = MaterialTheme.colors.onBackground,
             fontWeight = FontWeight.SemiBold,
           )
-          SubscriptionStatusIndicator(
-            click = {
-              ModalManager.start.closeModals()
-              val summary = serversSummary.value
-              ModalManager.start.showModalCloseable(
-                endButtons = {
-                  if (summary != null) {
-                    ShareButton {
-                      val json = Json {
-                        prettyPrint = true
-                      }
-                      val text = json.encodeToString(PresentedServersSummary.serializer(), summary)
-                      clipboard.shareText(text)
-                    }
-                  }
-                }
-              ) { ServersSummaryView(chatModel.currentRemoteHost.value, serversSummary) }
-            }
-          )
+          SubscriptionStatusIndicator(click = showServersSummary)
         }
       }
     },
