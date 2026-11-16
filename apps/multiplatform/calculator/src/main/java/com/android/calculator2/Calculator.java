@@ -15,7 +15,8 @@
  *
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
- * in redisplayFormula() and onEquals().
+ * in redisplayFormula() and onEquals(); banner of the formula hook above the display,
+ * updated in redisplayFormula() and onResume().
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -43,6 +44,7 @@ import android.app.FragmentTransaction;
 import android.content.ClipData;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -73,6 +75,7 @@ import android.view.ViewGroupOverlay;
 import android.view.ViewTreeObserver;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.HorizontalScrollView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toolbar;
 
@@ -455,6 +458,7 @@ public class Calculator extends Activity
         mMainCalculator.setImportantForAccessibility(
                 mDragLayout.isOpen() ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                         : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        updateFormulaHookBanner(mainFormula());
     }
 
     @Override
@@ -895,6 +899,47 @@ public class Calculator extends Activity
             hook.onFormulaChanged(formula.toString(), formulaGroupingSeparator(),
                     formulaDecimalSeparator());
         }
+        updateFormulaHookBanner(formula.toString());
+    }
+
+    /**
+     * Shows the banner of the formula hook above the display, or hides it.
+     */
+    private void updateFormulaHookBanner(String formula) {
+        final View view = findViewById(R.id.formula_hook_banner);
+        if (view == null) {
+            return;
+        }
+        final FormulaHook hook = FormulaHook.Registry.get();
+        final FormulaHook.Banner banner = hook == null ? null
+                : hook.banner(formula, formulaGroupingSeparator(), formulaDecimalSeparator());
+        if (banner == null) {
+            view.setVisibility(View.GONE);
+            return;
+        }
+        view.setBackgroundColor(banner.backgroundColor);
+        final TextView title = (TextView) view.findViewById(R.id.formula_hook_banner_title);
+        title.setText(banner.title);
+        title.setTextColor(banner.textColor);
+        final TextView strength = (TextView) view.findViewById(R.id.formula_hook_banner_strength);
+        strength.setText(banner.strengthLabel);
+        strength.setTextColor(banner.textColor);
+        final ProgressBar bar =
+                (ProgressBar) view.findViewById(R.id.formula_hook_banner_strength_bar);
+        bar.setMax(FormulaHook.Banner.STRENGTH_MAX);
+        bar.setProgress(banner.strength);
+        bar.setProgressTintList(ColorStateList.valueOf(banner.textColor));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(banner.textColor));
+        final TextView cancel = (TextView) view.findViewById(R.id.formula_hook_banner_cancel);
+        cancel.setText(banner.cancelLabel);
+        cancel.setTextColor(banner.textColor);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                banner.onCancel.run();
+            }
+        });
+        view.setVisibility(View.VISIBLE);
     }
 
     private static char formulaGroupingSeparator() {
