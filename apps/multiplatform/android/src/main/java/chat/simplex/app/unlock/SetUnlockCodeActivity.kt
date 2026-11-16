@@ -20,6 +20,8 @@ import androidx.lifecycle.lifecycleScope
 import chat.simplex.app.R
 import chat.simplex.app.TAG
 import chat.simplex.common.platform.Log
+import chat.simplex.common.ui.theme.SentinelGold
+import chat.simplex.common.ui.theme.SentinelOnGold
 import chat.simplex.common.ui.theme.SimpleXTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -138,7 +140,8 @@ private fun ConfirmUnlockCodeView(matches: (String) -> Boolean, save: ((Boolean)
     Button(
       onClick = { confirm() },
       enabled = !saving && input.isNotBlank(),
-      modifier = Modifier.fillMaxWidth()
+      modifier = Modifier.fillMaxWidth(),
+      colors = ButtonDefaults.buttonColors(backgroundColor = SentinelGold, contentColor = SentinelOnGold)
     ) {
       Text(stringResource(R.string.unlock_setup_save))
     }
