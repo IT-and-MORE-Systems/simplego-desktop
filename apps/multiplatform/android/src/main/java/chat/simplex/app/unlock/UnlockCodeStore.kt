@@ -11,36 +11,44 @@ interface RecordCipher {
 
 /**
  * Stores the Argon2id record of the unlock code, encrypted with [cipher], in [file].
- * The code itself is never stored.
+ * The code itself is never stored. The same store with its own file and key keeps the
+ * activation code; [isValid] is the format the store accepts.
  */
 class UnlockCodeStore(
   private val file: File,
   private val cipher: RecordCipher,
-  private val hasher: UnlockCodeHasher = UnlockCodeHasher()
+  private val hasher: UnlockCodeHasher = UnlockCodeHasher(),
+  private val isValid: (String) -> Boolean = UnlockCode::isValid
 ) {
   fun hasCode(): Boolean = file.isFile
 
-  /** Stores the record for [normalized], which must pass [UnlockCode.isValid]. */
+  /** Stores the record for [normalized], which must pass [isValid]. */
   fun setCode(normalized: String) {
-    require(UnlockCode.isValid(normalized)) { "invalid unlock code" }
+    require(isValid(normalized)) { "invalid code" }
     val record = hasher.hash(normalized).toByteArray(Charsets.US_ASCII)
     val blob = cipher.encrypt(record)
     val tmp = File(file.parentFile, file.name + ".tmp")
     tmp.writeBytes(blob)
     if (!tmp.renameTo(file)) {
       tmp.delete()
-      throw IOException("cannot store the unlock code record")
+      throw IOException("cannot store the code record")
     }
   }
 
   /** True only if a record exists and [normalized] is the code it was made from. */
   fun verify(normalized: String): Boolean {
-    if (!UnlockCode.isValid(normalized) || !file.isFile) return false
+    if (!isValid(normalized) || !file.isFile) return false
     val record = try {
       String(cipher.decrypt(file.readBytes()), Charsets.US_ASCII)
     } catch (e: Exception) {
       return false
     }
     return hasher.verify(normalized, record)
+  }
+
+  /** Deletes the record. True if no record is left. */
+  fun clear(): Boolean {
+    File(file.parentFile, file.name + ".tmp").delete()
+    return !file.exists() || file.delete()
   }
 }

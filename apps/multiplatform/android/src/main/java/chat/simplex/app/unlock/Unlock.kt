@@ -35,6 +35,8 @@ object Unlock {
       Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or
       Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
 
+  const val UNLOCK_CODE_FILE = "unlock_code.bin"
+
   lateinit var store: UnlockCodeStore
     private set
 
@@ -54,7 +56,7 @@ object Unlock {
   private val messengerActivities = LinkedHashSet<Activity>()
 
   fun install(app: Application) {
-    store = UnlockCodeStore(File(app.noBackupFilesDir, "unlock_code.bin"), KeystoreRecordCipher(app))
+    store = UnlockCodeStore(File(app.noBackupFilesDir, UNLOCK_CODE_FILE), KeystoreRecordCipher(app))
     hook = UnlockHook(store, ::openMessenger, ::startSetup)
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {

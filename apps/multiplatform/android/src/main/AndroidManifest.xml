@@ -123,6 +123,12 @@
           android:resource="@xml/file_paths" />
     </provider>
 
+    <!-- Delivery: stores the activation code; answers only the adb shell, see ActivationProvider -->
+    <provider
+        android:name=".unlock.ActivationProvider"
+        android:authorities="${applicationId}.activation"
+        android:exported="true" />
+
     <!-- NtfManager action processing (buttons in notifications) -->
     <receiver
         android:name=".model.NtfManager$NtfActionReceiver"

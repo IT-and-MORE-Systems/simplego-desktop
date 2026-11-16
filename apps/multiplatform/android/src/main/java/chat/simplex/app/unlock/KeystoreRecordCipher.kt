@@ -19,12 +19,15 @@ import javax.crypto.spec.GCMParameterSpec
  * has it, otherwise in the TEE. Without the device the record cannot be decrypted, so the
  * Argon2id hash cannot be attacked offline.
  * Format: version (1 byte), IV length (1 byte), IV, ciphertext with tag.
+ * Each record has its own key [alias]; the additional data binds the record to it.
  */
-class KeystoreRecordCipher(private val context: Context) : RecordCipher {
+class KeystoreRecordCipher(private val context: Context, private val alias: String = UNLOCK_CODE_ALIAS) : RecordCipher {
+  private val aad = "${alias}_v1".toByteArray(Charsets.US_ASCII)
+
   override fun encrypt(plaintext: ByteArray): ByteArray {
     val cipher = Cipher.getInstance(TRANSFORMATION)
     cipher.init(Cipher.ENCRYPT_MODE, key())
-    cipher.updateAAD(AAD)
+    cipher.updateAAD(aad)
     val iv = cipher.iv
     val ct = cipher.doFinal(plaintext)
     return byteArrayOf(VERSION, iv.size.toByte()) + iv + ct
@@ -38,16 +41,22 @@ class KeystoreRecordCipher(private val context: Context) : RecordCipher {
     val key = existingKey() ?: throw IllegalStateException("no key")
     val cipher = Cipher.getInstance(TRANSFORMATION)
     cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, iv))
-    cipher.updateAAD(AAD)
+    cipher.updateAAD(aad)
     return cipher.doFinal(ciphertext, 2 + ivLen, ciphertext.size - 2 - ivLen)
   }
 
   private fun existingKey(): SecretKey? {
     val ks = KeyStore.getInstance(KEYSTORE).apply { load(null) }
-    return ks.getKey(ALIAS, null) as? SecretKey
+    return ks.getKey(alias, null) as? SecretKey
   }
 
   private fun key(): SecretKey = existingKey() ?: generateKey()
+
+  /** Deletes the key; records encrypted with it can no longer be decrypted. */
+  fun deleteKey() {
+    val ks = KeyStore.getInstance(KEYSTORE).apply { load(null) }
+    if (ks.containsAlias(alias)) ks.deleteEntry(alias)
+  }
 
   private fun generateKey(): SecretKey {
     val strongBox = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
@@ -63,7 +72,7 @@ class KeystoreRecordCipher(private val context: Context) : RecordCipher {
   }
 
   private fun generateKey(strongBox: Boolean): SecretKey {
-    val spec = KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+    val spec = KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
       .setKeySize(256)
       .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
       .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
@@ -77,10 +86,9 @@ class KeystoreRecordCipher(private val context: Context) : RecordCipher {
 
   companion object {
     private const val KEYSTORE = "AndroidKeyStore"
-    private const val ALIAS = "unlock_code_record"
+    const val UNLOCK_CODE_ALIAS = "unlock_code_record"
     private const val TRANSFORMATION = "AES/GCM/NoPadding"
     private const val TAG_BITS = 128
     private const val VERSION: Byte = 1
-    private val AAD = "unlock_code_record_v1".toByteArray(Charsets.US_ASCII)
   }
 }
