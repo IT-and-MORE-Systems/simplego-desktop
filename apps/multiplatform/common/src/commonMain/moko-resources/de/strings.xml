@@ -2733,4 +2733,15 @@
     <string name="badges_investor_offer_supporter">Investieren Sie ab $100 und erhalten Sie einen kostenlosen Badge.</string>
     <string name="badges_investor_offer_legend">Investieren Sie ab $1000 und erhalten Sie einen kostenlosen Legenden-Badge.</string>
     <string name="badges_investor_offer_learn_more">Mehr erfahren auf Wefunder</string>
+    <!-- SENTINEL X: chat list menu -->
+    <string name="sx_menu">Menü</string>
+    <string name="sx_menu_edit_profile">Profil bearbeiten</string>
+    <string name="sx_menu_new_contact">Neuer Kontakt</string>
+    <string name="sx_menu_create_one_time_link">Einmal-Link erstellen</string>
+    <string name="sx_menu_one_time_link_desc">Für genau eine Person. Nach der ersten Verbindung ist der Link ungültig.</string>
+    <string name="sx_menu_paste_or_scan">Link einfügen oder QR-Code scannen</string>
+    <string name="sx_menu_paste_or_scan_desc">Eine Einladung von jemand anderem annehmen.</string>
+    <string name="sx_menu_my_address">Meine Adresse</string>
+    <string name="sx_menu_create_my_address">Meine Adresse erstellen</string>
+    <string name="sx_menu_address_desc">Dauerhaft, für mehrere Personen. Du kannst sie jederzeit löschen, bestehende Kontakte bleiben.</string>
 </resources>

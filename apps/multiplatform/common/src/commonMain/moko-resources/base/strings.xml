@@ -2957,4 +2957,15 @@
   <string name="badges_investor_offer_supporter">Invest $100+ and get a free badge.</string>
   <string name="badges_investor_offer_legend">Invest $1000+ and get a free legend badge.</string>
   <string name="badges_investor_offer_learn_more">Learn more on Wefunder</string>
+  <!-- SENTINEL X: chat list menu -->
+  <string name="sx_menu">Menu</string>
+  <string name="sx_menu_edit_profile">Edit profile</string>
+  <string name="sx_menu_new_contact">New contact</string>
+  <string name="sx_menu_create_one_time_link">Create one-time link</string>
+  <string name="sx_menu_one_time_link_desc">For exactly one person. The link stops working after the first connection.</string>
+  <string name="sx_menu_paste_or_scan">Paste link or scan QR code</string>
+  <string name="sx_menu_paste_or_scan_desc">Accept an invitation from someone else.</string>
+  <string name="sx_menu_my_address">My address</string>
+  <string name="sx_menu_create_my_address">Create my address</string>
+  <string name="sx_menu_address_desc">Permanent, for several people. You can delete it at any time; existing contacts stay.</string>
 </resources>

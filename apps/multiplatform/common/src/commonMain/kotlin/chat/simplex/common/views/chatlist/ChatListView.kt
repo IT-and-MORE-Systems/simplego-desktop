@@ -223,7 +223,7 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
           setPerformLA,
         )
       }
-      if (searchText.value.text.isEmpty() && !chatModel.desktopNoUserNoRemote && chatModel.chatRunning.value == true) {
+      if (!appPlatform.isAndroid && searchText.value.text.isEmpty() && !chatModel.desktopNoUserNoRemote && chatModel.chatRunning.value == true) {
         NewChatSheetFloatingButton(oneHandUI, stopped)
       }
     }
@@ -237,9 +237,10 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
       LaunchedEffect(Unit) { wasAllowedToSetupNotifications.value = true }
     }
     tryOrShowError("UserPicker", error = {}) {
-      UserPicker(
+      // SENTINEL X: one menu instead of the user picker and the new chat sheet
+      SentinelMenu(
         chatModel = chatModel,
-        userPickerState = userPickerState,
+        menuState = userPickerState,
         setPerformLA = AppLock::setPerformLA
       )
     }
@@ -522,7 +523,7 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
       }
     }
 
-    if (oneHandUI.value) {
+    if (oneHandUI.value && !appPlatform.isAndroid) {
       val sp16 = with(LocalDensity.current) { 16.sp.toDp() }
 
 
@@ -555,7 +556,11 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
   val canScrollToZero = remember { derivedStateOf { listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset != 0 } }
   DefaultAppBar(
     navigationButton = {
-      if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
+      if (appPlatform.isAndroid) {
+        SentinelMenuButton {
+          userPickerState.value = AnimatedViewState.VISIBLE
+        }
+      } else if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
         NavigationButtonMenu {
           ModalManager.start.showModalCloseable(cardScreen = true) { close ->
             SettingsView(chatModel, setPerformLA, close)
