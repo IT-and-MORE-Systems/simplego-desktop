@@ -364,7 +364,11 @@ private fun UserAddressLayout(
               if (userAddress.shouldBeUpgraded) showAddShortLinkAlert { shareViaChat() } else shareViaChat()
             }
             // ShareViaEmailButton { sendEmail(userAddress) }
-            BusinessAddressToggle(addressSettingsState) { saveAddressSettings(addressSettingsState.value, savedAddressSettingsState) }
+            // SENTINEL X: no group creation; a business address turns each new contact into a group chat.
+            // The toggle stays visible while it is on, so an existing business address can be turned off.
+            if (addressSettingsState.value.businessAddress) {
+              BusinessAddressToggle(addressSettingsState) { saveAddressSettings(addressSettingsState.value, savedAddressSettingsState) }
+            }
             AddressSettingsButton(user, userAddress, shareViaProfile, setProfileAddress, saveAddressSettings)
           }
           if (addressSettingsState.value.businessAddress) {
