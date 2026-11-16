@@ -564,7 +564,6 @@
     <string name="settings_notification_preview_title">Pranešimo peržiūra</string>
     <string name="loading_remote_file_title">Įkeliamas failas</string>
     <string name="notifications">Pranešimai</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jei gavote SENTINEL X pakvietimo nuorodą, galite ją atverti naršyklėje:</string>
     <string name="icon_descr_more_button">Daugiau</string>
     <string name="paste_the_link_you_received">Įdėkite gautą nuorodą</string>
     <string name="invalid_qr_code">Neteisingas QR kodas</string>
@@ -737,7 +736,6 @@
     <string name="clear_note_folder_question">Išvalyti privačius užrašus?</string>
     <string name="clear_verification">Išvalyti patvirtinimą</string>
     <string name="chat_console">Pokalbių konsolė</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 darbastalis: nuskanuokite rodomą QR kodą iš programėlės, su <b>Skanuoti QR kodą</b>.]]></string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Jei pasirinksite atmesti, siuntėjui nebus apie tai pranešta.</string>
     <string name="gallery_image_button">Nuotrauka</string>
     <string name="rate_the_app">Įvertinti programėlę</string>
@@ -997,7 +995,6 @@
     <string name="remote_ctrl_error_timeout">Baigėsi skirtasis laikas jungiantis prie darbastalio</string>
     <string name="in_developing_desc">Ši galimybė dar nėra palaikoma. Išbandykite sekantį leidimą.</string>
     <string name="connect_plan_this_is_your_link_for_group_vName"><![CDATA[Tai yra jūsų nuoroda grupei <b>%1$s</b>!]]></string>
-    <string name="to_connect_via_link_title">Kad prisijungti su nuoroda</string>
     <string name="these_settings_are_for_your_current_profile">Šie nustatymai yra jūsų dabartiniam profiliui</string>
     <string name="settings_is_storing_in_clear_text">Slaptafrazė saugoma nustatymuose kaip paprastas tekstas.</string>
     <string name="group_invitation_tap_to_join_incognito">Bakstelėkite, kad prisijungti kaip inkognito</string>
@@ -1263,7 +1260,6 @@
     <string name="scan_code_from_contacts_app">Nuskanuoti saugumo kodą iš jūsų kontakto programėlės.</string>
     <string name="you_will_be_connected_when_group_host_device_is_online">Prisijungsite prie grupės kai grupės nuorodos savininkas bus prisijungęs, palaukite arba patikrinkite vėliau!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Prisijungsite kai jūsų konktakto įrenginys bus prisijungęs, palaukite arba patikrinkite vėliau!</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobilusis: bakstelėkite <b>Atidaryti mobilioje programėlėje</b>, tada bakstelėkite <b>Prisijungti</b> programėlėje.]]></string>
     <string name="smp_servers_use_server_for_new_conn">Naudoti naujiems prisijungimams</string>
     <string name="secret_text">paslaptis</string>
     <string name="shutdown_alert_desc">Pranešimai nustos veikti iki tol kol paleisite programėlę iš naujo</string>

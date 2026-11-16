@@ -279,7 +279,6 @@
     <string name="clear_verb">Svuota</string>
     <string name="copied">Copiato negli appunti</string>
     <string name="create_group">Crea gruppo segreto</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 desktop: scansiona dall\'app il codice QR mostrato, tramite <b>Scansiona un codice QR</b>.]]></string>
     <string name="from_gallery_button">Dalla Galleria</string>
     <string name="gallery_image_button">Immagine</string>
     <string name="gallery_video_button">Video</string>
@@ -460,8 +459,6 @@
     <string name="error_encrypting_database">Errore nella crittografia del database</string>
     <string name="your_settings">Le tue impostazioni</string>
     <string name="you_will_be_connected_when_group_host_device_is_online">Verrai connesso/a al gruppo quando il dispositivo dell\'host del gruppo sarà in linea, attendi o controlla più tardi!</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Se hai ricevuto il link di invito a SENTINEL X, puoi aprirlo nel tuo browser:</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobile: tocca <b>Apri nell\'app mobile</b>, quindi <b>Connetti</b> nell\'app.]]></string>
     <string name="no_details">nessun dettaglio</string>
     <string name="add_contact">Link di invito una tantum</string>
     <string name="only_stored_on_members_devices">(memorizzato solo dai membri del gruppo)</string>
@@ -471,7 +468,6 @@
     <string name="add_contact_or_create_group">Inizia una nuova conversazione</string>
     <string name="chat_help_tap_button">Tocca il pulsante</string>
     <string name="thank_you_for_installing_simplex">Grazie per aver installato SENTINEL X!</string>
-    <string name="to_connect_via_link_title">Per connettersi via link</string>
     <string name="to_start_a_new_chat_help_header">Per iniziare una nuova chat</string>
     <string name="use_camera_button">Fotocamera</string>
     <string name="invalid_contact_link">Link non valido!</string>

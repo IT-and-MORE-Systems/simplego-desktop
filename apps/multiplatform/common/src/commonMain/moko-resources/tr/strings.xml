@@ -334,7 +334,6 @@
     <string name="icon_descr_server_status_error">Hata</string>
     <string name="send_disappearing_message_custom_time">Kişiselleştirilmiş süre</string>
     <string name="copied">Panoya kopyalandı</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 masaüstü: uygulamadaki <b>Karekodu okut</b> ile karekodu okut]]></string>
     <string name="delete_pending_connection__question">Bekleyen bağlantıları sil?</string>
     <string name="delete_contact_menu_action">Sil</string>
     <string name="delete_group_menu_action">Sil</string>
@@ -539,7 +538,6 @@
     <string name="notification_display_mode_hidden_desc">Konuşulan kişileri ve mesajları gizle</string>
     <string name="if_you_cant_meet_in_person">Eğer yüz yüze görüşemiyorsanız bir görüntülü aramada karşıdakine karekodunu gösterebilir ya da konuştuğun kişiye bir katılım bağlantısı paylaşabilirsin.</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Eğer geri çevirmeyi seçersen göndericiye bildirilmeyecek.</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Eğer SimplexX Chat katılım bağlantısı alırsan bu bağlantıyı tarayıcında açabilirsin:</string>
     <string name="image_will_be_received_when_contact_is_online">Konuştuğun kişi çevrim içi olunca görsel alınmaya başlanılacaktır. Lütfen bekleyin ya da daha sonra yeniden bakın.</string>
     <string name="icon_descr_image_snd_complete">Görsel gönderildi</string>
     <string name="image_will_be_received_when_contact_completes_uploading">Konuştuğun kişi yüklemeyi bitirince görsel alınacaktır.</string>
@@ -823,7 +821,6 @@
     <string name="observer_cant_send_message_desc">Lütfen grup yöneticisiyle iletişime geçin</string>
     <string name="ask_your_contact_to_enable_voice">Lütfen irtibat kişinizden sesli mesaj göndermeyi etkinleştirmesini isteyin.</string>
     <string name="live_message">Canlı mesaj!</string>
-    <string name="to_connect_via_link_title">Link ile bağlanmak için</string>
     <string name="paste_button">Yapıştır</string>
     <string name="this_string_is_not_a_connection_link">Bu dize bir bağlantı linki değil!</string>
     <string name="rate_the_app">Uygulamaya puan verin</string>
@@ -1081,7 +1078,6 @@
     <string name="sending_delivery_receipts_will_be_enabled">Tüm kişiler için iletim bilgisi gönderme özelliği etkinleştirilecek</string>
     <string name="refresh_qr_code">Yenile</string>
     <string name="socks_proxy_setting_limitations"><![CDATA[<b>Lütfen dikkat</b>: Mesaj ve dosya aktarımları SOCKS proxy üzerinden bağlanır. Aramalar doğrudan bağlantı kullanır.]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱mobil: <b>Telefon uygulamasında aç</b> seçeneğine tıkla, sonra uygulama içinden <b>Bağlan</b> seçeneğine tıkla.]]></string>
     <string name="smp_server_test_secure_queue">Gizli sıra</string>
     <string name="connected_desktop">Masaüstü bağlandı</string>
     <string name="group_members_2">%s ve %s</string>

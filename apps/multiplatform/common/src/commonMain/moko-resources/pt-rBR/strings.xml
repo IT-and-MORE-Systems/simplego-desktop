@@ -212,7 +212,6 @@
     <string name="ttl_d">%dd</string>
     <string name="accept_contact_incognito_button">Aceitar como anônimo</string>
     <string name="delete_messages_after">Apagar mensagens após</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 desktop: Escaneie o QR Code exibido no aplicativo, via <b>Escanear QR Code</b>.]]></string>
     <string name="delete_pending_connection__question">Apagar conexão pendente?</string>
     <string name="simplex_link_mode_description">Descrição</string>
     <string name="smp_servers_delete_server">Apagar servidor</string>
@@ -345,7 +344,6 @@
     <string name="how_to_use_markdown">Como usar markdown</string>
     <string name="network_disable_socks_info">Se você confirmar, os servidores de mensagens poderão ver seu endereço IP e seu provedor - e quais servidores você está se conectando.</string>
     <string name="image_descr">Imagem</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Se você recebeu o link de convite SENTINEL X, você pode abri-lo em seu navegador:</string>
     <string name="image_saved">Imagem salva na Galeria</string>
     <string name="description_via_group_link_incognito">anonimamente pelo link do grupo</string>
     <string name="turn_off_battery_optimization"><![CDATA[<b>Permita</b> na próxima caixa de diálogo para receber notificações instantaneamente.]]></string>
@@ -607,7 +605,6 @@
     <string name="image_will_be_received_when_contact_completes_uploading">A imagem será recebida quando o seu contato terminar o upload.</string>
     <string name="send_live_message">Enviar mensagem ao vivo</string>
     <string name="above_then_preposition_continuation">acima, então:</string>
-    <string name="to_connect_via_link_title">Para conectar via link</string>
     <string name="image_descr_qr_code">QR Code</string>
     <string name="mark_code_verified">Marcar como verificado</string>
     <string name="to_verify_compare">Para verificar a criptografia de ponta a ponta com seu contato, compare (ou escaneie) o código nos seus dispositivos.</string>
@@ -834,7 +831,6 @@
     <string name="simplex_link_contact">Endereço de contato</string>
     <string name="simplex_link_group">Link do grupo SENTINEL X</string>
     <string name="simplex_link_invitation">Convite de uso único SENTINEL X</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 móvel: toque em <b>Abrir no aplicativo móvel</b> e toque em <b>Conectar</b> no aplicativo.]]></string>
     <string name="ntf_channel_messages">Mensagens</string>
     <string name="la_notice_title_simplex_lock">Bloqueio SENTINEL X</string>
     <string name="markdown_help">Ajuda com Markdown</string>

@@ -364,8 +364,6 @@
     <string name="network_session_mode_entity">連接</string>
     <string name="delete_address">刪除地址</string>
     <string name="colored_text">顏色</string>
-    <string name="to_connect_via_link_title">使用連結連接</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 桌面版：在應用程式內掃描一個已存在的二維碼，透過 <b>掃描二維碼</b>。]]></string>
     <string name="icon_descr_settings">設定</string>
     <string name="network_use_onion_hosts_prefer">當可用時</string>
     <string name="core_version">核心版本：v%s</string>
@@ -380,8 +378,6 @@
     <string name="network_disable_socks">使用直接互聯網連接？</string>
     <string name="network_disable_socks_info">如果你確定，你的訊息伺服器能夠看到你的 IP 位置，和你的網路供應商 - 你正在連接到哪些伺服器。</string>
     <string name="delete_image">刪除圖片</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">如果你收到 SimepleX Chat 邀請連結，你可以使用瀏覧器開啟：</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 電話版： 點擊 <b>使用電話程式開啟</b>, 然後在程式內點擊 <b>連接</b>。]]></string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">如果你選擇拒絕，傳送者將不會收到通知。</string>
     <string name="reject_contact_button">拒絕</string>
     <string name="delete_contact_menu_action">刪除</string>

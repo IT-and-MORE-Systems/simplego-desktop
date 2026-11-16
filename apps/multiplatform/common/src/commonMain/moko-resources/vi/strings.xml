@@ -400,7 +400,6 @@
     <string name="remote_ctrl_error_busy">Máy tính đang bận</string>
     <string name="remote_ctrl_error_inactive">Máy tính đang không hoạt động</string>
     <string name="remote_ctrl_error_disconnected">Máy tính đã bị ngắt kết nối</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 máy tính: quét mã QR được hiển thị ở trong ứng dụng, với <b>Quét mã QR</b>.]]></string>
     <string name="smp_servers_delete_server">Xóa máy chủ</string>
     <string name="smp_server_test_delete_queue">Xóa hàng đợi</string>
     <string name="settings_developer_tools">Công cụ nhà phát triển</string>
@@ -771,7 +770,6 @@
     <string name="icon_descr_image_snd_complete">Hình ảnh đã được gửi</string>
     <string name="image_descr">Hình ảnh</string>
     <string name="image_saved">Hình ảnh đã được lưu vào Thư viện</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Nếu bạn nhận được đường dẫn mời SENTINEL X, bạn có thể mở nó trong trình duyệt của mình:</string>
     <string name="network_disable_socks_info">Nếu bạn xác nhận, các máy chủ truyền tin nhắn sẽ có thể biết địa chỉ IP, và nhà cung cấp của bạn - máy chủ nào mà bạn đang kết nối.</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Nếu bạn chọn từ chối người gửi sẽ KHÔNG được thông báo.</string>
     <string name="import_database_confirmation">Nhập</string>
@@ -939,7 +937,6 @@
     <string name="info_row_moderated_at">Đã được kiểm duyệt vào</string>
     <string name="share_text_moderated_at">Đã được kiểm duyệt vào: %s</string>
     <string name="remote_host_was_disconnected_toast"><![CDATA[Thiết bị di động <b>%s</b> đã bị ngắt kết nối]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 di động: nhấn <b>Mở trong ứng dụng di động</b>, sau đó nhấn <b>Kết nối</b> trong ứng dung.]]></string>
     <string name="new_message">Tin nhắn mới</string>
     <string name="muted_when_inactive">Đã tắt thông báo khi không hoạt động!</string>
     <string name="new_in_version">Mới trong %s</string>
@@ -1704,7 +1701,6 @@
     <string name="connect_plan_this_is_your_own_one_time_link">Đây là đường dẫn dùng một lần của riêng bạn!</string>
     <string name="messages_section_description">Cài đặt này áp dụng cho các tin nhắn trong hồ sơ trò chuyện hiện tại của bạn</string>
     <string name="connect_plan_this_is_your_own_simplex_address">Đây là địa chỉ SENTINEL X của riêng bạn!</string>
-    <string name="to_connect_via_link_title">Để kết nối qua đường dẫn</string>
     <string name="to_protect_against_your_link_replaced_compare_codes">Để bảo vệ đường dẫn của bạn khỏi bị thay thế, bạn có thể so sánh các mã bảo mật liên lạc.</string>
     <string name="private_routing_explanation">Để bảo vệ địa chỉ IP của bạn, định tuyến riêng tư sử dụng các máy chủ SMP của bạn để gửi tin nhắn.</string>
     <string name="network_smp_proxy_mode_unknown">Các máy chủ không xác định</string>

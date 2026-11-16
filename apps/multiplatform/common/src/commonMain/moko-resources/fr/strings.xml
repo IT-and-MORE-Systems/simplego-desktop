@@ -192,10 +192,6 @@
     <string name="gallery_video_button">Vidéo</string>
     <string name="to_start_a_new_chat_help_header">Pour démarrer une nouvelle conversation</string>
     <string name="chat_help_tap_button">Appuyez sur le bouton</string>
-    <string name="to_connect_via_link_title">Pour se connecter via un lien</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Si vous avez reçu un lien d\'invitation SENTINEL X, vous pouvez l\'ouvrir dans votre navigateur :</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 ordinateur : scannez le QR code affiché depuis l’application, via <b>Scanner le QR code</b>.]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobile : appuyez sur <b>Ouvrir dans l\'application</b>, puis appuyez sur <b>se connecter</b> dans l\'app.]]></string>
     <string name="accept_contact_incognito_button">Accepter en incognito</string>
     <string name="reject_contact_button">Rejeter</string>
     <string name="clear_chat_question">Effacer la conversation ?</string>

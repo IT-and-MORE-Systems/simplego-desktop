@@ -239,7 +239,6 @@
     <string name="file_saved">文件已保存</string>
     <string name="icon_descr_server_status_disconnected">已断开连接</string>
     <string name="icon_descr_server_status_error">错误</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 桌面：通过 <b>扫描二维码</b> 从应用程序扫描显示的二维码。]]></string>
     <string name="delete_pending_connection__question">删除待定连接？</string>
     <string name="how_to_use_markdown">如何使用 markdown</string>
     <string name="display_name_cannot_contain_whitespace">显示名不能包含空格。</string>
@@ -540,7 +539,6 @@
     <string name="mark_code_verified">标记为已验证</string>
     <string name="make_private_connection">建立私密连接</string>
     <string name="group_preview_join_as">以 %s 身份加入</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">如果你收到 SENTINEL X 邀请链接，你可以在浏览器中打开它：</string>
     <string name="mark_read">标记为已读</string>
     <string name="mark_unread">标记为未读</string>
     <string name="markdown_in_messages">在消息中使用 Markdown</string>
@@ -560,7 +558,6 @@
     <string name="moderated_description">已被管理员移除</string>
     <string name="network_use_onion_hosts_prefer_desc">Onion 主机将在可用时使用。</string>
     <string name="network_use_onion_hosts_no_desc">将不会使用 Onion 主机。</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 手机：点击<b>在手机应用程序中打开</b>，然后在应用程序中点击<b>连接</b>。]]></string>
     <string name="delete_message_mark_deleted_warning">消息将被标记为删除。收件人将能够揭示此消息。</string>
     <string name="no_contacts_selected">未选择联系人</string>
     <string name="one_time_link">一次性邀请链接</string>
@@ -640,7 +637,6 @@
     <string name="send_verb">发送</string>
     <string name="send_live_message_desc">发送实时消息——它会在你键入时为收件人更新</string>
     <string name="add_contact_or_create_group">开始新聊天</string>
-    <string name="to_connect_via_link_title">通过链接连接</string>
     <string name="set_contact_name">设置联系人姓名</string>
     <string name="connection_you_accepted_will_be_cancelled">你接受的连接将被取消！</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">你与之共享此链接的联系人将无法连接！</string>

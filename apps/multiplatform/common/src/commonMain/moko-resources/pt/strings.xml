@@ -327,7 +327,6 @@
     <string name="description_you_shared_one_time_link_incognito">partilhou um link de utilização única em modo anónimo</string>
     <string name="invalid_connection_link">Link de ligação inválido</string>
     <string name="save_verb">Guardar</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Se recebeu um link de convite do SENTINEL X, pode abri-lo no seu navegador:</string>
     <string name="group_invitation_tap_to_join_incognito">Toque para juntar-se em modo anónimo</string>
     <string name="save_passphrase_in_keychain">Guardar frase-chave na Keystore</string>
     <string name="save_auto_accept_settings">Guardar definições de endereço do SENTINEL X</string>
@@ -539,7 +538,6 @@
     <string name="network_use_onion_hosts_required_desc">Os hosts Onion serão obrigatórios para a ligação.\nTenha em atenção: não conseguirá ligar-se aos servidores sem endereço .onion.</string>
     <string name="alert_text_fragment_encryption_out_of_sync_old_database">Pode acontecer quando o utilizador ou a sua ligação usou uma cópia de segurança antiga da base de dados.</string>
     <string name="feature_off">desligado</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 computador: leia o código QR apresentado na aplicação através de <b>Ler código QR</b>.]]></string>
     <string name="feature_offered_item_with_param">oferecido %s: %2s</string>
     <string name="chat_preferences_off">desligado</string>
     <string name="chat_preferences_on">ligado</string>
@@ -1483,8 +1481,6 @@
     <string name="to_start_a_new_chat_help_header">Para iniciar uma nova conversa</string>
     <string name="add_contact_button_to_create_link_or_connect_via_link"><![CDATA[<b>Adicionar contacto</b>: para criar um novo link de convite ou ligar-se através de um link recebido.]]></string>
     <string name="create_group_button_to_create_new_group"><![CDATA[<b>Criar grupo</b>: para criar um novo grupo.]]></string>
-    <string name="to_connect_via_link_title">Para ligar através de link</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 telemóvel: toque em <b>Abrir na aplicação móvel</b> e, de seguida, toque em <b>Ligar</b> na aplicação.]]></string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Se optar por rejeitar, o remetente NÃO será notificado.</string>
     <string name="reject_contact_button">Rejeitar</string>
     <string name="reject_contact_request">Rejeitar pedido de contacto</string>

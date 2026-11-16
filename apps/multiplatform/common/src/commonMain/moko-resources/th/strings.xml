@@ -299,7 +299,6 @@
     <string name="disappearing_message">ข้อความที่จะหายไปหลังเวลาที่กําหนด (disappearing message)</string>
     <string name="choose_file">ไฟล์</string>
     <string name="from_gallery_button">จากแกลเลอรี</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 เดสก์ท็อป: สแกนรหัส QR ที่แสดงอยู่บนแอปผ่าน <b> สแกนรหัส QR </b>]]></string>
     <string name="clear_chat_button">ล้างแชท</string>
     <string name="delete_contact_menu_action">ลบ</string>
     <string name="delete_group_menu_action">ลบ</string>
@@ -478,7 +477,6 @@
     <string name="large_file">ไฟล์ขนาดใหญ่!</string>
     <string name="live_message">ข้อความสด!</string>
     <string name="gallery_image_button">ภาพ</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">หากคุณได้รับลิงก์เชิญ SENTINEL X คุณสามารถเปิดได้ในเบราว์เซอร์ของคุณ:</string>
     <string name="image_descr_link_preview">ภาพตัวอย่างลิงค์</string>
     <string name="invalid_contact_link">ลิงค์ไม่ถูกต้อง!</string>
     <string name="learn_more">ศึกษาเพิ่มเติม</string>
@@ -634,7 +632,6 @@
     <string name="feature_offered_item_with_param">เสนอแล้ว %s: %2s</string>
     <string name="custom_time_unit_minutes">นาที</string>
     <string name="custom_time_unit_months">เดือน</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 มือถือ: แตะ <b>เปิดในแอปมือถือ</b> จากนั้นแตะ <b>เชื่อมต่อ</b> ในแอป]]></string>
     <string name="moderated_item_description">กลั่นกรองโดย %s</string>
     <string name="message_delivery_error_desc">เป็นไปได้มากว่าผู้ติดต่อนี้ได้ลบการเชื่อมต่อกับคุณ</string>
     <string name="message_delivery_error_title">ข้อผิดพลาดในการส่งข้อความ</string>
@@ -1021,7 +1018,6 @@
     <string name="images_limit_title">รูปเยอะเกิน!</string>
     <string name="videos_limit_title">วิดีโอเยอะเกิน!</string>
     <string name="switch_receiving_address_desc">ที่อยู่ผู้รับจะถูกเปลี่ยนเป็นเซิร์ฟเวอร์อื่น การเปลี่ยนแปลงที่อยู่จะเสร็จสมบูรณ์หลังจากที่ผู้ส่งออนไลน์</string>
-    <string name="to_connect_via_link_title">เพื่อการเชื่อมต่อผ่านลิงค์</string>
     <string name="scan_qr_to_connect_to_contact">เพื่อการเชื่อมต่อ ผู้ติดต่อของคุณสามารถสแกนคิวอาร์โค้ดหรือใช้ลิงก์ในแอป</string>
     <string name="you_wont_lose_your_contacts_if_delete_address">คุณจะไม่สูญเสียรายชื่อผู้ติดต่อของคุณหากคุณลบที่อยู่ในภายหลัง</string>
     <string name="this_string_is_not_a_connection_link">สตริงนี้ไม่ใช่ลิงค์เชื่อมต่อ!</string>

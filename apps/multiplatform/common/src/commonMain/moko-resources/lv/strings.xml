@@ -1126,10 +1126,6 @@
     <string name="above_then_preposition_continuation">Augstāk minētais, tad prievārds turpinājums</string>
     <string name="add_contact_button_to_create_link_or_connect_via_link"><![CDATA[Pievienot kontaktu, lai izveidotu saiti vai savienotu, izmantojot saiti]]></string>
     <string name="create_group_button_to_create_new_group"><![CDATA[Izveidot grupu, lai izveidotu jaunu grupu]]></string>
-    <string name="to_connect_via_link_title">Lai savienotu, izmantojot saiti</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Ja esat saņēmis simplex ielūguma saiti, varat to atvērt pārlūkā</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[Datorā nolasīt QR kodu no lietotnes, izmantojot QR koda nolasīšanu]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[Mobilajā ierīcē noklikšķiniet uz atvērt mobilajā lietotnē, tad noklikšķiniet uz savienot lietotnē]]></string>
     <string name="accept_connection_request__question">Pieņemt savienojuma pieprasījumu?</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Ja izvēlēsieties noraidīt, sūtītājs netiks informēts</string>
     <string name="accept_contact_button">Pieņemt kontaktu</string>

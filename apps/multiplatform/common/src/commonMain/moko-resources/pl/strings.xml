@@ -232,11 +232,9 @@
     <string name="alert_title_contact_connection_pending">Kontakt nie jest jeszcze połączony!</string>
     <string name="delete_contact_menu_action">Usuń</string>
     <string name="delete_pending_connection__question">Usunąć oczekujące połączenie?</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 komputer: zeskanuj wyświetlony kod QR z aplikacji, przez <b>Zeskanuj kod QR</b>.]]></string>
     <string name="image_descr_link_preview">link podglądu obrazu</string>
     <string name="mark_read">Oznacz jako przeczytane</string>
     <string name="mark_unread">Oznacz jako nieprzeczytane</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 telefon: dotknij <b>Otwórz w aplikacji mobilnej</b>, a następnie dotknij <b>Połącz</b> w aplikacji.]]></string>
     <string name="mute_chat">Wycisz</string>
     <string name="image_descr_profile_image">zdjęcie profilowe</string>
     <string name="icon_descr_profile_image_placeholder">miejsce na zdjęcie profilowe</string>
@@ -245,7 +243,6 @@
     <string name="chat_help_tap_button">Naciśnij przycisk</string>
     <string name="connection_you_accepted_will_be_cancelled">Zaakceptowane przez Ciebie połączenie zostanie anulowane!</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">Kontakt, któremu udostępniłeś ten link, NIE będzie mógł się połączyć!</string>
-    <string name="to_connect_via_link_title">Aby połączyć przez link</string>
     <string name="to_start_a_new_chat_help_header">Aby rozpocząć nowy czat</string>
     <string name="unmute_chat">Wyłącz wyciszenie</string>
     <string name="contact_wants_to_connect_with_you">chce się z Tobą połączyć!</string>
@@ -798,7 +795,6 @@
     <string name="delete_group_for_all_members_cannot_undo_warning">Grupa zostanie usunięta dla wszystkich członków - nie można tego cofnąć!</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Jeśli odrzucisz nadawca NIE zostanie powiadomiony.</string>
     <string name="description_via_contact_address_link_incognito">incognito poprzez link adresu kontaktowego</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jeśli otrzymałeś link do zaproszenia SENTINEL X, możesz go otworzyć w swojej przeglądarce:</string>
     <string name="import_database_question">Zaimportować bazę danych czatu?</string>
     <string name="incognito_info_protects">Tryb incognito chroni Twoją prywatność używając nowego losowego profilu dla każdego kontaktu.</string>
     <string name="conn_level_desc_indirect">pośrednie (%1$s)</string>

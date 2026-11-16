@@ -732,7 +732,6 @@
     <string name="remote_ctrl_error_bad_invitation">Počítač má chybný kód pozvánky</string>
     <string name="remote_ctrl_error_busy">Počítač je zaneprázdnený</string>
     <string name="remote_ctrl_error_inactive">Počítač je neaktívny</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 počítač: naskenujte zobrazený QR kód z aplikácie cez <b>Naskenovať QR kód</b>.]]></string>
     <string name="remote_ctrl_error_disconnected">Počítač bol odpojený</string>
     <string name="disconnect_desktop_question">Odpojiť počítač?</string>
     <string name="error_showing_desktop_notification">Chyba pri zobrazovaní notifikácie, kontaktujte vývojárov.</string>
@@ -1152,7 +1151,6 @@
     <string name="or_paste_archive_link">Alebo vložiť odkaz archívu</string>
     <string name="file_error">Chyba súboru</string>
     <string name="if_you_cant_meet_in_person">Ak sa nemôžte stretnúť osobne, ukážte QR kód vo video hovore, alebo zdieľajte odkaz.</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Ak ste dostali SENTINEL X pozvánku, môžete ju otvoriť v prehliadači:</string>
     <string name="incorrect_code">Nesprávny bezpečnostný kód</string>
     <string name="theme_colors_section_title">Farby rozhrania</string>
     <string name="custom_time_unit_months">mesiacov</string>

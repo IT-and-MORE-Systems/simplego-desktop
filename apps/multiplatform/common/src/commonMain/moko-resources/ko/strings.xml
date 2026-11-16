@@ -182,7 +182,6 @@
     <string name="image_decoding_exception_title">디코딩 오류</string>
     <string name="button_delete_contact">대화 상대 삭제</string>
     <string name="delete_contact_question">연락처를 삭제할까요?</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 데스크톱: <b>QR 코드 스캔</b>을 통해 앱에서 표시된 QR 코드를 스캔해 주세요.]]></string>
     <string name="delete_contact_menu_action">삭제</string>
     <string name="delete_group_menu_action">삭제</string>
     <string name="delete_pending_connection__question">대기 중인 연결을 삭제할까요?</string>
@@ -479,7 +478,6 @@
     <string name="image_will_be_received_when_contact_completes_uploading">대화 상대가 업로드를 완료하면 이미지가 수신될 거예요.</string>
     <string name="image_descr_profile_image">프로필 이미지</string>
     <string name="incognito_info_allows">하나의 프로필로 여러 사람과 연락할 필요 없이 무수히 많은 익명 프로필로 연락할 수 있어요.</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">SENTINEL X 초대 링크를 받으면 브라우저에서 참여할 수 있어요 :</string>
     <string name="image_descr_link_preview">링크 미리보기 이미지</string>
     <string name="image_descr_qr_code">QR 코드</string>
     <string name="icon_descr_video_snd_complete">동영상 보내짐</string>
@@ -535,7 +533,6 @@
     <string name="moderate_message_will_be_deleted_warning">모든 멤버에게서 메시지가 삭제될 거예요.</string>
     <string name="moderate_message_will_be_marked_warning">이 메시지는 모든 멤버에게 조정됨으로 표시될 거예요.</string>
     <string name="no_details">세부 정보 없음</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 모바일: <b>모바일 앱에서 열기</b>를 누른 다음 앱에서 <b>연결</b>을 누르세요.]]></string>
     <string name="mark_code_verified">확인됨으로 표시</string>
     <string name="network_and_servers">네트워크 및 서버</string>
     <string name="new_database_archive">새 데이터베이스 보관함</string>

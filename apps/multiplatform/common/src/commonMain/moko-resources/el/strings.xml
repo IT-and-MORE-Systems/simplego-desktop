@@ -399,7 +399,6 @@
     <string name="operator_conditions_will_be_accepted_for_some"><![CDATA[Οι όροι θα γίνουν αποδεκτοί για τον/τους ακόλουθο/ους χειριστή/ές:<b>%s</b>.]]></string>
     <string name="operators_conditions_will_be_accepted_for"><![CDATA[Οι όροι θα γίνουν αποδεκτοί για τον/τους χειριστή/ές: <b>%s</b>.]]></string>
     <string name="remote_host_error_bad_state"><![CDATA[Η σύνδεση με το κινητό <b>%s</b> βρίσκεται σε κακή κατάσταση]]></string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 Υπολογιστής: σκάναρε τον εμφανιζόμενο QR κωδικό από την εφαρμογή, μέσω <b>Σάρωση QR κωδικού</b>.]]></string>
     <string name="remote_host_disconnected_from"><![CDATA[Αποσυνδέθηκε από το κινητό<b>%s</b> με τον λόγο: %s]]></string>
     <string name="new_desktop"><![CDATA[<i>(νέο)</i>]]></string>
     <string name="this_device_version"><![CDATA[<i>(αυτή η συσκευή v%s)</i>]]></string>
@@ -412,7 +411,6 @@
     <string name="remote_host_error_missing"><![CDATA[Το κινητό <b>%s</b> δεν υπάρχει]]></string>
     <string name="remote_host_was_disconnected_toast"><![CDATA[Το κινητό <b>%s</b> έχει αποσυνδεθεί]]></string>
     <string name="remote_host_error_disconnected"><![CDATA[Το κινητό <b>%s</b> έχει αποσυνδεθεί]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 κινητό: πάτα <b>Άνοιγμα στην εφαρμογή κινητού</b>, μετά πάτα <b>Σύνδεση</b> μέσα στην εφαρμογή.]]></string>
     <string name="open_on_mobile_and_scan_qr_code"><![CDATA[Άνοιγμα <i>Χρήση από τον υπολογιστή</i> στην εφαρμογή του κινητού και σκάναρε τον QR κωδικό.]]></string>
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[Ρύθμισε το <i>Χρήση .onion hosts</i> σε Όχι, αν ο διακομιστής μεσολάβησης SOCKS δεν τα υποστηρίζει.]]></string>
     <string name="operator_same_conditions_will_be_applied"><![CDATA[Οι ίδιες προϋποθέσεις θα ισχύσουν και για τον χειριστή <b>%s</b>.]]></string>
@@ -870,7 +868,6 @@
     <string name="network_disable_socks_info">Αν επιβεβαιώσεις, οι διακομιστές μηνυμάτων θα μπορούν να δουν τη διεύθυνση IP σου, και ο πάροχός σου – σε ποιους διακομιστές συνδέεσαι.</string>
     <string name="if_you_enter_passcode_data_removed">Αν εισάγεις αυτόν τον κωδικό κατά το άνοιγμα της εφαρμογής, όλα τα δεδομένα της εφαρμογής θα διαγραφούν οριστικά!</string>
     <string name="if_you_enter_self_destruct_code">Αν εισάγεις τον κωδικό αυτοκαταστροφής κατά το άνοιγμα της εφαρμογής:</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Αν έλαβες σύνδεσμο πρόσκλησης για SENTINEL X, μπορείς να τον ανοίξεις στον περιηγητή σου:</string>
     <string name="image_descr">Εικόνα</string>
     <string name="gallery_image_button">Εικόνα</string>
     <string name="image_saved">Η εικόνα αποθηκεύτηκε στη Συλλογή</string>
@@ -1167,7 +1164,6 @@
     <string name="color_title">Τίτλος</string>
     <string name="open_port_in_firewall_desc">Για να επιτρέψεις σε μια εφαρμογή κινητού να συνδεθεί στον υπολογιστή, άνοιξε αυτήν τη θύρα στο τείχος προστασίας σου, εάν το έχεις ενεργοποιήσει.</string>
     <string name="app_check_for_updates_notice_desc">Για να λαμβάνεις ειδοποιήσεις σχετικά με τις νέες εκδόσεις, ενεργοποίησε τον περιοδικό έλεγχο για σταθερές ή δοκιμαστικές εκδόσεις.</string>
-    <string name="to_connect_via_link_title">Για να συνδεθείς μέσω συνδέσμου</string>
     <string name="scan_qr_to_connect_to_contact">Για να συνδεθείς, η επαφή σου μπορεί να σαρώσει τον κωδικό QR ή να χρησιμοποιήσει τον σύνδεσμο στην εφαρμογή.</string>
     <string name="images_limit_title">Πάρα πολλές εικόνες!</string>
     <string name="videos_limit_title">Πάρα πολλά βίντεο!</string>

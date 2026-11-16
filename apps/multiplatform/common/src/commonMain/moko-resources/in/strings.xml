@@ -1246,8 +1246,6 @@
     <string name="confirm_verb">Konfirmasi</string>
     <string name="create_group">Buat grup rahasia</string>
     <string name="camera_not_available">Kamera tidak tersedia</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 desktop: pindai kode QR yang ditampilkan dari aplikasi, via <b>Pindai kode QR</b>.]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 ponsel: ketuk <b>Buka di aplikasi seluler</b>, lalu ketuk <b>Hubungkan</b> di aplikasi.]]></string>
     <string name="delete_contact_menu_action">Hapus</string>
     <string name="delete_group_menu_action">Hapus</string>
     <string name="icon_descr_cancel_link_preview">batal pratinjau tautan</string>
@@ -1424,7 +1422,6 @@
     <string name="file_will_be_received_when_contact_completes_uploading">Berkas akan diterima setelah kontak Anda selesai mengunggah.</string>
     <string name="file_will_be_received_when_contact_is_online">Berkas akan diterima saat kontak Anda online, harap tunggu atau periksa nanti!</string>
     <string name="enable_camera_access">Aktifkan akses kamera</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jika Anda menerima tautan undangan SENTINEL X, Anda dapat buka di peramban Anda:</string>
     <string name="icon_descr_help">bantuan</string>
     <string name="if_you_cant_meet_in_person">Jika Anda tidak dapat bertemu langsung, tunjukkan kode QR dalam panggilan video, atau bagikan tautan.</string>
     <string name="network_option_enable_tcp_keep_alive">Aktifkan TCP keep-alive</string>
@@ -1671,7 +1668,6 @@
     <string name="encryption_renegotiation_in_progress">Negosiasi ulang enkripsi sedang berlangsung.</string>
     <string name="connection_error_quota">Pesan belum terkirim</string>
     <string name="message_deleted_or_not_received_error_desc">Pesan ini telah dihapus atau belum diterima.</string>
-    <string name="to_connect_via_link_title">Untuk terhubung via tautan</string>
     <string name="app_check_for_updates_notice_desc">Untuk mendapatkan pemberitahuan tentang rilis baru, aktifkan pemeriksaan berkala untuk versi Stabil atau Beta.</string>
     <string name="simplex_address_or_1_time_link">Alamat SENTINEL X atau tautan 1-kali?</string>
     <string name="settings_shutdown">Matikan</string>

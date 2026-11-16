@@ -192,8 +192,6 @@
     <string name="cancel_verb">Скасувати</string>
     <string name="ok">OK</string>
     <string name="copied">Скопійовано в буфер обміну</string>
-    <string name="to_connect_via_link_title">Для підключення через посилання</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 мобільний: натисніть <b>Відкрити у мобільному додатку</b>, а потім торкніться <b>Підключити</b> в додатку.]]></string>
     <string name="mute_chat">Приглушити</string>
     <string name="unmute_chat">Скасувати приглушення</string>
     <string name="you_invited_a_contact">Ви запросили контакт</string>
@@ -494,7 +492,6 @@
     <string name="toast_permission_denied">Доступ відхилено!</string>
     <string name="use_camera_button">Камера</string>
     <string name="thank_you_for_installing_simplex">Дякуємо за установку SENTINEL X!</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Якщо ви отримали запрошення від SENTINEL X, ви можете відкрити його у вашому браузері:</string>
     <string name="clear_chat_menu_action">Очистити</string>
     <string name="delete_contact_menu_action">Видалити</string>
     <string name="delete_group_menu_action">Видалити</string>
@@ -990,7 +987,6 @@
     <string name="stop_file__action">Зупинити відправлення файлу</string>
     <string name="stop_snd_file__title">Зупинити відправлення файлу?</string>
     <string name="create_group">Створити секретну групу</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 на комп\'ютері: скануйте відображений QR-код з додатка за допомогою <b>Сканувати QR-код</b>.]]></string>
     <string name="show_QR_code">Показати QR-код</string>
     <string name="joining_group">Приєднання до групи</string>
     <string name="italic_text">курсив</string>

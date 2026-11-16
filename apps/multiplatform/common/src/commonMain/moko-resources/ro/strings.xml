@@ -1346,7 +1346,6 @@
     <string name="group_is_decentralized">Complet descentralizat – vizibil doar pentru membri.</string>
     <string name="group_display_name_field">Introduceți numele grupului:</string>
     <string name="wallpaper_scale_fill">Umple</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Dacă ai primit un link de invitație SENTINEL X, îl poți deschide în browser-ul tău:</string>
     <string name="invalid_contact_link">Link nevalid!</string>
     <string name="network_use_onion_hosts_no">Nu</string>
     <string name="icon_descr_add_members">Invitați membrii</string>
@@ -1602,7 +1601,6 @@
     <string name="servers_info_private_data_disclaimer">Începând cu %s.\nToate datele sunt păstrate confidențiale pe dispozitivul tău.</string>
     <string name="subscribed">Abonat</string>
     <string name="upload_errors">Erori de încărcare</string>
-    <string name="to_connect_via_link_title">Pentru a vă conecta prin link</string>
     <string name="voice_messages_not_allowed">Mesajele vocale nu sunt permise</string>
     <string name="network_smp_proxy_mode_unprotected">Neprotejat</string>
     <string name="network_smp_proxy_fallback_allow">Da</string>
@@ -1946,7 +1944,6 @@
     <string name="appearance_bars_blur_radius">Estompare</string>
     <string name="connect_plan_you_are_already_connecting_to_vName"><![CDATA[Vă conectați deja la <b>%1$s</b>.]]></string>
     <string name="non_content_uri_alert_text">Ai partajat o cale de fișier nevalidă. Raportează problema dezvoltatorilor aplicației.</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobil: atinge <b>Deschide în aplicația mobilă</b>, apoi atinge <b>Conectare</b> în aplicație.]]></string>
     <string name="add_short_link">Actualizează adresa</string>
     <string name="settings_message_shape_corner">Colţ</string>
     <string name="chat_database_exported_save">Puteți salva arhiva exportată.</string>
@@ -2046,7 +2043,6 @@
     <string name="alert_title_cant_invite_contacts_descr">Folosești un profil incognito pentru acest grup - pentru a preveni partajarea profilului principal, invitarea contactelor nu este permisă.</string>
     <string name="you_sent_group_invitation">Ai trimis o invitație la grup</string>
     <string name="you_rejected_group_invitation">Ați respins invitația de grup</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 desktop: scanați codul QR afișat din aplicație, prin intermediul opțiunii <b>Scanare cod QR</b>.]]></string>
     <string name="cant_send_message_request_is_sent">cererea a fost trimisă</string>
     <string name="compose_view_join_group">Alătură-te grupului</string>
     <string name="accept_contact_request">Acceptă cererea de contact</string>

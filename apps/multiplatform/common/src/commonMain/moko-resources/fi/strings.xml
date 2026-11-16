@@ -232,7 +232,6 @@
     <string name="icon_descr_server_status_disconnected">Katkaistu</string>
     <string name="back">Takaisin</string>
     <string name="clear_chat_menu_action">Tyhjennä</string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 työpöytä: skannaa esitetty QR-koodi sovelluksesta käyttämällä <b>Skannaa QR-koodi</b>.]]></string>
     <string name="delete_pending_connection__question">Poistetaanko odottava yhteys?</string>
     <string name="connection_request_sent">Yhteyspyyntö lähetetty!</string>
     <string name="connect_via_link">Yhdistä linkin kautta</string>
@@ -428,7 +427,6 @@
     <string name="error_deleting_contact">Virhe kontaktin poistamisessa</string>
     <string name="smp_server_test_download_file">Lataa tiedosto</string>
     <string name="error_setting_address">Virhe osoitteen asettamisessa</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Jos sait SENTINEL X -kutsulinkin, voit avata sen selaimessasi:</string>
     <string name="smp_servers_enter_manually">Syötä palvelin manuaalisesti</string>
     <string name="enter_welcome_message_optional">Kirjoita tervetuloviesti... (valinnainen)</string>
     <string name="invite_friends">Kutsu ystäviä</string>
@@ -693,7 +691,6 @@
     <string name="network_error_desc">Tarkista verkkoyhteytesi %1$s ja yritä uudelleen.</string>
     <string name="error_smp_test_server_auth">Palvelin vaatii valtuutuksen jonojen luomiseen, tarkista salasana</string>
     <string name="moderate_verb">Moderoi</string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mobiili: napauta <b>Avaa mobiilisovelluksessa</b>, napauta sitten <b>Yhdistä</b> sovelluksessa.]]></string>
     <string name="send_live_message_desc">Lähetä live-viesti - se päivittyy vastaanottajille, kun kirjoitat sitä</string>
     <string name="mark_read">Merkitse luetuksi</string>
     <string name="mark_unread">Merkitse lukemattomaksi</string>
@@ -923,7 +920,6 @@
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">Sinun on tunnistauduttava, kun käynnistät sovelluksen tai jatkat sen käyttöä 30 sekunnin tauon jälkeen.</string>
     <string name="user_unmute">Poista mykistys</string>
     <string name="verify_security_code">Tarkista turvakoodi</string>
-    <string name="to_connect_via_link_title">Yhteys linkin kautta</string>
     <string name="waiting_for_image">Odottaa kuvaa</string>
     <string name="video_will_be_received_when_contact_is_online">Video vastaanotetaan, kun kontaktisi on online-tilassa, odota tai tarkista myöhemmin!</string>
     <string name="view_security_code">Näytä turvakoodi</string>

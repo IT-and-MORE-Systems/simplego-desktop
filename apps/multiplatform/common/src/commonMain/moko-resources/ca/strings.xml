@@ -57,8 +57,6 @@
     <string name="icon_descr_cancel_live_message">Cancel·la el missatge en directe</string>
     <string name="above_then_preposition_continuation">a dalt, aleshores:</string>
     <string name="create_group_button_to_create_new_group"><![CDATA[<b>Crea grup</b>: per crear un grup nou.]]></string>
-    <string name="desktop_scan_QR_code_from_app_via_scan_QR_code"><![CDATA[💻 ordinador: escaneja el codi QR que es mostra des de l\'aplicació, mitjançant <b>Escaneja el codi QR</b>.]]></string>
-    <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 mòbil: toca <b>Obre a l\'aplicació per a mòbils</b> i després toca <b>Connecta</b> a l\'aplicació.]]></string>
     <string name="clear_note_folder_warning">Tots els missatges se suprimiran; això no es pot desfer!</string>
     <string name="clear_chat_warning">Tots els missatges s\'eliminaran NOMÉS per a tu; això no es pot desfer!</string>
     <string name="icon_descr_cancel_link_preview">cancel·la la vista prèvia de l\'enllaç</string>
@@ -1520,9 +1518,7 @@
     <string name="to_start_a_new_chat_help_header">Per iniciar un xat nou</string>
     <string name="chat_help_tap_button">Toqueu el botó</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Si decideixes rebutjar, el remitent NO rebrà notificació.</string>
-    <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Si heu rebut l\'enllaç d\'invitació de SENTINEL X, podeu obrir-lo al vostre navegador:</string>
     <string name="reject_contact_button">Rebutjar</string>
-    <string name="to_connect_via_link_title">Per connectar-se mitjançant enllaç</string>
     <string name="image_descr_link_preview">vista prèvia de l\'enllaç</string>
     <string name="mark_read">Marcar com a llegit</string>
     <string name="image_descr_profile_image">imatge de perfil</string>
