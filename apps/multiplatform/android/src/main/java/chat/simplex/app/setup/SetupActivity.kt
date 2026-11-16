@@ -149,20 +149,19 @@ class SetupActivity : ComponentActivity() {
     }
   }
 
-  /** The commit point: from here the setup counts as done. */
+  /** The commit point ([SetupCommit]): from here the setup counts as done. */
   private fun commit() {
     val code = SetupSession.firstCode() ?: return
+    val name = SetupSession.name.value
+    val context = applicationContext
     SetupSession.busy.value = true
     // Not bound to this activity: once started, the commit is not cut off by a lock
     commitScope.launch {
-      val ok = withContext(Dispatchers.Default) {
-        try {
-          Unlock.store.setCode(code)
-          true
-        } catch (e: Exception) {
-          Log.e(TAG, "SetupActivity: cannot store the code: ${e.javaClass.simpleName}")
-          false
-        }
+      val ok = try {
+        SetupCommit.run(context, name, code)
+      } catch (e: Exception) {
+        Log.e(TAG, "SetupActivity: setup not completed: ${e.javaClass.simpleName}")
+        false
       }
       SetupSession.busy.value = false
       if (ok) {

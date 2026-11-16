@@ -16,6 +16,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
 import chat.simplex.app.MainActivity
 import chat.simplex.app.setup.SetupActivity
+import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.setup.SetupSession
 import chat.simplex.common.model.ChatModel
 import chat.simplex.common.platform.ForResultLaunch
@@ -156,6 +157,8 @@ object Unlock {
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */
   fun openMessenger(activity: Activity) {
+    // The upstream onboarding never shows once the setup is done
+    SetupCommit.completeIfCommitted(activity.applicationContext)
     UnlockState.unlock()
     val pending = UnlockState.takeIntent()
     val intent = if (pending != null) {
