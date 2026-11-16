@@ -34,10 +34,8 @@
     <string name="callstatus_calling">chamando…</string>
     <string name="callstatus_in_progress">chamada em andamento</string>
     <string name="accept">Aceitar</string>
-    <string name="call_already_ended">Chamada já encerrada!</string>
     <string name="icon_descr_call_progress">Chamada em andamento</string>
     <string name="icon_descr_call_ended">Chamada encerrada</string>
-    <string name="answer_call">Atender chamada</string>
     <string name="integrity_msg_bad_hash">hash da mensagem incorreto</string>
     <string name="integrity_msg_bad_id">ID da mensagem incorreto</string>
     <string name="impossible_to_recover_passphrase"><![CDATA[<b>Atenção</b>: você NÃO poderá recuperar ou alterar a senha se a perder.]]></string>
@@ -48,10 +46,6 @@
     <string name="app_version_title">Versão do Aplicativo</string>
     <string name="bold_text">negrito</string>
     <string name="callstatus_error">erro de chamada</string>
-    <string name="settings_audio_video_calls">Chamadas de áudio e vídeo</string>
-    <string name="accept_call_on_lock_screen">Aceitar</string>
-    <string name="call_on_lock_screen">Chamadas na tela de bloqueio:</string>
-    <string name="icon_descr_audio_on">Áudio ligado</string>
     <string name="chat_database_imported">Banco de dados do chat importado</string>
     <string name="keychain_is_storing_securely">O Android Keystore%s é usado para armazenar a senha com segurança. Isso permite que o serviço de notificações funcione.</string>
     <string name="keychain_allows_to_receive_ntfs">O Android Keystore será usado para armazenar a senha com segurança após você reiniciar o aplicativo ou alterar a senha, permitindo continuar recebendo notificações.</string>
@@ -60,7 +54,6 @@
     <string name="clear_contacts_selection_button">Limpar</string>
     <string name="chat_preferences">Preferências do chat</string>
     <string name="network_session_mode_user">Perfil de chat</string>
-    <string name="icon_descr_audio_off">Áudio desligado</string>
     <string name="auto_accept_images">Aceitar imagens automaticamente</string>
     <string name="chat_database_deleted">Banco de dados do chat excluído</string>
     <string name="invite_prohibited">Não é possível convidar o contato!</string>
@@ -82,7 +75,6 @@
     <string name="rcv_conn_event_switch_queue_phase_completed">mudou o endereço para você</string>
     <string name="both_you_and_your_contact_can_send_disappearing">Você e seu contato podem enviar mensagens temporárias.</string>
     <string name="full_backup">Backup de dados do aplicativo</string>
-    <string name="settings_section_title_calls">Chamadas</string>
     <string name="appearance_settings">Aparência</string>
     <string name="notifications_mode_service_desc">O serviço permanecerá ativo em segundo plano – as notificações serão exibidas assim que as mensagens chegarem.</string>
     <string name="network_session_mode_entity_description"><![CDATA[Uma conexão TCP separada (e credencial SOCKS) será usada <b>para cada contato e membro do grupo</b>.\n<b>Atenção</b>: se você tiver muitas conexões, o consumo de bateria e tráfego poderá ser substancialmente maior, e algumas conexões podem falhar.]]></string>
@@ -113,14 +105,11 @@
     <string name="create_address">Criar endereço</string>
     <string name="all_your_contacts_will_remain_connected">Todos os seus contatos permanecerão conectados.</string>
     <string name="callstatus_accepted">chamada aceita</string>
-    <string name="status_contact_has_e2e_encryption">o contato tem criptografia de ponta a ponta</string>
-    <string name="status_contact_has_no_e2e_encryption">o contato não tem criptografia de ponta a ponta</string>
     <string name="contact_preferences">Preferências do contato</string>
     <string name="allow_to_delete_messages">Permitir apagar permanentemente as mensagens enviadas em até 24h.</string>
     <string name="chat_preferences_always">sempre</string>
     <string name="allow_to_send_voice">Permitir enviar mensagens de voz.</string>
     <string name="create_group">Criar grupo secreto</string>
-    <string name="always_use_relay">Sempre usar relay</string>
     <string name="users_add">Adicionar perfil</string>
     <string name="connect_via_link">Conectar via link</string>
     <string name="create_profile">Criar perfil</string>
@@ -161,7 +150,6 @@
     <string name="display_name_connecting">conectando…</string>
     <string name="connection_error">Erro de conexão</string>
     <string name="button_delete_contact">Apagar contato</string>
-    <string name="configure_ICE_servers">Configurar servidores ICE</string>
     <string name="delete_address__question">Apagar endereço?</string>
     <string name="delete_database">Apagar banco de dados</string>
     <string name="set_password_to_export_desc">O banco de dados é criptografado usando uma senha aleatória. Altere-a antes de exportar.</string>
@@ -189,15 +177,11 @@
     <string name="group_member_status_complete">completo</string>
     <string name="info_row_database_id">ID do banco de dados</string>
     <string name="colored_text">colorido</string>
-    <string name="callstate_connected">conectado</string>
     <string name="notification_contact_connected">Conectado</string>
     <string name="icon_descr_server_status_connected">Conectado</string>
-    <string name="audio_call_no_encryption">chamada de áudio (sem criptografia de ponta a ponta)</string>
     <string name="change_member_role_question">Alterar cargo?</string>
-    <string name="icon_descr_audio_call">chamada de áudio</string>
     <string name="rcv_group_event_changed_your_role">mudou seu cargo para %s</string>
     <string name="auth_confirm_credential">Confirme sua credencial</string>
-    <string name="callstate_connecting">conectando…</string>
     <string name="group_member_status_announced">conectando (anunciado)</string>
     <string name="network_session_mode_entity">Conexão</string>
     <string name="connection_error_auth">Link de conexão removido</string>
@@ -278,12 +262,9 @@
     <string name="icon_descr_edited">editado</string>
     <string name="icon_descr_server_status_error">Erro</string>
     <string name="icon_descr_email">Email</string>
-    <string name="error_saving_ICE_servers">Erro ao salvar servidores ICE</string>
     <string name="exit_without_saving">Sair sem salvar</string>
     <string name="display_name">Digite o seu nome:</string>
-    <string name="encrypted_video_call">chamada de vídeo criptografada de ponta a ponta</string>
     <string name="integrity_msg_duplicate">mensagem duplicada</string>
-    <string name="status_e2e_encrypted">criptografado de ponta a ponta</string>
     <string name="export_database">Exportar banco de dados</string>
     <string name="total_files_count_and_size">%d arquivo(s) com tamanho total de %s</string>
     <string name="error_exporting_chat_database">Erro ao exportar o banco de dados do chat</string>
@@ -308,12 +289,10 @@
     <string name="ttl_week">%d semana</string>
     <string name="ttl_hour">%d hora</string>
     <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">A autenticação do dispositivo não está habilitada. Você pode ativar o Bloqueio SENTINEL X em Configurações, depois de ativar a autenticação do dispositivo.</string>
-    <string name="no_call_on_lock_screen">Desativar</string>
     <string name="icon_descr_server_status_disconnected">Desconectado</string>
     <string name="disappearing_messages_are_prohibited">Mensagens temporárias são proibidas.</string>
     <string name="error_saving_file">Erro ao salvar arquivo</string>
     <string name="display_name_cannot_contain_whitespace">O nome de exibição não pode conter espaços em branco.</string>
-    <string name="encrypted_audio_call">chamada de áudio criptografada de ponta a ponta</string>
     <string name="edit_image">Editar imagem</string>
     <string name="smp_servers_enter_manually">Insira o servidor manualmente</string>
     <string name="error_deleting_group">Erro ao apagar grupo</string>
@@ -331,7 +310,6 @@
     <string name="group_members_can_send_disappearing">Os membros podem enviar mensagens temporárias.</string>
     <string name="icon_descr_file">Arquivo</string>
     <string name="full_name__field">Nome completo:</string>
-    <string name="incoming_audio_call">Chamada de áudio recebida</string>
     <string name="icon_descr_image_snd_complete">Imagem enviada</string>
     <string name="group_link">Link do grupo</string>
     <string name="import_database">Importar banco de dados</string>
@@ -370,13 +348,10 @@
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Se você recebeu o link de convite SENTINEL X, você pode abri-lo em seu navegador:</string>
     <string name="image_saved">Imagem salva na Galeria</string>
     <string name="description_via_group_link_incognito">anonimamente pelo link do grupo</string>
-    <string name="incoming_video_call">Chamada de vídeo recebida</string>
     <string name="turn_off_battery_optimization"><![CDATA[<b>Permita</b> na próxima caixa de diálogo para receber notificações instantaneamente.]]></string>
     <string name="file_not_found">Arquivo não encontrado</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Se você optar por rejeitar o remetente NÃO será notificado.</string>
     <string name="incorrect_code">Código de segurança incorreto!</string>
-    <string name="icon_descr_flip_camera">Vire a câmera</string>
-    <string name="icon_descr_hang_up">Desligar</string>
     <string name="settings_section_title_incognito">Modo anônimo</string>
     <string name="initial_member_role">Cargo inicial</string>
     <string name="snd_group_event_group_profile_updated">perfil do grupo atualizado</string>
@@ -384,16 +359,12 @@
     <string name="incognito_info_protects">O modo anônimo protege sua privacidade gerando um perfil aleatório novo para cada contato.</string>
     <string name="group_members_can_delete">Os membros podem apagar permanentemente as mensagens enviadas em até 24h.</string>
     <string name="ttl_w">%dsemana</string>
-    <string name="callstate_ended">terminou</string>
-    <string name="allow_accepting_calls_from_lock_screen">Ative as chamadas pela tela de bloqueio nas configurações.</string>
     <string name="files_and_media_section">Arquivos &amp; mídia</string>
     <string name="error_updating_link_for_group">Erro ao atualizar o link do grupo</string>
     <string name="group_invitation_expired">O convite para o grupo expirou</string>
     <string name="file_will_be_received_when_contact_is_online">O arquivo será recebido quando seu contato estiver online, aguarde ou verifique mais tarde!</string>
     <string name="group_profile_is_stored_on_members_devices">O perfil do grupo é armazenado nos dispositivos dos membros, não nos servidores.</string>
     <string name="icon_descr_help">ajuda</string>
-    <string name="enter_one_ICE_server_per_line">Servidores ICE (um por linha)</string>
-    <string name="ignore">Ignorar</string>
     <string name="image_will_be_received_when_contact_is_online">A imagem será recebida quando seu contato estiver online, aguarde ou verifique mais tarde!</string>
     <string name="conn_stats_section_title_servers">Servidores</string>
     <string name="receiving_via">Recebendo via</string>
@@ -436,11 +407,9 @@
     <string name="network_use_onion_hosts_prefer">Quando disponível</string>
     <string name="app_version_code">Compilação do aplicativo: %s</string>
     <string name="save_and_notify_contact">Salvar e notificar contato</string>
-    <string name="callstate_received_answer">resposta recebida…</string>
     <string name="paste_the_link_you_received">Cole o link que você recebeu</string>
     <string name="onboarding_notifications_mode_off">Quando o aplicativo está em execução</string>
     <string name="onboarding_notifications_mode_periodic">Periódico</string>
-    <string name="your_calls">Suas chamadas</string>
     <string name="old_database_archive">Banco de dados antigo</string>
     <string name="button_add_members">Convidar membros</string>
     <string name="no_contacts_selected">Nenhum contato selecionado</string>
@@ -448,7 +417,6 @@
     <string name="reset_color">Redefinir cores</string>
     <string name="periodic_notifications">Notificações periódicas</string>
     <string name="use_camera_button">Câmera</string>
-    <string name="your_ICE_servers">Seus servidores ICE</string>
     <string name="your_privacy">Privacidade</string>
     <string name="join_group_question">Entrar no grupo?</string>
     <string name="leave_group_button">Sair</string>
@@ -520,7 +488,6 @@
     <string name="paste_button">Colar</string>
     <string name="one_time_link">Link de convite de uso único</string>
     <string name="smp_servers_invalid_address">Endereço de servidor inválido!</string>
-    <string name="saved_ICE_servers_will_be_removed">Os servidores WebRTC ICE salvos serão removidos.</string>
     <string name="save_and_notify_contacts">Salvar e notificar contatos</string>
     <string name="your_profile_is_stored_on_your_device">Seu perfil, contatos e mensagens entregues ficam armazenados no seu dispositivo.</string>
     <string name="enter_correct_current_passphrase">Por favor, digite a senha correta.</string>
@@ -543,7 +510,6 @@
     <string name="observer_cant_send_message_desc">Por favor, entre em contato com o administrador do grupo.</string>
     <string name="markdown_in_messages">Markdown em mensagens</string>
     <string name="smp_servers_preset_address">Endereço do servidor predefinido</string>
-    <string name="reject">Rejeitar</string>
     <string name="integrity_msg_skipped">%1$d mensagem(ens) ignorada(s)</string>
     <string name="protect_app_screen">Proteger a tela do aplicativo</string>
     <string name="send_link_previews">Enviar prévias de links</string>
@@ -592,10 +558,7 @@
     <string name="core_version">Versão principal: v%s</string>
     <string name="onboarding_notifications_mode_subtitle">Como isso afeta a bateria</string>
     <string name="contact_wants_to_connect_via_call">%1$s quer se conectar com você via</string>
-    <string name="status_no_e2e_encryption">sem criptografia de ponta a ponta</string>
     <string name="open_verb">Abrir</string>
-    <string name="relay_server_if_necessary">O servidor de relay é usado apenas se necessário. Terceiros podem observar seu endereço IP.</string>
-    <string name="call_connection_peer_to_peer">ponto-a-ponto</string>
     <string name="icon_descr_call_pending_sent">Chamada pendente</string>
     <string name="new_database_archive">Novo banco de dados</string>
     <string name="notifications_will_be_hidden">As notificações só serão entregues até o aplicativo ser encerrado!</string>
@@ -698,7 +661,6 @@
     <string name="security_code">Código de segurança</string>
     <string name="image_descr_profile_image">imagem de perfil</string>
     <string name="icon_descr_record_voice_message">Gravar mensagem de voz</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">Certifique-se de que os endereços do servidor WebRTC ICE estão em formato correto, separados por linha e não estejam duplicados.</string>
     <string name="network_and_servers">Rede e servidores</string>
     <string name="network_settings_title">Configurações avançadas</string>
     <string name="no_details">sem detalhes</string>
@@ -722,8 +684,6 @@
     <string name="save_and_notify_group_members">Salvar e notificar membros do grupo</string>
     <string name="error_saving_user_password">Erro ao salvar a senha do usuário</string>
     <string name="hide_profile">Ocultar perfil</string>
-    <string name="callstate_received_confirmation">confirmação recebida…</string>
-    <string name="relay_server_protects_ip">O servidor de relay protege seu endereço IP, mas pode observar a duração da chamada.</string>
     <string name="settings_section_title_experimenta">Experimental</string>
     <string name="snd_conn_event_switch_queue_phase_completed">você alterou o endereço</string>
     <string name="database_upgrade">Atualizar banco de dados</string>
@@ -735,7 +695,6 @@
     <string name="muted_when_inactive">Silenciado quando inativo!</string>
     <string name="you_will_still_receive_calls_and_ntfs">Você ainda receberá chamadas e notificações de perfis silenciados quando eles estiverem ativos.</string>
     <string name="delete_chat_profile">Apagar perfil de chat</string>
-    <string name="save_servers_button">Salvar</string>
     <string name="star_on_github">Estrela no GitHub</string>
     <string name="alert_text_connection_pending_they_need_to_be_online_can_delete_and_retry">Seu contato precisa estar online para completar a conexão. \nVocê pode cancelar esta conexão e remover o contato (e tentar mais tarde com um novo link).</string>
     <string name="only_group_owners_can_enable_voice">Somente os proprietários do grupo podem ativar mensagens de voz.</string>
@@ -752,7 +711,6 @@
     <string name="description_via_one_time_link">via link de uso único</string>
     <string name="share_invitation_link">Compartilhar link de uso único</string>
     <string name="network_use_onion_hosts">Usar hosts .onion</string>
-    <string name="video_call_no_encryption">chamada de vídeo (sem criptografia de ponta a ponta)</string>
     <string name="stop_chat_question">Parar o chat?</string>
     <string name="simplex_link_mode_browser">Pelo navegador</string>
     <string name="you_are_already_connected_to_vName_via_this_link">Você já está conectado a %1$s.</string>
@@ -760,7 +718,6 @@
     <string name="waiting_for_image">Aguardando a imagem</string>
     <string name="show_QR_code">Mostrar QR Code</string>
     <string name="smp_servers_test_servers">Testar servidores</string>
-    <string name="icon_descr_video_on">Vídeo ativado</string>
     <string name="waiting_for_file">Aguardando o arquivo</string>
     <string name="chat_help_tap_button">Toque no botão</string>
     <string name="to_start_a_new_chat_help_header">Para começar uma nova conversa</string>
@@ -785,7 +742,6 @@
     <string name="notifications_mode_periodic">Iniciar periodicamente</string>
     <string name="icon_descr_sent_msg_status_unauthorized_send">envio não autorizado</string>
     <string name="you_have_no_chats">Você não tem conversas</string>
-    <string name="callstate_waiting_for_answer">aguardando resposta…</string>
     <string name="your_current_chat_database_will_be_deleted_and_replaced_with_the_imported_one">Seu banco de dados atual será EXCLUÍDO e SUBSTITUÍDO pelo importado.\nEsta ação não pode ser desfeita - seu perfil, contatos, mensagens e arquivos serão completamente destruídos.</string>
     <string name="update_database_passphrase">Atualizar senha do banco de dados</string>
     <string name="rcv_group_event_updated_group_profile">perfil de grupo atualizado</string>
@@ -801,9 +757,6 @@
     <string name="connect_plan_you_are_contributor">Você é um colaborador</string>
     <string name="voice_message_with_duration">Mensagem de voz (%1$s)</string>
     <string name="share_link">Compartilhar link</string>
-    <string name="icon_descr_video_call">chamada de vídeo</string>
-    <string name="show_call_on_lock_screen">Mostrar</string>
-    <string name="webrtc_ice_servers">Servidores ICE WebRTC</string>
     <string name="settings_section_title_themes">Temas</string>
     <string name="update_database">Atualizar</string>
     <string name="periodic_notifications_desc">O aplicativo busca novas mensagens periodicamente — ele usa alguns por cento da bateria por dia. O aplicativo não usa notificações por push — os dados do seu dispositivo não são enviados para os servidores.</string>
@@ -825,13 +778,9 @@
     <string name="voice_message_send_text">Mensagem de voz…</string>
     <string name="switch_receiving_address_question">Alterar endereço de recebimento?</string>
     <string name="unmute_chat">Ativar som</string>
-    <string name="image_descr_simplex_logo">Logo SimpleX</string>
     <string name="smp_servers_test_server">Servidor de teste</string>
     <string name="core_simplexmq_version">simplexmq: v%s (%2s)</string>
     <string name="network_session_mode_transport_isolation">Isolar transporte</string>
-    <string name="icon_descr_speaker_on">Alto-falante ligado</string>
-    <string name="icon_descr_video_off">Vídeo desativado</string>
-    <string name="icon_descr_speaker_off">Alto-falante desligado</string>
     <string name="you_can_hide_or_mute_user_profile">Você pode ocultar ou silenciar um perfil de usuário: toque e segure para ver o menu.</string>
     <string name="skip_inviting_button">Ignorar o convite aos membros</string>
     <string name="you_are_invited_to_group_join_to_connect_with_group_members">Você recebeu um convite para o grupo. Entre para se conectar com os demais membros.</string>
@@ -841,8 +790,6 @@
     <string name="user_unmute">Ativar som</string>
     <string name="connection_you_accepted_will_be_cancelled">A conexão que você aceitou será cancelada!</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">O contato com o qual você compartilhou este link NÃO será capaz de se conectar!</string>
-    <string name="use_simplex_chat_servers__question">Usar servidores SimpleX Chat?</string>
-    <string name="using_simplex_chat_servers">Usando servidores SimpleX Chat.</string>
     <string name="show_developer_options">Mostrar opções para desenvolvedores</string>
     <string name="to_reveal_profile_enter_password">Para mostrar seu perfil oculto, insira a senha completa no campo de busca da página Seus perfis de chat.</string>
     <string name="upgrade_and_open_chat">Atualizar e abrir o chat</string>
@@ -865,8 +812,6 @@
     <string name="voice_messages_prohibited">Mensagens de voz proibidas!</string>
     <string name="contact_wants_to_connect_with_you">quer se conectar com você!</string>
     <string name="show_dev_options">Mostrar:</string>
-    <string name="callstate_starting">iniciando…</string>
-    <string name="callstate_waiting_for_confirmation">aguardando confirmação…</string>
     <string name="alert_title_skipped_messages">Mensagens ignoradas</string>
     <string name="tap_to_activate_profile">Toque para ativar o perfil.</string>
     <string name="unhide_chat_profile">Mostrar perfil de chat</string>
@@ -890,13 +835,10 @@
     <string name="simplex_link_group">Link do grupo SENTINEL X</string>
     <string name="simplex_link_invitation">Convite de uso único SENTINEL X</string>
     <string name="mobile_tap_open_in_mobile_app_then_tap_connect_in_app"><![CDATA[📱 móvel: toque em <b>Abrir no aplicativo móvel</b> e toque em <b>Conectar</b> no aplicativo.]]></string>
-    <string name="ntf_channel_calls">Chamadas</string>
     <string name="ntf_channel_messages">Mensagens</string>
     <string name="la_notice_title_simplex_lock">Bloqueio SENTINEL X</string>
     <string name="markdown_help">Ajuda com Markdown</string>
     <string name="onboarding_notifications_mode_service">Instantânea</string>
-    <string name="open_simplex_chat_to_accept_call">Abrir o SimpleX Chat para aceitar a chamada</string>
-    <string name="call_connection_via_relay">via relay</string>
     <string name="feature_off">desativado</string>
     <string name="downgrade_and_open_chat">Desatualizar e abrir o chat</string>
     <string name="chat_preferences_off">desativado</string>
@@ -1154,7 +1096,6 @@
     <string name="choose_file_title">Escolher arquivo</string>
     <string name="turn_off_battery_optimization_button">Permitir</string>
     <string name="disable_notifications_button">Desativar notificações</string>
-    <string name="system_restricted_background_in_call_title">Sem chamadas de fundo</string>
     <string name="turn_off_system_restriction_button">Abrir configurações do aplicativo</string>
     <string name="connect__a_new_random_profile_will_be_shared">Um novo perfil aleatório será compartilhado.</string>
     <string name="receipts_groups_title_disable">Desativar confirmações para grupos?</string>
@@ -1187,7 +1128,6 @@
     <string name="blocked_by_admin_items_description">%d mensagens bloqueadas pelo administrador</string>
     <string name="blocked_by_admin_item_description">bloqueado pelo administrador</string>
     <string name="note_folder_local_display_name">Notas privadas</string>
-    <string name="system_restricted_background_in_call_desc">O aplicativo pode ser fechado após 1 minuto em segundo plano.</string>
     <string name="search_or_paste_simplex_link">Procurar ou colar link SENTINEL X</string>
     <string name="add_contact_button_to_create_link_or_connect_via_link"><![CDATA[<b>Adicionar contato</b>: para criar um novo link de convite ou conectar-se por um link recebido.]]></string>
     <string name="share_this_1_time_link">Compartilhe este link de convite único</string>
@@ -1230,9 +1170,6 @@
     <string name="connect_plan_you_are_already_joining_the_group_via_this_link">Você já está se conectando ao grupo por este link.</string>
     <string name="connect_plan_already_joining_the_group">Já está entrando no grupo!</string>
     <string name="connect_plan_connect_via_link">Conectar via link?</string>
-    <string name="call_service_notification_audio_call">Chamada de áudio</string>
-    <string name="call_service_notification_end_call">Finalizar chamada</string>
-    <string name="call_service_notification_video_call">Chamada de vídeo</string>
     <string name="expand_verb">Expandir</string>
     <string name="compose_send_direct_message_to_connect">Enviar mensagem direta para conectar</string>
     <string name="tap_to_scan">Toque para escanear</string>
@@ -1284,7 +1221,6 @@
     <string name="moderated_items_description">%1$d mensagens moderadas por %2$s</string>
     <string name="blocked_items_description">%d mensagens bloqueadas</string>
     <string name="error_deleting_note_folder">Erro ao apagar as notas privadas</string>
-    <string name="system_restricted_background_in_call_warn"><![CDATA[Para fazer ligações no plano de fundo, escolha <b>Uso de bateria do aplicativo</b> / <b>Irrestrito</b> nas configurações do aplicativo.]]></string>
     <string name="send_receipts_disabled_alert_msg">Este grupo tem mais de %1$d membros; as confirmações de entrega não são enviadas.</string>
     <string name="loading_remote_file_title">Carregando o arquivo</string>
     <string name="rcv_direct_event_contact_deleted">contato apagado</string>
@@ -1343,7 +1279,6 @@
     <string name="block_member_confirmation">Bloquear</string>
     <string name="member_info_member_blocked">bloqueado</string>
     <string name="code_you_scanned_is_not_simplex_link_qr_code">O código que você escaneou não é um QR Code SENTINEL X.</string>
-    <string name="unable_to_open_browser_desc">O navegador padrão é necessário para chamadas. Configure o navegador padrão no sistema e compartilhe mais informações com os desenvolvedores.</string>
     <string name="these_settings_are_for_your_current_profile">Essas configurações são para o seu perfil atual</string>
     <string name="video_decoding_exception_desc">O vídeo não pode ser decodificado. Por favor, tente com um vídeo diferente ou entre em contato com os desenvolvedores.</string>
     <string name="connect_plan_this_is_your_own_one_time_link">Este é o seu próprio link de uso único!</string>
@@ -1371,7 +1306,6 @@
     <string name="disconnect_desktop_question">Desconectar desktop?</string>
     <string name="enable_camera_access">Habilitar o acesso à câmera</string>
     <string name="encryption_renegotiation_error">Erro de renegociação de criptografia</string>
-    <string name="unable_to_open_browser_title">Erro ao abrir o navegador</string>
     <string name="error_sending_message_contact_invitation">Erro ao enviar o convite</string>
     <string name="loading_chats">Carregando conversas…</string>
     <string name="remote_host_was_disconnected_toast"><![CDATA[Dispositivo Móvel <b>%s</b> foi desconectado]]></string>
@@ -1433,7 +1367,6 @@
     <string name="migrate_to_device_apply_onion">Aplicar</string>
     <string name="theme_destination_app_theme">Tema do aplicativo</string>
     <string name="theme_black">Preto</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="migrate_from_device_archive_and_upload">Arquivar e enviar</string>
     <string name="chat_theme_apply_to_mode">Aplicar para</string>
     <string name="migrate_from_device_all_data_will_be_uploaded">Todos os seus contatos, conversas e arquivos serão criptografados com segurança e enviados em partes para os relays XFTP configurados.</string>
@@ -1441,8 +1374,6 @@
     <string name="network_type_cellular">Rede móvel</string>
     <string name="network_smp_proxy_mode_always">Sempre</string>
     <string name="network_smp_proxy_mode_always_description">Sempre usar roteamento privado.</string>
-    <string name="permissions_camera">Câmera</string>
-    <string name="permissions_camera_and_record_audio">Câmera e microfone</string>
     <string name="allow_to_send_simplex_links">Permitir o envio de links do SENTINEL X.</string>
     <string name="feature_roles_all_members">todos os membros</string>
     <string name="wallpaper_advanced_settings">Configurações avançadas</string>
@@ -1470,17 +1401,10 @@
     <string name="create_address_button">Criar</string>
     <string name="migrate_from_device_confirm_upload">Confirmar envio</string>
     <string name="feature_roles_admins">administradores</string>
-    <string name="cant_call_contact_deleted_alert_text">O contato foi apagado.</string>
-    <string name="allow_calls_question">Permitir chamadas?</string>
-    <string name="cant_call_contact_alert_title">Não é possível chamar o contato</string>
-    <string name="cant_call_contact_connecting_wait_alert_text">Conectando ao contato. Por favor, aguarde ou tente novamente mais tarde.</string>
-    <string name="calls_prohibited_alert_title">Chamadas proibidas!</string>
-    <string name="cant_call_member_alert_title">Não é possível chamar membro do grupo</string>
     <string name="cant_send_message_to_member_alert_title">Não é possível enviar uma mensagem para o membro do grupo</string>
     <string name="color_mode_dark">Escuro</string>
     <string name="copy_error">Copiar erro</string>
     <string name="migrate_to_device_chat_migrated">Chat migrado!</string>
-    <string name="info_view_call_button">chamar</string>
     <string name="delete_contact_cannot_undo_warning">O contato será apagado. Isso não pode ser desfeito!</string>
     <string name="app_check_for_updates_beta">Beta</string>
     <string name="app_check_for_updates_download_completed_title">A atualização do aplicativo foi baixada</string>
@@ -1564,12 +1488,9 @@
     <string name="temporary_file_error">Erro de arquivo temporário</string>
     <string name="info_view_message_button">mensagem</string>
     <string name="info_view_search_button">pesquisar</string>
-    <string name="info_view_video_button">vídeo</string>
     <string name="network_smp_proxy_mode_private_routing">Roteamento privado</string>
     <string name="network_smp_proxy_mode_never_description">NÃO use roteamento privado.</string>
     <string name="permissions_open_settings">Abrir configurações</string>
-    <string name="audio_device_earpiece">Fone de ouvido</string>
-    <string name="error_initializing_web_view">Falha ao iniciar o WebView. Atualize seu sistema para a versão mais recente. Se o problema persistir, contate os desenvolvedores.\nErro: %s</string>
     <string name="privacy_media_blur_radius_off">Desativado</string>
     <string name="privacy_media_blur_radius_strong">Forte</string>
     <string name="migrate_to_device_finalize_migration">Finalize a migração no outro dispositivo.</string>
@@ -1611,7 +1532,6 @@
     <string name="simplex_links">Links SENTINEL X</string>
     <string name="privacy_media_blur_radius_soft">Suave</string>
     <string name="privacy_media_blur_radius_medium">Médio</string>
-    <string name="you_need_to_allow_calls">Você precisa permitir que seu contato faça chamadas para poder ligar para ele.</string>
     <string name="chat_theme_reset_to_app_theme">Redefinir para o tema do aplicativo</string>
     <string name="color_received_quote">Resposta recebida</string>
     <string name="wallpaper_preview_hello_alice">Boa tarde!</string>
@@ -1629,9 +1549,6 @@
     <string name="network_smp_proxy_mode_unknown">Servidores desconhecidos</string>
     <string name="network_smp_proxy_mode_unprotected">Desprotegido</string>
     <string name="network_smp_proxy_mode_never">Nunca</string>
-    <string name="permissions_required">Conceder permissões</string>
-    <string name="audio_device_speaker">Alto falante</string>
-    <string name="audio_device_wired_headphones">Headphones</string>
     <string name="without_tor_or_vpn_ip_address_will_be_visible_to_file_servers">Sem Tor ou VPN, seu endereço de IP ficará visível para servidores de arquivo.</string>
     <string name="settings_section_title_files">Arquivos</string>
     <string name="settings_section_title_profile_images">Fotos de perfil</string>
@@ -1645,8 +1562,6 @@
     <string name="member_info_member_disabled">desativado</string>
     <string name="message_queue_info_none">nenhum</string>
     <string name="message_queue_info_server_info">informações da fila do servidor: %1$s \n \núltima mensagem recebida: %2$s</string>
-    <string name="calls_prohibited_ask_to_enable_calls_alert_text">Peça ao seu contato para ativar as chamadas.</string>
-    <string name="cant_call_member_send_message_alert_text">Enviar mensagem para ativar chamadas.</string>
     <string name="network_options_save_and_reconnect">Salvar e reconectar</string>
     <string name="network_option_tcp_connection">Conexão TCP</string>
     <string name="uploaded_files">Arquivos carregados</string>
@@ -1687,7 +1602,6 @@
     <string name="app_check_for_updates_update_available">Atualização disponível: %s</string>
     <string name="app_check_for_updates_button_open">Abrir local do arquivo</string>
     <string name="app_check_for_updates_notice_disable">Desativar</string>
-    <string name="permissions_record_audio">Microfone</string>
     <string name="permissions_grant_in_settings">Conceder nas configurações</string>
     <string name="permissions_find_in_settings_and_grant">Encontre essa permissão nas configurações do Android e conceda-a manualmente.</string>
     <string name="app_will_ask_to_confirm_unknown_file_servers">O aplicativo solicitará confirmação para downloads de servidores de arquivos desconhecidos (exceto .onion ou quando o proxy SOCKS estiver ativado).</string>
@@ -1715,7 +1629,6 @@
     <string name="servers_info_files_tab">Arquivos</string>
     <string name="network_smp_proxy_fallback_prohibit">Não</string>
     <string name="app_check_for_updates_download_started">Baixando atualização do aplicativo, não feche o aplicativo</string>
-    <string name="permissions_grant">Conceder permissão para fazer chamadas</string>
     <string name="invalid_file_link">Link inválido</string>
     <string name="servers_info_details">Detalhes</string>
     <string name="servers_info_sessions_errors">Erros</string>
@@ -1903,7 +1816,6 @@
     <string name="onboarding_network_operators_continue">Continuar</string>
     <string name="error_saving_database">Erro ao salvar banco de dados</string>
     <string name="operators_conditions_accepted_for"><![CDATA[Condições aceitas para o(s) operador(es): <b>%s</b>.]]></string>
-    <string name="error_initializing_web_view_wrong_arch">Falha ao iniciar o WebView. Certifique-se de que o WebView esteja instalado e que a arquitetura suportada seja arm64.\nErro: %s</string>
     <string name="change_automatic_deletion_question">Alterar exclusão automática de mensagens?</string>
     <string name="disable_automatic_deletion_question">Desativar exclusão automática de mensagens?</string>
     <string name="delete_chat_list_question">Apagar lista?</string>
@@ -1937,7 +1849,6 @@
     <string name="disable_automatic_deletion">Desativar exclusão de mensagens</string>
     <string name="encryption_renegotiation_in_progress">Renegociação de criptografia em andamento.</string>
     <string name="delete_chat_list_menu_action">Apagar</string>
-    <string name="call_desktop_permission_denied_chrome">Clique no botão de informação perto do campo de endereço para permitir usar o microfone.</string>
     <string name="onboarding_network_operators_app_will_use_for_routing">Por exemplo, se o seu contato receber mensagens por meio de um servidor SimpleX Chat, seu aplicativo as entregará por meio de um servidor Flux.</string>
     <string name="connection_not_ready">A conexão não está pronta.</string>
     <string name="errors_in_servers_configuration">Erros nas configurações de servidores.</string>
@@ -2007,7 +1918,6 @@
     <string name="no_message_servers_configured_for_private_routing">Nenhum servidor para roteamento de mensagens privadas.</string>
     <string name="no_media_servers_configured_for_private_routing">Nenhum servidor para receber arquivos.</string>
     <string name="no_message_servers_configured_for_receiving">Nenhum servidor para receber mensagens.</string>
-    <string name="call_desktop_permission_denied_safari">Abra Configurações do Safari / Websites / Microfone, e escolha Permitir para localhost.</string>
     <string name="operator_server_alert_title">Servidor do operador</string>
     <string name="no_chats_in_list">Nenhuma conversa na lista %s.</string>
     <string name="report_item_visibility_moderators">Somente o remetente e os moderadores podem vê-lo</string>
@@ -2035,7 +1945,6 @@
     <string name="save_list">Salvar lista</string>
     <string name="share_1_time_link_with_a_friend">Compartilhe um link único com um amigo</string>
     <string name="simplex_address_or_1_time_link">Endereço SENTINEL X ou link único?</string>
-    <string name="icon_descr_sound_muted">Som silenciado</string>
     <string name="operator_review_conditions">Revisar condições</string>
     <string name="simplex_address_and_1_time_links_are_safe_to_share">Endereços SENTINEL X e links únicos são seguros para compartilhar por meio de qualquer mensageiro.</string>
     <string name="onboarding_choose_server_operators">Operadores do servidor</string>
@@ -2075,7 +1984,6 @@
     <string name="maximum_message_size_reached_forwarding">Você pode copiar e reduzir o tamanho da mensagem para enviá-la.</string>
     <string name="operator_use_for_files">Usar para arquivos</string>
     <string name="you_will_stop_receiving_messages_from_this_chat_chat_history_will_be_preserved">Você deixará de receber mensagens deste chat. O histórico do chat será preservado.</string>
-    <string name="call_desktop_permission_denied_title">Para realizar chamadas, permita o uso do microfone. Encerre a chamada atual e tente novamente.</string>
     <string name="xftp_servers_per_user">Estes são os servidores para novos arquivos do seu perfil de chat atual:</string>
     <string name="connection_error_quota_desc">A conexão atingiu o limite de mensagens não entregues; seu contato pode estar offline.</string>
     <string name="connection_error_quota">Mensagens não entregues</string>
@@ -2605,7 +2513,6 @@
     <string name="badges_ledger_balance">Saldo</string>
     <string name="badges_ledger_balance_start">Saldo inicial</string>
     <string name="badges_buy_in_browser">Comprar no navegador</string>
-    <string name="call_not_encrypted_title">Chamada não criptografada</string>
     <string name="badges_ledger_charge_id">ID de pagamento</string>
     <string name="badges_checking_purchases_title">Verificando suas compras</string>
     <string name="badges_check_your_order_title">Verificar seu pedido</string>
@@ -2649,8 +2556,6 @@
     <string name="badges_link_held_title">O perfil já tem um selo</string>
     <string name="badges_credential_purchase_id">ID da compra</string>
     <string name="badges_how_it_works_read_more_with_link"><![CDATA[Leia mais em <font color="#0088ff">nosso blog</font>.]]></string>
-    <string name="callstate_reconnecting">reconectando…</string>
-    <string name="call_not_encrypted_desc">%s atendeu à chamada sem criptografia de ponta a ponta.</string>
     <string name="keystore_key_storage_strongbox">Elemento seguro</string>
     <string name="server_has_too_many_hosts">O servidor %1$s tem mais de dois nomes de host.</string>
     <string name="badges_error_since">Desde</string>

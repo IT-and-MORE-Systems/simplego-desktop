@@ -116,7 +116,6 @@
     <string name="block_members_desc">Všetky nové správy od týchto členov budú skryté!</string>
     <string name="turn_off_battery_optimization_button">Povoliť</string>
     <string name="allow_verb">Povoliť</string>
-    <string name="allow_calls_question">Povoliť volanie?</string>
     <string name="allow_calls_only_if">Povoliť volanie, ale iba ak ho povolil váš kontakt.</string>
     <string name="network_smp_proxy_fallback_allow_downgrade">Povoliť downgrade</string>
     <string name="allow_chat_with_admins">Povoliť členom chat so správcami.</string>
@@ -145,12 +144,10 @@
     <string name="network_smp_proxy_mode_always">Vždy</string>
     <string name="notifications_mode_service">Vždy zapnuté</string>
     <string name="network_smp_proxy_mode_always_description">Vždy použiť súkromné smerovanie.</string>
-    <string name="always_use_relay">Vždy použiť relé</string>
     <string name="rcv_group_and_other_events">a %d iných udalostí</string>
     <string name="empty_chat_profile_is_created">Prázdny chatový profil so zadaným názvom bude vytvorený a aplikácia sa otvorí ako zvyčajne.</string>
     <string name="connect__a_new_random_profile_will_be_shared">Nový náhodný profil bude zdieľaný.</string>
     <string name="report_reason_other">Iný dôvod</string>
-    <string name="answer_call">Prijať hovor</string>
     <string name="settings_section_title_app">Aplikácia</string>
     <string name="onboarding_notifications_mode_service_desc_short">Aplikácia bude vždy bežať na pozadí</string>
     <string name="app_version_code">Zostavenie aplikácie: %s</string>
@@ -179,7 +176,6 @@
     <string name="short_descr__field">Bio:</string>
     <string name="bio_too_large">Bio je príliš veľké</string>
     <string name="theme_black">Čierne</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="appearance_bars_blur_radius">Rozmazanie</string>
     <string name="privacy_media_blur_radius">Rozmazať médiá</string>
     <string name="chat_banner_bot">Bot</string>
@@ -230,7 +226,6 @@
     <string name="accept_contact_button">Prijať</string>
     <string name="onboarding_conditions_accept">Prijať</string>
     <string name="accept">Prijať</string>
-    <string name="accept_call_on_lock_screen">Prijať</string>
     <string name="accept_feature">Prijať</string>
     <string name="accept_pending_member_button">Prijať</string>
     <string name="accept_pending_member_alert_confirmation_as_member">Prijať ako člena</string>
@@ -284,8 +279,6 @@
     <string name="full_backup">Zálohovať dáta aplikácie</string>
     <string name="report_item_archived_by">%s archivoval hlásenie</string>
     <string name="network_session_mode_user_description"><![CDATA[Oddelené pripojenie TCP (a prihlasovací údaj SOCKS) bude použité <b>pre každý chatový profil ktorý máte v aplikácii</b>.]]></string>
-    <string name="icon_descr_audio_off">Zvuk vypnutý</string>
-    <string name="icon_descr_audio_on">Zvuk zapnutý</string>
     <string name="la_authenticate">Overiť</string>
     <string name="authentication_cancelled">Overenie zrušené</string>
     <string name="la_auth_failed">Overenie zlyhalo</string>
@@ -304,7 +297,6 @@
     <string name="block_for_all_question">Zablokovať člena pre všetkých?</string>
     <string name="block_members_for_all_question">Zablokovať členov pre všetkých?</string>
     <string name="migrate_from_device_archive_will_be_deleted"><![CDATA[<b>Varovanie</b>: archív bude vymazaný.]]></string>
-    <string name="info_view_call_button">volanie</string>
     <string name="callstatus_in_progress">prebiehajúci hovor</string>
     <string name="icon_descr_call_progress">Prebiehajúci hovor</string>
     <string name="icon_descr_cancel_image_preview">Zrušiť náhľad obrázku</string>
@@ -350,9 +342,6 @@
     <string name="icon_descr_asked_to_receive">Požiadané o prijatie obrázku</string>
     <string name="icon_descr_video_asked_to_receive">Požiadané o prijatie videa</string>
     <string name="attach">Pripojiť</string>
-    <string name="icon_descr_audio_call">hlasový hovor</string>
-    <string name="audio_call_no_encryption">hlasový hovor (není e2e šifrovaný)</string>
-    <string name="settings_audio_video_calls">Hlasové a video hovory</string>
     <string name="turn_off_battery_optimization"><![CDATA[<b>Povoľte</b> v nasledujúcom dialógu okamžité prijímanie notifikácií.]]></string>
     <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Môže to byť vypnuté v nastaveniach</b> – notifikácie sa stále budú zobrazovať ak aplikácia bude bežať.]]></string>
     <string name="blocked_by_admin_item_description">zablokované správcom</string>
@@ -365,14 +354,10 @@
     <string name="business_address">Firemná adresa</string>
     <string name="chat_banner_business_connection">Firemné spojenie</string>
     <string name="chat_list_businesses">Firmy</string>
-    <string name="call_already_ended">Hovor už skončil!</string>
     <string name="icon_descr_call_ended">Ukončený hovor</string>
     <string name="callstatus_ended">hovor ukončený %1$s</string>
     <string name="callstatus_error">chyba volania</string>
     <string name="callstatus_calling">volám…</string>
-    <string name="settings_section_title_calls">Hovory</string>
-    <string name="call_on_lock_screen">Hovory na uzamknutej obrazovke:</string>
-    <string name="calls_prohibited_alert_title">Volanie je zakázané!</string>
     <string name="auth_open_chat_profiles">Zmeniť chatové profily</string>
     <string name="change_lock_mode">Zmeniť zamykací režim</string>
     <string name="switch_receiving_address">Zmeniť prijímaciu adresu</string>
@@ -444,7 +429,6 @@
     <string name="cant_send_message_contact_deleted">kontakt vymazaný</string>
     <string name="contact_deleted">Kontakt vymazaný!</string>
     <string name="notification_preview_somebody">Skrytý kontakt:</string>
-    <string name="cant_call_contact_deleted_alert_text">Kontakt je vymazaný.</string>
     <string name="notification_preview_mode_contact">Meno kontaktu</string>
     <string name="cant_send_message_contact_not_ready">kontakt nie je pripravený</string>
     <string name="chat_list_contacts">Kontakty</string>
@@ -647,7 +631,6 @@
     <string name="ttl_h">%dh</string>
     <string name="ttl_hour">%d hodina</string>
     <string name="ttl_hours">%d hodín</string>
-    <string name="call_service_notification_audio_call">Hlasový hovor</string>
     <string name="audio_video_calls">Hlasové/video hovory</string>
     <string name="calls_prohibited_with_this_contact">Hlasové/video hovory sú zakázané.</string>
     <string name="member_info_member_blocked">zablokované</string>
@@ -659,8 +642,6 @@
     <string name="both_you_and_your_contact_can_send_files">Vy aj váš kontakt môžete posielať súbory a médiá.</string>
     <string name="both_you_and_your_contact_can_send_voice">Vy aj váš kontakt môžete posielať hlasové správy.</string>
     <string name="one_hand_ui_bottom_bar">Dolná lišta</string>
-    <string name="cant_call_contact_alert_title">Kontaktu sa nedá zavolať</string>
-    <string name="cant_call_member_alert_title">Členovi skupiny sa nedá zavolať</string>
     <string name="context_user_picker_cant_change_profile_alert_title">Profil sa nedá zmeniť</string>
     <string name="cant_send_message_generic">nemôže posielať správy</string>
     <string name="rcv_conn_event_switch_queue_phase_changing">mení sa adresa…</string>
@@ -675,18 +656,14 @@
     <string name="clear_chat_button">Vymazať obsah chatu</string>
     <string name="clear_chat_question">Vymazať obsah chatu?</string>
     <string name="clear_note_folder_question">Vymazať obsah súkromných poznámok?</string>
-    <string name="call_desktop_permission_denied_chrome">Kliknite na info tlačidlo blízko poľa adresy na povolenie použitia mikrofónu.</string>
     <string name="icon_descr_close_button">Tlačidlo zavrieť</string>
     <string name="operator_conditions_accepted_for_some"><![CDATA[Podmienky už boli prijaté pre tohto/týchto operátora(ov): <b>%s</b>.]]></string>
     <string name="operator_conditions_will_be_accepted_for_some"><![CDATA[Podmienky budú prijaté pre operátor(y): <b>%s</b>.]]></string>
     <string name="operators_conditions_will_be_accepted_for"><![CDATA[Podmienky budú prijaté pre operátora(y): <b>%s</b>.]]></string>
     <string name="operator_conditions_will_be_accepted_on">Podmienky budú prijaté dňa: %s.</string>
     <string name="operator_conditions_accepted_for_enabled_operators_on">Podmienky budú automaticky prijaté pre povolených operátorov dňa: %s.</string>
-    <string name="configure_ICE_servers">Konfigurácia ICE serverov</string>
     <string name="icon_descr_contact_checked">Kontakt skontrolovaný</string>
     <string name="cant_send_message_contact_disabled">kontakt vypnutý</string>
-    <string name="status_contact_has_e2e_encryption">kontakt má e2e šifrovanie</string>
-    <string name="status_contact_has_no_e2e_encryption">kontakt nemá e2e šifrovanie</string>
     <string name="contacts_can_mark_messages_for_deletion">Kontakty môžu označiť správy na vymazanie; vy si ich budete môcť zobraziť.</string>
     <string name="contact_should_accept">kontakt by mal prijať…</string>
     <string name="delete_contact_cannot_undo_warning">Kontakt bude vymazaný – toto je nezvratné!</string>
@@ -737,7 +714,6 @@
     <string name="direct_messages_are_prohibited_in_group">Priame správy medzi členmi sú v tejto skupine zakázané.</string>
     <string name="direct_messages_are_prohibited_channel">Priame správy medzi odberateľmi sú zakázané.</string>
     <string name="app_check_for_updates_notice_disable">Vypnúť</string>
-    <string name="no_call_on_lock_screen">Vypnúť</string>
     <string name="link_previews_alert_disable">Vypnúť</string>
     <string name="disable_automatic_deletion_question">Vypnúť automatické mazanie správ?</string>
     <string name="send_receipts_disabled">vypnuté</string>
@@ -766,7 +742,6 @@
     <string name="linked_desktops">Prepojené počítače</string>
     <string name="open_on_mobile_and_scan_qr_code"><![CDATA[Otvorte <i>Použiť z počítača</i> v mobilnej aplikácii a naskenujte QR kód.]]></string>
     <string name="settings_section_title_use_from_desktop">Použiť z počítača</string>
-    <string name="call_desktop_permission_denied_safari">Otvorte nastavenia Safari / Webové stránky / mikrofón, potom vyberte povoliť pre localhost.</string>
     <string name="paste_desktop_address">Vložiť adresu počítača</string>
     <string name="remote_ctrl_connection_stopped_desc">Prosím skontrolujte, že mobilná a počítačová aplikácia sú pripojené ku rovnakej miestnej sieti, a že počítačový firewall povoľuje pripojenie.\nProsím zdieľajte akékoľvek iné problémy s vývojármi.</string>
     <string name="scan_qr_code_from_desktop">Skenovať QR kód z počítača</string>
@@ -776,8 +751,6 @@
     <string name="integrity_msg_bad_hash">nesprávny hash správy</string>
     <string name="alert_title_msg_bad_hash">Nesprávny hash správy</string>
     <string name="use_camera_button">Fotoaparát</string>
-    <string name="permissions_camera">Fotoaparát</string>
-    <string name="permissions_camera_and_record_audio">Fotoaparát a mikrofón</string>
     <string name="camera_not_available">Fotoaparát nie je k dispozícii</string>
     <string name="database_initialization_error_title">Nie je možné inicializovať databázu</string>
     <string name="invite_prohibited">Nie je možné pozvať kontakt!</string>
@@ -799,7 +772,6 @@
     <string name="chat_preferences_default">predvolené (%s)</string>
     <string name="network_options_reset_to_defaults">Obnoviť pôvodné nastavenia</string>
     <string name="chat_theme_set_default_theme">Obnoviť pôvodnú tému</string>
-    <string name="unable_to_open_browser_desc">Predvolený webový prehliadač je potrebný na hovory. Prosím, nakonfigurujte predvolený prehliadač v systéme a zdieľajte s vývojármi viac informácií.</string>
     <string name="disable_notifications_button">Vypnúť notifikácie</string>
     <string name="disappearing_message">Miznúca správa</string>
     <string name="timed_messages">Miznúce správy</string>
@@ -846,9 +818,6 @@
     <string name="ttl_w">%dt</string>
     <string name="ttl_week">%d týždeň</string>
     <string name="ttl_weeks">%d týždňov</string>
-    <string name="status_e2e_encrypted">e2e šifrovanie</string>
-    <string name="encrypted_audio_call">e2e šifrovaný hlasový hovor</string>
-    <string name="encrypted_video_call">e2e šifrovaný video hovor</string>
     <string name="deprecated_options_section">Zastarané možnosti</string>
     <string name="developer_options_section">Možnosti pre vývojárov</string>
     <string name="linked_desktop_options">Možnosti prepojeného počítača</string>
@@ -867,7 +836,6 @@
     <string name="link_previews_alert_enable">Povoliť</string>
     <string name="enable_at_least_one_chat_relay">Povoľte aspoň jedno chatové relé na vytvorenie kanálu.</string>
     <string name="enable_automatic_deletion_question">Povoliť automatické mazanie správ?</string>
-    <string name="allow_accepting_calls_from_lock_screen">Povoliť hovory zo zamknutej obrazovky prostredníctvom Nastavení.</string>
     <string name="enable_camera_access">Povoliť prístup ku fotoaparátu</string>
     <string name="enable_chats_with_admins_question">Povoliť chat so správcami?</string>
     <string name="feature_enabled">povolené</string>
@@ -964,7 +932,6 @@
     <string name="group_link">Odkaz skupiny</string>
     <string name="snd_group_event_group_profile_updated">profil skupiny aktualizovaný</string>
     <string name="chat_list_groups">Skupiny</string>
-    <string name="audio_device_wired_headphones">Slúchadlá</string>
     <string name="icon_descr_help">pomoc</string>
     <string name="settings_section_title_help">Pomoc</string>
     <string name="help_and_support">Pomoc a podpora</string>
@@ -982,7 +949,6 @@
     <string name="custom_time_unit_hours">hodín</string>
     <string name="onboarding_notifications_mode_subtitle">Ako to ovplyvňuje batériu</string>
     <string name="how_it_helps_privacy">Ako to pomáha súkromiu</string>
-    <string name="ignore">Ignorovať</string>
     <string name="image_descr">Obrázok</string>
     <string name="gallery_image_button">Obrázok</string>
     <string name="content_filter_images">Obrázky</string>
@@ -1052,7 +1018,6 @@
     <string name="disable_automatic_deletion_message">Správy v tomto chate nebudú nikdy vymazané.</string>
     <string name="notification_preview_mode_message">Text správy</string>
     <string name="message_too_large">Správa je príliš veľká</string>
-    <string name="permissions_record_audio">Mikrofón</string>
     <string name="custom_time_unit_minutes">minút</string>
     <string name="callstatus_missed">zmeškaný hovor</string>
     <string name="icon_descr_call_missed">Zmeškaný hovor</string>
@@ -1090,10 +1055,8 @@
     <string name="migrate_to_device_error_downloading_archive">Chyba pri sťahovaní archívu</string>
     <string name="error_encrypting_database">Chyba pri šifrovaní databázy</string>
     <string name="error_forwarding_messages">Chyba pri preposielaní správ</string>
-    <string name="error_initializing_web_view_wrong_arch">Chyba inicializácie WebView. Ujistite sa, že máte nainštalovaní WebView ktorý podporuje architektúru arm64.\nChyba: %s</string>
     <string name="error_loading_chat_tags">Chyba pri načítavaní zoznamov chatov</string>
     <string name="error_marking_member_support_chat_read">Chyba pri označovaní ako prečítané</string>
-    <string name="unable_to_open_browser_title">Chyba pri otváraní prehliadača</string>
     <string name="error_preparing_contact">Chyba pri otváraní chatu</string>
     <string name="error_preparing_group">Chyba pri otváraní skupiny</string>
     <string name="error_rejecting_contact_request">Chyba pri odmietaní žiadosti o kontakt</string>
@@ -1121,7 +1084,6 @@
     <string name="error_saving_database">Chyba pri ukladaní databázy</string>
     <string name="error_saving_file">Chyba pri ukladaní súboru</string>
     <string name="error_saving_group_profile">Chyba pri ukladaní profilu skupiny</string>
-    <string name="error_saving_ICE_servers">Chyba pri ukladaní ICE serverov</string>
     <string name="network_proxy_incorrect_config_title">Chyba pri ukladaní proxy</string>
     <string name="failed_to_save_servers">Chyba pri ukladaní serverov</string>
     <string name="prefs_error_saving_settings">Chyba pri ukladaní nastavení</string>
@@ -1159,7 +1121,6 @@
     <string name="no_chats">Žiadne chaty</string>
     <string name="no_chats_in_list">Žiadne chaty v zozname %s.</string>
     <string name="no_support_chats">Žiadne chaty s členmi</string>
-    <string name="status_no_e2e_encryption">bez e2e šifrovania</string>
     <string name="no_filtered_chats">Žiadne filtrované chaty</string>
     <string name="no_filtered_contacts">Žiadne filtrované kontakty</string>
     <string name="no_history">Žiadna história</string>
@@ -1185,7 +1146,6 @@
     <string name="open_external_link_title">Otvoriť externý odkaz?</string>
     <string name="privacy_chat_list_open_full_web_link">Otvoriť celý odkaz</string>
     <string name="permissions_open_settings">Otvoriť nastavenia</string>
-    <string name="open_simplex_chat_to_accept_call">Otvorte SimpleX Chat na prijatie hovoru</string>
     <string name="privacy_chat_list_open_web_link_question">Otvoriť webový odkaz?</string>
     <string name="open_with_app">Otvoriť pomocou %s</string>
     <string name="or_scan_qr_code">Alebo naskenovať QR kód</string>
@@ -1204,7 +1164,6 @@
     <string name="chat_list_notes">Poznámky</string>
     <string name="other_errors">iné chyby</string>
     <string name="member_info_section_title_owner">Majiteľ</string>
-    <string name="call_connection_peer_to_peer">peer-to-peer</string>
     <string name="onboarding_notifications_mode_periodic">Pravidelné</string>
     <string name="periodic_notifications">Pravidelné notifikácie</string>
     <string name="periodic_notifications_disabled">Pravidelné notifikácie sú vypnuté!</string>
@@ -1222,7 +1181,6 @@
     <string name="image_descr_qr_code">QR kód</string>
     <string name="random_port">Náhodný</string>
     <string name="save_verb">Uložiť</string>
-    <string name="save_servers_button">Uložiť</string>
     <string name="saved_description">uložené</string>
     <string name="saved_chat_item_info_tab">Uložené</string>
     <string name="saved_message_title">Uložené správy</string>
@@ -1232,8 +1190,5 @@
     <string name="save_settings_question">Uložiť nastavenia?</string>
     <string name="save_auto_accept_settings">Uložiť nastavenia SENTINEL X adresy</string>
     <string name="save_welcome_message_question">Uložiť uvítaciu správu?</string>
-    <string name="your_ICE_servers">Vaše ICE servery</string>
-    <string name="enter_one_ICE_server_per_line">ICE servery (jeden na riadok)</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">Ujistite sa, že adresy WebRTC ICE serverov sú v správnom formáte, oddelené na riadkoch a nie sú duplikované.</string>
     <string name="badges_period_one_month">1 mesiac</string>
 </resources>

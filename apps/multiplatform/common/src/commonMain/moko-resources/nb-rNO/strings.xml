@@ -19,7 +19,6 @@
     <string name="accept_contact_button">Aksepter</string>
     <string name="onboarding_conditions_accept">Aksepter</string>
     <string name="accept">Aksepter</string>
-    <string name="accept_call_on_lock_screen">Aksepter</string>
     <string name="accept_feature">Aksepter</string>
     <string name="accept_pending_member_button">Aksepter</string>
     <string name="accept_pending_member_alert_confirmation_as_member">Aksepter som medlem</string>
@@ -76,7 +75,6 @@
     <string name="block_members_desc">Alle nye meldinger fra disse medlemmene vil bli skjult!</string>
     <string name="turn_off_battery_optimization_button">Tillat</string>
     <string name="allow_verb">Tillate</string>
-    <string name="allow_calls_question">Tillat anrop?</string>
     <string name="allow_calls_only_if">Tillat samtaler kun vis kontakten din tillater dem.</string>
     <string name="allow_disappearing_messages_only_if">Tillat forsvinnende meldinger kun vis kontakten din tillater dem.</string>
     <string name="network_smp_proxy_fallback_allow_downgrade">Tillat nedgradering</string>
@@ -110,14 +108,12 @@
     <string name="network_smp_proxy_mode_always">Alltid</string>
     <string name="notifications_mode_service">Alltid på</string>
     <string name="network_smp_proxy_mode_always_description">Bruk alltid privat ruting.</string>
-    <string name="always_use_relay">Bruk alltid relé</string>
     <string name="rcv_group_and_other_events">og %d andre hendelser</string>
     <string name="keychain_is_storing_securely">Android Keystore%s brukes til å lagre passord på en sikker måte – det gjør at varslingstjenesten fungerer.</string>
     <string name="keychain_allows_to_receive_ntfs">Android Keystore brukes til å trygt lagre passordet ditt etter at du restarter appen eller bytter passord - det gjør at du kan motta varsler.</string>
     <string name="empty_chat_profile_is_created">En tom chat-profil med navnet du har valgt vil bli laget, og appen åpnes som vanlig.</string>
     <string name="connect__a_new_random_profile_will_be_shared">En ny tilfeldig profil vil bli delt.</string>
     <string name="report_reason_other">En annen grunn</string>
-    <string name="answer_call">Svar anrop</string>
     <string name="settings_section_title_app">App</string>
     <string name="onboarding_notifications_mode_service_desc_short">Appen kjører alltid i bakgrunnen</string>
     <string name="app_version_code">App build: %s</string>
@@ -151,12 +147,6 @@
     <string name="icon_descr_video_asked_to_receive">Bedt om å motta videoen</string>
     <string name="attach">Legg ved</string>
     <string name="attempts_label">forsøk</string>
-    <string name="icon_descr_audio_call">lydanrop</string>
-    <string name="call_service_notification_audio_call">Lydanrop</string>
-    <string name="audio_call_no_encryption">lydanrop (ikke E2E-kryptert)</string>
-    <string name="icon_descr_audio_off">Lyd av</string>
-    <string name="icon_descr_audio_on">Lyd på</string>
-    <string name="settings_audio_video_calls">Lyd- og videosamtaler</string>
     <string name="audio_video_calls">Lyd/videosamtaler</string>
     <string name="calls_prohibited_with_this_contact">Lyd/videosamtaler er ikke tillatt.</string>
     <string name="authentication_cancelled">Autentisering avbrutt</string>
@@ -184,7 +174,6 @@
     <string name="block_member_question">Blokker medlem?</string>
     <string name="block_for_all_question">Blokker medlem for alle?</string>
     <string name="block_members_for_all_question">Blokker medlemmer for alle?</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="bold_text">fet</string>
     <string name="chat_banner_bot">Bot</string>
     <string name="both_you_and_your_contact_can_add_message_reactions">Både du og kontakten din kan legge til reaksjoner på meldinger.</string>

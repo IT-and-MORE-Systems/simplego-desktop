@@ -11,8 +11,6 @@
     <string name="invite_friends">സുഹൃത്തുക്കളെ ക്ഷണിക്കുക</string>
     <string name="delete_address">വിലാസം ഇല്ലാതാക്കുക</string>
     <string name="italic_text">ഇറ്റാലിക്</string>
-    <string name="callstate_connected">ബന്ധിപ്പിച്ചിരിക്കുന്നു</string>
-    <string name="callstate_connecting">ബന്ധിപ്പിക്കുന്നു…</string>
     <string name="onboarding_notifications_mode_periodic">ആനുകാലികം</string>
     <string name="enable_lock">താഴ് പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="chat_item_ttl_month">1 മാസം</string>
@@ -46,8 +44,6 @@
     <string name="periodic_notifications">ആനുകാലിക അറിയിപ്പുകൾ</string>
     <string name="color_secondary_variant">അധിക ദ്വിതീയ</string>
     <string name="address_section_title">വിലാസം</string>
-    <string name="reject">നിരസിക്കുക</string>
-    <string name="accept_call_on_lock_screen">സ്വീകരിക്കുക</string>
     <string name="accept_contact_button">സ്വീകരിക്കുക</string>
     <string name="accept">സ്വീകരിക്കുക</string>
     <string name="reject_contact_button">നിരസിക്കുക</string>
@@ -103,8 +99,6 @@
     <string name="smp_servers_add">സെർവർ ചേർക്കുക</string>
     <string name="smp_servers_add_to_another_device">മറ്റൊരു ഉപകരണത്തിലേക്ക് ചേർക്കുക</string>
     <string name="auto_accept_contact">സ്വയമേവ സ്വീകരിക്കുക</string>
-    <string name="callstate_waiting_for_confirmation">സ്ഥിരീകരണത്തിനായി കാത്തിരിക്കുന്നു…</string>
-    <string name="ignore">അവഗണിക്കുക</string>
     <string name="open_verb">തുറക്കുക</string>
     <string name="auto_accept_images">ചിത്രങ്ങൾ സ്വയമേവ സ്വീകരിക്കുക</string>
     <string name="lock_after">ശേഷം പൂട്ടുക</string>
@@ -140,7 +134,6 @@
     <string name="voice_message">ശബ്ദ സന്ദേശം</string>
     <string name="voice_messages">ശബ്ദ സന്ദേശങ്ങൾ</string>
     <string name="voice_message_send_text">ശബ്ദ സന്ദേശം…</string>
-    <string name="callstate_waiting_for_answer">ഉത്തരത്തിനായി കാത്തിരിക്കുന്നു…</string>
     <string name="icon_descr_waiting_for_image">ചിത്രത്തിനായി കാത്തിരിക്കുന്നു</string>
     <string name="voice_messages_prohibited">ശബ്ദ സന്ദേശങ്ങൾ നിരോധിച്ചിരിക്കുന്നു!</string>
     <string name="waiting_for_image">ചിത്രത്തിനായി കാത്തിരിക്കുന്നു</string>
@@ -163,7 +156,6 @@
     <string name="network_options_reset_to_defaults">സ്ഥിരസ്ഥിതികളിലേക്ക് പുനഃസജ്ജമാക്കുക</string>
     <string name="import_database_confirmation">ഇറക്കുമതി ചെയ്യുക</string>
     <string name="gallery_image_button">ചിത്രം</string>
-    <string name="show_call_on_lock_screen">കാണിക്കുക</string>
     <string name="attach">ഘടിപ്പിക്കുക</string>
     <string name="only_you_can_send_disappearing">നിങ്ങൾക്ക് മാത്രമേ അപ്രത്യക്ഷമാകുന്ന സന്ദേശങ്ങൾ അയയ്ക്കാൻ കഴിയൂ.</string>
     <string name="observer_cant_send_message_title">നിങ്ങൾക്ക് സന്ദേശങ്ങൾ അയയ്ക്കാൻ കഴിയില്ല!</string>
@@ -199,8 +191,6 @@
     <string name="continue_to_next_step">തുടരുക</string>
     <string name="create_simplex_address">SENTINEL X വിലാസം സൃഷ്ടിക്കുക</string>
     <string name="colored_text">നിറമുള്ള</string>
-    <string name="callstate_ended">അവസാനിച്ചു</string>
-    <string name="your_calls">നിങ്ങളുടെ വിളികൾ</string>
     <string name="submit_passcode">സമർപ്പിക്കുക</string>
     <string name="leave_group_button">വിടവാങ്ങുക</string>
     <string name="leave_group_question">സംഘം വിടണോ?</string>
@@ -270,14 +260,11 @@
     <string name="icon_descr_send_message">സന്ദേശം അയയ്ക്കുക</string>
     <string name="send_live_message">തത്സമയ സന്ദേശം അയയ്ക്കുക</string>
     <string name="is_not_verified">%s സ്ഥിരീകരിച്ചിട്ടില്ല</string>
-    <string name="save_servers_button">സംരക്ഷിക്കുക</string>
     <string name="network_use_onion_hosts_prefer">ലഭ്യമാകുമ്പോൾ</string>
     <string name="network_session_mode_transport_isolation">ഗതാഗത ഒറ്റപ്പെടൽ</string>
     <string name="stop_sharing">പങ്കിടുന്നത് നിർത്തുക</string>
     <string name="save_settings_question">ക്രമീകരണങ്ങൾ സംരക്ഷിക്കണോ?</string>
     <string name="save_preferences_question">മുൻഗണനകൾ സംരക്ഷിക്കണോ?</string>
-    <string name="callstate_starting">ആരംഭിക്കുന്നു</string>
-    <string name="callstate_received_answer">ഉത്തരം ലഭിച്ചു…</string>
     <string name="alert_title_skipped_messages">ഒഴിവാക്കിയ സന്ദേശങ്ങൾ</string>
     <string name="la_mode_system">സംവിധാനം</string>
     <string name="self_destruct">സ്വയം നശിപ്പിക്കുക</string>
@@ -319,7 +306,6 @@
     <string name="enter_welcome_message_optional">സ്വാഗത സന്ദേശം നൽകുക... (ഇച്ഛാനുസൃതമായ)</string>
     <string name="exit_without_saving">സംരക്ഷിക്കാതെ പുറത്ത് പോവുക</string>
     <string name="onboarding_notifications_mode_service">കൃത്യസമയം</string>
-    <string name="no_call_on_lock_screen">പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="info_row_deleted_at">എന്നതിൽ ഇല്ലാതാക്കി</string>
     <string name="ttl_day">%d ദിവസം</string>
     <string name="ttl_days">%d ദിവസങ്ങൾ</string>

@@ -121,7 +121,6 @@
     <string name="icon_descr_settings">Eyar</string>
     <string name="image_descr_qr_code">Koda QRyê</string>
     <string name="icon_descr_help">arîkarî</string>
-    <string name="image_descr_simplex_logo">Logoya SimpleXê</string>
     <string name="icon_descr_email">E-poste</string>
     <string name="icon_descr_more_button">Bêhtir</string>
     <string name="show_QR_code">Koda QRyê nîşan bide</string>
@@ -156,7 +155,6 @@
     <string name="how_to_use_simplex_chat">Çawa tê şuxulandin</string>
     <string name="markdown_help">Arîkariya Markdownê</string>
     <string name="smp_servers_use_server">Server bi kar bîne</string>
-    <string name="using_simplex_chat_servers">Serverên SimpleX Chat tên şuxulandin.</string>
     <string name="network_use_onion_hosts_required">Mecbûrî</string>
     <string name="network_smp_proxy_mode_unprotected">Neparastî</string>
     <string name="network_smp_proxy_mode_never">Ne ti carî</string>
@@ -195,13 +193,9 @@
     <string name="a_plus_b">a + b</string>
     <string name="colored_text">bi reng</string>
     <string name="callstatus_calling">tê telefonkirin…</string>
-    <string name="permissions_camera">Kamera</string>
-    <string name="permissions_camera_and_record_audio">Kamera û mîkrofon</string>
-    <string name="permissions_grant">Van destûran bide ji bo telefonkirinê</string>
     <string name="permissions_grant_in_settings">Di eyaran de destûrê bide</string>
     <string name="permissions_find_in_settings_and_grant">Vê destûrê di eyarên Androidê de bibîne û bixwe destûrê bide.</string>
     <string name="permissions_open_settings">Eyaran veke</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="create_your_profile">Profîla xwe çêke</string>
     <string name="onboarding_notifications_mode_subtitle">Çawa tesîrê li pîlê dike</string>
     <string name="onboarding_notifications_mode_periodic">Her serê pêlekê</string>
@@ -210,9 +204,6 @@
     <string name="onboarding_network_operators_configure_via_settings">Tu karî serveran ji eyaran eyar bikî.</string>
     <string name="onboarding_network_operators_continue">Dewam bike</string>
     <string name="accept">Qebûl bike</string>
-    <string name="reject">Red bike</string>
-    <string name="accept_call_on_lock_screen">Qebûl bike</string>
-    <string name="show_call_on_lock_screen">Nîşan bide</string>
     <string name="error_changing_message_deletion">Eyar nikarîbû were guhertin</string>
     <string name="chat_database_exported_continue">Dewam bike</string>
     <string name="remove_passphrase_from_settings">Şîfrê ji eyaran bibe?</string>
@@ -304,14 +295,12 @@
     <string name="receipts_section_groups">Komên piçûk (herî zêde 20)</string>
     <string name="smp_server">Servera SMPyê</string>
     <string name="privacy_media_blur_radius_soft">Nerm</string>
-    <string name="icon_descr_sound_muted">Bêdeng</string>
     <string name="report_reason_spam">Spam</string>
     <string name="blocking_reason_spam">Spam</string>
     <string name="recipient_colon_delivery_status">%s: %s</string>
     <string name="chat_item_ttl_seconds">%s saniye</string>
     <string name="operator_servers_title">%s server</string>
     <string name="star_on_github">Li GitHubê stêrkê bide</string>
-    <string name="callstate_starting">dest pê dike…</string>
     <string name="notifications_mode_periodic">Her serê pêlekê dest pê dike</string>
     <string name="servers_info_statistics_section_header">Statîstîk</string>
     <string name="stop_chat_confirmation">Bisekinîne</string>
@@ -402,7 +391,6 @@
     <string name="smp_servers_check_address">Adresa serverê kontrol bike û dîsa biceribîne.</string>
     <string name="migrate_from_device_check_connection_and_try_again">Girêdana xwe yî înternetê kontrol bike û dîsa biceribîne</string>
     <string name="clear_note_folder_question">Notên şexsî vala bike?</string>
-    <string name="call_desktop_permission_denied_chrome">Pêl pişkoka melûmatê ya nêzîkî cihê adresê bike ji bo destûrdana mîkrofonê.</string>
     <string name="color_mode">Moda reng</string>
     <string name="in_developing_title">Di wextekî nêzîk de tê!</string>
     <string name="smp_server_test_compare_file">Dosya qiyas bike</string>
@@ -414,7 +402,6 @@
     <string name="operator_conditions_accepted_on">Şert di %s de hatin qebûlkirin.</string>
     <string name="operator_conditions_of_use">Şertên şuxulandinê</string>
     <string name="operator_conditions_will_be_accepted_on">Şert wê di %s de bên qebûlkirin.</string>
-    <string name="configure_ICE_servers">Serverên ICEyê eyar bike</string>
     <string name="migrate_to_device_confirm_network_settings">Eyarên torê tesdîq bike.</string>
     <string name="confirm_new_passphrase">Şîfra nû dîsa binivîsîne…</string>
     <string name="connect_plan_connect_to_yourself">Bi xwe re bikeve danûstandinê?</string>
@@ -511,7 +498,6 @@
     <string name="feature_enabled_for_you">ji te re vekirî</string>
     <string name="receipts_contacts_enable_for_all">Ji bo her kesî veke</string>
     <string name="receipts_groups_enable_for_all">Ji bo hemû koman veke</string>
-    <string name="callstate_ended">xilasbûyî</string>
     <string name="group_display_name_field">Navê komê binivîsîne:</string>
     <string name="enter_correct_passphrase">Şîfra rast binivîsîne.</string>
     <string name="migrate_to_device_enter_passphrase">Şîfrê binivîsîne</string>
@@ -536,7 +522,6 @@
     <string name="smp_servers_your_server_address">Adresa servera te</string>
     <string name="connect__your_profile_will_be_shared">Profîla te yî %1$s wê bê parvekirin.</string>
     <string name="your_preferences">Tercihên te</string>
-    <string name="your_ICE_servers">Serverên te yên ICEyê</string>
     <string name="chat_banner_your_group">Koma te</string>
     <string name="snd_group_event_member_deleted">te %1$s derxist</string>
     <string name="you_rejected_group_invitation">Te dewetiya komê red kir</string>
@@ -560,7 +545,6 @@
     <string name="network_type_ethernet">Etherneta bi qeblo</string>
     <string name="network_type_network_wifi">WiFi</string>
     <string name="whats_new">Çi yî nû heye</string>
-    <string name="webrtc_ice_servers">Serverên WebRTC ICEyê</string>
     <string name="database_downgrade_warning">Hişyarî: hinek dataya te kare winda bibe!</string>
     <string name="contact_wants_to_connect_with_you">dixwaze bi te re bikeve danûstandinê!</string>
     <string name="network_smp_web_port_off">Girtî</string>
@@ -574,11 +558,6 @@
     <string name="you_can_use_markdown_to_format_messages__prompt">Tu karî markdownê bişuxulînî ji bo formatkirina mesajan:</string>
     <string name="onboarding_conditions_by_using_you_agree">Bi şuxulandina SENTINEL Xê tu qebûl dikî ku tu:\n- di komên vekirî tenê muhtewaya qanûnî bişînî.\n- hurmeta karberên dî bigirî – spam çênabe.</string>
     <string name="open_verb">Veke</string>
-    <string name="call_connection_via_relay">bi riya relayê</string>
-    <string name="icon_descr_video_off">Vidyo girtî</string>
-    <string name="icon_descr_video_on">Vîdyo vekirî</string>
-    <string name="icon_descr_audio_off">Deng girtî</string>
-    <string name="icon_descr_audio_on">Deng vekirî</string>
     <string name="protect_app_screen">Ekrana aplîkasyonê biparêze</string>
     <string name="auto_accept_images">Ji ber xwe ve sûretan qebûl bike</string>
     <string name="protect_ip_address">Adresa IPyê biparêze</string>
@@ -732,7 +711,6 @@
     <string name="select_chat_profile">Profîla sihbetê hilbijêre</string>
     <string name="your_chat_profiles">Profîlên te yên siḧbetê</string>
     <string name="create_chat_profile">Profîla siḧbetê çêke</string>
-    <string name="use_simplex_chat_servers__question">Ber serverên SimpleX Chatê werin şuxulandin?</string>
     <string name="network_session_mode_user">Profîla siḧbetê</string>
     <string name="settings_section_title_chats">Siḧbet</string>
     <string name="settings_section_title_chat_colors">Rengên siḧbetê</string>
@@ -784,8 +762,6 @@
     <string name="migrate_from_device_start_chat">Siḧbetê bide destpêkirin</string>
     <string name="chat_link_from_owner">(ji xwedî)</string>
     <string name="only_stored_on_members_devices">(tenê ji endamên komê tê qeydkirin)</string>
-    <string name="callstate_received_answer">cewab stand…</string>
-    <string name="callstate_received_confirmation">tesdîqkirin stand…</string>
     <string name="rcv_group_event_member_deleted">%1$s hat jêbirin</string>
     <string name="rcv_group_event_user_deleted">tu derxistî</string>
     <string name="rcv_group_event_1_member_connected">%s hat girêdan</string>
@@ -824,19 +800,16 @@
     <string name="voice_message_with_duration">Mesaja deng (%1$s)</string>
     <string name="voice_message_send_text">Mesaja deng…</string>
     <string name="info_view_message_button">mesaj</string>
-    <string name="info_view_video_button">vîdyo</string>
     <string name="view_security_code">Li koda emniyetê binêre</string>
     <string name="voice_messages_prohibited">Mesajên deng nayên qebûlkirin!</string>
     <string name="send_disappearing_message_send">Bişîne</string>
     <string name="send_verb">Bişîne</string>
-    <string name="save_servers_button">Qeyd bike</string>
     <string name="network_socks_proxy">Proxya SOCKSê</string>
     <string name="network_socks_proxy_settings">Eyarên proxya SOCKSê</string>
     <string name="network_proxy_username">Nav</string>
     <string name="network_use_onion_hosts_prefer">Wextê ko li ber destan be</string>
     <string name="app_check_for_updates_button_skip">Ser vê versiyonê ve derbas bibe</string>
     <string name="address_welcome_message">Mesaja xêrhatinê</string>
-    <string name="callstate_connected">girêdayî</string>
     <string name="onboarding_your_profile">Profîla te</string>
     <string name="onboarding_notifications_mode_off">Wextê ko aplîkasyon dixebite</string>
     <string name="onboarding_your_network">Tora te</string>
@@ -950,7 +923,6 @@
     <string name="confirm_password">Şîfrê tesdîq bike</string>
     <string name="onboarding_notifications_mode_off_desc"><![CDATA[<b>Herî baş ji bo pîlê</b>. Tê tenê notîfîkasyonan wextê ko aplîkasyon vekirî ye bistînî (xizmeta zemîna paş nîne).]]></string>
     <string name="onboarding_notifications_mode_periodic_desc_short">Her serê 10 deqan li mesajan bigere</string>
-    <string name="always_use_relay">Hercar relayê bişuxilîne</string>
     <string name="alert_title_msg_bad_hash">Hasha mesajê ya xirab</string>
     <string name="alert_title_msg_bad_id">IDya mesajê ya xirab</string>
     <string name="full_backup">Backupa dataya aplîkasyonê</string>

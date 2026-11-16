@@ -4,7 +4,6 @@
     <string name="accept_contact_button">אשר</string>
     <string name="accept_connection_request__question">לאשר בקשת חיבור?</string>
     <string name="about_simplex_chat">אודות SENTINEL X</string>
-    <string name="accept_call_on_lock_screen">ענה</string>
     <string name="chat_item_ttl_week">שבוע</string>
     <string name="accept_feature">קבל</string>
     <string name="chat_item_ttl_day">יום</string>
@@ -23,8 +22,6 @@
     <string name="app_version_name">גרסת האפליקציה: v%s</string>
     <string name="app_version_code">גרסת אפליקציה: %s</string>
     <string name="all_your_contacts_will_remain_connected">כל אנשי הקשר יישארו מחוברים.</string>
-    <string name="always_use_relay">תמיד להשתמש בממסר</string>
-    <string name="answer_call">ענה לשיחה</string>
     <string name="all_group_members_will_remain_connected">כל חברי הקבוצה יישארו מחוברים.</string>
     <string name="button_add_welcome_message">הוסף הודעת פתיחה</string>
     <string name="button_welcome_message">הודעת פתיחה</string>
@@ -59,13 +56,8 @@
     <string name="icon_descr_video_asked_to_receive">הנמען התבקש לקבל את הסרטון</string>
     <string name="icon_descr_asked_to_receive">הנמען התבקש לקבל את התמונה</string>
     <string name="attach">צרף</string>
-    <string name="icon_descr_audio_call">שיחת שמע</string>
-    <string name="icon_descr_audio_off">שמע כבוי</string>
-    <string name="icon_descr_audio_on">שמע פעיל</string>
     <string name="calls_prohibited_with_this_contact">שיחות שמע/וידאו אסורות.</string>
-    <string name="audio_call_no_encryption">שיחת שמע (לא מוצפנת מקצה־לקצה)</string>
     <string name="audio_video_calls">שיחות שמע/וידאו</string>
-    <string name="settings_audio_video_calls">שיחות שמע ווידאו</string>
     <string name="turning_off_service_and_periodic">מיטוב הסוללה פעיל, מכבה את שירות הרקע ובקשות תקופתיות לקבלת הודעות חדשות. ניתן להפעיל אותם מחדש בהגדרות.</string>
     <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>ניתן להשבית זאת בהגדרות</b> – התראות עדיין יוצגו בזמן שהאפליקציה פועלת.]]></string>
     <string name="notifications_mode_service_desc">שירות רקע תמיד מופעל – התראות יוצגו מיד כאשר הודעות מגיעות.</string>
@@ -96,11 +88,8 @@
     <string name="callstatus_error">שגיאת שיחה</string>
     <string name="callstatus_in_progress">שיחה מתמשכת</string>
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b>צורך יותר סוללה</b>! שירות רקע תמיד מופעל – התראות יוצגו מיד כאשר הודעות מגיעות.]]></string>
-    <string name="call_already_ended">השיחה כבר הסתיימה!</string>
-    <string name="call_on_lock_screen">שיחות במסך הנעילה:</string>
     <string name="icon_descr_call_ended">השיחה הסתיימה</string>
     <string name="icon_descr_call_progress">שיחה מתמשכת</string>
-    <string name="settings_section_title_calls">שיחות</string>
     <string name="cannot_access_keychain">לא ניתן לגשת ל־Keystore כדי לאחסן את סיסמת מסד הנתונים</string>
     <string name="feature_cancelled_item">בוטל %s</string>
     <string name="callstatus_calling">מתקשר…</string>
@@ -135,14 +124,11 @@
     <string name="connect_button">התחבר</string>
     <string name="chat_console">מסוף צ׳אט</string>
     <string name="smp_servers_check_address">בידקו את כתובת השרת ונסו שוב.</string>
-    <string name="configure_ICE_servers">הגדר שרתי ICE</string>
     <string name="network_session_mode_user">פרופיל צ׳אט</string>
     <string name="network_session_mode_entity">חיבור</string>
     <string name="confirm_password">אימות סיסמה</string>
     <string name="colored_text">צבעוני</string>
     <string name="callstatus_connecting">מתחבר לשיחה…</string>
-    <string name="callstate_connected">מחובר/ת</string>
-    <string name="callstate_connecting">מתחבר…</string>
     <string name="icon_descr_call_connecting">מתחבר לשיחה</string>
     <string name="confirm_passcode">אשר קוד גישה</string>
     <string name="change_lock_mode">שנה מצב נעילה</string>
@@ -189,9 +175,7 @@
     <string name="notification_preview_somebody">איש קשר מוסתר:</string>
     <string name="notification_preview_mode_contact">שם איש קשר</string>
     <string name="alert_title_contact_connection_pending">איש הקשר עוד לא מחובר!</string>
-    <string name="status_contact_has_e2e_encryption">לאיש הקשר יש הצפנה מקצה־לקצה</string>
     <string name="icon_descr_contact_checked">איש קשר נבדק</string>
-    <string name="status_contact_has_no_e2e_encryption">לאיש הקשר אין הצפנה מקצה־לקצה</string>
     <string name="smp_server_test_create_queue">צור תור</string>
     <string name="smp_server_test_create_file">צור קובץ</string>
     <string name="copy_verb">העתק</string>
@@ -317,7 +301,6 @@
     <string name="icon_descr_server_status_disconnected">מנותק</string>
     <string name="icon_descr_server_status_error">שגיאה</string>
     <string name="smp_servers_enter_manually">הזנת שרת ידנית</string>
-    <string name="callstate_ended">הסתיימה</string>
     <string name="enable_lock">הפעל נעילה</string>
     <string name="error_exporting_chat_database">שגיאה בייצוא מסד הנתונים של הצ׳אט</string>
     <string name="enable_automatic_deletion_question">לאפשר מחיקת הודעות אוטומטית?</string>
@@ -332,7 +315,6 @@
     <string name="error_changing_address">שגיאה בשינוי כתובת</string>
     <string name="error_deleting_user">שגיאה במחיקת פרופיל משתמש</string>
     <string name="auth_disable_simplex_lock">השבתת נעילת SENTINEL X</string>
-    <string name="no_call_on_lock_screen">מושבת</string>
     <string name="integrity_msg_duplicate">הודעה כפולה</string>
     <string name="error_deleting_database">שגיאה במחיקת מסד הנתונים של הצ׳אט</string>
     <string name="error_importing_database">שגיאה בייבוא מסד הנתונים של הצ׳אט</string>
@@ -364,12 +346,8 @@
     <string name="ttl_months">%d חודשים</string>
     <string name="ttl_mth">%d ח׳</string>
     <string name="ttl_sec">%d שנייה</string>
-    <string name="status_e2e_encrypted">הצפנה מקצה־לקצה</string>
-    <string name="encrypted_video_call">שיחת וידאו מוצפנת מקצה־לקצה</string>
     <string name="icon_descr_edited">הודעה נערכה</string>
-    <string name="encrypted_audio_call">שיחת שמע מוצפנת מקצה־לקצה</string>
     <string name="icon_descr_email">אימייל</string>
-    <string name="allow_accepting_calls_from_lock_screen">אפשרו שיחות ממסך הנעילה דרך ההגדרות.</string>
     <string name="enter_passphrase">הזינו סיסמה…</string>
     <string name="enter_welcome_message_optional">הזינו הודעת פתיחה (אופציונלי)</string>
     <string name="enter_welcome_message">הזינו הודעת פתיחה…</string>
@@ -377,7 +355,6 @@
     <string name="error_deleting_pending_contact_connection">שגיאה במחיקת חיבור איש קשר ממתין</string>
     <string name="error_sending_message">שגיאה בשליחת הודעה</string>
     <string name="error_receiving_file">שגיאה בקבלת קובץ</string>
-    <string name="error_saving_ICE_servers">שגיאה בשמירת שרתי ICE</string>
     <string name="settings_experimental_features">תכונות ניסיוניות</string>
     <string name="export_database">ייצא מסד נתונים</string>
     <string name="error_removing_member">שגיאה בהסרת חבר קבוצה</string>
@@ -420,9 +397,7 @@
     <string name="group_member_status_group_deleted">קבוצה נמחקה</string>
     <string name="section_title_for_console">עבור מסוף הצ׳אט</string>
     <string name="revoke_file__message">הקובץ יימחק מהשרתים.</string>
-    <string name="icon_descr_flip_camera">הפוך מצלמה</string>
     <string name="icon_descr_help">עזרה</string>
-    <string name="enter_one_ICE_server_per_line">שרתי ICE (אחד בכל שורה)</string>
     <string name="host_verb">לארח</string>
     <string name="hide_dev_options">מוסתר:</string>
     <string name="snd_group_event_group_profile_updated">פרופיל הקבוצה עודכן</string>
@@ -440,7 +415,6 @@
     <string name="hidden_profile_password">סיסמת פרופיל מוסתרת</string>
     <string name="hide_profile">הסתר פרופיל</string>
     <string name="how_to_use_markdown">איך להשתמש במרקדאון</string>
-    <string name="icon_descr_hang_up">נתק</string>
     <string name="settings_section_title_help">עזרה</string>
     <string name="delete_group_for_all_members_cannot_undo_warning">הקבוצה תימחק עבור כל חברי הקבוצה – לא ניתן לבטל זאת!</string>
     <string name="delete_group_for_self_cannot_undo_warning">הקבוצה תימחק עבורך – לא ניתן לבטל זאת!</string>
@@ -459,7 +433,6 @@
     <string name="if_you_enter_passcode_data_removed">אם תזינו קוד גישה זה בעת פתיחת האפליקציה, כל נתוני האפליקציה יימחקו באופן בלתי הפיך!</string>
     <string name="image_saved">תמונה נשמרה בגלריה</string>
     <string name="gallery_image_button">תמונה</string>
-    <string name="ignore">התעלם</string>
     <string name="la_immediately">מיד</string>
     <string name="import_database">ייבא מסד נתונים</string>
     <string name="import_database_question">לייבא מסד נתונים של צ׳אט?</string>
@@ -495,8 +468,6 @@
     <string name="invalid_contact_link">קישור לא תקין!</string>
     <string name="incorrect_code">קוד אבטחה שגוי!</string>
     <string name="onboarding_notifications_mode_service">מיידית</string>
-    <string name="incoming_audio_call">שיחת שמע נכנסת</string>
-    <string name="incoming_video_call">שיחת וידאו נכנסת</string>
     <string name="incorrect_passcode">קוד גישה שגוי</string>
     <string name="group_invitation_item_description">הזמנה לקבוצה %1$s</string>
     <string name="alert_title_group_invitation_expired">פג תוקף ההזמנה!</string>
@@ -516,7 +487,6 @@
     <string name="join_group_button">הצטרף</string>
     <string name="large_file">קובץ גדול!</string>
     <string name="thousand_abbreviation">אלף</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">ודאו שכתובות שרתי ה־WebRTC ICE הן בפורמט הנכון, מופרדות בשורה ולא משוכפלות.</string>
     <string name="live_message">הודעה חיה!</string>
     <string name="image_descr_link_preview">תצוגה מקדימה של קישור</string>
     <string name="make_private_connection">צור חיבור פרטי</string>
@@ -601,7 +571,6 @@
     <string name="network_use_onion_hosts_required_desc">יידרשו מארחי onion לחיבור. \nשימו לב: לא תוכלו להתחבר לשרתים ללא כתובת .onion.</string>
     <string name="network_use_onion_hosts_no_desc">לא ייעשה שימוש במארחי Onion.</string>
     <string name="callstatus_missed">שיחה שלא נענתה</string>
-    <string name="status_no_e2e_encryption">ללא הצפנה מקצה־לקצה</string>
     <string name="icon_descr_call_missed">שיחה שלא נענתה</string>
     <string name="new_passcode">קוד גישה חדש</string>
     <string name="settings_section_title_messages">הודעות וקבצים</string>
@@ -636,7 +605,6 @@
     <string name="toast_permission_denied">ההרשאה נדחתה!</string>
     <string name="image_descr_profile_image">תמונת פרופיל</string>
     <string name="profile_update_will_be_sent_to_contacts">עדכון הפרופיל יישלח לאנשי הקשר שלך.</string>
-    <string name="open_simplex_chat_to_accept_call">פיתחו את Simplex Chat כדי לענות לשיחה.</string>
     <string name="prohibit_message_reactions_group">לאסור תגובות אמוג׳י להודעות.</string>
     <string name="custom_time_unit_hours">שעות</string>
     <string name="custom_time_unit_minutes">דקות</string>
@@ -677,7 +645,6 @@
     <string name="password_to_show">סיסמה להצגה</string>
     <string name="onboarding_notifications_mode_title">התראות פרטיות</string>
     <string name="paste_the_link_you_received">הדבק את הקישור שקיבלת</string>
-    <string name="call_connection_peer_to_peer">עמית־לעמית</string>
     <string name="icon_descr_call_pending_sent">שיחה ממתינה</string>
     <string name="alert_text_fragment_please_report_to_developers">אנא דווחו על כך למפתחים.</string>
     <string name="la_mode_passcode">קוד גישה</string>
@@ -696,9 +663,6 @@
     <string name="receiving_files_not_yet_supported">קבלת קבצים אינה נתמכת עדיין</string>
     <string name="image_descr_qr_code">קוד QR</string>
     <string name="callstatus_rejected">שיחה נדחתה</string>
-    <string name="callstate_received_answer">התקבלה תשובה…</string>
-    <string name="callstate_received_confirmation">התקבל אישור…</string>
-    <string name="reject">דחיה</string>
     <string name="remove_passphrase">הסר</string>
     <string name="receiving_via">מקבל באמצעות</string>
     <string name="network_option_protocol_timeout">תום זמן הפרוטוקול</string>
@@ -710,8 +674,6 @@
     <string name="icon_descr_record_voice_message">הקלט הודעה קולית</string>
     <string name="reject_contact_button">דחיה</string>
     <string name="rate_the_app">דרגו את האפליקציה</string>
-    <string name="relay_server_if_necessary">יבוצע שימוש בשרת ממסר רק במידת הצורך. גורם אחר יכול לצפות בכתובת ה־IP שלך.</string>
-    <string name="relay_server_protects_ip">שרת ממסר מגן על כתובת ה־IP שלך, אך הוא יכול לראות את משך השיחה.</string>
     <string name="icon_descr_call_rejected">שיחה נדחתה</string>
     <string name="rcv_group_event_user_deleted">הסירו אותך</string>
     <string name="group_member_status_removed">הוסר</string>
@@ -753,13 +715,11 @@
     <string name="revoke_file__confirm">בטל</string>
     <string name="revoke_file__title">לבטל קובץ?</string>
     <string name="save_and_notify_contacts">שמור והודע לאנשי הקשר</string>
-    <string name="saved_ICE_servers_will_be_removed">שרתי WebRTC ICE שנשמרו יוסרו.</string>
     <string name="smp_servers_save">שמור שרתים</string>
     <string name="send_disappearing_message">שלח הודעה נעלמת</string>
     <string name="sending_files_not_yet_supported">שליחת קבצים אינה נתמכת עדיין</string>
     <string name="sender_may_have_deleted_the_connection_request">ייתכן שהשולח מחק את בקשת החיבור.</string>
     <string name="smp_server_test_secure_queue">תור מאובטח</string>
-    <string name="save_servers_button">שמור</string>
     <string name="run_chat_section">הפעלת צ׳אט</string>
     <string name="network_options_save">שמור</string>
     <string name="self_destruct_passcode_enabled">קוד גישה להשמדה עצמית הוגדר!</string>
@@ -825,7 +785,6 @@
     <string name="conn_stats_section_title_servers">שרתים</string>
     <string name="stop_file__confirm">עצור</string>
     <string name="stop_sharing_address">לעצור שיתוף כתובת?</string>
-    <string name="callstate_starting">מתחיל…</string>
     <string name="la_lock_mode_system">אימות מערכת</string>
     <string name="la_lock_mode">מצב נעילת SENTINEL X</string>
     <string name="share_image">שתף מדיה…</string>
@@ -840,7 +799,6 @@
     <string name="language_system">מערכת</string>
     <string name="settings_notification_preview_mode_title">הצג תצוגה מקדימה</string>
     <string name="ntf_channel_messages">הודעות SimpleX Chat</string>
-    <string name="ntf_channel_calls">שיחות SimpleX Chat</string>
     <string name="auth_simplex_lock_turned_on">נעילת SENTINEL X מופעלת</string>
     <string name="share_verb">שתף</string>
     <string name="stop_file__action">עצור קובץ</string>
@@ -874,9 +832,6 @@
     <string name="switch_receiving_address_question">לשנות כתובת קבלה?</string>
     <string name="simplex_address">כתובת SENTINEL X</string>
     <string name="share_with_contacts">שתף עם אנשי קשר</string>
-    <string name="show_call_on_lock_screen">הצג</string>
-    <string name="icon_descr_speaker_off">רמקול כבוי</string>
-    <string name="icon_descr_speaker_on">רמקול פעיל</string>
     <string name="settings_section_title_settings">הגדרות</string>
     <string name="stop_chat_question">לעצור צ׳אט?</string>
     <string name="stop_chat_to_export_import_or_delete_chat_database">עיצרו את הצ׳אט כדי לייצא, לייבא או למחוק את מסד הנתונים. לא תוכלו לקבל ולשלוח הודעות בזמן שהצ׳אט מופסק.</string>
@@ -927,7 +882,6 @@
     <string name="database_backup_can_be_restored">הניסיון לשנות את סיסמת מסד הנתונים לא הושלם.</string>
     <string name="color_title">כותרת</string>
     <string name="group_is_decentralized">הקבוצה מבוזרת לחלוטין - היא גלויה רק לחברי הקבוצה.</string>
-    <string name="using_simplex_chat_servers">משתמש בשרתי SimpleX Chatז</string>
     <string name="trying_to_connect_to_server_to_receive_messages">מנסה להתחבר לשרת המשמש לקבלת הודעות מאיש קשר זה.</string>
     <string name="connection_error_auth_desc">אלא אם איש הקשר שלכם מחק את החיבור או שהקישור הזה כבר היה בשימוש, זה עשוי להיות באג - אנא דווחו על כך. \nכדי להתחבר, אנא בקשו מאיש הקשר שלכם ליצור קישור חיבור נוסף ובידקו שיש לכם חיבור יציב לרשת.</string>
     <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">כדי להגן על המידע שלכם, הפעילו את SENTINEL X Lock. \nתתבקשו להשלים את האימות לפני שתכונה זו תופעל.</string>
@@ -952,7 +906,6 @@
     <string name="simplex_link_mode_browser">דרך הדפדפן</string>
     <string name="unmute_chat">בטל השתקה</string>
     <string name="network_enable_socks">להשתמש בפרוקסי SOCKS?</string>
-    <string name="use_simplex_chat_servers__question">להשתמש בשרתי SimpleX Chat?</string>
     <string name="network_disable_socks">להשתמש בחיבור ישיר לאינטרנט?</string>
     <string name="to_reveal_profile_enter_password">כדי לחשוף את הפרופיל המוסתר שלכם, הזינו סיסמה מלאה בשדה חיפוש בדף פרופילי צ׳אט.</string>
     <string name="update_database">עדכן</string>
@@ -965,8 +918,6 @@
     <string name="update_network_settings_question">לעדכן הגדרות רשת?</string>
     <string name="updating_settings_will_reconnect_client_to_all_servers">עדכון ההגדרות יחבר מחדש את האפליקציה לכל השרתים.</string>
     <string name="user_unmute">בטל השתקה</string>
-    <string name="callstate_waiting_for_confirmation">ממתין לאישור…</string>
-    <string name="callstate_waiting_for_answer">ממתין למענה…</string>
     <string name="sender_you_pronoun">אתם</string>
     <string name="description_via_contact_address_link">באמצעות קישור לכתובת איש קשר</string>
     <string name="description_via_group_link">באמצעות קישור לקבוצה</string>
@@ -974,8 +925,6 @@
     <string name="failed_to_create_user_duplicate_desc">כבר יש לך פרופיל צ׳אט עם אותו שם תצוגה. יש לבחור שם אחר.</string>
     <string name="voice_message_with_duration">הודעה קולית (%1$s)</string>
     <string name="contact_wants_to_connect_with_you">רוצה שתתחברו!</string>
-    <string name="video_call_no_encryption">שיחת וידאו (לא מוצפנת מקצה־לקצה)</string>
-    <string name="your_calls">השיחות שלך</string>
     <string name="settings_section_title_you">אתם</string>
     <string name="you_have_to_enter_passphrase_every_time">יש להזין את הסיסמה בכל פעם שהאפליקציה מופעלת – היא לא מאוחסנת במכשיר.</string>
     <string name="snd_group_event_changed_role_for_yourself">שינית תפקיד לעצמך ל%s</string>
@@ -1000,7 +949,6 @@
     <string name="voice_message_send_text">הודעה קולית…</string>
     <string name="you_need_to_allow_to_send_voice">עליכם לאפשר לאיש הקשר שלכם לשלוח הודעות קוליות כדי שתוכלו לשלוח אותן.</string>
     <string name="gallery_video_button">סרטון</string>
-    <string name="webrtc_ice_servers">שרתי WebRTC ICE</string>
     <string name="integrity_msg_skipped">%1$d הודעות שדולגו</string>
     <string name="custom_time_unit_weeks">שבועות</string>
     <string name="you_are_observer">הינך צופה</string>
@@ -1012,7 +960,6 @@
     <string name="icon_descr_video_snd_complete">סרטון נשלח</string>
     <string name="voice_message">הודעה קולית</string>
     <string name="you_accepted_connection">אישרת את החיבור</string>
-    <string name="image_descr_simplex_logo">סמל SimpleX</string>
     <string name="alert_text_decryption_error_too_many_skipped">דילג על %1$d הודעות.</string>
     <string name="wrong_passphrase">סיסמת מסד נתונים שגויה</string>
     <string name="you_are_invited_to_group">הוזמנת לקבוצה</string>
@@ -1032,10 +979,6 @@
     <string name="you_can_use_markdown_to_format_messages__prompt">באפשרותך להשתמש במרקדאון כדי לעצב הודעות:</string>
     <string name="onboarding_notifications_mode_off">כאשר האפליקציה פועלת</string>
     <string name="contact_wants_to_connect_via_call">%1$s רוצה שתתחברו דרך</string>
-    <string name="icon_descr_video_call">שיחת וידאו</string>
-    <string name="call_connection_via_relay">דרך ממסר</string>
-    <string name="icon_descr_video_off">וידאו כבוי</string>
-    <string name="icon_descr_video_on">וידאו פעיל</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d הודעות לא הצליחו לעבור פענוח.</string>
     <string name="you_must_use_the_most_recent_version_of_database">עליכם להשתמש בגרסה העדכנית ביותר של מסד הנתונים שלכם במכשיר אחד בלבד, אחרת אתם עלולים להפסיק לקבל הודעות מאנשי קשר מסוימים.</string>
     <string name="wrong_passphrase_title">סיסמה שגויה!</string>
@@ -1067,7 +1010,6 @@
     <string name="incognito_random_profile">הפרופיל האקראי שלך</string>
     <string name="snd_group_event_member_deleted">הסרת את %1$s</string>
     <string name="alert_title_cant_invite_contacts_descr">הינך משתמשת בפרופיל זהות נסתרת עבור קבוצה זו – כדי למנוע שיתוף הפרופיל הראשי שלך הזמנת אנשי קשר הינה אסורה</string>
-    <string name="your_ICE_servers">שרתי ה־ICE שלך</string>
     <string name="your_privacy">הפרטיות שלך</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">תידרשו לבצע אימות כאשר תפעילו או תחזרו לאפליקציה לאחר 30 שניות ברקע.</string>
     <string name="your_settings">ההגדרות שלך</string>
@@ -1159,7 +1101,6 @@
     <string name="connect_use_new_incognito_profile">השתמש בפרופיל זהות נסתרת חדש</string>
     <string name="disable_notifications_button">השבת התראות</string>
     <string name="turn_off_system_restriction_button">פתח את הגדרות האפליקציה</string>
-    <string name="system_restricted_background_in_call_title">ללא שיחות ברקע</string>
     <string name="connect__a_new_random_profile_will_be_shared">ישותף פרופיל אקראי חדש.</string>
     <string name="connect__your_profile_will_be_shared">הפרופיל שלך %1$s ישותף.</string>
     <string name="send_receipts_disabled_alert_title">קבלות מושבתות</string>
@@ -1183,13 +1124,11 @@
     <string name="rcv_group_event_2_members_connected">%s ו-%s מחוברים</string>
     <string name="system_restricted_background_desc">SENTINEL X לא יכול לרוץ ברקע. תקבל את ההתראות רק כשהאפליקציה פועלת.</string>
     <string name="rcv_group_event_n_members_connected">%s, %s ו-%d חברים אחרים מחוברים</string>
-    <string name="system_restricted_background_in_call_desc">האפליקציה עשויה להיסגר לאחר דקה אחת ברקע.</string>
     <string name="send_receipts_disabled_alert_msg">לקבוצה זו יש יותר מ-%1$d חברים, קבלות מסירה לא נשלחות.</string>
     <string name="rcv_group_event_3_members_connected">%s, %s ו-%s מחוברים</string>
     <string name="in_developing_desc">מאפיין זה אינו נתמך עדיין. נסה את המהדורה הבאה.</string>
     <string name="receipts_section_groups">קבוצות קטנות (מקסימום 20)</string>
     <string name="system_restricted_background_warn"><![CDATA[כדי להפעיל התראות, בחר <b>שימוש בסוללה באפליקציה</b> / <b>ללא הגבלה</b> בהגדרות האפליקציה.]]></string>
-    <string name="system_restricted_background_in_call_warn"><![CDATA[כדי לבצע שיחות ברקע, בחר <b>שימוש בסוללה באפליקציה</b> / <b>ללא הגבלה</b> בהגדרות האפליקציה.]]></string>
     <string name="connect_via_member_address_alert_title">להתחבר ישירות?</string>
     <string name="connect_via_member_address_alert_desc">בקשת חיבור תישלח לחבר קבוצה זה.</string>
     <string name="database_will_be_encrypted_and_passphrase_stored_in_settings">מסד הנתונים יוצפן וביטוי הסיסמה יאוחסן בהגדרות.</string>
@@ -1216,8 +1155,6 @@
     <string name="agent_internal_error_title">שגיאה פנימית</string>
     <string name="agent_critical_error_desc">אנא דווח על כך למפתחים: \n%s \n \nמומלץ לאתחל מחדש את האפליקציה.</string>
     <string name="note_folder_local_display_name">הערות פרטיות</string>
-    <string name="call_service_notification_audio_call">שיחה קולית</string>
-    <string name="call_service_notification_video_call">שיחת וידאו</string>
     <string name="auth_open_migration_to_another_device">פתח מסך העברה</string>
     <string name="expand_verb">הרחב</string>
     <string name="code_you_scanned_is_not_simplex_link_qr_code">הקוד שסרקת אינו קוד QR של קישור SENTINEL X.</string>
@@ -1319,7 +1256,6 @@
     <string name="agent_internal_error_desc">אנא דווח על כך למפתחים: \n%s</string>
     <string name="start_chat_question">האם להתחיל צ׳אט?</string>
     <string name="unlink_desktop">בטל קישור</string>
-    <string name="call_service_notification_end_call">סיום שיחה</string>
     <string name="tap_to_scan">לחץ לסריקה</string>
     <string name="create_group_button_to_create_new_group"><![CDATA[<b>צור קבוצה</b>: כדי ליצור קבוצה חדשה.]]></string>
     <string name="clear_note_folder_question">למחוק הערות פרטיות?</string>
@@ -1333,7 +1269,6 @@
     <string name="rcv_group_and_other_events">בנוסף ל- %d אירועים אחרים</string>
     <string name="profile_update_event_set_new_address">איש הקשר הגדיר כתובת חדשה</string>
     <string name="contact_tap_to_connect">לחץ לחיבור</string>
-    <string name="unable_to_open_browser_desc">דפדפן האינטרנט המוגדר כברירת מחדל נדרש לשיחות. אנא הגדר דפדפן ברירת מחדל במערכת, ושתף מידע נוסף עם המפתחים.</string>
     <string name="e2ee_info_no_pq_short">השיחה הזו מוגנת באמצעות הצפנה קצה-אל-קצה.</string>
     <string name="e2ee_info_pq_short">השיחה הזו מוגנת באמצעות הצפנה קצה-אל-קצה עמידה בפני מחשוב קוונטי.</string>
     <string name="connect_plan_this_is_your_own_simplex_address">זהו כתובת ה-SENTINEL X שלך!</string>
@@ -1366,7 +1301,6 @@
     <string name="error_alert_title">שגיאה</string>
     <string name="error_creating_message">שגיאה ביצירת הודעה</string>
     <string name="migrate_from_device_error_exporting_archive">שגיאה בייצוא מסד נתוני צ\'אט</string>
-    <string name="unable_to_open_browser_title">שגיאה בפתיחת דפדפן</string>
     <string name="migrate_from_device_error_saving_settings">שגיאה בשמירת אפשרויות</string>
     <string name="migrate_to_device_finalize_migration">סיים את ההעברה על מכשיר נוסף.</string>
     <string name="invalid_qr_code">קוד QR לא חוקי</string>
@@ -1517,13 +1451,8 @@
     <string name="network_smp_proxy_mode_never_description">אל תשתמש במסלול פרטי</string>
     <string name="network_smp_proxy_mode_always_description">תמיד השתמש בנתיב פרטי</string>
     <string name="permissions_grant_in_settings">תאפשר בהגדרות</string>
-    <string name="permissions_grant">תאפשר הרשאות בשביל להתקשר</string>
-    <string name="permissions_camera_and_record_audio">מצלמה ומיקרופון</string>
     <string name="permissions_open_settings">פתח הגדרות</string>
     <string name="permissions_find_in_settings_and_grant">מצא את ההרשאה בהגדרות המכשיר ותאפשר אותה ידנית</string>
-    <string name="audio_device_speaker">רמקול</string>
-    <string name="audio_device_wired_headphones">אוזניות</string>
-    <string name="audio_device_earpiece">אוזניות</string>
     <string name="settings_section_title_user_theme">ערכת נושא לפרופיל</string>
     <string name="settings_section_title_chat_colors">צבעי הצא\'ט</string>
     <string name="info_row_file_status">מצב הקובץ</string>
@@ -1567,7 +1496,6 @@
     <string name="dark_mode_colors">צבעי מצב כהה</string>
     <string name="snd_error_relay">שגיאה בשרת היעד:%1$s</string>
     <string name="network_smp_proxy_fallback_prohibit_description">אל תשלח הודעות ישירות אפילו אם שרת היעד לא תומך במסלול פרטי</string>
-    <string name="permissions_camera">מצלמה</string>
     <string name="allow_to_send_simplex_links">אפשר שליחת קישורי SENTINEL X</string>
     <string name="feature_roles_owners">בעלים</string>
     <string name="feature_roles_admins">מנהלים</string>
@@ -1589,8 +1517,6 @@
     <string name="network_smp_proxy_fallback_allow">כן</string>
     <string name="network_smp_proxy_fallback_allow_downgrade">אפשר שינמוך</string>
     <string name="network_smp_proxy_fallback_allow_description">שלח הודעות ישירות מתי שאתה או שרת היעד לא תומך במסלול פרטי</string>
-    <string name="permissions_record_audio">מיקרופון</string>
-    <string name="permissions_required">הרשאות שניתנו</string>
     <string name="protect_ip_address">כתובת IP מוגנת</string>
     <string name="app_will_ask_to_confirm_unknown_file_servers">האפליקציה תשאל כדי לאשר הורדות משרתי קבצים לא ידועים (למעט שרתי טור או מתי שפרוקסי SOCKS מופעל).</string>
     <string name="without_tor_or_vpn_ip_address_will_be_visible_to_file_servers">בלי טור או VPN, כתובת הIP שלך תהיה גלויה לשרתי קבצים.</string>
@@ -1623,7 +1549,6 @@
     <string name="send_errors">שגיאות בשליחה</string>
     <string name="size">גודל</string>
     <string name="uploaded_files">קבצים שהועלו</string>
-    <string name="audio_device_bluetooth">בלוטוס</string>
     <string name="privacy_media_blur_radius">טשטש מדיה</string>
     <string name="privacy_media_blur_radius_off">כבוי</string>
     <string name="privacy_media_blur_radius_medium">בינוני</string>
@@ -1703,15 +1628,12 @@
     <string name="chat_item_ttl_year">שנה</string>
     <string name="report_reason_other">סיבה אחרת</string>
     <string name="business_address">כתובת עסקית</string>
-    <string name="info_view_call_button">התקשר</string>
-    <string name="cant_call_member_alert_title">לא ניתן להתקשר לחבר קבוצה</string>
     <string name="operators_conditions_will_be_accepted_for"><![CDATA[התנאי שימוש יאושרו למפעיל/ים: <b>%s</b>.]]></string>
     <string name="report_archive_alert_title">להעביר דיווח לארכיון?</string>
     <string name="settings_section_title_chat_database">מסד נתונים של הצא\'טים</string>
     <string name="onboarding_notifications_mode_periodic_desc_short">בדוק עבור הודעות חדשות כל 10 דקות</string>
     <string name="operator_conditions_accepted_on">אישרת את תנאי השימוש ב:%s.</string>
     <string name="delete_chat_for_all_members_cannot_undo_warning">הצ\'אט יימחק עבור כל החברים - לא ניתן לבטל את זה!</string>
-    <string name="call_desktop_permission_denied_chrome">לחץ על כפתור מידע ליד שדה כתובת כדי לאפשר שימוש במיקרופון.</string>
     <string name="operator_conditions_accepted_for_some"><![CDATA[כבר הסכמת לתנאי שימוש למפעיל/ים האלו: <b>%s</b>.]]></string>
     <string name="operator_conditions_will_be_accepted_for_some"><![CDATA[התנאי שימוש יאושרו למפעיל/ים: <b>%s</b>.]]></string>
     <string name="change_automatic_deletion_question">לשנות את מחיקת ההודעה האוטומטית?</string>
@@ -1726,9 +1648,7 @@
     <string name="group_reports_active_one">דיווח 1</string>
     <string name="delete_chat_list_warning">כל הצ\'אטים יוסרו מהרשימת %s, והרשימה תימחק</string>
     <string name="change_list">שנה רשימה</string>
-    <string name="allow_calls_question">לאפשר שיחות?</string>
     <string name="delete_chat_for_self_cannot_undo_warning">הצ\'אט יימחק עבורך - אי אפשר לבטל את זה!</string>
-    <string name="calls_prohibited_alert_title">שיחות לא מורשות!</string>
     <string name="privacy_chat_list_open_links_ask">שאל</string>
     <string name="operators_conditions_will_also_apply"><![CDATA[ התנאי שימוש האלו יחולו גם על: <b>%s</b>.]]></string>
     <string name="xiaomi_ignore_battery_optimization"><![CDATA[<b>מכשירי שיואמי</b>: אנא תאפשר הפעלה אוטומטית בהגדרות הטלפון שלך כדי שההתראות על הודעות חדשות יפעלו.]]></string>
@@ -1749,7 +1669,6 @@
     <string name="cant_send_message_to_member_alert_title">לא ניתן לשלוח הודעה לחבר קבוצה</string>
     <string name="display_name_accepted_invitation">קבל הזמנה</string>
     <string name="onboarding_network_about_operators">על המפעילים</string>
-    <string name="cant_call_contact_alert_title">לא ניתן להתקשר לאיש קשר</string>
     <string name="change_order_chat_list_menu_action">שנה את הסדר</string>
     <string name="archive_verb">ארכיון</string>
     <string name="onboarding_conditions_accept">אני מסכים</string>
@@ -1770,7 +1689,6 @@
     <string name="compose_forward_messages_n">מעביר %1$s הודעות</string>
     <string name="error_reading_passphrase">שגיאה בקריאת משפט-סיסמה של מסד נתונים</string>
     <string name="group_members_can_send_reports">משתמשים יכולים לדווח על הודעות לאחראי תוכן</string>
-    <string name="error_initializing_web_view_wrong_arch">שגיאת אתחול ב WebView, וודא שיש לך WebView מותקן והוא תותך בארכיטקטורה arm64\nשגיאה: %s</string>
     <string name="network_proxy_incorrect_config_title">שגיאה בשמירת פרוקסי</string>
     <string name="for_chat_profile">לפרופיל צ\'אט %s:</string>
     <string name="operator_use_for_messages_private_routing">למסלול פרטי</string>
@@ -1840,7 +1758,6 @@
     <string name="chunks_deleted">"הזבל  נמחק"</string>
     <string name="chat_list_contacts">אנשי קשר</string>
     <string name="delete_contact_cannot_undo_warning">איש הקשר יימחק - לא ניתן לבטל זאת!</string>
-    <string name="cant_call_contact_deleted_alert_text">איש הקשר נמחק.</string>
     <string name="blocking_reason_spam">ספאם</string>
     <string name="one_hand_ui_change_instruction">ניתן לשנות זאת בהגדרות המראה.</string>
     <string name="no_message_servers_configured">אין שרתי הודעות.</string>

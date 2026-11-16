@@ -2,10 +2,8 @@
 <resources>
     <string name="callstatus_error">oproepfout</string>
     <string name="callstatus_calling">bellen…</string>
-    <string name="call_on_lock_screen">Oproepen op vergrendelscherm:</string>
     <string name="callstatus_in_progress">oproep bezig</string>
     <string name="icon_descr_call_progress">Gesprek bezig</string>
-    <string name="settings_section_title_calls">Oproepen</string>
     <string name="cancel_verb">Annuleren</string>
     <string name="icon_descr_cancel_file_preview">Bestandsvoorbeeld annuleren</string>
     <string name="icon_descr_cancel_image_preview">Annuleer afbeeldingsvoorbeeld</string>
@@ -30,7 +28,6 @@
     <string name="chat_item_ttl_week">1 week</string>
     <string name="a_plus_b">a + b</string>
     <string name="accept_contact_button">Accepteer</string>
-    <string name="accept_call_on_lock_screen">Accepteer</string>
     <string name="color_primary">Accent</string>
     <string name="accept">Accepteer</string>
     <string name="accept_connection_request__question">Verbindingsverzoek accepteren?</string>
@@ -45,9 +42,6 @@
     <string name="chat_item_ttl_day">1 dag</string>
     <string name="accept_feature">Accepteer</string>
     <string name="network_session_mode_entity_description"><![CDATA[Er wordt een aparte TCP-verbinding (en SOCKS-referentie) gebruikt <b>voor elk contact en groepslid</b>.\n<b>Let op</b>: als u veel verbindingen hebt, kan het batterij- en verkeersverbruik aanzienlijk hoger zijn en kunnen sommige verbindingen mislukken.]]></string>
-    <string name="icon_descr_audio_call">audio oproep</string>
-    <string name="icon_descr_audio_on">Geluid aan</string>
-    <string name="settings_audio_video_calls">Audio en video gesprekken</string>
     <string name="auto_accept_images">Afbeeldingen automatisch accepteren</string>
     <string name="auth_unavailable">Verificatie niet beschikbaar</string>
     <string name="back">Terug</string>
@@ -61,7 +55,6 @@
     <string name="onboarding_notifications_mode_periodic_desc"><![CDATA[<b>Goed voor de batterij</b>. App controleert berichten elke 10 minuten. U kunt oproepen of urgente berichten missen.]]></string>
     <string name="integrity_msg_bad_hash">Onjuiste bericht hash</string>
     <string name="integrity_msg_bad_id">Onjuiste bericht-ID</string>
-    <string name="call_already_ended">Oproep al beëindigd!</string>
     <string name="chat_item_ttl_month">1 maand</string>
     <string name="about_simplex_chat">Over SENTINEL X</string>
     <string name="above_then_preposition_continuation">hier boven, dan:</string>
@@ -72,9 +65,7 @@
     <string name="allow_your_contacts_irreversibly_delete">Laat uw contacten verzonden berichten definitief verwijderen. (24 uur)</string>
     <string name="allow_your_contacts_to_send_disappearing_messages">Sta toe dat uw contacten verdwijnende berichten verzenden.</string>
     <string name="chat_preferences_always">altijd</string>
-    <string name="icon_descr_audio_off">Geluid uit</string>
     <string name="full_backup">Back-up van app gegevens</string>
-    <string name="answer_call">Beantwoord oproep</string>
     <string name="keychain_is_storing_securely">Android Keychain%s wordt gebruikt om het wachtwoord veilig op te slaan, hierdoor kan de meldings service werken.</string>
     <string name="keychain_allows_to_receive_ntfs">Android Keychain wordt gebruikt om het wachtwoord veilig op te slaan nadat u de app opnieuw hebt opgestart of het wachtwoord heeft gewijzigd, hiermee kunt u meldingen ontvangen.</string>
     <string name="app_version_code">App build: %s</string>
@@ -84,7 +75,6 @@
     <string name="app_version_title">App versie</string>
     <string name="app_version_name">App versie: v%s</string>
     <string name="network_session_mode_user_description"><![CDATA[Er wordt een aparte TCP-verbinding (en SOCKS-referentie) gebruikt <b> voor elk chatprofiel dat je in de app hebt </b>.]]></string>
-    <string name="audio_call_no_encryption">audio oproep (niet e2e versleuteld)</string>
     <string name="notifications_mode_service_desc">Achtergrondservice is altijd actief, meldingen worden weergegeven zodra de berichten beschikbaar zijn.</string>
     <string name="icon_descr_call_ended">Oproep beëindigd</string>
     <string name="turning_off_service_and_periodic">Batterijoptimalisatie is actief, waardoor achtergrondservice en periodieke verzoeken om nieuwe berichten worden uitgeschakeld. Je kunt ze weer inschakelen via instellingen.</string>
@@ -154,11 +144,8 @@
     <string name="confirm_verb">Bevestigen</string>
     <string name="copied">Gekopieerd naar het klembord</string>
     <string name="contribute">Bijdragen</string>
-    <string name="configure_ICE_servers">ICE servers configureren</string>
     <string name="network_session_mode_entity">Verbinding</string>
     <string name="core_version">Core versie: v%s</string>
-    <string name="callstate_connected">verbonden</string>
-    <string name="callstate_connecting">Verbinden…</string>
     <string name="create_your_profile">Maak je profiel aan</string>
     <string name="ttl_day">%d dag</string>
     <string name="ttl_days">%d dagen</string>
@@ -192,9 +179,6 @@
     <string name="callstatus_connecting">Oproep verbinden…</string>
     <string name="create_profile">Maak een profiel aan</string>
     <string name="delete_address">Adres verwijderen</string>
-    <string name="always_use_relay">Altijd relay gebruiken</string>
-    <string name="status_contact_has_e2e_encryption">contact heeft e2e-codering</string>
-    <string name="status_contact_has_no_e2e_encryption">contact heeft geen e2e versleuteling</string>
     <string name="set_password_to_export_desc">De database is versleuteld met een willekeurige wachtwoord. Wijzig dit voordat u exporteert.</string>
     <string name="database_passphrase">Database wachtwoord</string>
     <string name="confirm_new_passphrase">Bevestig nieuw wachtwoord…</string>
@@ -246,7 +230,6 @@
     <string name="direct_messages_are_prohibited_in_group">Directe berichten tussen leden zijn niet toegestaan in deze groep.</string>
     <string name="total_files_count_and_size">%d bestand(en) met een totale grootte van %s</string>
     <string name="ttl_hour">%d uur</string>
-    <string name="no_call_on_lock_screen">Uitzetten</string>
     <string name="disappearing_prohibited_in_this_chat">Verdwijnende berichten zijn niet toegestaan in dit gesprek.</string>
     <string name="auth_disable_simplex_lock">SENTINEL X Vergrendelen uitschakelen</string>
     <string name="timed_messages">Verdwijnende berichten</string>
@@ -294,9 +277,6 @@
     <string name="icon_descr_email">Email</string>
     <string name="edit_image">Bewerk afbeelding</string>
     <string name="exit_without_saving">Afsluiten zonder opslaan</string>
-    <string name="encrypted_video_call">e2e versleuteld video gesprek</string>
-    <string name="allow_accepting_calls_from_lock_screen">Schakel oproepen vanaf het vergrendelscherm in via Instellingen.</string>
-    <string name="icon_descr_hang_up">Ophangen</string>
     <string name="settings_section_title_help">Help</string>
     <string name="settings_experimental_features">Experimentele functies</string>
     <string name="error_starting_chat">Fout bij het starten van de chat</string>
@@ -330,8 +310,6 @@
     <string name="group_members_can_send_dms">Leden kunnen directe berichten sturen.</string>
     <string name="group_members_can_send_voice">Leden kunnen spraak berichten verzenden.</string>
     <string name="error_saving_group_profile">Fout bij opslaan van groep profiel</string>
-    <string name="encrypted_audio_call">e2e versleutelde audio oproep</string>
-    <string name="status_e2e_encrypted">e2e versleuteld</string>
     <string name="edit_verb">Bewerk</string>
     <string name="enable_automatic_deletion_question">Automatisch verwijderen van berichten aanzetten?</string>
     <string name="enter_correct_passphrase">Voer het juiste wachtwoord in.</string>
@@ -356,8 +334,6 @@
     <string name="from_gallery_button">Galerij</string>
     <string name="gallery_image_button">Foto</string>
     <string name="gallery_video_button">Video</string>
-    <string name="error_saving_ICE_servers">Fout bij opslaan van ICE servers</string>
-    <string name="callstate_ended">geëindigd</string>
     <string name="group_members_can_send_disappearing">Leden kunnen verdwijnende berichten sturen.</string>
     <string name="ttl_week">%d week</string>
     <string name="ttl_w">%dw</string>
@@ -366,7 +342,6 @@
     <string name="error_with_info">Fout: %s</string>
     <string name="error_creating_address">Fout bij aanmaken van adres</string>
     <string name="icon_descr_help">help</string>
-    <string name="icon_descr_flip_camera">Draai camera</string>
     <string name="error_setting_network_config">Fout bij updaten van netwerk configuratie</string>
     <string name="failed_to_parse_chat_title">Kan het gesprek niet laden</string>
     <string name="failed_to_parse_chats_title">Kan de chats niet laden</string>
@@ -402,10 +377,6 @@
     <string name="how_to_use_markdown">Markdown gebruiken</string>
     <string name="italic_text">cursief</string>
     <string name="callstatus_missed">gemiste oproep</string>
-    <string name="incoming_audio_call">Inkomende audio oproep</string>
-    <string name="incoming_video_call">Inkomend video gesprek</string>
-    <string name="ignore">Negeren</string>
-    <string name="status_no_e2e_encryption">geen e2e versleuteling</string>
     <string name="import_database_question">Chat database importeren?</string>
     <string name="chat_item_ttl_none">nooit</string>
     <string name="no_received_app_files">Geen ontvangen of verzonden bestanden</string>
@@ -467,8 +438,6 @@
     <string name="invalid_contact_link">Ongeldige link!</string>
     <string name="smp_servers_invalid_address">Ongeldig server adres!</string>
     <string name="network_and_servers">Netwerk &amp; servers</string>
-    <string name="enter_one_ICE_server_per_line">ICE servers (één per lijn)</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">Zorg ervoor dat WebRTC ICE server adressen de juiste indeling hebben, regel gescheiden zijn en niet gedupliceerd zijn.</string>
     <string name="network_disable_socks_info">Als u bevestigt, kunnen de berichten servers en uw provider uw IP-adres zien en met welke servers u verbinding maakt.</string>
     <string name="network_use_onion_hosts_no">Nee</string>
     <string name="make_private_connection">Maak een privéverbinding</string>
@@ -502,8 +471,6 @@
     <string name="paste_the_link_you_received">Plak de link die je hebt ontvangen</string>
     <string name="onboarding_notifications_mode_periodic">Periodiek</string>
     <string name="open_verb">Open</string>
-    <string name="open_simplex_chat_to_accept_call">Open SimpleX Chat om de oproep te accepteren</string>
-    <string name="call_connection_peer_to_peer">peer-to-peer</string>
     <string name="notifications_will_be_hidden">Meldingen worden alleen afgeleverd totdat de app stopt!</string>
     <string name="restore_passphrase_not_found_desc">Wachtwoord niet gevonden in de Keychain, voer deze handmatig in. Dit kan zijn gebeurd als u de gegevens van de app hebt hersteld met een back-up tool. Als dit niet het geval is, neem dan contact op met de ontwikkelaars.</string>
     <string name="users_delete_with_connections">Profiel- en serververbindingen</string>
@@ -555,8 +522,6 @@
     <string name="your_settings">Uw instellingen</string>
     <string name="share_link">Deel link</string>
     <string name="your_profile_is_stored_on_your_device">Uw profiel, contacten en afgeleverde berichten worden op uw apparaat opgeslagen.</string>
-    <string name="callstate_starting">beginnen…</string>
-    <string name="icon_descr_video_on">Video aan</string>
     <string name="delete_chat_profile_action_cannot_be_undone_warning">Deze actie kan niet ongedaan worden gemaakt. Uw profiel, contacten, berichten en bestanden gaan definitief verloren.</string>
     <string name="messages_section_description">Deze instelling is van toepassing op berichten in uw huidige chatprofiel</string>
     <string name="rcv_group_event_updated_group_profile">bijgewerkt groep profiel</string>
@@ -610,7 +575,6 @@
     <string name="icon_descr_settings">Instellingen</string>
     <string name="contact_wants_to_connect_with_you">wil met je in contact komen!</string>
     <string name="show_QR_code">Toon QR-code</string>
-    <string name="image_descr_simplex_logo">SimpleX-Logo</string>
     <string name="you_will_be_connected_when_group_host_device_is_online">Je wordt verbonden met de groep wanneer het apparaat van de groep host online is, even geduld a.u.b. of controleer het later!</string>
     <string name="you_will_be_connected_when_your_connection_request_is_accepted">U wordt verbonden wanneer uw verbindingsverzoek wordt geaccepteerd, even geduld a.u.b. of controleer later!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">Je wordt verbonden wanneer het apparaat van je contact online is, even geduld a.u.b. of controleer het later!</string>
@@ -629,7 +593,6 @@
     <string name="smp_servers_test_server">Server test</string>
     <string name="rate_the_app">Beoordeel de app</string>
     <string name="smp_servers_use_server">Gebruik server</string>
-    <string name="using_simplex_chat_servers">Gebruik SimpleX Chat servers.</string>
     <string name="smp_servers_your_server_address">Uw server adres</string>
     <string name="network_session_mode_transport_isolation">Transport isolation</string>
     <string name="save_preferences_question">Voorkeuren opslaan?</string>
@@ -642,20 +605,9 @@
     <string name="you_can_use_markdown_to_format_messages__prompt">U kunt markdown gebruiken voor opmaak in berichten:</string>
     <string name="callstatus_rejected">geweigerde oproep</string>
     <string name="secret_text">geheim</string>
-    <string name="callstate_waiting_for_answer">wachten op antwoord…</string>
     <string name="onboarding_notifications_mode_off">Wanneer de app actief is</string>
-    <string name="video_call_no_encryption">video gesprek (niet e2e versleuteld)</string>
     <string name="contact_wants_to_connect_via_call">%1$s wil met je in contact komen via</string>
-    <string name="reject">Afwijzen</string>
-    <string name="icon_descr_video_call">video oproep</string>
-    <string name="your_calls">Uw oproepen</string>
-    <string name="show_call_on_lock_screen">Toon</string>
-    <string name="webrtc_ice_servers">WebRTC ICE servers</string>
-    <string name="relay_server_protects_ip">Relay server beschermt uw IP-adres, maar kan de duur van het gesprek observeren.</string>
-    <string name="relay_server_if_necessary">Relay server wordt alleen gebruikt als dat nodig is. Een andere partij kan uw IP-adres zien.</string>
     <string name="alert_title_skipped_messages">Overgeslagen berichten</string>
-    <string name="call_connection_via_relay">via relay</string>
-    <string name="icon_descr_video_off">Video uit</string>
     <string name="protect_app_screen">App scherm verbergen</string>
     <string name="your_privacy">Uw privacy</string>
     <string name="send_link_previews">Link voorbeelden verzenden</string>
@@ -736,7 +688,6 @@
     <string name="you_will_join_group">Je maakt verbinding met alle groepsleden.</string>
     <string name="notifications_mode_off">Uitvoeren bij geopende app</string>
     <string name="settings_notification_preview_mode_title">Toon voorbeeld</string>
-    <string name="ntf_channel_calls">SimpleX Chat oproepen</string>
     <string name="notifications_mode_periodic">Start periodiek</string>
     <string name="voice_message">Spraakbericht</string>
     <string name="voice_message_send_text">Spraakbericht…</string>
@@ -751,17 +702,12 @@
     <string name="smp_servers_use_server_for_new_conn">Gebruik voor nieuwe verbindingen</string>
     <string name="star_on_github">Star on GitHub</string>
     <string name="smp_servers_per_user">De servers voor nieuwe verbindingen van je huidige chatprofiel</string>
-    <string name="saved_ICE_servers_will_be_removed">Opgeslagen WebRTC ICE servers worden verwijderd.</string>
-    <string name="your_ICE_servers">Uw ICE servers</string>
-    <string name="save_servers_button">Opslaan</string>
     <string name="network_enable_socks">SOCKS-proxy gebruiken?</string>
     <string name="network_use_onion_hosts">Gebruik .onion-hosts</string>
     <string name="network_disable_socks">Directe internetverbinding gebruiken?</string>
     <string name="network_use_onion_hosts_prefer">Wanneer beschikbaar</string>
     <string name="network_use_onion_hosts_required">Vereist</string>
     <string name="core_simplexmq_version">simplexmq: v%s (%2s)</string>
-    <string name="callstate_received_confirmation">bevestiging ontvangen…</string>
-    <string name="callstate_waiting_for_confirmation">Wachten op bevestiging…</string>
     <string name="prohibit_direct_messages">Verbied het sturen van directe berichten naar leden.</string>
     <string name="prohibit_sending_voice">Verbieden het verzenden van spraak berichten.</string>
     <string name="you_have_to_enter_passphrase_every_time">U moet elke keer dat de app start het wachtwoord invoeren, deze wordt niet op het apparaat opgeslagen.</string>
@@ -779,7 +725,6 @@
     <string name="incognito_random_profile">Je willekeurige profiel</string>
     <string name="prohibit_sending_disappearing_messages">Verbied het verzenden van verdwijnende berichten.</string>
     <string name="prohibit_sending_voice_messages">Verbieden het verzenden van spraak berichten.</string>
-    <string name="callstate_received_answer">antwoord gekregen…</string>
     <string name="error_smp_test_server_auth">Server vereist autorisatie om wachtrijen te maken, controleer wachtwoord</string>
     <string name="set_group_preferences">Groep voorkeuren instellen</string>
     <string name="share_message">Bericht delen…</string>
@@ -796,7 +741,6 @@
     <string name="chat_preferences_you_allow">Jij staat toe</string>
     <string name="you_are_invited_to_group">Je bent uitgenodigd voor de groep</string>
     <string name="connection_error_auth_desc">Tenzij uw contact de verbinding heeft verwijderd of deze link al is gebruikt, kan het een bug zijn. Meld het alstublieft. \nOm verbinding te maken, vraagt u uw contact om een andere verbinding link te maken en te controleren of u een stabiele netwerkverbinding heeft.</string>
-    <string name="use_simplex_chat_servers__question">SimpleX Chat servers gebruiken?</string>
     <string name="voice_messages_are_prohibited">Spraak berichten zijn niet toegestaan.</string>
     <string name="personal_welcome">Welkom %1$s!</string>
     <string name="you_can_start_chat_via_setting_or_by_restarting_the_app">U kunt de chat starten via app Instellingen / Database of door de app opnieuw op te starten.</string>
@@ -808,8 +752,6 @@
     <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Uw profiel wordt op uw apparaat opgeslagen en alleen gedeeld met uw contacten. SENTINEL X servers kunnen uw profiel niet zien.</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">U moet zich authenticeren wanneer u de app na 30 seconden op de achtergrond start of hervat.</string>
     <string name="images_limit_title">Te veel afbeeldingen!</string>
-    <string name="icon_descr_speaker_off">Luidspreker uit</string>
-    <string name="icon_descr_speaker_on">Luidspreker aan</string>
     <string name="icon_descr_call_rejected">Geweigerde oproep</string>
     <string name="sender_cancelled_file_transfer">Afzender heeft bestandsoverdracht geannuleerd.</string>
     <string name="receiving_files_not_yet_supported">het ontvangen van bestanden wordt nog niet ondersteund</string>
@@ -1180,10 +1122,7 @@
     <string name="turn_off_system_restriction_button">Open app instellingen</string>
     <string name="connect__a_new_random_profile_will_be_shared">Een nieuw willekeurig profiel zal gedeeld worden.</string>
     <string name="connect_use_current_profile">Gebruik het huidige profiel</string>
-    <string name="system_restricted_background_in_call_title">Geen achtergrondgesprekken</string>
     <string name="system_restricted_background_desc">SENTINEL X kan niet op de achtergrond draaien. Je krijgt alleen de berichten als de app open is.</string>
-    <string name="system_restricted_background_in_call_desc">De app is misschien afgesloten na 1 minuut achtergrond.</string>
-    <string name="system_restricted_background_in_call_warn"><![CDATA[Kies de <b>app -batterijgebruik</b> / <b>onbeperkt</b> in de app -instellingen om met gesloten app te bellen.]]></string>
     <string name="connect__your_profile_will_be_shared">Uw profiel %1$s wordt gedeeld.</string>
     <string name="connect_via_member_address_alert_desc">Verzoek voor het verbinden wordt naar dit groepslid verzonden.</string>
     <string name="system_restricted_background_warn"><![CDATA[Als u meldingen wilt inschakelen, kiest u <b> App-batterijgebruik</b> /<b> Onbeperkt</b> in de app-instellingen.]]></string>
@@ -1421,11 +1360,6 @@
     <string name="message_too_large">Bericht te groot</string>
     <string name="welcome_message_is_too_long">Welkom bericht is te lang</string>
     <string name="database_migration_in_progress">De databasemigratie wordt uitgevoerd. \nDit kan enkele minuten duren.</string>
-    <string name="call_service_notification_audio_call">Audio oproep</string>
-    <string name="call_service_notification_end_call">Ophangen</string>
-    <string name="call_service_notification_video_call">Video oproep</string>
-    <string name="unable_to_open_browser_title">Fout bij het openen van de browser</string>
-    <string name="unable_to_open_browser_desc">Voor oproepen is de standaard webbrowser vereist. Configureer de standaard browser in het systeem en deel meer informatie met de ontwikkelaars.</string>
     <string name="migrate_to_device_confirm_network_settings">Bevestig netwerk instellingen</string>
     <string name="migrate_from_device_archive_and_upload">Archiveren en uploaden</string>
     <string name="migrate_from_device_archiving_database">Database archiveren</string>
@@ -1497,11 +1431,6 @@
     <string name="error_showing_desktop_notification">Fout bij weergeven van melding. Neem contact op met ontwikkelaars.</string>
     <string name="permissions_find_in_settings_and_grant">Zoek deze toestemming in de Android-instellingen en verleen deze handmatig.</string>
     <string name="permissions_grant_in_settings">Verlenen in instellingen</string>
-    <string name="permissions_required">Machtigingen verlenen</string>
-    <string name="permissions_grant">Verleen toestemming(en) om te bellen</string>
-    <string name="permissions_record_audio">Microfoon</string>
-    <string name="permissions_camera">Camera</string>
-    <string name="permissions_camera_and_record_audio">Camera en microfoon</string>
     <string name="permissions_open_settings">Open instellingen</string>
     <string name="network_type_cellular">Mobiel</string>
     <string name="forwarded_description">doorgestuurd</string>
@@ -1532,10 +1461,6 @@
     <string name="download_file">Downloaden</string>
     <string name="forwarded_from_chat_item_info_title">Doorgestuurd vanuit</string>
     <string name="saved_chat_item_info_tab">Opgeslagen</string>
-    <string name="audio_device_earpiece">Oortje</string>
-    <string name="audio_device_wired_headphones">Koptelefoon</string>
-    <string name="audio_device_speaker">Luidspreker</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="network_option_rcv_concurrency">Gelijktijdig ontvangen</string>
     <string name="settings_section_title_profile_images">Profiel afbeeldingen</string>
     <string name="snd_error_quota">Capaciteit overschreden - ontvanger heeft eerder verzonden berichten niet ontvangen.</string>
@@ -1573,7 +1498,6 @@
     <string name="settings_section_title_files">Bestanden</string>
     <string name="protect_ip_address">Bescherm het IP-adres</string>
     <string name="app_will_ask_to_confirm_unknown_file_servers">De app vraagt om downloads van onbekende bestandsservers te bevestigen (behalve .onion of wanneer SOCKS-proxy is ingeschakeld).</string>
-    <string name="error_initializing_web_view">Fout bij het initialiseren van WebView. Update uw systeem naar de nieuwe versie. Neem contact op met ontwikkelaars. \nFout: %s</string>
     <string name="color_wallpaper_tint">Achtergrond accent</string>
     <string name="wallpaper_scale_fill">Vullen</string>
     <string name="wallpaper_scale_fit">Passen</string>
@@ -1744,17 +1668,10 @@
     <string name="proxy_destination_error_failed_to_connect">Doorstuurserver %1$s kon geen verbinding maken met bestemmingsserver %2$s. Probeer het later opnieuw.</string>
     <string name="smp_proxy_error_broker_host">Het doorstuuradres is niet compatibel met de netwerkinstellingen: %1$s.</string>
     <string name="smp_proxy_error_broker_version">De doorstuurserverversie is niet compatibel met de netwerkinstellingen: %1$s.</string>
-    <string name="cant_call_contact_alert_title">Kan contact niet bellen</string>
-    <string name="allow_calls_question">Oproepen toestaan?</string>
-    <string name="info_view_call_button">bellen</string>
-    <string name="cant_call_member_alert_title">Kan geen groepslid bellen</string>
-    <string name="calls_prohibited_alert_title">Bellen niet toegestaan!</string>
     <string name="confirm_delete_contact_question">Contact verwijderen bevestigen?</string>
     <string name="conversation_deleted">Gesprek verwijderd!</string>
     <string name="delete_without_notification">Verwijderen zonder melding</string>
     <string name="deleted_chats">Gearchiveerde contacten</string>
-    <string name="cant_call_contact_deleted_alert_text">Contact is verwijderd.</string>
-    <string name="cant_call_contact_connecting_wait_alert_text">Er wordt verbinding gemaakt met het contact. Even geduld of controleer het later!</string>
     <string name="cant_send_message_to_member_alert_title">Kan geen bericht sturen naar groepslid</string>
     <string name="delete_members_messages__question">%d berichten van leden verwijderen?</string>
     <string name="compose_message_placeholder">Bericht</string>
@@ -1768,19 +1685,15 @@
     <string name="paste_link">Plak de link</string>
     <string name="action_button_add_members">Uitnodiging</string>
     <string name="one_hand_ui">Bereikbare app-toolbars</string>
-    <string name="calls_prohibited_ask_to_enable_calls_alert_text">Vraag uw contactpersoon om oproepen in te schakelen.</string>
     <string name="no_filtered_contacts">Geen gefilterde contacten</string>
     <string name="select_verb">Selecteer</string>
     <string name="selected_chat_items_selected_n">Geselecteerd %d</string>
-    <string name="cant_call_member_send_message_alert_text">Stuur een bericht om oproepen mogelijk te maken.</string>
     <string name="info_view_search_button">zoekopdracht</string>
     <string name="you_can_still_send_messages_to_contact">U kunt berichten naar %1$s sturen vanuit gearchiveerde contacten.</string>
     <string name="toolbar_settings">Instellingen</string>
     <string name="moderate_messages_will_be_deleted_warning">De berichten worden voor alle leden verwijderd.</string>
     <string name="moderate_messages_will_be_marked_warning">De berichten worden voor alle leden als gemodereerd gemarkeerd.</string>
-    <string name="info_view_video_button">video</string>
     <string name="you_can_still_view_conversation_with_contact">Je kunt nog steeds het gesprek met %1$s bekijken in de lijst met chats.</string>
-    <string name="you_need_to_allow_calls">U moet uw contactpersoon toestemming geven om te bellen, zodat hij/zij je kan bellen.</string>
     <string name="contact_list_header_title">Jouw contacten</string>
     <string name="message_servers">Berichtservers</string>
     <string name="media_and_file_servers">Media- en bestandsservers</string>
@@ -1834,8 +1747,6 @@
     <string name="network_proxy_incorrect_config_title">Fout bij opslaan proxy</string>
     <string name="network_proxy_incorrect_config_desc">Zorg ervoor dat de proxyconfiguratie correct is.</string>
     <string name="network_proxy_password">Wachtwoord</string>
-    <string name="icon_descr_sound_muted">Geluid gedempt</string>
-    <string name="error_initializing_web_view_wrong_arch">Fout bij initialiseren van WebView. Zorg ervoor dat WebView geïnstalleerd is en de ondersteunde architectuur is arm64.\nFout: %s</string>
     <string name="settings_message_shape_corner">Hoek</string>
     <string name="settings_section_title_message_shape">Berichtvorm</string>
     <string name="network_session_mode_session">Appsessie</string>
@@ -1843,9 +1754,6 @@
     <string name="network_session_mode_server_description">Voor elke server worden nieuwe SOCKS-inloggegevens gebruikt.</string>
     <string name="network_session_mode_server">Server</string>
     <string name="settings_message_shape_tail">Staart</string>
-    <string name="call_desktop_permission_denied_chrome">Klik op de infoknop naast het adresveld om het gebruik van de microfoon toe te staan.</string>
-    <string name="call_desktop_permission_denied_safari">Open Safari Instellingen / Websites / Microfoon en kies Toestaan voor localhost.</string>
-    <string name="call_desktop_permission_denied_title">Als u wilt bellen, geeft u toestemming om uw microfoon te gebruiken. Beëindig het gesprek en probeer opnieuw te bellen.</string>
     <string name="accept_conditions">Accepteer voorwaarden</string>
     <string name="operator_added_message_servers">Berichtservers toegevoegd</string>
     <string name="operator_added_xftp_servers">Media- en bestandsservers toegevoegd</string>

@@ -99,7 +99,6 @@
     <string name="hide_notification">Скрыть</string>
     <!-- Notification channels -->
     <string name="ntf_channel_messages">SimpleX Chat сообщения</string>
-    <string name="ntf_channel_calls">SimpleX Chat звонки</string>
     <!-- Notifications -->
     <string name="settings_notifications_mode_title">Сервис уведомлений</string>
     <string name="settings_notification_preview_mode_title">Показывать уведомления</string>
@@ -296,7 +295,6 @@
     <string name="icon_descr_settings">Настройки</string>
     <string name="image_descr_qr_code">QR-код</string>
     <string name="icon_descr_help">помощь</string>
-    <string name="image_descr_simplex_logo">SimpleX логотип</string>
     <string name="icon_descr_email">Email</string>
     <string name="icon_descr_more_button">Больше</string>
     <!-- Connection info - ContactConnectionInfoView.kt -->
@@ -342,15 +340,6 @@
     <string name="star_on_github">Поставить звёздочку на GitHub</string>
     <string name="contribute">Внести свой вклад</string>
     <string name="rate_the_app">Оценить приложение</string>
-    <string name="use_simplex_chat_servers__question">Использовать серверы, предоставленные SimpleX Chat?</string>
-    <string name="using_simplex_chat_servers">Используются серверы, предоставленные SimpleX Chat.</string>
-    <string name="saved_ICE_servers_will_be_removed">Сохранённые WebRTC ICE-серверы будут удалены.</string>
-    <string name="your_ICE_servers">Ваши ICE-серверы</string>
-    <string name="configure_ICE_servers">Настройка ICE-серверов</string>
-    <string name="enter_one_ICE_server_per_line">ICE-серверы (один на строке)</string>
-    <string name="error_saving_ICE_servers">Ошибка при сохранении ICE-серверов</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">Пожалуйста, проверьте, что адреса WebRTC ICE-серверов имеют правильный формат, каждый адрес на отдельной строке и не повторяется.</string>
-    <string name="save_servers_button">Сохранить</string>
     <string name="network_and_servers">Сеть и серверы</string>
     <string name="network_settings">Настройки сети</string>
     <string name="network_settings_title">Дополнительные настройки</string>
@@ -411,14 +400,6 @@
     <string name="callstatus_ended">звонок завершён %1$s</string>
     <string name="callstatus_error">ошибка звонка</string>
     <!-- CallState -->
-    <string name="callstate_starting">инициализация…</string>
-    <string name="callstate_waiting_for_answer">ожидается ответ…</string>
-    <string name="callstate_waiting_for_confirmation">ожидается подтверждение…</string>
-    <string name="callstate_received_answer">получен ответ…</string>
-    <string name="callstate_received_confirmation">получено подтверждение…</string>
-    <string name="callstate_connecting">соединяется…</string>
-    <string name="callstate_connected">соединен(а)</string>
-    <string name="callstate_ended">завершён</string>
     <!-- SimpleXInfo -->
     <string name="create_your_profile">Создать профиль</string>
     <string name="make_private_connection">Добавьте контакт</string>
@@ -427,49 +408,12 @@
     <!-- MakeConnection -->
     <string name="paste_the_link_you_received">Вставьте полученную ссылку</string>
     <!-- Call -->
-    <string name="incoming_video_call">Входящий видеозвонок</string>
-    <string name="incoming_audio_call">Входящий аудиозвонок</string>
     <string name="contact_wants_to_connect_via_call">%1$s хочет связаться с Вами через</string>
-    <string name="video_call_no_encryption">видеозвонок (не e2e зашифрованный)</string>
-    <string name="encrypted_video_call">e2e зашифрованный видеозвонок</string>
-    <string name="audio_call_no_encryption">аудиозвонок (не e2e зашифрованный)</string>
-    <string name="encrypted_audio_call">e2e зашифрованный аудиозвонок</string>
     <string name="accept">Принять</string>
-    <string name="reject">Отклонить</string>
-    <string name="ignore">Не отвечать</string>
-    <string name="call_already_ended">Звонок уже завершён!</string>
-    <string name="icon_descr_video_call">видеозвонок</string>
-    <string name="icon_descr_audio_call">аудиозвонок</string>
     <!-- Call settings -->
-    <string name="settings_audio_video_calls">Аудио и видеозвонки</string>
-    <string name="your_calls">Ваши звонки</string>
-    <string name="always_use_relay">Всегда соединяться через релей</string>
-    <string name="call_on_lock_screen">Звонки на экране блокировки:</string>
-    <string name="accept_call_on_lock_screen">Принять</string>
-    <string name="show_call_on_lock_screen">Показывать</string>
-    <string name="no_call_on_lock_screen">Выключить</string>
-    <string name="webrtc_ice_servers">WebRTC ICE-серверы</string>
-    <string name="relay_server_protects_ip">Релей-сервер защищает Ваш IP-адрес, но может отслеживать продолжительность звонка.</string>
-    <string name="relay_server_if_necessary">Релей-сервер используется только при необходимости. Другая сторона может видеть Ваш IP-адрес.</string>
     <!-- Call Lock Screen -->
-    <string name="open_simplex_chat_to_accept_call">Откройте SimpleX Chat\nчтобы принять звонок</string>
-    <string name="allow_accepting_calls_from_lock_screen">Вы можете разрешить принимать звонки на экране блокировки через Настройки.</string>
     <string name="open_verb">Открыть</string>
     <!-- Call overlay -->
-    <string name="status_e2e_encrypted">e2e зашифровано</string>
-    <string name="status_no_e2e_encryption">нет e2e шифрования</string>
-    <string name="status_contact_has_e2e_encryption">у контакта есть e2e шифрование</string>
-    <string name="status_contact_has_no_e2e_encryption">у контакта нет e2e шифрования</string>
-    <string name="call_connection_peer_to_peer">peer-to-peer</string>
-    <string name="call_connection_via_relay">через релей-сервер</string>
-    <string name="icon_descr_hang_up">Закончить звонок</string>
-    <string name="icon_descr_video_off">Выключить видео</string>
-    <string name="icon_descr_video_on">Включить видео</string>
-    <string name="icon_descr_audio_off">Выключить звук</string>
-    <string name="icon_descr_audio_on">Включить звук</string>
-    <string name="icon_descr_speaker_off">Выключить спикер</string>
-    <string name="icon_descr_speaker_on">Включить спикер</string>
-    <string name="icon_descr_flip_camera">Перевернуть камеру</string>
     <!-- Call items -->
     <string name="icon_descr_call_pending_sent">Входящий звонок</string>
     <string name="icon_descr_call_missed">Пропущенный звонок</string>
@@ -477,7 +421,6 @@
     <string name="icon_descr_call_connecting">Соединяющийся звонок</string>
     <string name="icon_descr_call_progress">Текущий звонок</string>
     <string name="icon_descr_call_ended">Звонок завершён</string>
-    <string name="answer_call">Принять звонок</string>
     <!-- Message integrity -->
     <string name="integrity_msg_skipped">%1$d пропущенных сообщений</string>
     <string name="integrity_msg_bad_hash">ошибка хэша сообщения</string>
@@ -503,7 +446,6 @@
     <string name="settings_section_title_icon">Значок</string>
     <string name="settings_section_title_themes">Темы</string>
     <string name="settings_section_title_messages">Сообщения и файлы</string>
-    <string name="settings_section_title_calls">Звонки</string>
     <string name="settings_section_title_incognito">Режим Инкогнито</string>
     <!-- DatabaseView.kt -->
     <string name="your_chat_database">База данных</string>
@@ -1238,8 +1180,6 @@
     <string name="turn_off_system_restriction_button">Открыть настройки приложения</string>
     <string name="disable_notifications_button">Выключить уведомления</string>
     <string name="system_restricted_background_desc">SENTINEL X не может выполняться в фоне. Вы получите уведомления только когда приложение запущено.</string>
-    <string name="system_restricted_background_in_call_title">Звонки в фоне невозможны</string>
-    <string name="system_restricted_background_in_call_desc">Приложение может быть выключено после 1 минуты в фоне.</string>
     <string name="no_info_on_delivery">Нет информации от доставке</string>
     <string name="connect__a_new_random_profile_will_be_shared">Будет отправлен новый случайный профиль.</string>
     <string name="connect__your_profile_will_be_shared">Ваш профиль %1$s будет отправлен.</string>
@@ -1271,7 +1211,6 @@
     <string name="system_restricted_background_warn"><![CDATA[Чтобы включить нотификации, выберите <b>Расход батареи приложением</b> / <b>Без ограничений</b> в настройках приложения.]]></string>
     <string name="connect_use_current_profile">Использовать активный профиль</string>
     <string name="connect_use_new_incognito_profile">Использовать новый профиль инкогнито</string>
-    <string name="system_restricted_background_in_call_warn"><![CDATA[Чтобы совершать звонки в фоне, выберите <b>Расход батареи приложением</b> / <b>Без ограничений</b> в настройках приложения.]]></string>
     <string name="database_will_be_encrypted_and_passphrase_stored_in_settings">База данных будет зашифрована, и пароль сохранён в настройках.</string>
     <string name="socks_proxy_setting_limitations"><![CDATA[<b>Обратите внимание</b>: соединение с серверами файлов и сообщений устанавливаются через SOCKS-прокси. Звонки используют прямое соединение.]]></string>
     <string name="encrypt_local_files">Шифровать локальные файлы</string>
@@ -1556,9 +1495,6 @@
     <string name="migrate_from_device_verify_database_passphrase">Проверка пароля базы данных</string>
     <string name="migrate_from_device_verify_passphrase">Проверить пароль</string>
     <string name="migrate_from_device_error_verifying_passphrase">Ошибка подтверждения пароля:</string>
-    <string name="call_service_notification_audio_call">Аудиозвонок</string>
-    <string name="call_service_notification_end_call">Завершить звонок</string>
-    <string name="call_service_notification_video_call">Видеозвонок</string>
     <string name="migrate_from_device_chat_should_be_stopped">Чтобы продолжить, чат должен быть остановлен.</string>
     <string name="migrate_from_device_using_on_two_device_breaks_encryption"><![CDATA[<b>Обратите внимание</b>: использование одной и той же базы данных на двух устройствах нарушит расшифровку сообщений от ваших контактов, как свойство защиты соединений.]]></string>
     <string name="migrate_from_device_archive_will_be_deleted"><![CDATA[<b>Внимание</b>: архив будет удалён.]]></string>
@@ -1572,8 +1508,6 @@
     <string name="migrate_to_device_file_delete_or_link_invalid">Файл удалён или ошибка ссылки</string>
     <string name="migrate_to_device_finalize_migration">Завершите миграцию на другом устройстве.</string>
     <string name="database_migration_in_progress">Выполняется миграция базы данных. \nЭто может занять несколько минут.</string>
-    <string name="unable_to_open_browser_title">Ошибка открытия браузера</string>
-    <string name="unable_to_open_browser_desc">Для звонков требуется веб-браузер по умолчанию. Пожалуйста, настройте браузер по умолчанию в системе и поделитесь дополнительной информацией с разработчиками.</string>
     <string name="network_type_other">Другaя сеть</string>
     <string name="network_type_network_wifi">WiFi</string>
     <string name="network_type_ethernet">Проводная сеть</string>
@@ -1581,19 +1515,10 @@
     <string name="settings_section_title_network_connection">Интернет-соединение</string>
     <string name="network_type_no_network_connection">Нет интернет-соединения</string>
     <string name="error_showing_desktop_notification">Ошибка при показе уведомления, свяжитесь с разработчиками.</string>
-    <string name="permissions_camera">Камера</string>
-    <string name="permissions_camera_and_record_audio">Камера и микрофон</string>
     <string name="permissions_find_in_settings_and_grant">Найдите это разрешение в настройках Android и добавьте его вручную.</string>
     <string name="permissions_grant_in_settings">Разрешить в настройках</string>
-    <string name="permissions_required">Дать разрешение</string>
-    <string name="permissions_grant">Дать разрешение для совершения звонков</string>
-    <string name="permissions_record_audio">Микрофон</string>
     <string name="permissions_open_settings">Открыть настройки</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="network_option_rcv_concurrency">Одновременный приём</string>
-    <string name="audio_device_earpiece">Верхний динамик</string>
-    <string name="audio_device_wired_headphones">Наушники</string>
-    <string name="audio_device_speaker">Громкоговоритель</string>
     <string name="saved_description">сохранено</string>
     <string name="saved_from">сохранено из</string>
     <string name="forwarded_chat_item_info_tab">Переслано</string>
@@ -1646,7 +1571,6 @@
     <string name="network_smp_proxy_mode_always_description">Всегда использовать конфиденциальную доставку.</string>
     <string name="color_mode_dark">Тёмная</string>
     <string name="info_row_debug_delivery">Отладка доставки</string>
-    <string name="error_initializing_web_view">Ошибка инициализации WebView. Обновите Вашу систему до новой версии. Свяжитесь с разработчиками. \nОшибка: %s</string>
     <string name="chat_theme_apply_to_light_mode">Светлый режим</string>
     <string name="message_queue_info">Информация об очереди сообщений</string>
     <string name="protect_ip_address">Защитить IP-адрес</string>
@@ -1698,12 +1622,7 @@
     <string name="privacy_media_blur_radius">Размытие изображений</string>
     <string name="all_users">Все профили</string>
     <string name="app_check_for_updates_notice_title">Проверка на наличие обновлений</string>
-    <string name="allow_calls_question">Разрешить звонки?</string>
-    <string name="calls_prohibited_alert_title">Звонки запрещены!</string>
-    <string name="cant_call_member_alert_title">Не удаётся позвонить члену группы</string>
     <string name="app_check_for_updates_download_completed_title">Обновление скачано</string>
-    <string name="info_view_call_button">звонок</string>
-    <string name="cant_call_contact_alert_title">Не удаётся позвонить контакту</string>
     <string name="cant_send_message_to_member_alert_title">Не удаётся написать члену группы</string>
     <string name="app_check_for_updates">Проверять обновления</string>
     <string name="proxy_destination_error_broker_host">Адрес сервера назначения %1$s несовместим с настройками пересылающего сервера %2$s.</string>
@@ -1764,7 +1683,6 @@
     <string name="chunks_downloaded">Блоков принято</string>
     <string name="subscription_results_ignored">Подписок игнорировано</string>
     <string name="copy_error">Скопировать ошибку</string>
-    <string name="info_view_video_button">видеозвонок</string>
     <string name="delete_contact_cannot_undo_warning">Контакт будет удалён - это нельзя отменить!</string>
     <string name="keep_conversation">Оставить разговор</string>
     <string name="only_delete_conversation">Удалить только разговор</string>
@@ -1837,13 +1755,8 @@
     <string name="member_info_member_inactive">неактивен</string>
     <string name="action_button_add_members">Пригласить</string>
     <string name="info_row_message_status">Статус сообщения</string>
-    <string name="cant_call_contact_connecting_wait_alert_text">Контакт соединяется, подождите или проверьте позже!</string>
-    <string name="cant_call_contact_deleted_alert_text">Контакт удалён.</string>
-    <string name="calls_prohibited_ask_to_enable_calls_alert_text">Попросите Вашего контакта разрешить звонки.</string>
     <string name="network_options_save_and_reconnect">Сохранить и переподключиться</string>
-    <string name="cant_call_member_send_message_alert_text">Отправьте сообщение, чтобы включить звонки.</string>
     <string name="network_option_tcp_connection">TCP-соединение</string>
-    <string name="you_need_to_allow_calls">Чтобы включить звонки, разрешите их Вашему контакту.</string>
     <string name="appearance_zoom">Масштабирование</string>
     <string name="remote_ctrl_connection_stopped_identity_desc">Эта ссылка была использована на другом мобильном, пожалуйста, создайте новую ссылку на компьютере.</string>
     <string name="servers_info_sessions_errors">Ошибки</string>
@@ -1900,8 +1813,6 @@
     <string name="error_parsing_uri_desc">Проверьте правильность ссылки SENTINEL X.</string>
     <string name="error_parsing_uri_title">Ошибка ссылки</string>
     <string name="settings_section_title_chat_database">База данных</string>
-    <string name="error_initializing_web_view_wrong_arch">Ошибка инициализации WebView. Убедитесь, что у вас установлен WebView и его поддерживаемая архитектура - arm64.\nОшибка: %s</string>
-    <string name="icon_descr_sound_muted">Звук отключен</string>
     <string name="delete_messages_cannot_be_undone_warning">Сообщения будут удалены - это нельзя отменить!</string>
     <string name="switching_profile_error_title">Ошибка переключения профиля</string>
     <string name="select_chat_profile">Выберите профиль чата</string>
@@ -1914,9 +1825,6 @@
     <string name="network_session_mode_server">Сервер</string>
     <string name="settings_section_title_message_shape">Форма сообщений</string>
     <string name="settings_message_shape_tail">Хвост</string>
-    <string name="call_desktop_permission_denied_chrome">Нажмите кнопку информации рядом с адресной строкой, чтобы разрешить микрофон.</string>
-    <string name="call_desktop_permission_denied_safari">Откройте Настройки Safari / Веб-сайты / Микрофон, затем выберите Разрешить для localhost.</string>
-    <string name="call_desktop_permission_denied_title">Чтобы совершать звонки, разрешите использовать микрофон. Завершите вызов и попробуйте позвонить снова.</string>
     <string name="network_proxy_auth_mode_no_auth">Не использовать учётные данные с прокси.</string>
     <string name="network_proxy_incorrect_config_title">Ошибка сохранения прокси</string>
     <string name="network_proxy_password">Пароль</string>

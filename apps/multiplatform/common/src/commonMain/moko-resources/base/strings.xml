@@ -265,9 +265,6 @@
   <string name="disable_notifications_button">Disable notifications</string>
   <string name="system_restricted_background_desc">SENTINEL X can\'t run in background. You will receive the notifications only when the app is running.</string>
   <string name="system_restricted_background_warn"><![CDATA[To enable notifications, please choose <b>App battery usage</b> / <b>Unrestricted</b> in the app settings.]]></string>
-  <string name="system_restricted_background_in_call_title">No background calls</string>
-  <string name="system_restricted_background_in_call_desc">The app may be closed after 1 minute in background.</string>
-  <string name="system_restricted_background_in_call_warn"><![CDATA[To make calls in background, please choose <b>App battery usage</b> / <b>Unrestricted</b> in the app settings.]]></string>
   <string name="enter_passphrase_notification_title">Passphrase is needed</string>
   <string name="enter_passphrase_notification_desc">To receive notifications, please, enter the database passphrase</string>
   <string name="database_initialization_error_title">Can\'t initialize the database</string>
@@ -277,14 +274,10 @@
   <!-- SimpleX Chat foreground Service -->
   <string name="simplex_service_notification_title">SimpleX Chat service</string>
   <string name="simplex_service_notification_text">Receiving messages…</string>
-  <string name="call_service_notification_audio_call">Audio call</string>
-  <string name="call_service_notification_video_call">Video call</string>
-  <string name="call_service_notification_end_call">End call</string>
   <string name="hide_notification">Hide</string>
 
   <!-- Notification channels -->
   <string name="ntf_channel_messages">SimpleX Chat messages</string>
-  <string name="ntf_channel_calls">SimpleX Chat calls</string>
 
   <!-- Notifications -->
   <string name="settings_notifications_mode_title">Notification service</string>
@@ -708,9 +701,7 @@
 
   <!-- Chat Info Actions - ChatInfoView.kt -->
   <string name="info_view_message_button">message</string>
-  <string name="info_view_call_button">call</string>
   <string name="info_view_search_button">search</string>
-  <string name="info_view_video_button">video</string>
   <string name="delete_contact_question">Delete contact?</string>
   <string name="delete_contact_all_messages_deleted_cannot_undo_warning">Contact and all messages will be deleted - this cannot be undone!</string>
   <string name="delete_contact_cannot_undo_warning">Contact will be deleted - this cannot be undone!</string>
@@ -895,7 +886,6 @@
   <string name="icon_descr_settings">Settings</string>
   <string name="image_descr_qr_code">QR Code</string>
   <string name="icon_descr_help">help</string>
-  <string name="image_descr_simplex_logo">SimpleX Logo</string>
   <string name="icon_descr_email">Email</string>
   <string name="icon_descr_more_button">More</string>
 
@@ -1030,15 +1020,6 @@
   <string name="star_on_github">Star on GitHub</string>
   <string name="contribute">Contribute</string>
   <string name="rate_the_app">Rate the app</string>
-  <string name="use_simplex_chat_servers__question">Use SimpleX Chat servers?</string>
-  <string name="using_simplex_chat_servers">Using SimpleX Chat servers.</string>
-  <string name="saved_ICE_servers_will_be_removed">Saved WebRTC ICE servers will be removed.</string>
-  <string name="your_ICE_servers">Your ICE servers</string>
-  <string name="configure_ICE_servers">Configure ICE servers</string>
-  <string name="enter_one_ICE_server_per_line">ICE servers (one per line)</string>
-  <string name="error_saving_ICE_servers">Error saving ICE servers</string>
-  <string name="ensure_ICE_server_address_are_correct_format_and_unique">Make sure WebRTC ICE server addresses are in correct format, line separated and are not duplicated.</string>
-  <string name="save_servers_button">Save</string>
   <string name="network_and_servers">Network &amp; servers</string>
   <string name="network_settings">Advanced network settings</string>
   <string name="network_settings_title">Advanced settings</string>
@@ -1260,33 +1241,11 @@
   <string name="callstatus_error">call error</string>
 
   <!-- CallState -->
-  <string name="callstate_starting">starting…</string>
-  <string name="callstate_waiting_for_answer">waiting for answer…</string>
-  <string name="callstate_waiting_for_confirmation">waiting for confirmation…</string>
-  <string name="callstate_received_answer">received answer…</string>
-  <string name="callstate_received_confirmation">received confirmation…</string>
-  <string name="callstate_connecting">connecting…</string>
-  <string name="callstate_reconnecting">reconnecting…</string>
-  <string name="callstate_connected">connected</string>
-  <string name="callstate_ended">ended</string>
 
   <!-- CallView -->
-  <string name="unable_to_open_browser_title">Error opening browser</string>
-  <string name="unable_to_open_browser_desc">The default web browser is required for calls. Please configure the default browser in the system, and share more information with the developers.</string>
-  <string name="permissions_required">Grant permissions</string>
-  <string name="permissions_record_audio">Microphone</string>
-  <string name="permissions_camera">Camera</string>
-  <string name="permissions_camera_and_record_audio">Camera and microphone</string>
-  <string name="permissions_grant">Grant permission(s) to make calls</string>
   <string name="permissions_grant_in_settings">Grant in settings</string>
   <string name="permissions_find_in_settings_and_grant">Find this permission in Android settings and grant it manually.</string>
   <string name="permissions_open_settings">Open settings</string>
-  <string name="audio_device_earpiece">Earpiece</string>
-  <string name="audio_device_speaker">Speaker</string>
-  <string name="audio_device_wired_headphones">Headphones</string>
-  <string name="audio_device_bluetooth">Bluetooth</string>
-  <string name="error_initializing_web_view">Error initializing WebView. Update your system to the new version. Please contact developers.\nError: %s</string>
-  <string name="error_initializing_web_view_wrong_arch">Error initializing WebView. Make sure you have WebView installed and it\'s supported architecture is arm64.\nError: %s</string>
 
   <!-- SimpleXInfo -->
   <string name="create_your_profile">Create your profile</string>
@@ -1346,59 +1305,16 @@
   <string name="onboarding_network_commitments">Network commitments</string>
 
   <!-- Call -->
-  <string name="incoming_video_call">Incoming video call</string>
-  <string name="incoming_audio_call">Incoming audio call</string>
   <string name="contact_wants_to_connect_via_call">%1$s wants to connect with you via</string>
-  <string name="video_call_no_encryption">video call (not e2e encrypted)</string>
-  <string name="encrypted_video_call">e2e encrypted video call</string>
-  <string name="audio_call_no_encryption">audio call (not e2e encrypted)</string>
-  <string name="encrypted_audio_call">e2e encrypted audio call</string>
   <string name="accept">Accept</string>
-  <string name="reject">Reject</string>
-  <string name="ignore">Ignore</string>
-  <string name="call_already_ended">Call already ended!</string>
-  <string name="icon_descr_video_call">video call</string>
-  <string name="icon_descr_audio_call">audio call</string>
-  <string name="call_desktop_permission_denied_title">To make calls, allow to use your microphone. End the call and try to call again.</string>
-  <string name="call_desktop_permission_denied_chrome">Click info button near address field to allow using microphone.</string>
-  <string name="call_desktop_permission_denied_safari">Open Safari Settings / Websites / Microphone, then choose Allow for localhost.</string>
 
   <!-- Call settings -->
-  <string name="settings_audio_video_calls">Audio &amp; video calls</string>
-  <string name="your_calls">Your calls</string>
-  <string name="always_use_relay">Always use relay</string>
-  <string name="call_on_lock_screen">Calls on lock screen:</string>
-  <string name="accept_call_on_lock_screen">Accept</string>
-  <string name="show_call_on_lock_screen">Show</string>
-  <string name="no_call_on_lock_screen">Disable</string>
-  <string name="webrtc_ice_servers">WebRTC ICE servers</string>
-  <string name="relay_server_protects_ip">Relay server protects your IP address, but it can observe the duration of the call.</string>
-  <string name="relay_server_if_necessary">Relay server is only used if necessary. Another party can observe your IP address.</string>
 
   <!-- Call Lock Screen -->
-  <string name="open_simplex_chat_to_accept_call">Open SimpleX Chat to accept call</string>
-  <string name="allow_accepting_calls_from_lock_screen">Enable calls from lock screen via Settings.</string>
   <string name="open_verb">Open</string>
   <string name="open_external_link_title">Open external link?</string>
 
   <!-- Call overlay -->
-  <string name="status_e2e_encrypted">e2e encrypted</string>
-  <string name="status_no_e2e_encryption">no e2e encryption</string>
-  <string name="status_contact_has_e2e_encryption">contact has e2e encryption</string>
-  <string name="status_contact_has_no_e2e_encryption">contact has no e2e encryption</string>
-  <string name="call_not_encrypted_title">Call is not encrypted</string>
-  <string name="call_not_encrypted_desc">%s accepted the call without end-to-end encryption.</string>
-  <string name="call_connection_peer_to_peer">peer-to-peer</string>
-  <string name="call_connection_via_relay">via relay</string>
-  <string name="icon_descr_hang_up">Hang up</string>
-  <string name="icon_descr_video_off">Video off</string>
-  <string name="icon_descr_video_on">Video on</string>
-  <string name="icon_descr_audio_off">Audio off</string>
-  <string name="icon_descr_audio_on">Audio on</string>
-  <string name="icon_descr_speaker_off">Speaker off</string>
-  <string name="icon_descr_speaker_on">Speaker on</string>
-  <string name="icon_descr_sound_muted">Sound muted</string>
-  <string name="icon_descr_flip_camera">Flip camera</string>
 
   <!-- Call items -->
   <string name="icon_descr_call_pending_sent">Pending call</string>
@@ -1407,7 +1323,6 @@
   <string name="icon_descr_call_connecting">Connecting call</string>
   <string name="icon_descr_call_progress">Call in progress</string>
   <string name="icon_descr_call_ended">Call ended</string>
-  <string name="answer_call">Answer call</string>
 
   <!-- Message integrity -->
   <string name="integrity_msg_skipped">%1$d skipped message(s)</string>
@@ -1542,7 +1457,6 @@
   <string name="settings_section_title_chat_colors">Chat colors</string>
   <string name="settings_section_title_messages">Messages and files</string>
   <string name="settings_section_title_private_message_routing">Private message routing</string>
-  <string name="settings_section_title_calls">Calls</string>
   <string name="settings_section_title_network_connection">Network connection</string>
   <string name="settings_section_title_incognito">Incognito mode</string>
   <string name="settings_section_title_experimenta">Experimental</string>
@@ -2020,15 +1934,6 @@
   <string name="message_queue_info_none">none</string>
   <string name="message_queue_info_server_info">server queue info: %1$s\n\nlast received msg: %2$s</string>
 
-  <string name="cant_call_contact_alert_title">Can\'t call contact</string>
-  <string name="cant_call_contact_connecting_wait_alert_text">Connecting to contact, please wait or check later!</string>
-  <string name="cant_call_contact_deleted_alert_text">Contact is deleted.</string>
-  <string name="allow_calls_question">Allow calls?</string>
-  <string name="you_need_to_allow_calls">You need to allow your contact to call to be able to call them.</string>
-  <string name="calls_prohibited_alert_title">Calls prohibited!</string>
-  <string name="calls_prohibited_ask_to_enable_calls_alert_text">Please ask your contact to enable calls.</string>
-  <string name="cant_call_member_alert_title">Can\'t call group member</string>
-  <string name="cant_call_member_send_message_alert_text">Send message to enable calls.</string>
   <string name="cant_send_message_to_member_alert_title">Can\'t message group member</string>
   <string name="connection_not_ready">Connection not ready.</string>
 

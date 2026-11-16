@@ -17,7 +17,6 @@
     <string name="accept_contact_incognito_button">Αποδοχή ανώνυμης περιήγησης</string>
     <string name="smp_servers_add_to_another_device">Προσθήκη σε άλλη συσκευή</string>
     <string name="all_your_contacts_will_remain_connected">Όλες οι επαφές σου θα παραμείνουν ενεργές.</string>
-    <string name="accept_call_on_lock_screen">Αποδοχή</string>
     <string name="group_member_role_admin">διαχειριστής</string>
     <string name="button_add_welcome_message">Πρόσθεσε μήνυμα καλωσορίσματος</string>
     <string name="all_group_members_will_remain_connected">Όλα τα μέλη της ομάδας θα παραμήνουν συνδεδεμένα.</string>
@@ -47,7 +46,6 @@
     <string name="allow_to_delete_messages">Επιτρέψτε τη μη αναστρέψιμη διαγραφή των απεσταλμένων μηνυμάτων. (24 ώρες)</string>
     <string name="allow_voice_messages_question">Να επιτρέπονται τα φωνητικά μηνύματα;</string>
     <string name="notifications_mode_service">Πάντα ενεργό</string>
-    <string name="always_use_relay">Να χρησιμοποιείται πάντα αναμεταδότη</string>
     <string name="search_verb">Αναζήτησε</string>
     <string name="la_mode_off">Ανενεργό</string>
     <string name="connect__your_profile_will_be_shared">Το προφίλ σου %1$s θα διαμοιραστεί</string>
@@ -73,7 +71,6 @@
     <string name="turn_off_battery_optimization_button">Αποδοχή</string>
     <string name="your_preferences">Οι προτιμήσεις σου</string>
     <string name="group_member_role_author">Συντάκτης</string>
-    <string name="your_ICE_servers">Ο ΙCE διακομιστής σου</string>
     <string name="connect_via_member_address_alert_desc">Αίτημα σύνδεσης θα σταλεί σε αυτό το μέλος της ομάδας.</string>
     <string name="settings_section_title_icon">Εικόνα εφαρμογής</string>
     <string name="settings_section_title_app">Εφαρμογή</string>
@@ -93,7 +90,6 @@
     <string name="auth_unavailable">Πιστοποίηση μη διαθέσιμη</string>
     <string name="change_verb">Άλλαξε</string>
     <string name="icon_descr_call_ended">Τέλος κλήσης</string>
-    <string name="settings_section_title_calls">Κλήσεις</string>
     <string name="auto_accept_contact">Αυτόματη αποδοχή</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d αποτυχία κρυπτογράφησης μηνύματος</string>
     <string name="snd_conn_event_switch_queue_phase_changing_for_member">αλλαγή διεύθυνσης για %s…</string>
@@ -123,7 +119,6 @@
     <string name="la_auth_failed">Πιστοποίηση απέτυχε</string>
     <string name="connection_local_display_name">σύνδεση %1$d</string>
     <string name="create_simplex_address">Δημιουργία διεύθυνση SENTINEL X</string>
-    <string name="status_contact_has_e2e_encryption">η επαφή έχει κρυπτογράφηση από άκρη-σε-άκρη</string>
     <string name="create_group_button">Δημιουργία ομάδας</string>
     <string name="create_another_profile_button">Δημιουργία προφίλ</string>
     <string name="delete_contact_all_messages_deleted_cannot_undo_warning">Η επαφή και όλα τα μηνύματα θα διαγραφούν - αυτό δεν μπορεί να αναιρεθεί!</string>
@@ -157,11 +152,9 @@
     <string name="connected_mobile">Συνδεδεμένο κινητό</string>
     <string name="info_row_connection">Σύνδεση</string>
     <string name="create_chat_profile">Δημιουργία προφίλ συνομιλίας</string>
-    <string name="callstate_connecting">συνδέεται…</string>
     <string name="desktop_connection_terminated">Σύνδεση τερματίστηκε</string>
     <string name="server_connecting">Συνδε</string>
     <string name="display_name_connection_established">σύνδεση επετεύχθη</string>
-    <string name="status_contact_has_no_e2e_encryption">η επαφή δεν έχει κρυπτογράφηση από άκρη-σε-άκρη</string>
     <string name="chat_preferences_contact_allows">Η επαφή επιτρέπει</string>
     <string name="group_member_status_announced">σύνδεση (ανακοινώθηκε)</string>
     <string name="icon_descr_server_status_connected">Συνδεδεμένος</string>
@@ -226,15 +219,12 @@
     <string name="network_smp_proxy_mode_always_description">Να χρησιμοποιείται πάντα ιδιωτική δρομολόγηση.</string>
     <string name="empty_chat_profile_is_created">Ένα κενό προφίλ συνομιλίας με το παρεχόμενο όνομα δημιουργείται και η εφαρμογή ανοίγει ως συνήθως.</string>
     <string name="chat_database_deleted">Η βάση δεδομένων της συνομιλίας διαγράφηκε</string>
-    <string name="icon_descr_audio_off">Απενεργοποίηση ήχου</string>
-    <string name="icon_descr_audio_on">Eνεργοποίηση ήχου</string>
     <string name="alert_title_msg_bad_hash">Κακό μήνυμα hash</string>
     <string name="privacy_media_blur_radius">Θάμπωση των μέσων</string>
     <string name="settings_section_title_chat_database">Βάση δεδομένων συνομιλίας</string>
     <string name="keychain_is_storing_securely">Το Android Keystore%s χρησιμοποιείται για την ασφαλή αποθήκευση της φράσης πρόσβασης - επιτρέπει την υπηρεσία ειδοποιήσεων να λειτουργεί.</string>
     <string name="member_info_member_blocked">αποκλεισμένος</string>
     <string name="member_blocked_by_admin">Αποκλεισμένος από τον διαχειριστή</string>
-    <string name="cant_call_contact_alert_title">Δεν είναι δυνατή η κλήση επαφής</string>
     <string name="theme_destination_app_theme">Θέμα εφαρμογής</string>
     <string name="chat_theme_apply_to_mode">Εφαρμογή σε</string>
     <string name="connect_plan_already_joining_the_group">Γίνεται ήδη συμμετοχή στην ομάδα!</string>
@@ -252,9 +242,6 @@
     <string name="network_smp_proxy_mode_always">Πάντα</string>
     <string name="app_check_for_updates_download_completed_title">Η ενημέρωση της εφαρμογής κατέβηκε</string>
     <string name="app_check_for_updates_notice_title">Έλεγχος για ενημερώσεις</string>
-    <string name="audio_call_no_encryption">κλήση ήχου (χωρίς κρυπτογράφηση e2e)</string>
-    <string name="call_on_lock_screen">Κλήσεις στην οθόνη κλειδώματος:</string>
-    <string name="call_service_notification_audio_call">Κλήση ήχου</string>
     <string name="app_version_code">\'Εκδοση Εφαρμογής: %s</string>
     <string name="calls_prohibited_with_this_contact">Απαγορεύονται οι κλήσεις ήχου/βίντεο.</string>
     <string name="chunks_deleted">Τα chunks διαγράφηκαν</string>
@@ -289,22 +276,18 @@
     <string name="chat_is_stopped_you_should_transfer_database">Η συνομιλία έχει διακοπεί. Εάν ήδη χρησιμοποίησες αυτήν τη βάση δεδομένων σε άλλη συσκευή, θα πρέπει να τη μεταφέρεις πίσω προτού ξεκινήσεις τη συνομιλία.</string>
     <string name="turning_off_service_and_periodic">Η λειτουργία βελτιστοποίησης της μπαταρίας είναι ενεργή, η υπηρεσία παρασκηνίου και τα περιοδικά αιτήματα για νέα μηνύματα θα απενεργοποιηθούν. Μπορείς να τα ενεργοποιήσεις ξανά μέσω των ρυθμίσεων.</string>
     <string name="one_time_link_short">σύνδεσμος 1-χρήσης</string>
-    <string name="settings_audio_video_calls">Κλήσεις ήχου &amp; βίντεο</string>
     <string name="audio_video_calls">Κλήσεις ήχου/βίντεο</string>
     <string name="la_app_passcode">Κωδικός πρόσβασης εφαρμογής</string>
     <string name="network_session_mode_session">Συνεδρία εφαρμογής</string>
     <string name="chat_is_stopped">Η συνομιλία σταμάτησε</string>
     <string name="app_check_for_updates">Έλεγχος για ενημερώσεις</string>
-    <string name="audio_device_bluetooth">Bluetooth</string>
     <string name="bold_text">έντονο</string>
     <string name="chat_console">Κονσόλα συνομιλίας</string>
     <string name="migrate_from_device_using_on_two_device_breaks_encryption"><![CDATA[<b>Παρακαλώ σημείωσε</b>: η χρήση της ίδιας βάσης δεδομένων σε δύο συσκευές θα διακόψει την αποκρυπτογράφηση των μηνυμάτων από τις συνδέσεις σου, ως προστασία ασφαλείας.]]></string>
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b>Χρησιμοποιεί περισσότερη μπαταρία</b>! Η εφαρμογή εκτελείται πάντα στο παρασκήνιο - οι ειδοποιήσεις εμφανίζονται αμέσως.]]></string>
     <string name="chat_database_exported_title">Η βάση δεδομένων της συνομιλίας εξάχθηκε</string>
-    <string name="info_view_call_button">κλήση</string>
     <string name="bad_desktop_address">Κακή διεύθυνση Desktop</string>
     <string name="migrate_from_device_choose_migrate_from_another_device"><![CDATA[Επέλεξε <i> Μεταφορά από άλλη συσκευή </i> στη νέα συσκευή και σάρωσε τον κωδικό QR.]]></string>
-    <string name="permissions_camera_and_record_audio">Κάμερα και μικρόφωνο</string>
     <string name="onboarding_notifications_mode_periodic_desc"><![CDATA[<b>Καλό για την μπαταρία</b>. Η εφαρμογή ελέγχει για την παραλαβή μηνυμάτων κάθε 10 λεπτά. Ενδέχεται να χάσεις κλήσεις ή επείγοντα μηνύματα.]]></string>
     <string name="attach">Επισύναψη</string>
     <string name="abort_switch_receiving_address_question">Ακύρωση αλλαγής διεύθυνσης;</string>
@@ -322,9 +305,7 @@
     <string name="smp_servers_check_address">Ελέγξτε την διεύθυνση του διακομιστή και δοκιμάστε ξανά.</string>
     <string name="allow_message_reactions_only_if">Επέτρεψε αντιδράσεις μηνυμάτων εφόσον οι επαφές σου το επιτρέπουν.</string>
     <string name="alert_text_decryption_error_too_many_skipped">%1$d μήνυμα/τα παραλήφθηκε/καν.</string>
-    <string name="calls_prohibited_alert_title">Κλήσεις απογορευμένες!</string>
     <string name="cannot_share_message_alert_title">Δεν είναι δυνατή η αποστολή μηνύματος</string>
-    <string name="call_already_ended">Η κλήση έχει ήδη τερματιστεί!</string>
     <string name="app_passcode_replaced_with_self_destruct">Ο κωδικός πρόσβασης της εφαρμογής αντικαθίσταται με κωδικό πρόσβασης αυτοκαταστροφής.</string>
     <string name="keychain_allows_to_receive_ntfs">Το Android Keystore θα χρησιμοποιηθεί για την ασφαλή αποθήκευση της φράσης πρόσβασης μετά την επανεκκίνηση της εφαρμογής ή την αλλαγή της φράσης πρόσβασης - θα επιτρέπει τη λήψη ειδοποιήσεων.</string>
     <string name="cannot_access_keychain">Δεν είναι δυνατή η πρόσβαση στο Keystore για αποθήκευση του κωδικού της βάσης δεδομένων</string>
@@ -333,22 +314,17 @@
     <string name="chat_preferences">Προτιμήσεις συνομιλίας</string>
     <string name="migrate_to_device_apply_onion">Εφαρμογή</string>
     <string name="network_smp_proxy_fallback_allow_downgrade">Συναίνεση υποβάθμισης</string>
-    <string name="permissions_camera">Κάμερα</string>
-    <string name="icon_descr_audio_call">κλήση ήχου</string>
     <string name="all_users">Όλα τα προφίλ</string>
     <string name="integrity_msg_skipped">%1$d μηνύμα/τα παραλείφθηκε/καν</string>
     <string name="integrity_msg_bad_hash">κακό μήνυμα hash</string>
     <string name="integrity_msg_bad_id">κακό αναγνωριστικό μηνύματος</string>
-    <string name="answer_call">Απάντηση κλήσης</string>
     <string name="alert_title_msg_bad_id">Κακό αναγνωριστικό μηνύματος</string>
     <string name="settings_section_title_chats">Συνομιλίες</string>
     <string name="chat_database_imported">Η βάση δεδεδομένων της συνομιλίας εισάχθηκε</string>
     <string name="snd_conn_event_ratchet_sync_started">συμφωνία κρυπτογράφησης για %s…</string>
-    <string name="allow_calls_question">Να επιτραπούν οι κλήσεις;</string>
     <string name="block_for_all_question">Αποκλεισμός μέλους για όλους;</string>
     <string name="attempts_label">προσπάθειες</string>
     <string name="settings_section_title_chat_theme">Θέμα συνομιλίας</string>
-    <string name="cant_call_member_alert_title">Δεν είναι δυνατή η κλήση μέλους ομάδας</string>
     <string name="icon_descr_asked_to_receive">Ζήτησε να λάβει την εικόνα</string>
     <string name="network_session_mode_entity_description"><![CDATA[Μια ξεχωριστή σύνδεση TCP (και διαπιστευτήριο SOCKS) θα χρησιμοποιηθεί <b> για κάθε επαφή και μέλος ομάδας </b>.\n<b>Λάβε υπόψη</b>: εάν έχεις πολλές συνδέσεις, η κατανάλωση της μπαταρίας και της χρήσης ίντερνετ μπορεί να είναι σημαντικά υψηλότερη και ορισμένες συνδέσεις μπορεί να αποτύχουν.]]></string>
     <string name="add_contact_button_to_create_link_or_connect_via_link"><![CDATA[<b> Προσθήκη επαφής </b>: για να δημιουργήσεις ένα νέο σύνδεσμο πρόσκλησης ή να συνδεθείς μέσω ενός συνδέσμου που έλαβες.]]></string>
@@ -447,7 +423,6 @@
     <string name="remote_host_error_timeout"><![CDATA[Ο χρόνος σύνδεσης με το κινητό, εξαντλήθηκε <b>%s</b>]]></string>
     <string name="system_restricted_background_warn"><![CDATA[Για να ενεργοποιηθούν οι ειδοποιήσεις, επέλεξε <b>Χρήση μπαταρίας εφαρμογής</b> / <b>Απεριόριστη</b> στις ρυθμίσεις της εφαρμογής.]]></string>
     <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Για καλύτερη προστασία της ιδιωτικότητας, <b>το SENTINEL X τρέχει στο παρασκήνιο</b> αντί να χρησιμοποιεί ειδοποιήσεις push.]]></string>
-    <string name="system_restricted_background_in_call_warn"><![CDATA[Για να μπορείς να κάνεις κλήσεις στο παρασκήνιο, επέλεξε <b>Χρήση μπαταρίας εφαρμογής</b> / <b>Απεριόριστη</b> στις ρυθμίσεις της εφαρμογής.]]></string>
     <string name="operator_in_order_to_use_accept_conditions"><![CDATA[Για να χρησιμοποιήσεις τους διακομιστές του <b>%s</b>, αποδέξου τους όρους χρήσης.]]></string>
     <string name="connect_plan_you_are_already_connected_with_vName"><![CDATA[Είσαι ήδη συνδεδεμένος/η με <b>%1$s</b>.]]></string>
     <string name="connect_plan_you_are_already_connecting_to_vName"><![CDATA[Συνδέεσαι ήδη με <b>%1$s</b>.]]></string>
@@ -477,7 +452,6 @@
     <string name="clear_chat_question">Καθαρισμός συνομιλίας;</string>
     <string name="clear_note_folder_question">Καθαρισμός ιδιωτικών σημειώσεων;</string>
     <string name="clear_verification">Καθαρισμός επαλήθευσης</string>
-    <string name="call_desktop_permission_denied_chrome">Κάνε κλικ στο κουμπί πληροφοριών δίπλα στο πεδίο διεύθυνσης για να επιτρέψεις τη χρήση του μικροφώνου.</string>
     <string name="icon_descr_close_button">Κουμπί κλεισίματος</string>
     <string name="colored_text">χρωματισμένο</string>
     <string name="color_mode">Λειτουργία χρώματος</string>
@@ -490,7 +464,6 @@
     <string name="operator_conditions_of_use">Όροι χρήσης</string>
     <string name="operator_conditions_will_be_accepted_on">Οι όροι θα γίνουν αποδεκτοί στις: %s.</string>
     <string name="operator_conditions_accepted_for_enabled_operators_on">Οι όροι θα γίνουν αυτόματα αποδεκτοί για τους ενεργούς χειριστές στις: %s.</string>
-    <string name="configure_ICE_servers">Διαμορφωμένοι ICE διακομιστές</string>
     <string name="confirm_verb">Επιβεβαίωσε</string>
     <string name="confirm_delete_contact_question">Επιβεβαίωση διαγραφής επαφής;</string>
     <string name="confirm_database_upgrades">Επιβεβαίωση αναβαθμίσεων βάσης δεδομένων</string>
@@ -506,7 +479,6 @@
     <string name="compose_view_connect">Σύνδεση</string>
     <string name="multicast_connect_automatically">Αυτόματη σύνδεση</string>
     <string name="connect_via_member_address_alert_title">Απευθείας σύνδεση;</string>
-    <string name="callstate_connected">συνδεδεμένος</string>
     <string name="rcv_group_event_member_connected">συνδεδεμένος</string>
     <string name="group_member_status_connected">συνδεδεμένος</string>
     <string name="notification_contact_connected">Συνδεδεμένος</string>
@@ -518,7 +490,6 @@
     <string name="icon_descr_call_connecting">Σύνδεση κλήσης</string>
     <string name="group_member_status_introduced">σύνδεση (σε εξέλιξη)</string>
     <string name="group_member_status_intro_invitation">συνδέεται (μέσω πρόσκλησης)</string>
-    <string name="cant_call_contact_connecting_wait_alert_text">Σύνδεση με την επαφή, περίμενε ή δοκίμασε αργότερα!</string>
     <string name="connection_error_blocked">Σύνδεση μπλοκαρισμένη</string>
     <string name="connection_error_blocked_desc">Η σύνδεση έχει μπλοκαριστεί από τον χειριστή του διακομιστή:\n%1$s.</string>
     <string name="connection_not_ready">Η σύνδεση δεν είναι έτοιμη.</string>
@@ -534,7 +505,6 @@
     <string name="contact_deleted">Η επαφή διαγράφηκε!</string>
     <string name="cant_send_message_contact_disabled">η επαφή απενεργοποιήθηκε</string>
     <string name="notification_preview_somebody">Κρυμμένη επαφή:</string>
-    <string name="cant_call_contact_deleted_alert_text">Η επαφή διαγράφηκε.</string>
     <string name="cant_send_message_contact_not_ready">η επαφή δεν είναι έτοιμη</string>
     <string name="settings_section_title_contact_requests_from_groups">Αιτήσεις επαφών από ομάδες</string>
     <string name="chat_list_contacts">Επαφές</string>
@@ -699,7 +669,6 @@
     <string name="direct_messages_are_prohibited">Τα απευθείας μηνύματα μεταξύ των μελών, είναι απαγορευμένα.</string>
     <string name="direct_messages_are_prohibited_in_chat">Τα απευθείας μηνύματα μεταξύ των μελών, είναι απαγορευμένα σε αυτή τη συνομιλία</string>
     <string name="direct_messages_are_prohibited_in_group">Τα απευθείας μηνύματα μεταξύ των μελών, είναι απαγορευμένα σε αυτήν την ομάδα.</string>
-    <string name="no_call_on_lock_screen">Απενεργοποίηση</string>
     <string name="app_check_for_updates_notice_disable">Απενεργοποίηση</string>
     <string name="disable_automatic_deletion_question">Απενεργοποίηση αυτόματης διαγραφής μηνυμάτων;</string>
     <string name="send_receipts_disabled">απενεργοποιημένο</string>
@@ -765,10 +734,6 @@
     <string name="ttl_w">%dε</string>
     <string name="ttl_week">%d εβδομάδα</string>
     <string name="ttl_weeks">%d εβδομάδες</string>
-    <string name="status_e2e_encrypted">e2e κρυπτογραφημένο</string>
-    <string name="encrypted_audio_call">e2e κρυπτογραφημένη φωνητική κλήση</string>
-    <string name="encrypted_video_call">e2e κρυπτογραφημένη βιντεοκλήση</string>
-    <string name="audio_device_earpiece">Ακουστικό</string>
     <string name="edit_verb">Επεξεργάσου</string>
     <string name="edit_chat_list_menu_action">Επεξεργασία</string>
     <string name="icon_descr_edited">επεξεργάστηκε</string>
@@ -777,7 +742,6 @@
     <string name="icon_descr_email">Email</string>
     <string name="enable_receipts_all">Ενεργοποίηση</string>
     <string name="enable_automatic_deletion_question">Ενεργοποίηση αυτόματης διαγραφής μηνυμάτων</string>
-    <string name="allow_accepting_calls_from_lock_screen">Ενεργοποίηση φωνητικών κλήσεων από την οθόνη κλειδώματος μέσω των Ρυθμίσεων</string>
     <string name="enable_camera_access">Ενεργοποίηση πρόσβασης κάμερας</string>
     <string name="feature_enabled">ενεργοποιημένο</string>
     <string name="feature_enabled_for">Ενεργοποιημένο για</string>
@@ -810,8 +774,6 @@
     <string name="conn_event_ratchet_sync_required">απαιτείται επαναδιαπραγμάτευση κρυπτογράφησης</string>
     <string name="snd_conn_event_ratchet_sync_required">απαιτείται επαναδιαπραγμάτευση κρυπτογράφησης για %s</string>
     <string name="encrypt_local_files">Κρυπτογράφηση τοπικών αρχείων</string>
-    <string name="call_service_notification_end_call">Τερματισμός κλήσης</string>
-    <string name="callstate_ended">τερματίστηκε</string>
     <string name="enter_correct_passphrase">Εισήγαγε σωστή φράση πρόσβασης.</string>
     <string name="group_display_name_field">Εισήγαγε όνομα ομάδας:</string>
     <string name="la_enter_app_passcode">Εισήγαγε κωδικό πρόσβασης</string>
@@ -836,7 +798,6 @@
     <string name="sync_connection_question">Επιδιόρθωση σύνδεσης;</string>
     <string name="fix_connection_not_supported_by_contact">Η επιδιόρθωση δεν υποστηρίζεται από την επαφή</string>
     <string name="fix_connection_not_supported_by_group_member">Η επιδιόρθωση δεν υποστηρίζεται από μέλος ομάδας</string>
-    <string name="icon_descr_flip_camera">Αντιστροφή κάμερας</string>
     <string name="appearance_font_size">Μέγεθος γραμματοσειράς</string>
     <string name="report_archive_for_all_moderators">Για όλους τους διαχειριστές</string>
     <string name="for_chat_profile">Για το προφίλ συνομιλίας %s:</string>
@@ -869,8 +830,6 @@
     <string name="wallpaper_preview_hello_alice">Καλησπέρα!</string>
     <string name="wallpaper_preview_hello_bob">Καλημέρα!</string>
     <string name="permissions_grant_in_settings">Χορήγησε στις ρυθμίσεις</string>
-    <string name="permissions_required">Χορήγησε άδειες</string>
-    <string name="permissions_grant">Χορήγησε άδεια/ες για να κάνεις φωνητικές κλήσεις</string>
     <string name="info_row_group">Ομάδα</string>
     <string name="chat_banner_group">Ομάδα</string>
     <string name="connect_plan_group_already_exists">Η ομάδα υπάρχει ήδη!</string>
@@ -888,8 +847,6 @@
     <string name="chat_list_groups">Ομάδες</string>
     <string name="delete_group_for_all_members_cannot_undo_warning">Η ομάδα θα διαγραφεί για όλα τα μέλη – αυτή η ενέργεια δεν μπορεί να αναιρεθεί!</string>
     <string name="delete_group_for_self_cannot_undo_warning">Η ομάδα θα διαγραφεί για σένα – αυτή η ενέργεια δεν μπορεί να αναιρεθεί!</string>
-    <string name="icon_descr_hang_up">Τερματισμός κλήσης</string>
-    <string name="audio_device_wired_headphones">Ακουστικά</string>
     <string name="icon_descr_help">βοήθεια</string>
     <string name="settings_section_title_help">Βοήθεια</string>
     <string name="notification_preview_mode_hidden">Κρυφό</string>
@@ -908,14 +865,12 @@
     <string name="how_it_helps_privacy">Πως βοηθάει την ιδιωτικότητα</string>
     <string name="how_to_use_simplex_chat">Πως να το χρησιμοποιήσεις</string>
     <string name="how_to_use_markdown">Πως να χρησιμοποιήσεις markdown σύνταξη</string>
-    <string name="enter_one_ICE_server_per_line">ICE διακομιστές (ένας σε κάθε γραμμή)</string>
     <string name="if_you_cant_meet_in_person">Αν δεν μπορείς να συναντηθείς προσωπικά, δείξε τον QR κωδικό σε μια βιντεοκλήση ή μοιράσου τον σύνδεσμο.</string>
     <string name="if_you_choose_to_reject_the_sender_will_not_be_notified">Αν επιλέξεις να απορρίψεις, ο αποστολέας ΔΕΝ θα ειδοποιηθεί.</string>
     <string name="network_disable_socks_info">Αν επιβεβαιώσεις, οι διακομιστές μηνυμάτων θα μπορούν να δουν τη διεύθυνση IP σου, και ο πάροχός σου – σε ποιους διακομιστές συνδέεσαι.</string>
     <string name="if_you_enter_passcode_data_removed">Αν εισάγεις αυτόν τον κωδικό κατά το άνοιγμα της εφαρμογής, όλα τα δεδομένα της εφαρμογής θα διαγραφούν οριστικά!</string>
     <string name="if_you_enter_self_destruct_code">Αν εισάγεις τον κωδικό αυτοκαταστροφής κατά το άνοιγμα της εφαρμογής:</string>
     <string name="if_you_received_simplex_invitation_link_you_can_open_in_browser">Αν έλαβες σύνδεσμο πρόσκλησης για SENTINEL X, μπορείς να τον ανοίξεις στον περιηγητή σου:</string>
-    <string name="ignore">Αγνόησε</string>
     <string name="image_descr">Εικόνα</string>
     <string name="gallery_image_button">Εικόνα</string>
     <string name="image_saved">Η εικόνα αποθηκεύτηκε στη Συλλογή</string>
@@ -939,8 +894,6 @@
     <string name="description_via_contact_address_link_incognito">ανώνυμα μέσω συνδέσμου διεύθυνσης επαφής</string>
     <string name="description_via_group_link_incognito">ανώνυμα μέσω συνδέσμου ομάδας</string>
     <string name="description_via_one_time_link_incognito">ανώνυμα μέσω συνδέσμου 1-χρήσης</string>
-    <string name="incoming_audio_call">Εισερχόμενη φωνητική κλήση</string>
-    <string name="incoming_video_call">Εισερχόμενη βιντεοκλήση</string>
     <string name="incompatible_database_version">Ασύμβατη έκδοση βάσης δεδομένων</string>
     <string name="desktop_incompatible_version">Ασύμβατη έκδοση</string>
     <string name="incorrect_passcode">Λανθασμένος κωδικός πρόσβασης</string>
@@ -1035,7 +988,6 @@
     <string name="make_profile_private">Κάνε το προφίλ ιδιωτικό!</string>
     <string name="network_proxy_incorrect_config_desc">Βεβαιώσου ότι έχεις σωστή διαμόρφωση του διακομιστή μεσολάβησης.</string>
     <string name="import_theme_error_desc">Βεβαιώσου ότι το αρχείο έχει σωστή σύνταξη YAML. Κάνε εξαγωγή ενός θέματος για να έχεις παράδειγμα της δομής αρχείου των θεμάτων.</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">"Βεβαιώσου ότι οι διευθύνσεις των διακομιστών WebRTC ICE  έχουν σωστή μορφή, διαχωρίζονται με νέα γραμμή και δεν είναι διπλότυπες."</string>
     <string name="markdown_help">Βοήθεια στη Markdown σύνταξη</string>
     <string name="markdown_in_messages">Σύνταξη Markdown στα μηνύματα</string>
     <string name="mark_read">Επισήμανση ως αναγνωσμένο</string>
@@ -1098,7 +1050,6 @@
     <string name="message_too_large">Το μήνυμα είναι πολύ μεγάλο</string>
     <string name="delete_message_cannot_be_undone_warning">Το μήνυμα θα διαγραφεί - αυτό δεν μπορεί να αναιρεθεί!</string>
     <string name="delete_message_mark_deleted_warning">Το μήνυμα θα επισημανθεί για διαγραφή. Ο/Οι παραλήπτης/ες θα μπορούν να αποκαλύψουν αυτό το μήνυμα.</string>
-    <string name="permissions_record_audio">Μικρόφωνο</string>
     <string name="migrate_from_device_title">Μετεγκατάσταση συσκευής</string>
     <string name="migrate_from_another_device">Μετεγκατάσταση από άλλη συσκευή</string>
     <string name="migrate_to_device_title">Μετεγκατάσταση εδώ</string>
@@ -1158,7 +1109,6 @@
     <string name="thank_you_for_installing_simplex">Σε ευχαριστούμε που εγκατέστησες το SENTINEL X!</string>
     <string name="share_profile_via_link_alert_text">Η διεύθυνση θα είναι σύντομη και το προφίλ σου θα κοινοποιηθεί μέσω αυτής.</string>
     <string name="periodic_notifications_desc">Η εφαρμογή λαμβάνει νέα μηνύματα περιοδικά — καταναλώνει ένα μικρό ποσοστό της μπαταρίας ανά ημέρα. Η εφαρμογή δεν χρησιμοποιεί ειδοποιήσεις push — τα δεδομένα από τη συσκευή σου δεν αποστέλλονται στους διακομιστές.</string>
-    <string name="system_restricted_background_in_call_desc">Η εφαρμογή ενδέχεται να κλείσει μετά από 1 λεπτό στο παρασκήνιο.</string>
     <string name="onboarding_network_operators_app_will_use_different_operators">Η εφαρμογή προστατεύει το απόρρητό σου χρησιμοποιώντας διαφορετικούς χειριστές σε κάθε συνομιλία.</string>
     <string name="app_will_ask_to_confirm_unknown_file_servers">Η εφαρμογή θα ζητήσει επιβεβαίωση για λήψεις από άγνωστους διακομιστές αρχείων (εκτός από .onion ή όταν είναι ενεργοποιημένος ο διακομιστής μεσολάβησης SOCKS).</string>
     <string name="database_backup_can_be_restored">Η προσπάθεια αλλαγής της φράσης πρόσβασης της βάσης δεδομένων δεν ολοκληρώθηκε.</string>
@@ -1167,7 +1117,6 @@
     <string name="connection_you_accepted_will_be_cancelled">Η σύνδεση που αποδέχθηκες θα ακυρωθεί!</string>
     <string name="contact_you_shared_link_with_wont_be_able_to_connect">Η επαφή με την οποία μοιράστηκες αυτόν το σύνδεσμο, ΔΕΝ θα μπορεί να συνδεθεί!</string>
     <string name="database_initialization_error_desc">Η βάση δεδομένων δεν λειτουργεί σωστά. Πάτησε για να μάθεις περισσότερα.</string>
-    <string name="unable_to_open_browser_desc">Για τις κλήσεις απαιτείται ο προεπιλεγμένος περιηγητής. Ρύθμισε τον προεπιλεγμένο περιηγητή στο σύστημα σου και μοιράσου περισσότερες πληροφορίες με τους προγραμματιστές.</string>
     <string name="this_device_name_shared_with_mobile">Το όνομα της συσκευής θα κοινοποιηθεί στην εφαρμογή του συνδεδεμένου κινητού.</string>
     <string name="sync_connection_force_desc">Η κρυπτογράφηση λειτουργεί και η νέα κρυπτογράφηση δεν είναι απαραίτητη. Μπορεί να προκαλέσει σφάλματα σύνδεσης!</string>
     <string name="alert_text_msg_bad_hash">Ο κωδικός ελέγχου του προηγούμενου μηνύματος είναι διαφορετικός.</string>
@@ -1220,7 +1169,6 @@
     <string name="app_check_for_updates_notice_desc">Για να λαμβάνεις ειδοποιήσεις σχετικά με τις νέες εκδόσεις, ενεργοποίησε τον περιοδικό έλεγχο για σταθερές ή δοκιμαστικές εκδόσεις.</string>
     <string name="to_connect_via_link_title">Για να συνδεθείς μέσω συνδέσμου</string>
     <string name="scan_qr_to_connect_to_contact">Για να συνδεθείς, η επαφή σου μπορεί να σαρώσει τον κωδικό QR ή να χρησιμοποιήσει τον σύνδεσμο στην εφαρμογή.</string>
-    <string name="call_desktop_permission_denied_title">Για να πραγματοποιήσεις κλήσεις, επέτρεψε τη χρήση του μικροφώνου σου. Τερμάτισε την κλήση και προσπάθησε να καλέσεις ξανά.</string>
     <string name="images_limit_title">Πάρα πολλές εικόνες!</string>
     <string name="videos_limit_title">Πάρα πολλά βίντεο!</string>
     <string name="to_protect_against_your_link_replaced_compare_codes">Για να προστατευτείς από αντικατάσταση του συνδέσμου σου, μπορείς να συγκρίνεις τους κωδικούς ασφαλείας των επαφών σου.</string>
@@ -1308,13 +1256,11 @@
     <string name="use_servers_of_operator_x">Χρήση %s</string>
     <string name="smp_servers_use_server">Χρήση διακομιστή</string>
     <string name="operator_use_operator_toggle_description">Χρήση διακομιστών</string>
-    <string name="use_simplex_chat_servers__question">Χρήση διακομιστών SimpleX Chat;</string>
     <string name="network_socks_toggle_use_socks_proxy">Χρήση δικομιστή μεσολάβησης SOCKS</string>
     <string name="network_enable_socks">Χρήση διακομιστή μεσολάβησης SOCKS;</string>
     <string name="network_smp_web_port_footer">Χρήση της θύρας TCP %1$s όταν δεν έχει καθοριστεί θύρα.</string>
     <string name="network_smp_web_port_preset_footer">Χρήση της θύρας TCP 443 μόνο για προκαθορισμένους διακομιστές.</string>
     <string name="network_smp_web_port_toggle">Χρήση θύρας web</string>
-    <string name="using_simplex_chat_servers">Χρήση διακομιστών SimpleX Chat.</string>
     <string name="error_adding_members">Σφάλμα κατά την προσθήκη μέλους/ων</string>
     <string name="error_adding_server">Σφάλμα κατά την προσθήκη διακομιστή</string>
     <string name="error_blocking_member_for_all">Σφάλμα κατά το μπλοκάρισμα του μέλους, για όλους</string>
@@ -1348,13 +1294,10 @@
     <string name="migrate_from_device_error_exporting_archive">Σφάλμα κατά την εξαγωγή της βάσης δεδομένων συνομιλιών</string>
     <string name="error_forwarding_messages">Σφάλμα προώθησης μηνυμάτων</string>
     <string name="error_importing_database">Σφάλμα κατά την εισαγωγή της βάσης δεδομένων συνομιλιών</string>
-    <string name="error_initializing_web_view_wrong_arch">Σφάλμα κατά την αρχικοποίηση του WebView. Βεβαιώσου ότι έχεις εγκαταστήσει το WebView και ότι η υποστηριζόμενη αρχιτεκτονική είναι arm64.\nΣφάλμα: %s</string>
-    <string name="error_initializing_web_view">Σφάλμα κατά την αρχικοποίηση του WebView. Ενημέρωσε το σύστημά σου στη νέα έκδοση. Επικοινώνησε με τους προγραμματιστές.\nΣφάλμα: %s</string>
     <string name="error_joining_group">Σφάλμα κατά τη συμμετοχή στην ομάδα</string>
     <string name="error_loading_chat_tags">Σφάλμα κατά τη φόρτωση των λιστών συνομιλιών</string>
     <string name="error_loading_details">Σφάλμα κατά τη φόρτωση των λεπτομερειών</string>
     <string name="error_marking_member_support_chat_read">Σφάλμα επισήμανσης ως αναγνωσμένου</string>
-    <string name="unable_to_open_browser_title">Σφάλμα κατά το άνοιγμα του προγράμματος περιήγησης</string>
     <string name="error_preparing_contact">Σφάλμα κατά το άνοιγμα της συνομιλίας</string>
     <string name="error_preparing_group">Σφάλμα κατά το άνοιγμα της ομάδας</string>
     <string name="error_reading_passphrase">Σφάλμα κατά την ανάγνωση της φράσης πρόσβασης της βάσης δεδομένων</string>
@@ -1369,7 +1312,6 @@
     <string name="error_saving_database">Σφάλμα κατά την αποθήκευση της βάσης δεδομένων</string>
     <string name="error_saving_file">Σφάλμα κατά την αποθήκευση του αρχείου</string>
     <string name="error_saving_group_profile">Σφάλμα κατά την αποθήκευση του προφίλ ομάδας</string>
-    <string name="error_saving_ICE_servers">Σφάλμα κατά την αποθήκευση των διακομιστών ICE</string>
     <string name="network_proxy_incorrect_config_title">Σφάλμα κατά την αποθήκευση του διακομιστή μεσολάβησης</string>
     <string name="failed_to_save_servers">Σφάλμα κατά την αποθήκευση διακομιστών</string>
     <string name="migrate_from_device_error_saving_settings">Σφάλμα κατά την αποθήκευση των ρυθμίσεων</string>
@@ -1459,7 +1401,6 @@
     <string name="network_smp_proxy_fallback_prohibit">Όχι</string>
     <string name="privacy_chat_list_open_links_no">Όχι</string>
     <string name="la_no_app_password">Χωρίς κωδικό πρόσβασης εφαρμογής</string>
-    <string name="system_restricted_background_in_call_title">Χωρίς κλήσεις στο παρασκήνιο</string>
     <string name="onboarding_notifications_mode_off_desc_short">Χωρίς υπηρεσία παρασκηνίου</string>
     <string name="no_chats">Χωρίς συνομιλίες</string>
     <string name="no_chats_found">Δεν βρέθηκαν συνομιλίες</string>
@@ -1471,7 +1412,6 @@
     <string name="no_info_on_delivery">Δεν υπάρχουν πληροφορίες παράδοσης</string>
     <string name="no_details">χωρίς λεπτομέρειες</string>
     <string name="message_forwarded_desc">Δεν υπάρχει ακόμη άμεση σύνδεση, το μήνυμα προωθείται από το διαχειριστή.</string>
-    <string name="status_no_e2e_encryption">χωρίς κρυπτογράφηση e2e</string>
     <string name="no_filtered_chats">Καμία φιλτραρισμένη συνομιλία</string>
     <string name="no_filtered_contacts">Καμία φιλτραρισμένη επαφή</string>
     <string name="no_history">Χωρίς ιστορικό</string>
@@ -1560,9 +1500,7 @@
     <string name="connect_plan_open_new_chat">Άνοιξε νέα συνομιλία</string>
     <string name="connect_plan_open_new_group">Άνοιξε νέα ομάδα</string>
     <string name="open_port_in_firewall_title">Άνοιγμα θύρας στο τείχος προστασίας</string>
-    <string name="call_desktop_permission_denied_safari">Άνοιξε τις Ρυθμίσεις Safari / Ιστοσελίδες / Μικρόφωνο και στη συνέχεια επέλεξε Να επιτρέπεται για το localhost.</string>
     <string name="permissions_open_settings">Άνοιγμα ρυθμίσεων</string>
-    <string name="open_simplex_chat_to_accept_call">Άνοιξε το SimpleX Chat για να αποδεχθείς την κλήση</string>
     <string name="open_to_accept">Άνοιξε για να αποδεχθείς</string>
     <string name="open_to_connect">Άνοιξε για να συνδεθείς</string>
     <string name="group_preview_open_to_join">Άνοιξε για να συμμετάσχεις</string>
@@ -1598,7 +1536,6 @@
     <string name="paste_desktop_address">Επικόλληση διεύθυνσης υπολογιστή</string>
     <string name="paste_link">Επικόλληση συνδέσμου</string>
     <string name="paste_the_link_you_received">Επικόλλησε το σύνδεσμο που έλαβες</string>
-    <string name="call_connection_peer_to_peer">από άκρη-σε-άκρη</string>
     <string name="group_member_status_pending_approval_short">εκκρεμής</string>
     <string name="servers_info_subscriptions_connections_pending">Εκκρεμής</string>
     <string name="group_member_status_pending_approval">σε αναμονή έγκρισης</string>
@@ -1610,7 +1547,6 @@
     <string name="toast_permission_denied">Η άδεια απορρίφθηκε!</string>
     <string name="network_option_ping_count">Μέτρηση PING</string>
     <string name="network_option_ping_interval">εσωτερικό PING</string>
-    <string name="calls_prohibited_ask_to_enable_calls_alert_text">Παρακαλώ ζήτησε από την επαφή σου να ενεργοποιήσει τις κλήσεις.</string>
     <string name="ask_your_contact_to_enable_voice">Παρακαλώ ζήτησε από την επαφή σου να ενεργοποιήσει τα φωνητικά μηνύματα.</string>
     <string name="remote_ctrl_connection_stopped_desc">Έλεγξε ότι το κινητό και ο υπολογιστής είναι συνδεδεμένοι στο ίδιο τοπικό δίκτυο και ότι το τείχος προστασίας του υπολογιστή επιτρέπει τη σύνδεση.\nΕνημέρωσε τους προγραμματιστές για τυχόν άλλα προβλήματα.</string>
     <string name="error_parsing_uri_desc">Έλεγξε ότι ο σύνδεσμος SENTINEL X είναι σωστός.</string>
@@ -1689,10 +1625,8 @@
     <string name="chat_bottom_bar">Προσβάσιμη γραμμή εργαλείων συνομιλίας</string>
     <string name="whats_new_read_more">Διάβασε περισσότερα</string>
     <string name="send_receipts_disabled_alert_title">Οι αναφορές παράδοσης είναι απενεργοποιημένες</string>
-    <string name="callstate_received_answer">απάντηση που παραλήφθηκε…</string>
     <string name="info_row_received_at">Παραλήφθηκε στις</string>
     <string name="share_text_received_at">Παραλήφθηκε στις: %s</string>
-    <string name="callstate_received_confirmation">επιβεβαίωση που παραλήφθηκε…</string>
     <string name="color_received_message">Μήνυμα που παραλήφθηκε</string>
     <string name="received_message">Μήνυμα που παραλήφθηκε</string>
     <string name="servers_info_detailed_statistics_received_messages_header">Μηνύματα που παραλήφθηκαν</string>
@@ -1718,7 +1652,6 @@
     <string name="icon_descr_record_voice_message">Εγγραφή φωνητικού μηνύματος</string>
     <string name="refresh_qr_code">Ανανέωση</string>
     <string name="reject_contact_button">Απόρριψη</string>
-    <string name="reject">Απόρριψη</string>
     <string name="reject_pending_member_button">Απόρριψη</string>
     <string name="reject_contact_request">Απόρριψη αιτήματος επαφής</string>
     <string name="group_preview_rejected">απορρίφθηκε</string>
@@ -1726,8 +1659,6 @@
     <string name="callstatus_rejected">απορριφθείσα κλήση</string>
     <string name="icon_descr_call_rejected">Απορριφθείσα κλήση</string>
     <string name="reject_pending_member_alert_title">Απόρριψη μέλους;</string>
-    <string name="relay_server_if_necessary">Ο διακομιστής αναμετάδοσης χρησιμοποιείται μόνο αν είναι απαραίτητο. Οι άλλοι μπορούν να δουν τη διεύθυνση IP σου.</string>
-    <string name="relay_server_protects_ip">Ο διακομιστής αναμετάδοσης προστατεύει τη διεύθυνση IP σου, αλλά μπορεί να παρακολουθεί τη διάρκεια της κλήσης.</string>
     <string name="app_check_for_updates_button_remind_later">Υπενθύμιση αργότερα</string>
     <string name="remove_passphrase">Κατάργηση</string>
     <string name="remove_member_confirmation">Κατάργηση</string>
@@ -1808,7 +1739,6 @@
     <string name="rcv_group_event_2_members_connected">%s και %s συνδέθηκαν</string>
     <string name="sender_at_ts">%s στις %s</string>
     <string name="save_verb">Αποθήκευσε</string>
-    <string name="save_servers_button">Αποθήκευση</string>
     <string name="network_options_save">Αποθήκευση</string>
     <string name="save_admission_question">Αποθήκευση ρυθμίσεων εισόδου;</string>
     <string name="save_and_notify_contact">Αποθήκευση και ειδοποίηση επαφής</string>
@@ -1821,7 +1751,6 @@
     <string name="saved_from_chat_item_info_title">Αποθηκευμένο από</string>
     <string name="saved_from">αποθηκευμένο από</string>
     <string name="saved_message_title">Αποθηκευμένο μήνυμα</string>
-    <string name="saved_ICE_servers_will_be_removed">Οι αποθηκευμένοι διακομιστές WebRTC ICE θα αφαιρεθούν.</string>
     <string name="save_group_profile">Αποθήκευση προφίλ ομάδας</string>
     <string name="save_list">Αποθήκευση λίστας</string>
     <string name="save_passphrase_and_open_chat">Αποθήκευση φράσης πρόσβασης και άνοιγμα συνομιλίας</string>
@@ -1884,7 +1813,6 @@
     <string name="icon_descr_send_message">Αποστολή Μηνύματος</string>
     <string name="network_smp_proxy_fallback_allow_protected_description">Στείλε μηνύματα απευθείας όταν η διεύθυνση IP είναι προστατευμένη και ο διακομιστής σου ή ο διακομιστής προορισμού δεν υποστηρίζει ιδιωτική δρομολόγηση.</string>
     <string name="network_smp_proxy_fallback_allow_description">Στείλε μηνύματα απευθείας όταν ο διακομιστής σου ή ο διακομιστής προορισμού δεν υποστηρίζει ιδιωτική δρομολόγηση.</string>
-    <string name="cant_call_member_send_message_alert_text">Στείλε μήνυμα για να ενεργοποιήσεις τις κλήσεις.</string>
     <string name="send_receipts">Αποστολή αναφορών</string>
     <string name="compose_view_send_request">Αποστολή αιτήματος</string>
     <string name="compose_view_send_request_without_message">Αποστολή αιτήματος χωρίς μήνυμα</string>
@@ -1953,7 +1881,6 @@
     <string name="share_with_contacts">Διαμοιρασμός με τις επαφές</string>
     <string name="group_short_descr_field">Σύντομη περιγραφή:</string>
     <string name="short_link_button_text">Σύντομος σύνδεσμος</string>
-    <string name="show_call_on_lock_screen">Εμφάνιση</string>
     <string name="show_dev_options">Εμφάνιση:</string>
     <string name="terminal_always_visible">Εμφάνιση κονσόλας τερματικού σε νέο παράθυρο</string>
     <string name="notification_preview_mode_message_desc">Εμφάνιση επαφής και μηνύματος</string>
@@ -1976,7 +1903,6 @@
     <string name="system_restricted_background_desc">Το SENTINEL X δεν μπορεί να λειτουργήσει στο παρασκήνιο. Θα λαμβάνεις τις ειδοποιήσεις μόνο όταν η εφαρμογή είναι σε λειτουργία.</string>
     <string name="simplex_link_channel">Σύνδεσμος καναλιού SENTINEL X</string>
     <string name="onboarding_network_operators_simplex_flux_agreement">Η SimpleX Chat και η Flux σύναψαν συμφωνία για την ενσωμάτωση των διακομιστών που λειτουργεί η Flux, στην εφαρμογή.</string>
-    <string name="ntf_channel_calls">Κλήσεις SimpleX Chat</string>
     <string name="ntf_channel_messages">Μηνύματα SimpleX Chat</string>
     <string name="simplex_service_notification_title">Υπηρεσία SimpleX Chat</string>
     <string name="simplex_link_contact">Διεύθυνση επικοινωνίας SENTINEL X</string>
@@ -1990,7 +1916,6 @@
     <string name="la_lock_mode">Λειτουργία SENTINEL X Lock</string>
     <string name="lock_not_enabled">Το SENTINEL X Lock δεν είναι ενεργοποιημένο!</string>
     <string name="auth_simplex_lock_turned_on">Το SENTINEL X Lock είναι ενεργοποιημένο</string>
-    <string name="image_descr_simplex_logo">SimpleX Logo</string>
     <string name="core_simplexmq_version">simplexmq: v%s (%2s)</string>
     <string name="simplex_link_invitation">Πρόσκληση 1-χρήσης SENTINEL X</string>
     <string name="simplex_link_relay">Σύνδεσμος αναμεταδότη SENTINEL X</string>
@@ -2009,12 +1934,8 @@
     <string name="chat_database_exported_not_all_files">Κάποιο/α αρχείο/α δεν εξήχθησαν</string>
     <string name="non_fatal_errors_occured_during_import">Κατά την εισαγωγή προέκυψαν ορισμένα μη κρίσιμα σφάλματα:</string>
     <string name="smp_servers_test_some_failed">Ορισμένοι διακομιστές απέτυχαν στη δοκιμή:</string>
-    <string name="icon_descr_sound_muted">Ήχος σε σίγαση</string>
     <string name="report_reason_spam">Spam</string>
     <string name="blocking_reason_spam">Spam</string>
-    <string name="audio_device_speaker">Ηχείο</string>
-    <string name="icon_descr_speaker_off">Απενεργοποίηση ηχείου</string>
-    <string name="icon_descr_speaker_on">Εεργοποίηση ηχείου</string>
     <string name="recipient_colon_delivery_status">%s: %s</string>
     <string name="group_members_n">%s, %s και %d μέλη</string>
     <string name="rcv_group_event_n_members_connected">%s, %s και %d άλλα μέλη συνδεδεμένα</string>
@@ -2026,7 +1947,6 @@
     <string name="star_on_github">Αστέρι στο GitHub</string>
     <string name="migrate_from_device_start_chat">Εκκίνηση συνομιλίας</string>
     <string name="start_chat_question">Εκκίνηση συνομιλίας;</string>
-    <string name="callstate_starting">εκκινεί…</string>
     <string name="servers_info_starting_from">Εκκινεί από %s.</string>
     <string name="servers_info_private_data_disclaimer">Εκκινεί από %s.\nΌλα τα δεδομένα παραμένουν ιδιωτικά στη συσκευή σου.</string>
     <string name="add_contact_or_create_group">Εκκίνηση νέας συνομιλίας</string>
@@ -2071,15 +1991,8 @@
     <string name="description_via_contact_address_link">μέσω του συνδέσμου διεύθυνσης επαφής</string>
     <string name="description_via_group_link">μέσω συνδέσμου ομάδας</string>
     <string name="description_via_one_time_link">μέσω συνδέσμου 1-χρήσης</string>
-    <string name="call_connection_via_relay">μέσω αναμεταδότη</string>
-    <string name="info_view_video_button">βίντεο</string>
     <string name="video_descr">Βίντεο</string>
     <string name="gallery_video_button">Βίντεο</string>
-    <string name="icon_descr_video_call">βιντεοκλήση</string>
-    <string name="call_service_notification_video_call">Βιντεοκλήση</string>
-    <string name="video_call_no_encryption">βιντεοκλήση (χωρίς κρυπτογράφηση e2e)</string>
-    <string name="icon_descr_video_off">Βίντεο απενεργοποιημένο</string>
-    <string name="icon_descr_video_on">Βίντεο ενεργοποιημένο</string>
     <string name="icon_descr_video_snd_complete">Βίντεο απεστάλη</string>
     <string name="video_will_be_received_when_contact_completes_uploading">Το βίντεο θα ληφθεί όταν η επαφή σου ολοκληρώσει τη μεταφόρτωσή του.</string>
     <string name="video_will_be_received_when_contact_is_online">Το βίντεο θα ληφθεί όταν η επαφή σου είναι συνδεδεμένη, παρακαλώ περίμενε ή έλεγξε αργότερα!</string>
@@ -2095,8 +2008,6 @@
     <string name="voice_prohibited_in_this_chat">Τα φωνητικά μηνύματα απαγορεύονται σε αυτήν τη συνομιλία.</string>
     <string name="voice_messages_not_allowed">Τα φωνητικά μηνύματα δεν επιτρέπονται</string>
     <string name="voice_messages_prohibited">Τα φωνητικά μηνύματα απαγορεύονται!</string>
-    <string name="callstate_waiting_for_answer">αναμονή για απάντηση…</string>
-    <string name="callstate_waiting_for_confirmation">αναμονή για επιβεβαίωση…</string>
     <string name="waiting_for_desktop">Αναμονή για τον υπολογιστή…</string>
     <string name="waiting_for_file">Αναμονή για το αρχείο</string>
     <string name="icon_descr_waiting_for_image">Αναμονή για την εικόνα</string>
@@ -2109,7 +2020,6 @@
     <string name="contact_wants_to_connect_with_you">θέλει να συνδεθεί μαζί σου!</string>
     <string name="migrate_from_device_starting_chat_on_multiple_devices_unsupported">Προειδοποίηση: η έναρξη συνομιλίας σε πολλαπλές συσκευές δεν υποστηρίζεται και θα προκαλέσει σφάλματα στην παράδοση των μηνυμάτων.</string>
     <string name="database_downgrade_warning">Προειδοποίηση: ενδέχεται να χάσεις ορισμένα δεδομένα!</string>
-    <string name="webrtc_ice_servers">Διακομιστές WebRTC ICE</string>
     <string name="custom_time_unit_weeks">εβδομάδες</string>
     <string name="personal_welcome">Καλωσόρισες %1$s!</string>
     <string name="button_welcome_message">Μήνυμα καλωσορίσματος</string>
@@ -2193,10 +2103,8 @@
     <string name="chat_database_exported_migrate">Μπορείς να μεταφέρεις την εξαγώμενη βάση δεδομένων.</string>
     <string name="chat_database_exported_save">Μπορείς να αποθηκεύσεις το εξαγώμενο αρχείο.</string>
     <string name="you_must_use_the_most_recent_version_of_database">Πρέπει να χρησιμοποιήσεις την πιο πρόσφατη έκδοση της βάσης δεδομένων συνομιλιών σου σε ΜΟΝΟ μία συσκευή, διαφορετικά ενδέχεται να σταματήσεις να λαμβάνεις μηνύματα από ορισμένες επαφές.</string>
-    <string name="you_need_to_allow_calls">Πρέπει να επιτρέψεις στην επαφή σου να σε καλέσει για να μπορείς να την καλέσεις πίσω.</string>
     <string name="you_need_to_allow_to_send_voice">Για να μπορείς να στέλνεις φωνητικά μηνύματα, πρέπει να επιτρέψεις στην επαφή σου να στέλνει φωνητικά μηνύματα.</string>
     <string name="chat_banner_your_business_contact">Η επαγγελματική σου επαφή</string>
-    <string name="your_calls">Η κλήσεις σου</string>
     <string name="your_chat_database">Η βάση δεδομένων συνομιλιών σου</string>
     <string name="database_is_not_encrypted">Η βάση δεδομένων συνομιλιών σου δεν είναι κρυπτογραφημένη - όρισε μία φράση πρόσβασης για να την προστατεύσεις.</string>
     <string name="your_chat_profiles">Τα προφίλ συνομιλιών σου</string>

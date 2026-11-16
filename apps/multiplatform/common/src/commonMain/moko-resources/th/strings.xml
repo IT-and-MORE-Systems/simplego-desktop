@@ -7,7 +7,6 @@
     <string name="accept_contact_incognito_button">ยอมรับโหมดไม่ระบุตัวตน</string>
     <string name="about_simplex_chat">เกี่ยวกับ SENTINEL X</string>
     <string name="callstatus_accepted">รับสายแล้ว</string>
-    <string name="accept_call_on_lock_screen">รับ</string>
     <string name="chat_item_ttl_week">1 สัปดาห์</string>
     <string name="color_primary">สีเน้น</string>
     <string name="accept_feature">รับ</string>
@@ -26,7 +25,6 @@
     <string name="app_version_code">รุ่นแอป: %s</string>
     <string name="full_backup">การสํารองข้อมูลแอป</string>
     <string name="empty_chat_profile_is_created">โปรไฟล์แชทที่ว่างเปล่าพร้อมชื่อที่ให้ไว้ได้ถูกสร้างขึ้นและแอปจะเปิดตามปกติ</string>
-    <string name="audio_call_no_encryption">การโทรด้วยเสียง (ไม่ได้ encrypt จากต้นจนจบ)</string>
     <string name="notifications_mode_off_desc">แอปสามารถรับการแจ้งเตือนได้เฉพาะเมื่อกำลังทำงานอยู่เท่านั้น โดยจะไม่มีการเริ่มบริการพื้นหลัง</string>
     <string name="appearance_settings">รูปร่างลักษณะ</string>
     <string name="network_session_mode_user_description"><![CDATA[การเชื่อมต่อ TCP (และข้อมูลรับรอง SOCKS) แบบแยกต่างหาก จะถูกใช้ <b> สําหรับแต่ละโปรไฟล์แชทที่คุณมีในแอป </b>]]></string>
@@ -47,12 +45,6 @@
     <string name="app_version_title">เวอร์ชันแอป</string>
     <string name="app_version_name">เวอร์ชันแอป: v%s</string>
     <string name="all_your_contacts_will_remain_connected">ผู้ติดต่อทั้งหมดของคุณจะยังคงเชื่อมต่ออยู่.</string>
-    <string name="always_use_relay">ใช้รีเลย์เสมอ</string>
-    <string name="icon_descr_audio_call">โทรด้วยเสียง</string>
-    <string name="settings_audio_video_calls">การโทรด้วยเสียงและวิดีโอ</string>
-    <string name="icon_descr_audio_off">ปิดเสียง</string>
-    <string name="icon_descr_audio_on">เปิดเสียง</string>
-    <string name="answer_call">รับสาย</string>
     <string name="app_passcode_replaced_with_self_destruct">รหัสผ่านแอปจะถูกแทนที่ด้วยรหัสผ่านที่ทำลายตัวเอง</string>
     <string name="button_add_welcome_message">เพิ่มข้อความต้อนรับ</string>
     <string name="allow_your_contacts_irreversibly_delete">อนุญาตให้ผู้ติดต่อของคุณลบข้อความที่ส่งแล้วอย่างถาวร</string>
@@ -93,7 +85,6 @@
     <string name="callstatus_error">การโทรผิดพลาด</string>
     <string name="callstatus_ended">สิ้นสุดการโทร %1$s</string>
     <string name="icon_descr_call_progress">กําลังโทร</string>
-    <string name="settings_section_title_calls">โทร</string>
     <string name="turning_off_service_and_periodic">การเพิ่มประสิทธิภาพแบตเตอรี่ทํางานอยู่ บริการพื้นหลังและคําขอข้อความใหม่เป็นระยะจะถูกปิด คุณสามารถเปิดใช้งานอีกครั้งผ่านการตั้งค่า</string>
     <string name="onboarding_notifications_mode_off_desc"><![CDATA[<b> ดีที่สุดสําหรับแบตเตอรี่ </b> คุณจะได้รับการแจ้งเตือนเฉพาะเมื่อแอปกําลังทํางานอยู่ (ไม่มีบริการพื้นหลัง)]]></string>
     <string name="onboarding_notifications_mode_periodic_desc"><![CDATA[<b> ดีสำหรับแบตเตอรี่ </b> บริการพื้นหลังจะตรวจสอบข้อความทุกๆ 10 นาที คุณอาจไม่ได้รับสายหรือข้อความด่วน]]></string>
@@ -105,8 +96,6 @@
     <string name="callstatus_calling">กำลังโทร…</string>
     <string name="callstatus_in_progress">กําลังโทร</string>
     <string name="onboarding_notifications_mode_service_desc"><![CDATA[<b> ใช้แบตเตอรี่มากขึ้น </b>! บริการพื้นหลังจะทํางานเสมอ - การแจ้งเตือนจะปรากฏขึ้นทันทีที่มีข้อความ]]></string>
-    <string name="call_already_ended">สิ้นสุดการโทรแล้ว!</string>
-    <string name="call_on_lock_screen">โทรบนหน้าจอล็อค:</string>
     <string name="icon_descr_call_ended">สิ้นสุดการโทร</string>
     <string name="alert_title_msg_bad_id">ID ข้อความที่ไม่ดี</string>
     <string name="impossible_to_recover_passphrase"><![CDATA[<b>โปรดทราบ</b>: คุณจะไม่สามารถกู้คืนหรือเปลี่ยนรหัสผ่านได้หากคุณทำรหัสผ่านหาย]]></string>
@@ -187,7 +176,6 @@
     <string name="chat_console">คอนโซลแชท</string>
     <string name="smp_servers_check_address">ตรวจสอบที่อยู่เซิร์ฟเวอร์แล้วลองอีกครั้ง</string>
     <string name="contribute">มีส่วนช่วย</string>
-    <string name="configure_ICE_servers">กำหนดค่าเซิร์ฟเวอร์ ICE</string>
     <string name="network_session_mode_user">โปรไฟล์แชท</string>
     <string name="network_session_mode_entity">การเชื่อมต่อ</string>
     <string name="core_version">เวอร์ชันหลัก: v%s</string>
@@ -198,11 +186,7 @@
     <string name="create_profile">สร้างโปรไฟล์</string>
     <string name="colored_text">มีสี</string>
     <string name="callstatus_connecting">กําลังเชื่อมต่อสาย…</string>
-    <string name="callstate_connected">เชื่อมต่อสำเร็จ</string>
-    <string name="callstate_connecting">กำลังเชื่อมต่อ…</string>
     <string name="create_your_profile">สร้างโปรไฟล์ของคุณ</string>
-    <string name="status_contact_has_e2e_encryption">ผู้ติดต่อมีการ encrypt จากต้นจนจบ</string>
-    <string name="status_contact_has_no_e2e_encryption">ผู้ติดต่อไม่มีการ encrypt จากต้นจนจบ</string>
     <string name="confirm_passcode">ยืนยันรหัสผ่าน</string>
     <string name="change_self_destruct_passcode">เปลี่ยนรหัสผ่านแบบทำลายตัวเอง</string>
     <string name="settings_section_title_chats">แชท</string>
@@ -326,8 +310,6 @@
     <string name="how_to_use_simplex_chat">วิธีการใช้งาน</string>
     <string name="smp_servers_enter_manually">ใส่เซิร์ฟเวอร์ด้วยตนเอง</string>
     <string name="smp_servers_delete_server">ลบเซิร์ฟเวอร์</string>
-    <string name="enter_one_ICE_server_per_line">เซิร์ฟเวอร์ ICE (หนึ่งเครื่องต่อสาย)</string>
-    <string name="error_saving_ICE_servers">เกิดข้อผิดพลาดในการบันทึกเซิร์ฟเวอร์ ICE</string>
     <string name="host_verb">โฮสต์</string>
     <string name="hide_dev_options">ซ่อน:</string>
     <string name="delete_address__question">ลบที่อยู่?</string>
@@ -343,14 +325,6 @@
     <string name="display_name">ชื่อที่แสดง</string>
     <string name="display_name_cannot_contain_whitespace">ชื่อที่แสดงต้องไม่มีช่องว่าง</string>
     <string name="how_to_use_markdown">วิธีใช้มาร์กดาวน์</string>
-    <string name="callstate_ended">สิ้นสุดลงแล้ว</string>
-    <string name="encrypted_audio_call">การโทรเสียงแบบ encrypted จากต้นจนจบ</string>
-    <string name="encrypted_video_call">การโทรวิดีแบบ encrypted จากต้นจนจบ</string>
-    <string name="no_call_on_lock_screen">ปิดการใช้งาน</string>
-    <string name="status_e2e_encrypted">encrypted จากต้นจนจบ</string>
-    <string name="allow_accepting_calls_from_lock_screen">เปิดใช้งานการโทรจากหน้าจอล็อคผ่านการตั้งค่า</string>
-    <string name="icon_descr_hang_up">วางสาย</string>
-    <string name="icon_descr_flip_camera">พลิกกล้อง</string>
     <string name="integrity_msg_duplicate">ข้อความที่ซ้ำกัน</string>
     <string name="enable_lock">เปิดใช้งานการล็อค</string>
     <string name="enabled_self_destruct_passcode">เปิดใช้งานรหัสผ่านแบบทําลายตัวเอง</string>
@@ -514,10 +488,7 @@
     <string name="italic_text">ตัวเอียง</string>
     <string name="make_private_connection">สร้างการเชื่อมต่อแบบส่วนตัว</string>
     <string name="onboarding_notifications_mode_subtitle">สามารถเปลี่ยนแปลงได้ในภายหลังผ่านการตั้งค่า</string>
-    <string name="incoming_video_call">สายวิดีโอเข้ามา</string>
     <string name="onboarding_notifications_mode_service">ทันที</string>
-    <string name="incoming_audio_call">สายเรียกเข้า</string>
-    <string name="ignore">ไม่สนใจ</string>
     <string name="alert_text_fragment_encryption_out_of_sync_old_database">สามารถเกิดขึ้นได้เมื่อคุณหรือการเชื่อมต่อของคุณใช้การสํารองข้อมูลฐานข้อมูลเก่า</string>
     <string name="lock_mode">โหมดล็อค</string>
     <string name="incorrect_passcode">รหัสผ่านไม่ถูกต้อง</string>
@@ -593,7 +564,6 @@
     <string name="mark_code_verified">ทําเครื่องหมายว่ายืนยันแล้ว</string>
     <string name="markdown_help">ช่วยมาร์คดาวน์</string>
     <string name="markdown_in_messages">Markdown ในข้อความ</string>
-    <string name="ensure_ICE_server_address_are_correct_format_and_unique">ตรวจสอบให้แน่ใจว่าที่อยู่เซิร์ฟเวอร์ WebRTC ICE อยู่ในรูปแบบที่ถูกต้อง แยกบรรทัดและไม่ซ้ำกัน</string>
     <string name="network_and_servers">เครือข่ายและเซิร์ฟเวอร์</string>
     <string name="network_settings_title">การตั้งค่าเครือข่าย</string>
     <string name="network_use_onion_hosts_required_desc">จำเป็นต้องมีโฮสต์หัวหอมสำหรับการเชื่อมต่อ</string>
@@ -603,10 +573,7 @@
     <string name="callstatus_missed">สายที่ไม่ได้รับ</string>
     <string name="onboarding_notifications_mode_periodic">เป็นระยะ</string>
     <string name="paste_the_link_you_received">แปะลิงก์ที่ได้รับ</string>
-    <string name="status_no_e2e_encryption">ไม่มีการ encrypt จากต้นจนจบ</string>
     <string name="open_verb">เปิด</string>
-    <string name="open_simplex_chat_to_accept_call">เปิด SimpleX Chat เพื่อรับสาย</string>
-    <string name="call_connection_peer_to_peer">เพื่อนต่อเพื่อน</string>
     <string name="icon_descr_call_pending_sent">รอดำเนินการสาย</string>
     <string name="icon_descr_call_missed">สายที่ไม่ได้รับ</string>
     <string name="new_passcode">รหัสผ่านใหม่</string>
@@ -685,8 +652,6 @@
     <string name="rate_the_app">ให้คะแนนแอป</string>
     <string name="port_verb">พอร์ต</string>
     <string name="network_proxy_port">พอร์ต %d</string>
-    <string name="callstate_received_answer">ได้รับคำตอบ…</string>
-    <string name="callstate_received_confirmation">ได้รับการยืนยัน…</string>
     <string name="onboarding_notifications_mode_title">การแจ้งเตือนส่วนตัว</string>
     <string name="alert_text_fragment_please_report_to_developers">โปรดรายงานไปยังผู้พัฒนาแอป</string>
     <string name="privacy_and_security">ความเป็นส่วนตัวและความปลอดภัย</string>
@@ -726,16 +691,12 @@
     <string name="icon_descr_record_voice_message">บันทึกข้อความเสียง</string>
     <string name="reset_verb">รีเซ็ต</string>
     <string name="reject_contact_button">ปฏิเสธ</string>
-    <string name="save_servers_button">บันทึก</string>
     <string name="network_use_onion_hosts_required">ที่จำเป็น</string>
     <string name="save_auto_accept_settings">บันทึกการตั้งค่าการยอมรับอัตโนมัติ</string>
     <string name="save_and_notify_contact">บันทึกและแจ้งผู้ติดต่อ</string>
     <string name="save_and_notify_contacts">บันทึกและแจ้งผู้ติดต่อ</string>
     <string name="save_and_notify_group_members">บันทึกและแจ้งให้สมาชิกในกลุ่มทราบ</string>
     <string name="callstatus_rejected">สายถูกปฏิเสธ</string>
-    <string name="reject">ปฏิเสธ</string>
-    <string name="relay_server_if_necessary">ใช้เซิร์ฟเวอร์รีเลย์ในกรณีที่จำเป็นเท่านั้น บุคคลอื่นสามารถสังเกตที่อยู่ IP ของคุณได้</string>
-    <string name="relay_server_protects_ip">เซิร์ฟเวอร์รีเลย์ปกป้องที่อยู่ IP ของคุณ แต่สามารถสังเกตระยะเวลาของการโทรได้</string>
     <string name="icon_descr_call_rejected">สายถูกปฏิเสธ</string>
     <string name="run_chat_section">เรียกใช้แชท</string>
     <string name="restart_the_app_to_use_imported_chat_database">รีสตาร์ทแอปเพื่อใช้ฐานข้อมูลการแชทที่นำเข้า</string>
@@ -813,7 +774,6 @@
     <string name="smp_servers_test_failed">การทดสอบเซิร์ฟเวอร์ล้มเหลว!</string>
     <string name="smp_servers_scan_qr">สแกนคิวอาร์โค้ดของเซิร์ฟเวอร์</string>
     <string name="smp_save_servers_question">บันทึกเซิร์ฟเวอร์?</string>
-    <string name="saved_ICE_servers_will_be_removed">เซิร์ฟเวอร์ WebRTC ICE ที่บันทึกไว้จะถูกลบออก</string>
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[ตั้ง <i>ใช้โฮสต์ .onion</i> เป็น ไม่ หากพร็อกซี SOCKS ไม่รองรับ]]></string>
     <string name="show_dev_options">แสดง:</string>
     <string name="show_developer_options">แสดงตัวเลือกสําหรับนักพัฒนาซอฟต์แวร์</string>
@@ -821,7 +781,6 @@
     <string name="share_address_with_contacts_question">แชร์ที่อยู่กับผู้ติดต่อ?</string>
     <string name="share_with_contacts">แชร์กับผู้ติดต่อ</string>
     <string name="save_preferences_question">บันทึกการตั้งค่า?</string>
-    <string name="show_call_on_lock_screen">แสดง</string>
     <string name="send_link_previews">ส่งตัวอย่างลิงก์</string>
     <string name="self_destruct">ทําลายตัวเอง</string>
     <string name="save_passphrase_in_keychain">บันทึกรหัสผ่านใน Keystore</string>
@@ -840,7 +799,6 @@
     <string name="non_fatal_errors_occured_during_import">ข้อผิดพลาดที่ไม่ร้ายแรงบางอย่างเกิดขึ้นระหว่างการนำเข้า - คุณอาจดูรายละเอียดเพิ่มเติมได้ที่คอนโซล Chat</string>
     <string name="star_on_github">ติดดาวบน GitHub</string>
     <string name="switch_verb">เปลี่ยน</string>
-    <string name="callstate_starting">กำลังเริ่มต้น…</string>
     <string name="stop_chat_to_export_import_or_delete_chat_database">หยุดแชทเพื่อส่งออก นำเข้า หรือลบฐานข้อมูลแชท คุณจะไม่สามารถรับและส่งข้อความได้ในขณะที่การแชทหยุดลง</string>
     <string name="stop_sharing_address">หยุดแชร์ที่อยู่ไหม?</string>
     <string name="language_system">ระบบ</string>
@@ -860,7 +818,6 @@
     <string name="error_smp_test_failed_at_step">การทดสอบล้มเหลวในขั้นตอน %s</string>
     <string name="periodic_notifications_desc">แอปดึงข้อความใหม่เป็นระยะ — แอปใช้แบตเตอรี่เพียงไม่กี่เปอร์เซ็นต์ต่อวัน แอปไม่ได้ใช้การแจ้งเตือนแบบพุช — ข้อมูลจากอุปกรณ์ของคุณจะไม่ถูกส่งไปยังเซิร์ฟเวอร์</string>
     <string name="database_initialization_error_desc">ฐานข้อมูลทำงานไม่ถูกต้อง แตะเพื่อเรียนรู้เพิ่มเติม</string>
-    <string name="ntf_channel_calls">การโทร SimpleX Chat</string>
     <string name="ntf_channel_messages">ข้อความแชท SimpleX</string>
     <string name="settings_notification_preview_mode_title">แสดงตัวอย่าง</string>
     <string name="notifications_mode_periodic">เริ่มเป็นระยะ</string>
@@ -890,8 +847,6 @@
     <string name="smp_servers_test_some_failed">บางเซิร์ฟเวอร์ผ่านการทดสอบล้มเหลว:</string>
     <string name="network_socks_proxy_settings">การตั้งค่าพร็อกซี SOCKS</string>
     <string name="core_simplexmq_version">Simplexmq: v%s (%2s)</string>
-    <string name="icon_descr_speaker_off">ปิดลำโพง</string>
-    <string name="icon_descr_speaker_on">เปิดลำโพง</string>
     <string name="alert_title_skipped_messages">ข้อความที่ข้ามไป</string>
     <string name="submit_passcode">ส่ง</string>
     <string name="la_mode_system">ระบบ</string>
@@ -909,10 +864,6 @@
     <string name="network_session_mode_transport_isolation">การแยกการขนส่ง</string>
     <string name="unhide_chat_profile">ยกเลิกการซ่อนโปรไฟล์การแชท</string>
     <string name="update_database">อัปเดต</string>
-    <string name="use_simplex_chat_servers__question">ใช้เซิร์ฟเวอร์ SimpleX Chat ไหม?</string>
-    <string name="video_call_no_encryption">การสนทนาทางวิดีโอ (ไม่ได้ encrypt จากต้นจนจบ)</string>
-    <string name="using_simplex_chat_servers">กำลังใช้เซิร์ฟเวอร์ SimpleX Chat อยู่</string>
-    <string name="callstate_waiting_for_confirmation">รอการยืนยัน…</string>
     <string name="whats_new">มีอะไรใหม่</string>
     <string name="onboarding_notifications_mode_off">เมื่อแอพกำลังทำงาน</string>
     <string name="incognito_info_share">เมื่อคุณแชร์โปรไฟล์ที่ไม่ระบุตัวตนกับใครสักคน โปรไฟล์นี้จะใช้สำหรับกลุ่มที่พวกเขาเชิญคุณ</string>
@@ -992,7 +943,6 @@
     <string name="you_accepted_connection">คุณยอมรับการเชื่อมต่อแล้ว</string>
     <string name="contact_wants_to_connect_with_you">ต้องการเชื่อมต่อกับคุณ!</string>
     <string name="alert_text_connection_pending_they_need_to_be_online_can_delete_and_retry">ผู้ติดต่อของคุณจะต้องออนไลน์เพื่อให้การเชื่อมต่อเสร็จสมบูรณ์ \nคุณสามารถยกเลิกการเชื่อมต่อนี้และลบผู้ติดต่อออก (และลองใหม่ในภายหลังด้วยลิงก์ใหม่)</string>
-    <string name="image_descr_simplex_logo">โลโก้ SimpleX</string>
     <string name="you_will_be_connected_when_group_host_device_is_online">คุณจะเชื่อมต่อกับกลุ่มเมื่ออุปกรณ์โฮสต์ของกลุ่มออนไลน์อยู่ โปรดรอหรือตรวจสอบภายหลัง!</string>
     <string name="you_will_be_connected_when_your_connection_request_is_accepted">คุณจะเชื่อมต่อเมื่อคำขอเชื่อมต่อของคุณได้รับการยอมรับ โปรดรอหรือตรวจสอบในภายหลัง!</string>
     <string name="you_will_be_connected_when_your_contacts_device_is_online">คุณจะเชื่อมต่อเมื่ออุปกรณ์ของผู้ติดต่อของคุณออนไลน์อยู่ โปรดรอหรือตรวจสอบภายหลัง!</string>
@@ -1004,7 +954,6 @@
     <string name="smp_servers_your_server_address">ที่อยู่เซิร์ฟเวอร์ของคุณ</string>
     <string name="smp_servers_per_user">เซิร์ฟเวอร์สำหรับการเชื่อมต่อใหม่ของโปรไฟล์การแชทปัจจุบันของคุณ</string>
     <string name="smp_servers_use_server_for_new_conn">ใช้สำหรับการเชื่อมต่อใหม่</string>
-    <string name="your_ICE_servers">เซิร์ฟเวอร์ ICE ของคุณ</string>
     <string name="network_socks_toggle_use_socks_proxy">ใช้พร็อกซี SOCKS</string>
     <string name="network_disable_socks">ใช้การเชื่อมต่ออินเทอร์เน็ตโดยตรงหรือไม่?</string>
     <string name="network_enable_socks">ใช้พร็อกซี SOCKS หรือไม่?</string>
@@ -1015,13 +964,6 @@
     <string name="profile_is_only_shared_with_your_contacts">โปรไฟล์นี้แชร์กับผู้ติดต่อของคุณเท่านั้น</string>
     <string name="your_profile_is_stored_on_your_device">โปรไฟล์ รายชื่อผู้ติดต่อ และข้อความที่ส่งของคุณจะถูกจัดเก็บไว้ในอุปกรณ์ของคุณ</string>
     <string name="you_can_use_markdown_to_format_messages__prompt">คุณสามารถใช้มาร์กดาวน์เพื่อจัดรูปแบบข้อความ:</string>
-    <string name="callstate_waiting_for_answer">รอคำตอบ…</string>
-    <string name="icon_descr_video_call">การสนทนาทางวิดีโอ</string>
-    <string name="your_calls">การโทรของคุณ</string>
-    <string name="webrtc_ice_servers">เซิร์ฟเวอร์ WebRTC ICE</string>
-    <string name="call_connection_via_relay">ผ่านรีเลย์</string>
-    <string name="icon_descr_video_off">ปิดวิดีโอ</string>
-    <string name="icon_descr_video_on">เปิดวิดีโอ</string>
     <string name="integrity_msg_skipped">%1$d ข้อความที่ถูกข้าม</string>
     <string name="alert_text_msg_bad_id">ID ของข้อความถัดไปไม่ถูกต้อง (น้อยกว่าหรือเท่ากับข้อความก่อนหน้า) \nอาจเกิดขึ้นได้เนื่องจากข้อบกพร่องบางอย่างหรือเมื่อการเชื่อมต่อถูกบุกรุก</string>
     <string name="alert_text_decryption_error_too_many_skipped">%1$d ข้อความถูกข้ามไป</string>
