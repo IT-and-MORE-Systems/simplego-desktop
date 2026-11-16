@@ -20,12 +20,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.BuildConfigCommon
@@ -213,7 +215,18 @@ fun OnboardingCardView(
 }
 
 @Composable
-private fun PageHeader(title: String, isLandscape: Boolean, onBack: (() -> Unit)? = null) {
+private fun PageHeader(title: String, isLandscape: Boolean, onBack: (() -> Unit)? = null, wordmark: Boolean = false) {
+  if (wordmark) {
+    // SENTINEL X: the wordmark of the setup's welcome screen, centred; this page has no back button
+    Text(
+      title,
+      style = TextStyle(fontFamily = SpaceGrotesk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 4.sp, color = SentinelGold),
+      maxLines = 1,
+      textAlign = TextAlign.Center,
+      modifier = Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF)
+    )
+    return
+  }
   val color = if (onBack != null) MaterialTheme.colors.primary else Color.Transparent
   val baseStyle = MaterialTheme.typography.h1
   val titleView = @Composable {
@@ -298,11 +311,12 @@ private fun CardPair(
 private fun OnboardingPageLayout(
   title: String,
   onBack: (() -> Unit)? = null,
+  wordmark: Boolean = false,
   cards: @Composable (isLandscape: Boolean) -> Unit
 ) {
   val isLandscape = appPlatform.isDesktop || windowOrientation() == WindowOrientation.LANDSCAPE
   Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-    PageHeader(title = title, isLandscape = isLandscape, onBack = onBack)
+    PageHeader(title = title, isLandscape = isLandscape, onBack = onBack, wordmark = wordmark)
     Box(Modifier.weight(1f).fillMaxWidth().padding(vertical = DEFAULT_PADDING)) {
       cards(isLandscape)
     }
@@ -336,7 +350,7 @@ fun ConnectOnboardingView() {
       userScrollEnabled = !appPlatform.isDesktop
     ) { page ->
       when (page) {
-        0 -> OnboardingPageLayout(title = stringResource(MR.strings.talk_to_someone)) { isLandscape ->
+        0 -> OnboardingPageLayout(title = "SENTINEL X", wordmark = true) { isLandscape ->
           CardPair(isLandscape, CARD_HEIGHT_RATIO,
             card1 = {
               OnboardingCardView(
