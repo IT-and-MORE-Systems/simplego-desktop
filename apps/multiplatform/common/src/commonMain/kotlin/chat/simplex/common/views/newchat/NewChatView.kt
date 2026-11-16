@@ -482,6 +482,13 @@ private fun InviteView(rhId: Long?, connLinkInvitation: CreatedConnLink, contact
     Spacer(Modifier.height(10.dp))
   }
 
+  // SENTINEL X: what a one-time link is, as in the menu
+  Text(
+    stringResource(MR.strings.sx_menu_one_time_link_desc),
+    Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
+    style = MaterialTheme.typography.body1
+  )
+
   if (onboarding) {
     Text(
       stringResource(MR.strings.onboarding_send_1_time_link),

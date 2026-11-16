@@ -309,6 +309,7 @@ private fun UserAddressLayout(
           SectionView(generalGetString(MR.strings.for_social_media)) {
             CreateAddressButton(createAddress)
           }
+          SectionTextFooter(stringResource(MR.strings.sx_menu_address_desc)) // SENTINEL X
 
           SectionDividerSpaced()
           SectionView(generalGetString(MR.strings.or_to_share_privately)) {
@@ -336,6 +337,7 @@ private fun UserAddressLayout(
             style = MaterialTheme.typography.body1
           )
           SimpleXCreatedLinkQRCode(userAddress.connLinkContact, short = showShortLink.value)
+          SectionTextFooter(stringResource(MR.strings.sx_menu_address_desc)) // SENTINEL X
         } else {
           val addressSettingsState = remember { mutableStateOf(AddressSettingsState(settings = userAddress.addressSettings)) }
           val savedAddressSettingsState = remember { mutableStateOf(addressSettingsState.value) }
@@ -371,6 +373,7 @@ private fun UserAddressLayout(
             }
             AddressSettingsButton(user, userAddress, shareViaProfile, setProfileAddress, saveAddressSettings)
           }
+          SectionTextFooter(stringResource(MR.strings.sx_menu_address_desc)) // SENTINEL X
           if (addressSettingsState.value.businessAddress) {
             SectionTextFooter(stringResource(MR.strings.add_your_team_members_to_conversations))
           }

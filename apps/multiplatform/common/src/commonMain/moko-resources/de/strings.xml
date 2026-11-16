@@ -1015,7 +1015,7 @@
     <string name="learn_more">Mehr erfahren</string>
     <string name="scan_qr_to_connect_to_contact">Um eine Verbindung herzustellen, kann Ihr Kontakt den QR-Code scannen oder den Link in der App verwenden.</string>
     <string name="simplex_address">SENTINEL X Adresse</string>
-    <string name="you_wont_lose_your_contacts_if_delete_address">Sie werden Ihre damit verbundenen Kontakte nicht verlieren, wenn Sie diese Adresse später löschen.</string>
+    <string name="you_wont_lose_your_contacts_if_delete_address">Du kannst sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <string name="customize_theme_title">Design anpassen</string>
     <string name="theme_colors_section_title">Interface-Farben</string>
     <string name="add_address_to_your_profile">Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre SENTINEL X Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre SENTINEL X Kontakte gesendet.</string>
@@ -1853,7 +1853,7 @@
     <string name="no_media_servers_configured_for_private_routing">Keine Server für das Herunterladen von Dateien.</string>
     <string name="no_media_servers_configured_for_sending">Keine Server für das Versenden von Dateien.</string>
     <string name="connection_error_quota">Nicht ausgelieferte Nachrichten</string>
-    <string name="share_simplex_address_on_social_media">Die SENTINEL X Adresse auf sozialen Medien teilen.</string>
+    <string name="share_simplex_address_on_social_media">Deine Adresse ist dauerhaft und kann von mehreren Personen genutzt werden.</string>
     <string name="connection_security">Verbindungs-Sicherheit</string>
     <string name="share_1_time_link_with_a_friend">Den Einmal-Einladungslink mit einem Freund teilen</string>
     <string name="simplex_address_and_1_time_links_are_safe_to_share">Die SENTINEL X Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.</string>
@@ -1916,7 +1916,7 @@
     <string name="smp_servers_new_server">Neuer Server</string>
     <string name="message_deleted_or_not_received_error_title">Keine Nachricht</string>
     <string name="no_message_servers_configured_for_private_routing">Keine Server für privates Nachrichten-Routing.</string>
-    <string name="share_address_publicly">Die Adresse öffentlich teilen</string>
+    <string name="share_address_publicly">Adresse für mehrere Personen</string>
     <string name="connection_error_quota_desc">Diese Verbindung hat das Limit der nicht ausgelieferten Nachrichten erreicht. Ihr Kontakt ist möglicherweise offline.</string>
     <string name="message_deleted_or_not_received_error_desc">Diese Nachricht wurde gelöscht oder bisher noch nicht empfangen.</string>
     <string name="to_protect_against_your_link_replaced_compare_codes">Zum Schutz vor dem Austausch Ihres Links können Sie die Sicherheitscodes Ihrer Kontakte vergleichen.</string>
