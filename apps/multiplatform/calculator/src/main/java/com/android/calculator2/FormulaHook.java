@@ -6,6 +6,8 @@
 package com.android.calculator2;
 
 import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
 
 /**
  * Receives the formula text from the calculator. All methods are called on the UI thread and
@@ -43,6 +45,16 @@ public interface FormulaHook {
      */
     default Banner banner(String formula, char groupingSeparator, char decimalSeparator) {
         return null;
+    }
+
+    /**
+     * Fills or hides the two areas that the calculator reserves for the hook in its main layout,
+     * both empty FrameLayouts and hidden by default: {@code header} above the display and
+     * {@code footer} between the display and the keypad. {@code display} is the calculator's
+     * display. Called when the calculator resumes and whenever the formula changed.
+     */
+    default void updateViews(Activity activity, ViewGroup header, ViewGroup footer, View display,
+            String formula, char groupingSeparator, char decimalSeparator) {
     }
 
     /**

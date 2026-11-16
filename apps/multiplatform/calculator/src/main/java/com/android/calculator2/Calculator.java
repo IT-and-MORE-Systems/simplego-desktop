@@ -15,8 +15,9 @@
  *
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
- * in redisplayFormula() and onEquals(); banner of the formula hook above the display,
- * updated in redisplayFormula() and onResume().
+ * in redisplayFormula() and onEquals(); banner of the formula hook above the display, and
+ * the areas of the formula hook above and below the display, updated in redisplayFormula()
+ * and onResume().
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -71,6 +72,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnLongClickListener;
 import android.view.ViewAnimationUtils;
+import android.view.ViewGroup;
 import android.view.ViewGroupOverlay;
 import android.view.ViewTreeObserver;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -459,6 +461,7 @@ public class Calculator extends Activity
                 mDragLayout.isOpen() ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                         : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         updateFormulaHookBanner(mainFormula());
+        updateFormulaHookViews(mainFormula());
     }
 
     @Override
@@ -900,6 +903,21 @@ public class Calculator extends Activity
                     formulaDecimalSeparator());
         }
         updateFormulaHookBanner(formula.toString());
+        updateFormulaHookViews(formula.toString());
+    }
+
+    /**
+     * Lets the formula hook fill or hide its areas above and below the display.
+     */
+    private void updateFormulaHookViews(String formula) {
+        final FormulaHook hook = FormulaHook.Registry.get();
+        final View header = findViewById(R.id.formula_hook_header);
+        final View footer = findViewById(R.id.formula_hook_footer);
+        if (hook == null || !(header instanceof ViewGroup) || !(footer instanceof ViewGroup)) {
+            return;
+        }
+        hook.updateViews(this, (ViewGroup) header, (ViewGroup) footer, mDisplayView, formula,
+                formulaGroupingSeparator(), formulaDecimalSeparator());
     }
 
     /**
