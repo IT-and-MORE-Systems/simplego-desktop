@@ -108,6 +108,8 @@ fun SimpleXInfoLayout(
 
 @Composable
 private fun AboutAppContent() {
+  // SENTINEL X logo, see sentinelLogo
+  sentinelLogo?.invoke(Modifier.padding(top = DEFAULT_PADDING * 2).size(160.dp))
   Text(
     stringResource(MR.strings.app_name),
     style = MaterialTheme.typography.h1,
