@@ -2,6 +2,8 @@ package chat.simplex.app.unlock
 
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /** Encrypts and decrypts the stored record; see [KeystoreRecordCipher]. */
 interface RecordCipher {
@@ -29,7 +31,10 @@ class UnlockCodeStore(
     val blob = cipher.encrypt(record)
     val tmp = File(file.parentFile, file.name + ".tmp")
     tmp.writeBytes(blob)
-    if (!tmp.renameTo(file)) {
+    // Atomic, and replaces an existing record (a second activation code) on every platform
+    try {
+      Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+    } catch (e: Exception) {
       tmp.delete()
       throw IOException("cannot store the code record")
     }
