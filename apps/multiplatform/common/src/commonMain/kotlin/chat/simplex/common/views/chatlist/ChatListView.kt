@@ -449,8 +449,8 @@ private fun BoxScope.NewChatSheetFloatingButton(oneHandUI: State<Boolean>, stopp
       hoveredElevation = 0.dp,
       focusedElevation = 0.dp,
     ),
-    backgroundColor = if (!stopped) MaterialTheme.colors.primary else MaterialTheme.colors.secondary,
-    contentColor = Color.White
+    backgroundColor = if (!stopped) SentinelGold else MaterialTheme.colors.secondary,
+    contentColor = if (!stopped) SentinelOnGold else Color.White
   ) {
     Icon(painterResource(MR.images.ic_edit_filled), stringResource(MR.strings.add_contact_or_create_group), Modifier.size(22.dp * fontSizeSqrtMultiplier))
   }
@@ -462,13 +462,13 @@ private fun ConnectButton(text: String, onClick: () -> Unit) {
     onClick,
     shape = RoundedCornerShape(21.dp),
     colors = ButtonDefaults.textButtonColors(
-      backgroundColor = MaterialTheme.colors.primaryVariant
+      backgroundColor = SentinelGold
     ),
     elevation = null,
     contentPadding = PaddingValues(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
     modifier = Modifier.height(42.dp)
   ) {
-    Text(text, color = Color.White)
+    Text(text, color = SentinelOnGold)
   }
 }
 
@@ -534,14 +534,14 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
           Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-              .background(MaterialTheme.colors.primary, shape = CircleShape)
+              .background(SentinelGold, shape = CircleShape)
               .size(33.dp * fontSizeSqrtMultiplier)
           ) {
             Icon(
               painterResource(MR.images.ic_edit_filled),
               stringResource(MR.strings.add_contact_or_create_group),
               Modifier.size(sp16),
-              tint = Color.White
+              tint = SentinelOnGold
             )
           }
         }

@@ -147,7 +147,7 @@ fun OnboardingActionButton(
   onboarding: OnboardingStage?,
   enabled: Boolean = true,
   icon: Painter? = null,
-  iconColor: Color = Color.White,
+  iconColor: Color = SentinelOnGold,
   onclick: (() -> Unit)?
 ) {
   val label = if (labelArg != null) stringResource(labelId).format(labelArg) else stringResource(labelId)
@@ -163,12 +163,12 @@ fun OnboardingActionButton(
     enabled = enabled,
 //    elevation = ButtonDefaults.elevation(defaultElevation = 0.dp, focusedElevation = 0.dp, pressedElevation = 0.dp, hoveredElevation = 0.dp),
     contentPadding = PaddingValues(horizontal = if (icon == null) DEFAULT_PADDING * 2 else DEFAULT_PADDING * 1.5f, vertical = 17.dp),
-    colors = ButtonDefaults.buttonColors(MaterialTheme.colors.primary, disabledBackgroundColor = MaterialTheme.colors.secondary)
+    colors = ButtonDefaults.buttonColors(SentinelGold, disabledBackgroundColor = MaterialTheme.colors.secondary)
   ) {
     if (icon != null) {
       Icon(icon, label, Modifier.padding(end = DEFAULT_PADDING_HALF), tint = iconColor)
     }
-    Text(label, style = MaterialTheme.typography.h2, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+    Text(label, style = MaterialTheme.typography.h2, color = SentinelOnGold, fontSize = 18.sp, fontWeight = FontWeight.Medium)
   }
 }
 

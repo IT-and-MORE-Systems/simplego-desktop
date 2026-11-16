@@ -1462,7 +1462,7 @@ fun ComposeView(
     val sendButtonColor =
       if (chat.chatInfo.incognito)
         if (isInDarkTheme()) Indigo else Indigo.copy(alpha = 0.7F)
-      else MaterialTheme.colors.primary
+      else SentinelGold
     SendMsgView(
       composeState,
       showVoiceRecordIcon = true,

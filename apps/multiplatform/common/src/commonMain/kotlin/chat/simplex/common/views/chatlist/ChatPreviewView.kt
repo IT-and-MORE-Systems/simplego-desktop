@@ -487,7 +487,7 @@ fun ChatPreviewView(
                     Icon(
                       painterResource(MR.images.ic_alternate_email),
                       contentDescription = generalGetString(MR.strings.notifications),
-                      tint = Color.White,
+                      tint = if (mentionColor == MaterialTheme.colors.primaryVariant) MaterialTheme.colors.onPrimary else Color.White,
                       modifier = Modifier.size(9.sp.toDp())
                     )
                   }
@@ -595,7 +595,7 @@ fun UnreadBadge(
 ) {
   Text(
     text,
-    color = Color.White,
+    color = if (backgroundColor == MaterialTheme.colors.primary || backgroundColor == MaterialTheme.colors.primaryVariant) MaterialTheme.colors.onPrimary else Color.White,
     fontSize = 10.sp,
     style = TextStyle(textAlign = TextAlign.Center),
     modifier = Modifier

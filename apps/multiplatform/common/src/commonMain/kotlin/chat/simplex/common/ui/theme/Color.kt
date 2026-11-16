@@ -15,6 +15,9 @@ fun oklch(L: Float, C: Float, H: Float, alpha: Float = 1f): Color {
 
 val Indigo = Color(0xFF9966FF)
 val SimplexBlue = Color(0, 136, 255, 255)  // If this value changes also need to update #0088ff in string resource files
+val SentinelGold = Color(0xFFD4AF37)
+val SentinelGoldDark = Color(0xFF8C6D1F)
+val SentinelOnGold = Color(0xFF0A0A0B)
 val SimplexGreen = Color(77, 218, 103, 255)
 val SecretColor = Color(0x40808080)
 val LightGray = Color(241, 242, 246, 255)
