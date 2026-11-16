@@ -44,10 +44,12 @@ with the `crcalc` library it uses. The Java package names are unchanged
 | `res/**` | `res/**` | copied; the files below are modified |
 | `assets/licenses.html` | `assets/licenses.html` | copied, unchanged |
 | `AndroidManifest.xml` | `AndroidManifest.xml` | library manifest: no application attributes, no launcher intent filter, no activity label, activities not exported |
-| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()` |
+| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()`; the areas of the formula hook passed to it in `redisplayFormula()` and `onResume()` |
 | `java/com/android/calculator2/KeyMaps.java`, `CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
 | `java/com/android/calculator2/DragLayout.java` | same | `setSystemGestureExclusionRects()` called through `ViewCompat` (API 29 and later only) |
-| `java/com/android/calculator2/FormulaHook.java` | none | added for SENTINEL X: hook interface through which the app receives the formula on "=" |
+| `java/com/android/calculator2/FormulaHook.java` | none | added for SENTINEL X: hook interface through which the app receives the formula on "=" and fills the areas above and below the display |
+| `res/layout/activity_calculator_port.xml`, `activity_calculator_land.xml`, `activity_calculator_tablet_port.xml` | same | the two areas of the formula hook above and below the display |
+| `res/layout/formula_hook_area.xml` | none | added for SENTINEL X: an empty, hidden area of the formula hook |
 | `res/values*/strings.xml` (86 files) | same | string `app_name` removed, `no_history` renamed to `empty_history`, so that they do not clash with the messenger's strings |
 | `res/layout/empty_history_view.xml` | same | reference to `empty_history` |
 
