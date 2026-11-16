@@ -19,6 +19,7 @@ import androidx.lifecycle.*
 import androidx.work.*
 import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
+import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.helpers.*
 import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
@@ -65,6 +66,7 @@ class SimplexApp: Application(), LifecycleEventObserver {
       }
     }
     context = this
+    Unlock.install(this)
     initHaskell(packageName)
     initMultiplatform()
     reconfigureBroadcastReceivers()

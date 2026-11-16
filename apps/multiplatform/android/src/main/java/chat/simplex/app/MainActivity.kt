@@ -7,9 +7,12 @@ import android.view.View
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.remember
 import androidx.fragment.app.FragmentActivity
 import chat.simplex.app.model.NtfManager
 import chat.simplex.app.model.NtfManager.getUserIdFromIntent
+import chat.simplex.app.unlock.Unlock
+import chat.simplex.app.unlock.UnlockState
 import chat.simplex.common.*
 import chat.simplex.common.helpers.*
 import chat.simplex.common.model.*
@@ -27,6 +30,11 @@ class MainActivity: FragmentActivity() {
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    if (!UnlockState.isUnlocked) {
+      super.onCreate(savedInstanceState)
+      Unlock.showCalculator(this, intent)
+      return
+    }
     mainActivity = WeakReference(this)
     platform.androidSetNightModeIfSupported()
     val c = CurrentColors.value.colors
@@ -55,7 +63,10 @@ class MainActivity: FragmentActivity() {
     }
     enableEdgeToEdge()
     setContent {
-      AppScreen()
+      // Nothing of the messenger is drawn once it is locked, until the activity is finished
+      if (remember { UnlockState.unlocked }.value) {
+        AppScreen()
+      }
     }
     SimplexApp.context.schedulePeriodicServiceRestartWorker()
     SimplexApp.context.schedulePeriodicWakeUp()
@@ -63,8 +74,27 @@ class MainActivity: FragmentActivity() {
 
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
+    if (!UnlockState.isUnlocked) {
+      Unlock.showCalculator(this, intent)
+      return
+    }
     processIntent(intent)
     processExternalIntent(intent)
+  }
+
+  override fun onStart() {
+    super.onStart()
+    if (!UnlockState.isUnlocked) {
+      Unlock.showCalculator(this, null)
+    }
+  }
+
+  override fun onDestroy() {
+    super.onDestroy()
+    // Leaving the messenger with back shows the calculator: the next way in is the unlock code
+    if (isFinishing && !isChangingConfigurations && mainActivity.get().let { it == null || it == this }) {
+      UnlockState.lock()
+    }
   }
 
   override fun onResume() {

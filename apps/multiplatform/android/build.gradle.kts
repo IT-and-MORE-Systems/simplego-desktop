@@ -163,6 +163,7 @@ gradle.taskGraph.whenReady {
 
 dependencies {
     implementation(project(":common"))
+    implementation(project(":calculator"))
     implementation("androidx.core:core-ktx:1.13.1")
     //implementation("androidx.compose.ui:ui:${rootProject.extra["compose.version"] as String}")
     //implementation("androidx.compose.material:material:$compose_version")
