@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.sp
 import chat.simplex.common.ui.theme.Inter
 import chat.simplex.common.ui.theme.SentinelGold
 import chat.simplex.common.ui.theme.SentinelOnGold
+import chat.simplex.common.ui.theme.SpaceGrotesk
 
 /**
  * Colours of the approved setup design. The setup screens are always dark, independent of
@@ -42,6 +43,9 @@ object SetupColors {
   val LightGoldText = Color(0xFF6B5317)
   val LightGoldIcon = Color(0xFF8C6D1F)
 }
+
+/** Headings and the "SENTINEL X" wordmark. */
+val SetupHeadingFont: FontFamily = SpaceGrotesk
 
 /**
  * A text style of the design: [size] in sp, [lineHeight] as a multiple of the size as in CSS,

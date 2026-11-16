@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Einrichtungsassistent, gestartet mit dem Aktivierungscode im Rechner. -->
 <resources>
-    <string name="setup_continue">Weiter</string>
-    <string name="setup_skip">Überspringen</string>
     <string name="setup_language">Sprache</string>
+    <string name="setup_back">Zurück</string>
+    <string name="setup_continue">Weiter</string>
     <string name="setup_try_again">Erneut versuchen</string>
 
-    <string name="setup_welcome_title">Willkommen bei SENTINEL X</string>
-    <string name="setup_welcome_text">Ihr sicherer Messenger wird jetzt eingerichtet.</string>
+    <string name="setup_welcome_title">Willkommen</string>
+    <string name="setup_welcome_text">In wenigen Minuten ist Ihr sicherer Messenger bereit.</string>
+    <string name="setup_welcome_button">Los geht\'s</string>
 
-    <string name="setup_protection_title">So ist Ihr Messenger geschützt</string>
-    <string name="setup_protection_1">Ihre Kommunikation ist hochsensibel. Der Messenger öffnet sich nur mit Ihrem persönlichen Code.</string>
-    <string name="setup_protection_2">Nach außen ist die App ein Taschenrechner. Er rechnet wie jeder andere.</string>
-    <string name="setup_protection_3">Sie öffnen den Messenger, indem Sie Ihren Code als Rechnung eingeben und = drücken.</string>
-    <string name="setup_protection_4">Sobald Sie die App verlassen oder der Bildschirm ausgeht, sperrt sie sich.</string>
+    <string name="setup_protection_title">So sind Ihre Gespräche geschützt</string>
+    <string name="setup_protection_text">Vier Dinge, die Sie wissen sollten.</string>
+    <string name="setup_protection_calculator_title">Sieht aus wie ein Taschenrechner</string>
+    <string name="setup_protection_calculator_text">Und rechnet auch ganz normal.</string>
+    <string name="setup_protection_code_title">Öffnet sich nur mit Ihrem Code</string>
+    <string name="setup_protection_code_text">Eine Rechnung, die nur Sie kennen.</string>
+    <string name="setup_protection_lock_title">Sperrt sich von selbst</string>
+    <string name="setup_protection_lock_text">Wenn Sie die App verlassen oder das Display ausgeht.</string>
+    <string name="setup_protection_network_title">Unsichtbar im Netz</string>
+    <string name="setup_protection_network_text">Alles läuft über Tor zu unseren eigenen Servern, zusätzlich geschützt durch Vanguards.</string>
+    <string name="setup_protection_button">Verstanden</string>
 
-    <string name="setup_name_title">Ihr Name</string>
-    <string name="setup_name_hint">Diesen Namen sehen Ihre Kontakte. Ein Vorname oder Pseudonym genügt.</string>
+    <string name="setup_name_title">Wie sollen Ihre Kontakte Sie sehen?</string>
+    <string name="setup_name_text">Ein Vorname reicht. Sie können ihn später ändern.</string>
+    <string name="setup_name_label">Ihr Name</string>
     <string name="setup_name_invalid">Dieser Name enthält Zeichen, die nicht verwendet werden können.</string>
 
-    <string name="setup_system_calculator_title">Nur ein Taschenrechner</string>
-    <string name="setup_system_calculator_text">Damit es auf Ihrem Telefon nur einen Taschenrechner gibt, schalten Sie den eingebauten Taschenrechner aus.</string>
-    <string name="setup_system_calculator_open_settings">Einstellungen öffnen</string>
-    <string name="setup_system_calculator_instruction">Tippen Sie auf Deaktivieren</string>
-    <string name="setup_system_calculator_disabled">Der eingebaute Taschenrechner ist ausgeschaltet.</string>
-    <string name="setup_system_calculator_enabled">Der eingebaute Taschenrechner ist noch eingeschaltet.</string>
-
-    <string name="setup_code_title">Ihr Code</string>
-    <string name="setup_code_text">Ihr Code besteht aus zwei Zahlen und einem Rechenzeichen, zum Beispiel 4829+3051. Je länger die Zahlen, desto stärker der Code, bis zu 6 Ziffern pro Zahl.</string>
-    <string name="setup_code_button">Code im Rechner festlegen</string>
+    <string name="setup_code_title">Ihr geheimer Code</string>
+    <string name="setup_code_text">Eine Rechnung, die nur Sie kennen.</string>
+    <string name="setup_code_example">Zum Beispiel</string>
+    <string name="setup_code_hint_digits">Am sichersten: 6 Ziffern pro Zahl</string>
+    <string name="setup_code_hint_activation">Nicht den Code der Aktivierungskarte</string>
+    <string name="setup_code_button">Code im Rechner eingeben</string>
     <string name="setup_code_is_activation_code">Bitte wählen Sie einen eigenen Code, nicht den Aktivierungscode.</string>
     <string name="setup_code_weak_title">Schwacher Code</string>
     <string name="setup_code_weak_text">Dieser Code ist leicht zu erraten. Verwenden Sie bis zu 6 Ziffern pro Zahl für einen starken Code.</string>
     <string name="setup_code_change">Code ändern</string>
     <string name="setup_code_use_anyway">Trotzdem verwenden</string>
-
-    <string name="setup_confirm_title">Code bestätigen</string>
-    <string name="setup_confirm_text">Bitte geben Sie Ihren Code zur Bestätigung noch einmal im Rechner ein.</string>
-    <string name="setup_confirm_button">Im Rechner bestätigen</string>
     <string name="setup_confirm_mismatch">Die Codes stimmen nicht überein.</string>
     <string name="setup_confirm_new_code">Neuen Code wählen</string>
 
-    <string name="setup_finish_title">Einrichtung abgeschlossen</string>
-    <string name="setup_finish_1">Ab jetzt sieht die App aus wie ein Taschenrechner und funktioniert auch so.</string>
-    <string name="setup_finish_2">Geben Sie Ihren Code und = ein, um den Messenger zu öffnen.</string>
-    <string name="setup_finish_3">Wenn Sie die App verlassen oder der Bildschirm ausgeht, sperrt sich der Messenger und nur der Taschenrechner bleibt.</string>
-    <string name="setup_finish_4">Behalten Sie Ihren Code im Kopf. Er ist nirgends lesbar gespeichert, und wir können ihn nicht wiederherstellen.</string>
-    <string name="setup_finish_start">Los geht\'s</string>
+    <string name="setup_finish_title">Alles bereit, %1$s</string>
+    <string name="setup_finish_text">So benutzen Sie SENTINEL X ab jetzt:</string>
+    <string name="setup_finish_open">Öffnen: im Rechner Ihren Code eingeben und = drücken</string>
+    <string name="setup_finish_close">Schließen: einfach die App verlassen, sie sperrt sich sofort</string>
+    <string name="setup_finish_remember">Merken Sie sich Ihren Code. Niemand kann ihn wiederherstellen.</string>
+    <string name="setup_finish_button">Messenger öffnen</string>
 
     <string name="setup_error_title">Einrichtung nicht abgeschlossen</string>
     <string name="setup_error_text">Die Einrichtung konnte nicht abgeschlossen werden. Bitte versuchen Sie es noch einmal.</string>

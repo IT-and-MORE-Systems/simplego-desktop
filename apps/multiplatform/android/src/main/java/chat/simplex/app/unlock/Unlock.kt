@@ -15,9 +15,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
 import chat.simplex.app.MainActivity
+import chat.simplex.app.setup.FirstEntry
 import chat.simplex.app.setup.SetupActivity
+import chat.simplex.app.setup.SetupCode
 import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.setup.SetupSession
+import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.common.model.ChatModel
 import chat.simplex.common.platform.ForResultLaunch
 import chat.simplex.common.views.helpers.AlertManager
@@ -136,8 +139,15 @@ object Unlock {
     activity.startActivity(Intent(activity, SetupActivity::class.java))
   }
 
-  /** "=" in setup mode: the assistant gets [code] through memory, never through the intent. */
+  /**
+   * "=" in setup mode: the assistant gets [code] through memory, never through the intent. A
+   * first entry that is not weak stays in the calculator, which asks for the confirmation at once.
+   */
   private fun setupCodeEntered(activity: Activity, code: String) {
+    if (SetupSession.calculatorStep == CalculatorStep.SET && SetupCode.checkFirst(code) { false } == FirstEntry.OK) {
+      SetupSession.acceptFirstCode(activity.applicationContext, code, ::showSetup)
+      return
+    }
     SetupSession.codeEntered(code)
     activity.startActivity(Intent(activity, SetupActivity::class.java))
   }
@@ -145,6 +155,11 @@ object Unlock {
   /** The cancel action of the setup banner: back to the assistant without a code. */
   private fun returnToSetup() {
     SetupSession.cancelCalculator()
+    showSetup()
+  }
+
+  // The assistant on top of the calculator in front
+  private fun showSetup() {
     val calculator = resumedCalculator?.get() ?: return
     if (SetupSession.active) calculator.startActivity(Intent(calculator, SetupActivity::class.java))
   }

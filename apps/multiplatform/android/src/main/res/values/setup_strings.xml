@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Setup assistant, started with the activation code in the calculator. -->
 <resources>
-    <string name="setup_continue">Continue</string>
-    <string name="setup_skip">Skip</string>
     <string name="setup_language">Language</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_continue">Continue</string>
     <string name="setup_try_again">Try again</string>
 
-    <string name="setup_welcome_title">Welcome to SENTINEL X</string>
-    <string name="setup_welcome_text">Your secure messenger is being set up.</string>
+    <string name="setup_welcome_title">Welcome</string>
+    <string name="setup_welcome_text">Your secure messenger will be ready in a few minutes.</string>
+    <string name="setup_welcome_button">Let\'s go</string>
 
-    <string name="setup_protection_title">How your messenger is protected</string>
-    <string name="setup_protection_1">Your conversations are highly sensitive. The messenger opens only with your personal code.</string>
-    <string name="setup_protection_2">On the outside the app is a calculator. It calculates like any other.</string>
-    <string name="setup_protection_3">You open the messenger by typing your code as a calculation and pressing =.</string>
-    <string name="setup_protection_4">As soon as you leave the app or the screen turns off, it locks.</string>
+    <string name="setup_protection_title">How your conversations are protected</string>
+    <string name="setup_protection_text">Four things you should know.</string>
+    <string name="setup_protection_calculator_title">Looks like a calculator</string>
+    <string name="setup_protection_calculator_text">And it calculates normally, too.</string>
+    <string name="setup_protection_code_title">Opens only with your code</string>
+    <string name="setup_protection_code_text">A calculation only you know.</string>
+    <string name="setup_protection_lock_title">Locks itself</string>
+    <string name="setup_protection_lock_text">When you leave the app or the screen turns off.</string>
+    <string name="setup_protection_network_title">Invisible on the network</string>
+    <string name="setup_protection_network_text">Everything runs over Tor to our own servers, additionally protected by Vanguards.</string>
+    <string name="setup_protection_button">Got it</string>
 
-    <string name="setup_name_title">Your name</string>
-    <string name="setup_name_hint">Your contacts see this name. A first name or a pseudonym is enough.</string>
+    <string name="setup_name_title">How should your contacts see you?</string>
+    <string name="setup_name_text">A first name is enough. You can change it later.</string>
+    <string name="setup_name_label">Your name</string>
     <string name="setup_name_invalid">This name contains characters that cannot be used.</string>
 
-    <string name="setup_system_calculator_title">Only one calculator</string>
-    <string name="setup_system_calculator_text">So that there is only one calculator on your phone, turn off the built-in calculator.</string>
-    <string name="setup_system_calculator_open_settings">Open settings</string>
-    <string name="setup_system_calculator_instruction">Tap Disable</string>
-    <string name="setup_system_calculator_disabled">The built-in calculator is turned off.</string>
-    <string name="setup_system_calculator_enabled">The built-in calculator is still turned on.</string>
-
-    <string name="setup_code_title">Your code</string>
-    <string name="setup_code_text">Your code is two numbers and an operator, for example 4829+3051. The longer the numbers, the stronger the code, up to 6 digits each.</string>
-    <string name="setup_code_button">Set code in the calculator</string>
+    <string name="setup_code_title">Your secret code</string>
+    <string name="setup_code_text">A calculation only you know.</string>
+    <string name="setup_code_example">For example</string>
+    <string name="setup_code_hint_digits">Safest: 6 digits per number</string>
+    <string name="setup_code_hint_activation">Not the code on the activation card</string>
+    <string name="setup_code_button">Enter the code in the calculator</string>
     <string name="setup_code_is_activation_code">Please choose your own code, not the activation code.</string>
     <string name="setup_code_weak_title">Weak code</string>
     <string name="setup_code_weak_text">This code is easy to guess. Use up to 6 digits per number for a strong code.</string>
     <string name="setup_code_change">Change code</string>
     <string name="setup_code_use_anyway">Use anyway</string>
-
-    <string name="setup_confirm_title">Confirm your code</string>
-    <string name="setup_confirm_text">Please type your code once more in the calculator.</string>
-    <string name="setup_confirm_button">Confirm in the calculator</string>
     <string name="setup_confirm_mismatch">The codes do not match.</string>
     <string name="setup_confirm_new_code">Choose a new code</string>
 
-    <string name="setup_finish_title">Setup complete</string>
-    <string name="setup_finish_1">From now on the app looks like a calculator and works like one.</string>
-    <string name="setup_finish_2">Type your code and = to open the messenger.</string>
-    <string name="setup_finish_3">When you leave the app or the screen turns off, the messenger locks and only the calculator remains.</string>
-    <string name="setup_finish_4">Keep your code in your head. It is not stored anywhere where it could be read, and we cannot restore it.</string>
-    <string name="setup_finish_start">Start</string>
+    <string name="setup_finish_title">All set, %1$s</string>
+    <string name="setup_finish_text">How to use SENTINEL X from now on:</string>
+    <string name="setup_finish_open">Open: type your code in the calculator and press =</string>
+    <string name="setup_finish_close">Close: just leave the app, it locks at once</string>
+    <string name="setup_finish_remember">Remember your code. Nobody can restore it.</string>
+    <string name="setup_finish_button">Open messenger</string>
 
     <string name="setup_error_title">Setup not completed</string>
     <string name="setup_error_text">The setup could not be completed. Please try again.</string>
