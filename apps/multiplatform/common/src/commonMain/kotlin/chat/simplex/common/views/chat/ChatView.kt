@@ -43,6 +43,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.platform.AudioPlayer
 import chat.simplex.common.views.newchat.ContactConnectionInfoView
 import chat.simplex.common.views.newchat.alertProfileImageSize
+import chat.simplex.common.views.remote.GROUPS_ENABLED
 import chat.simplex.res.*
 import dev.icerock.moko.resources.ImageResource
 import dev.icerock.moko.resources.StringResource
@@ -617,6 +618,7 @@ fun ChatView(
             },
             joinGroup = { groupId, onComplete ->
               withBGApi {
+                if (!GROUPS_ENABLED) return@withBGApi onComplete.invoke()
                 chatModel.controller.apiJoinGroup(chatRh, groupId)
                 onComplete.invoke()
               }

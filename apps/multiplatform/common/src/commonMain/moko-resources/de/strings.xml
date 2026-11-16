@@ -2744,4 +2744,7 @@
     <string name="sx_menu_my_address">Meine Adresse</string>
     <string name="sx_menu_create_my_address">Meine Adresse erstellen</string>
     <string name="sx_menu_address_desc">Dauerhaft, für mehrere Personen. Du kannst sie jederzeit löschen, bestehende Kontakte bleiben.</string>
+    <!-- SENTINEL X: groups and channels are off -->
+    <string name="sx_group_invitations_not_supported">Gruppeneinladungen werden nicht unterstützt</string>
+    <string name="sx_groups_not_supported">Gruppen und Kanäle werden nicht unterstützt</string>
 </resources>

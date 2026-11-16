@@ -39,6 +39,7 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.RelayProgressIndicator
 import chat.simplex.common.views.newchat.RelayStatusIndicator
 import chat.simplex.common.views.newchat.relayDisplayName
+import chat.simplex.common.views.remote.GROUPS_ENABLED
 import chat.simplex.res.*
 import dev.icerock.moko.resources.ImageResource
 import kotlinx.coroutines.*
@@ -673,6 +674,7 @@ fun ComposeView(
   }
 
   suspend fun connectPreparedGroup() {
+    if (!GROUPS_ENABLED) return
     val mc = checkLinkPreview()
     sending()
     val incognito = if (chat.chatInfo.profileChangeProhibited) chat.chatInfo.incognito else chatModel.controller.appPrefs.incognito.get()
@@ -1669,7 +1671,7 @@ fun ComposeView(
 
   Column {
     val currentUser = chatModel.currentUser.value
-    if (chat.chatInfo.nextConnectPrepared && !composeState.value.inProgress && currentUser != null) {
+    if (chat.chatInfo.nextConnectPrepared && !composeState.value.inProgress && currentUser != null && (GROUPS_ENABLED || chat.chatInfo !is ChatInfo.Group)) {
       ComposeContextProfilePickerView(
         rhId = rhId,
         chat = chat,
@@ -1751,7 +1753,9 @@ fun ComposeView(
     Surface(color = MaterialTheme.colors.background, contentColor = MaterialTheme.colors.onBackground) {
       Divider()
       if (chat.chatInfo is ChatInfo.Group && chat.chatInfo.groupInfo.nextConnectPrepared) {
-        if (chat.chatInfo.groupInfo.businessChat == null) {
+        if (!GROUPS_ENABLED) {
+          MsgNotAllowedView(generalGetString(MR.strings.sx_groups_not_supported), icon = painterResource(MR.images.ic_group))
+        } else if (chat.chatInfo.groupInfo.businessChat == null) {
           val isChannel = chat.chatInfo.groupInfo.useRelays
           ConnectButtonView(
             text = stringResource(if (isChannel) MR.strings.compose_view_join_channel else MR.strings.compose_view_join_group),

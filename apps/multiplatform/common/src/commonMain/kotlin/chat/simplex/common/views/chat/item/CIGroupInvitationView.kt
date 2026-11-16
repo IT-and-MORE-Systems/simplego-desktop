@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.model.*
+import chat.simplex.common.views.remote.GROUPS_ENABLED
 import chat.simplex.res.*
 import kotlinx.coroutines.delay
 
@@ -34,7 +35,7 @@ fun CIGroupInvitationView(
   timedMessagesTTL: Int?
 ) {
   val sent = ci.chatDir.sent
-  val action = !sent && groupInvitation.status == CIGroupInvitationStatus.Pending
+  val action = GROUPS_ENABLED && !sent && groupInvitation.status == CIGroupInvitationStatus.Pending
   val inProgress = remember { mutableStateOf(false) }
   var progressByTimeout by rememberSaveable { mutableStateOf(false) }
   LaunchedEffect(inProgress.value) {
@@ -75,7 +76,7 @@ fun CIGroupInvitationView(
     return when {
       sent -> stringResource(MR.strings.you_sent_group_invitation)
       else -> when(groupInvitation.status) {
-        CIGroupInvitationStatus.Pending -> stringResource(MR.strings.you_are_invited_to_group)
+        CIGroupInvitationStatus.Pending -> stringResource(if (GROUPS_ENABLED) MR.strings.you_are_invited_to_group else MR.strings.sx_group_invitations_not_supported)
         CIGroupInvitationStatus.Accepted -> stringResource(MR.strings.you_joined_this_group)
         CIGroupInvitationStatus.Rejected -> stringResource(MR.strings.you_rejected_group_invitation)
         CIGroupInvitationStatus.Expired -> stringResource(MR.strings.group_invitation_expired)

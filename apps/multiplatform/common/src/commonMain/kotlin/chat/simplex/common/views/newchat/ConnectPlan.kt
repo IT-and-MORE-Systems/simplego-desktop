@@ -14,6 +14,8 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.views.chat.subscriberCountStr
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.common.views.helpers.*
+import chat.simplex.common.views.remote.GROUPS_ENABLED
+import chat.simplex.common.views.remote.showGroupLinkAsInvalidAlert
 import chat.simplex.res.*
 import kotlinx.coroutines.*
 
@@ -37,6 +39,11 @@ suspend fun planAndConnect(
           generalGetString(MR.strings.relay_address_alert_title),
           generalGetString(MR.strings.relay_address_alert_message),
         )
+        cleanup?.invoke()
+        return CompletableDeferred(false)
+      }
+      if (!GROUPS_ENABLED && (target.linkType == SimplexLinkType.group || target.linkType == SimplexLinkType.channel)) {
+        showGroupLinkAsInvalidAlert()
         cleanup?.invoke()
         return CompletableDeferred(false)
       }
@@ -76,7 +83,13 @@ private suspend fun planAndConnectTask(
   connectProgressManager.stopConnectProgress()
   if (!inProgress.value) { return completable }
   if (result != null) {
-    val (connectionLink, planSimplexName, otherSimplexName, connectionPlan) = result
+    val (connectionLink, planSimplexName, otherSimplexName_, connectionPlan) = result
+    if (!GROUPS_ENABLED && joinsGroup(connectionPlan)) {
+      showGroupLinkAsInvalidAlert()
+      cleanup()
+      return completable
+    }
+    val otherSimplexName = otherSimplexName_?.takeIf { GROUPS_ENABLED || it.nameType != SimplexNameType.publicGroup }
     val target = strConnectTarget(shortOrFullLink.trim())
     val linkText = if (target is ConnectTarget.Link) "<br><br><u>${target.linkText}</u>" else ""
     // the name can also resolve to the other kind; its type picks the verb, its short form the label and target
@@ -401,6 +414,13 @@ private suspend fun planAndConnectTask(
     cleanup()
   }
   return completable
+}
+
+// Group and channel links, and someone else's business address, which creates a group on this side
+private fun joinsGroup(plan: ConnectionPlan): Boolean = when (plan) {
+  is ConnectionPlan.GroupLink -> true
+  is ConnectionPlan.ContactAddress -> (plan.contactAddressPlan as? ContactAddressPlan.Ok)?.contactSLinkData_?.business == true
+  else -> false
 }
 
 suspend fun connectViaUri(

@@ -2968,4 +2968,7 @@
   <string name="sx_menu_my_address">My address</string>
   <string name="sx_menu_create_my_address">Create my address</string>
   <string name="sx_menu_address_desc">Permanent, for several people. You can delete it at any time; existing contacts stay.</string>
+  <!-- SENTINEL X: groups and channels are off -->
+  <string name="sx_group_invitations_not_supported">Group invitations are not supported</string>
+  <string name="sx_groups_not_supported">Groups and channels are not supported</string>
 </resources>

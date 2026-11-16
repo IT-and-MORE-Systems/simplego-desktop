@@ -29,6 +29,7 @@ import chat.simplex.common.views.chat.item.previewDate
 import chat.simplex.common.views.contacts.onRequestAccepted
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.*
+import chat.simplex.common.views.remote.GROUPS_ENABLED
 import chat.simplex.res.*
 import kotlinx.coroutines.*
 
@@ -311,7 +312,7 @@ fun GroupMenuItems(
 ) {
   when (groupInfo.membership.memberStatus) {
     GroupMemberStatus.MemInvited -> {
-      if (!inProgress.value) {
+      if (GROUPS_ENABLED && !inProgress.value) {
         JoinGroupAction(chat, groupInfo, chatModel, showMenu, inProgress)
       }
       if (groupInfo.canDelete) {
@@ -900,6 +901,16 @@ suspend fun connectContactViaAddress(chatModel: ChatModel, rhId: Long?, contactI
 }
 
 fun acceptGroupInvitationAlertDialog(rhId: Long?, groupInfo: GroupInfo, chatModel: ChatModel, inProgress: MutableState<Boolean>? = null) {
+  if (!GROUPS_ENABLED) {
+    AlertManager.shared.showAlertDialog(
+      title = generalGetString(MR.strings.sx_group_invitations_not_supported),
+      confirmText = generalGetString(MR.strings.delete_verb),
+      onConfirm = { deleteGroup(rhId, groupInfo, chatModel) },
+      destructive = true,
+      hostDevice = hostDevice(rhId),
+    )
+    return
+  }
   AlertManager.shared.showAlertDialog(
     title = generalGetString(MR.strings.join_group_question),
     text = generalGetString(MR.strings.you_are_invited_to_group_join_to_connect_with_group_members),

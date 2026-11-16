@@ -44,6 +44,7 @@ import chat.simplex.common.views.chat.topPaddingToContent
 import chat.simplex.common.views.newchat.*
 import chat.simplex.common.views.onboarding.*
 import chat.simplex.common.views.usersettings.*
+import chat.simplex.common.views.remote.GROUPS_ENABLED
 import chat.simplex.res.*
 import dev.icerock.moko.resources.ImageResource
 import dev.icerock.moko.resources.StringResource
@@ -1366,15 +1367,16 @@ fun presetTagMatchesChat(tag: PresetTagKind, chatInfo: ChatInfo, chatStats: Chat
       is ChatInfo.Group -> chatInfo.groupInfo.businessChat?.chatType == BusinessChatType.Customer
       else -> false
     }
-    PresetTagKind.GROUPS -> when (chatInfo) {
+    // No filters for groups, channels and businesses while groups are off
+    PresetTagKind.GROUPS -> GROUPS_ENABLED && when (chatInfo) {
       is ChatInfo.Group -> chatInfo.groupInfo.businessChat == null && !chatInfo.groupInfo.isChannel
       else -> false
     }
-    PresetTagKind.CHANNELS -> when (chatInfo) {
+    PresetTagKind.CHANNELS -> GROUPS_ENABLED && when (chatInfo) {
       is ChatInfo.Group -> chatInfo.groupInfo.isChannel
       else -> false
     }
-    PresetTagKind.BUSINESS -> when (chatInfo) {
+    PresetTagKind.BUSINESS -> GROUPS_ENABLED && when (chatInfo) {
       is ChatInfo.Group -> chatInfo.groupInfo.businessChat?.chatType == BusinessChatType.Business
       else -> false
     }
