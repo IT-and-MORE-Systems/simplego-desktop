@@ -9,8 +9,7 @@ import android.graphics.*
 import android.net.Uri
 import android.provider.MediaStore
 import android.util.Base64
-import androidx.activity.compose.ManagedActivityResultLauncher
-import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.CallSuper
@@ -89,24 +88,24 @@ class CustomTakePicturePreview(var uri: Uri?, var tmpFile: File?): ActivityResul
 //fun rememberGalleryLauncher(cb: (Uri?) -> Unit): ManagedActivityResultLauncher<String, Uri?> =
 //  rememberLauncherForActivityResult(contract = GetGalleryContent(), cb)
 @Composable
-fun rememberCameraLauncher(cb: (Uri?) -> Unit): ManagedActivityResultLauncher<Void?, Uri?> {
+fun rememberCameraLauncher(cb: (Uri?) -> Unit): ActivityResultLauncher<Void?> {
   val contract = rememberSaveable(stateSaver = CustomTakePicturePreview.saver()) {
     mutableStateOf(CustomTakePicturePreview(null, null))
   }
-  return rememberLauncherForActivityResult(contract = contract.value, cb)
+  return rememberLauncherForResult(contract = contract.value, cb)
 }
 
 @Composable
-fun rememberPermissionLauncher(cb: (Boolean) -> Unit): ManagedActivityResultLauncher<String, Boolean> =
-  rememberLauncherForActivityResult(contract = ActivityResultContracts.RequestPermission(), cb)
+fun rememberPermissionLauncher(cb: (Boolean) -> Unit): ActivityResultLauncher<String> =
+  rememberLauncherForResult(contract = ActivityResultContracts.RequestPermission(), cb)
 
 @Composable
-fun rememberGetContentLauncher(cb: (Uri?) -> Unit): ManagedActivityResultLauncher<String, Uri?> =
-  rememberLauncherForActivityResult(contract = ActivityResultContracts.GetContent(), cb)
+fun rememberGetContentLauncher(cb: (Uri?) -> Unit): ActivityResultLauncher<String> =
+  rememberLauncherForResult(contract = ActivityResultContracts.GetContent(), cb)
 
 @Composable
-fun rememberGetMultipleContentsLauncher(cb: (List<Uri>) -> Unit): ManagedActivityResultLauncher<String, List<Uri>> =
-  rememberLauncherForActivityResult(contract = GetMultipleContentsAndMimeTypes(), cb)
+fun rememberGetMultipleContentsLauncher(cb: (List<Uri>) -> Unit): ActivityResultLauncher<String> =
+  rememberLauncherForResult(contract = GetMultipleContentsAndMimeTypes(), cb)
 
 class GetMultipleContentsAndMimeTypes: ActivityResultContracts.GetMultipleContents() {
   override fun createIntent(context: Context, input: String): Intent {
@@ -119,7 +118,7 @@ class GetMultipleContentsAndMimeTypes: ActivityResultContracts.GetMultipleConten
   }
 }
 
-fun ManagedActivityResultLauncher<Void?, Uri?>.launchWithFallback() {
+fun ActivityResultLauncher<Void?>.launchWithFallback() {
   try {
     launch(null)
   } catch (e: ActivityNotFoundException) {
@@ -155,7 +154,7 @@ actual fun GetImageBottomSheet(
       }
     }
   }
-  val galleryLauncher = rememberLauncherForActivityResult(contract = PickFromGallery(), processPickedImage)
+  val galleryLauncher = rememberLauncherForResult(contract = PickFromGallery(), processPickedImage)
   val galleryLauncherFallback = rememberGetContentLauncher(processPickedImage)
   val cameraLauncher = rememberCameraLauncher(processPickedImage)
   val permissionLauncher = rememberPermissionLauncher { isGranted: Boolean ->

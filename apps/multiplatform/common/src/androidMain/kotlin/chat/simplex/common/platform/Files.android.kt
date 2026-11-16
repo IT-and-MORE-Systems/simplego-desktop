@@ -2,8 +2,7 @@ package chat.simplex.common.platform
 
 import android.app.Application
 import android.net.Uri
-import androidx.activity.compose.ManagedActivityResultLauncher
-import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import chat.simplex.common.helpers.toURI
@@ -35,7 +34,7 @@ actual fun desktopOpenDir(dir: File) {}
 
 @Composable
 actual fun rememberFileChooserLauncher(getContent: Boolean, rememberedValue: Any?, onResult: (URI?) -> Unit): FileChooserLauncher {
-  val launcher = rememberLauncherForActivityResult(
+  val launcher = rememberLauncherForResult(
     contract = if (getContent) ActivityResultContracts.GetContent() else ActivityResultContracts.CreateDocument(),
     onResult = { onResult(it?.toURI()) }
   )
@@ -44,7 +43,7 @@ actual fun rememberFileChooserLauncher(getContent: Boolean, rememberedValue: Any
 
 @Composable
 actual fun rememberFileChooserMultipleLauncher(onResult: (List<URI>) -> Unit): FileChooserMultipleLauncher {
-  val launcher = rememberLauncherForActivityResult(
+  val launcher = rememberLauncherForResult(
     contract = ActivityResultContracts.GetMultipleContents(),
     onResult = { onResult(it.map { it.toURI() }) }
   )
@@ -52,9 +51,9 @@ actual fun rememberFileChooserMultipleLauncher(onResult: (List<URI>) -> Unit): F
 }
 
 actual class FileChooserLauncher actual constructor() {
-  private lateinit var launcher: ManagedActivityResultLauncher<String, Uri?>
+  private lateinit var launcher: ActivityResultLauncher<String>
 
-  constructor(launcher: ManagedActivityResultLauncher<String, Uri?>): this() {
+  constructor(launcher: ActivityResultLauncher<String>): this() {
     this.launcher = launcher
   }
 
@@ -64,9 +63,9 @@ actual class FileChooserLauncher actual constructor() {
 }
 
 actual class FileChooserMultipleLauncher actual constructor() {
-  private lateinit var launcher: ManagedActivityResultLauncher<String, List<Uri>>
+  private lateinit var launcher: ActivityResultLauncher<String>
 
-  constructor(launcher: ManagedActivityResultLauncher<String, List<Uri>>): this() {
+  constructor(launcher: ActivityResultLauncher<String>): this() {
     this.launcher = launcher
   }
 
