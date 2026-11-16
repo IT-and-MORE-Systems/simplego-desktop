@@ -83,12 +83,12 @@
     <string name="service_notifications">Sofortige Benachrichtigungen!</string>
     <string name="service_notifications_disabled">Sofortige Benachrichtigungen sind deaktiviert!</string>
     <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Um Ihre Privatsphäre zu schützen, <b>läuft SENTINEL X im Hintergrund ab</b>, anstatt Push-Benachrichtigungen zu nutzen.]]></string>
-    <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Diese können über die Einstellungen deaktiviert werden</b> – solange die App läuft, werden Benachrichtigungen weiterhin angezeigt.]]></string>
+    <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Diese können über die Einstellungen deaktiviert werden</b>. Solange die App läuft, werden Benachrichtigungen weiterhin angezeigt.]]></string>
     <string name="turn_off_battery_optimization"><![CDATA[Um Benachrichtigungen sofort zu erhalten, <b>Erlauben Sie es</b> im nächsten Dialog.]]></string>
     <string name="turning_off_service_and_periodic">Die Akkuoptimierung ist aktiv, der Hintergrunddienst und die periodische Nachfrage nach neuen Nachrichten ist abgeschaltet. Sie können diese Funktion in den Einstellungen wieder aktivieren.</string>
     <string name="periodic_notifications">Periodische Benachrichtigungen</string>
     <string name="periodic_notifications_disabled">Periodische Benachrichtigungen sind deaktiviert!</string>
-    <string name="periodic_notifications_desc">Die App holt periodisch neue Nachrichten ab — dies benötigt ein paar Prozent Akkuleistung am Tag. Die App nutzt keine Push-Benachrichtigungen — es werden keine Daten von Ihrem Gerät an Server gesendet.</string>
+    <string name="periodic_notifications_desc">Die App holt periodisch neue Nachrichten ab. Dies benötigt ein paar Prozent Akkuleistung am Tag. Die App nutzt keine Push-Benachrichtigungen. Es werden keine Daten von Ihrem Gerät an Server gesendet.</string>
     <string name="enter_passphrase_notification_title">Passwort wird benötigt</string>
     <string name="enter_passphrase_notification_desc">Geben Sie bitte das Datenbank-Passwort ein, um Benachrichtigungen zu erhalten.</string>
     <string name="database_initialization_error_title">Die Datenbank kann nicht initialisiert werden</string>
@@ -108,7 +108,7 @@
     <string name="notifications_mode_service">Immer aktiv</string>
     <string name="notifications_mode_off_desc">Die App kann Benachrichtigungen nur empfangen, wenn sie ausgeführt wird, es wird kein Hintergrunddienst gestartet.</string>
     <string name="notifications_mode_periodic_desc">Überprüft alle 10 Minuten auf neue Nachrichten für bis zu eine Minute.</string>
-    <string name="notifications_mode_service_desc">Der Hintergrunddienst läuft immer – Benachrichtigungen werden angezeigt, sobald Nachrichten verfügbar sind.</string>
+    <string name="notifications_mode_service_desc">Der Hintergrunddienst läuft immer. Benachrichtigungen werden angezeigt, sobald Nachrichten verfügbar sind.</string>
     <string name="notification_preview_mode_message">Nachrichtentext</string>
     <string name="notification_preview_mode_contact">Kontaktname</string>
     <string name="notification_preview_mode_hidden">Verborgen</string>
@@ -512,7 +512,7 @@
     <string name="keychain_is_storing_securely">Der Android-Keystore%s wird verwendet, um das Passwort sicher zu speichern. Dies ermöglicht die ordentliche Funktion des Benachrichtigungsdienstes.</string>
     <string name="encrypted_with_random_passphrase">Die Datenbank wird mit einem zufälligen Passwort verschlüsselt, Sie können es ändern.</string>
     <string name="impossible_to_recover_passphrase"><![CDATA[<b>Bitte beachten Sie</b>: Sie können das Passwort NICHT wiederherstellen oder ändern, wenn Sie es vergessen haben oder verlieren.]]></string>
-    <string name="keychain_allows_to_receive_ntfs">Der Android-Keystore wird verwendet, um das Passwort sicher zu speichern, nachdem Sie die App neu gestartet oder das Passwort geändert haben – dies ermöglicht den Empfang von Benachrichtigungen.</string>
+    <string name="keychain_allows_to_receive_ntfs">Der Android-Keystore wird verwendet, um das Passwort sicher zu speichern, nachdem Sie die App neu gestartet oder das Passwort geändert haben. Dies ermöglicht den Empfang von Benachrichtigungen.</string>
     <string name="you_have_to_enter_passphrase_every_time">Sie müssen das Passwort jedes Mal eingeben, wenn die App startet. Es wird nicht auf dem Gerät gespeichert.</string>
     <string name="encrypt_database_question">Datenbank verschlüsseln?</string>
     <string name="change_database_passphrase_question">Datenbank-Passwort ändern?</string>
@@ -644,7 +644,7 @@
     <string name="button_create_group_link">Link erstellen</string>
     <string name="delete_link_question">Link löschen?</string>
     <string name="delete_link">Link löschen</string>
-    <string name="you_can_share_group_link_anybody_will_be_able_to_connect">Sie können diesen Link oder QR-Code teilen – damit kann jede Person der Gruppe beitreten. Wenn Sie den Link später löschen, werden Sie keine Gruppenmitglieder verlieren, die der Gruppe darüber beigetreten sind.</string>
+    <string name="you_can_share_group_link_anybody_will_be_able_to_connect">Sie können diesen Link oder QR-Code teilen. Damit kann jede Person der Gruppe beitreten. Wenn Sie den Link später löschen, werden Sie keine Gruppenmitglieder verlieren, die der Gruppe darüber beigetreten sind.</string>
     <string name="all_group_members_will_remain_connected">Alle Gruppenmitglieder bleiben verbunden.</string>
     <string name="error_creating_link_for_group">Fehler beim Erzeugen des Gruppen-Links</string>
     <string name="error_deleting_link_for_group">Fehler beim Löschen des Gruppen-Links</string>
@@ -680,7 +680,7 @@
     <string name="switch_receiving_address">Empfängeradresse wechseln</string>
     <!-- AddGroupView.kt -->
     <string name="create_secret_group_title">Geheime Gruppe erstellen</string>
-    <string name="group_is_decentralized">Vollständig dezentralisiert – nur für Mitglieder sichtbar.</string>
+    <string name="group_is_decentralized">Vollständig dezentralisiert, nur für Mitglieder sichtbar.</string>
     <string name="group_display_name_field">Geben Sie den Gruppennamen ein:</string>
     <string name="group_full_name_field">Vollständiger Gruppenname:</string>
     <string name="group_main_profile_sent">Ihr Chat-Profil wird an die Gruppenmitglieder gesendet</string>
@@ -811,7 +811,7 @@
     <string name="accept_feature_set_1_day">Einen Tag festlegen</string>
     <string name="invalid_chat">Ungültiger Chat</string>
     <string name="live_message">Live-Nachricht!</string>
-    <string name="send_live_message_desc">Eine Live-Nachricht senden – der/die Empfänger sieht/sehen Nachrichtenaktualisierungen, während Sie sie eingeben.</string>
+    <string name="send_live_message_desc">Eine Live-Nachricht senden: Der/die Empfänger sieht/sehen Nachrichtenaktualisierungen, während Sie sie eingeben.</string>
     <string name="send_live_message">Live-Nachricht senden</string>
     <string name="verify_security_code">Sicherheitscode überprüfen</string>
     <string name="is_not_verified">%s wurde noch nicht überprüft</string>
@@ -906,7 +906,7 @@
     <string name="save_and_update_group_profile">Gruppen-Profil sichern und aktualisieren</string>
     <string name="you_will_still_receive_calls_and_ntfs">Sie können Anrufe und Benachrichtigungen auch von stummgeschalteten Profilen empfangen, solange diese aktiv sind.</string>
     <string name="group_welcome_title">Begrüßungsmeldung</string>
-    <string name="you_can_hide_or_mute_user_profile">Sie können ein Benutzerprofil verbergen oder stummschalten – für das Menü gedrückt halten.</string>
+    <string name="you_can_hide_or_mute_user_profile">Sie können ein Benutzerprofil verbergen oder stummschalten. Für das Menü gedrückt halten.</string>
     <string name="to_reveal_profile_enter_password">Geben Sie ein vollständiges Passwort in das Suchfeld auf der Seite Ihre Chat-Profile ein, um Ihr verborgenes Profil zu sehen.</string>
     <string name="invalid_migration_confirmation">Migrations-Bestätigung ungültig</string>
     <string name="upgrade_and_open_chat">Aktualisieren und den Chat öffnen</string>
@@ -982,7 +982,7 @@
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[Setzen Sie <i>Verwende .onion-Hosts</i> auf \"Nein\", wenn der SOCKS-Proxy sie nicht unterstützt.]]></string>
     <string name="submit_passcode">Bestätigen</string>
     <string name="la_mode_system">System</string>
-    <string name="la_could_not_be_verified">Sie können nicht überprüft werden – bitte versuchen Sie es nochmal.</string>
+    <string name="la_could_not_be_verified">Sie können nicht überprüft werden. Bitte versuchen Sie es nochmal.</string>
     <string name="alert_text_msg_bad_id">Die ID der nächsten Nachricht ist falsch (kleiner oder gleich der vorherigen). \nDies kann passieren, wenn es einen Fehler gegeben hat oder die Verbindung kompromittiert wurde.</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d Nachrichten konnten nicht entschlüsselt werden.</string>
     <string name="alert_text_msg_bad_hash">Der Hash der vorherigen Nachricht unterscheidet sich.</string>
@@ -2407,8 +2407,8 @@
     <string name="let_someone_connect_to_you">Jemand mit Ihnen verbinden lassen</string>
     <string name="new_1_time_link">Neuer Einmal-Link</string>
     <string name="onboarding_or_show_qr_code">Oder den QR‑Code persönlich oder per Videoanruf zeigen.</string>
-    <string name="onboarding_or_use_qr_code">Oder diesen QR‑Code verwenden – ausgedruckt oder online.</string>
-    <string name="onboarding_send_1_time_link">Den Link über einen beliebigen Messenger versenden – es ist sicher. Bitte in SENTINEL X einfügen.</string>
+    <string name="onboarding_or_use_qr_code">Oder diesen QR‑Code verwenden, ausgedruckt oder online.</string>
+    <string name="onboarding_send_1_time_link">Den Link über einen beliebigen Messenger versenden. Es ist sicher. Bitte in SENTINEL X einfügen.</string>
     <string name="talk_to_someone">Mit Jemandem sprechen</string>
     <string name="onboarding_post_address">Diese Adresse in Ihrem Social‑Media‑Profil, auf Ihrer Webseite oder in Ihrer E‑Mail‑Signatur verwenden.</string>
     <string name="your_public_address">Ihre öffentliche Adresse</string>
@@ -2432,7 +2432,7 @@
     <string name="allow_chat_with_admins">Mitgliedern den Chat mit Administratoren erlauben.</string>
     <string name="allow_chat_with_admins_channel">Abonnenten den Chat mit Administratoren erlauben.</string>
     <string name="chat_with_admins_is_prohibited">Chats mit Administratoren sind nicht erlaubt.</string>
-    <string name="chat_with_admins_relay_note">Chats mit Administratoren in öffentlichen Kanälen sind nicht Ende‑zu‑Ende‑verschlüsselt – bitte nur über vertrauenswürdige Chat‑Relais nutzen.</string>
+    <string name="chat_with_admins_relay_note">Chats mit Administratoren in öffentlichen Kanälen sind nicht Ende‑zu‑Ende‑verschlüsselt. Bitte nur über vertrauenswürdige Chat‑Relais nutzen.</string>
     <string name="support_chats_disabled">Chats mit Mitgliedern sind deaktiviert</string>
     <string name="chat_with_admins">Chat mit Administratoren</string>
     <string name="enable_chats_with_admins">Aktivieren</string>
@@ -2481,7 +2481,7 @@
     <string name="tray_quit">SimpleX beenden</string>
     <string name="tray_show">SimpleX anzeigen</string>
     <string name="tray_tooltip">SimpleX</string>
-    <string name="tray_tooltip_unread">SimpleX — %d ungelesen</string>
+    <string name="tray_tooltip_unread">SimpleX: %d ungelesen</string>
     <string name="error_deleting_message">Fehler beim Löschen der Nachricht</string>
     <string name="from_history">Aus dem Nachrichtenverlauf</string>
     <string name="another_instance_title">App ist bereits gestartet</string>

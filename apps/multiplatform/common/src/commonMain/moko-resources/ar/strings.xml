@@ -915,7 +915,7 @@
     <string name="theme">السمة</string>
     <string name="to_start_a_new_chat_help_header">لبدء محادثة جديدة</string>
     <string name="to_verify_compare">للتحقق من التعمية بين الطرفين مع جهة اتصالك، قارن (أو امسح) الرمز الموجود على أجهزتك.</string>
-    <string name="group_is_decentralized">لامركزية بالكامل – مرئية للأعضاء فقط.</string>
+    <string name="group_is_decentralized">لامركزية بالكامل، مرئية للأعضاء فقط.</string>
     <string name="theme_system">النظام</string>
     <string name="error_smp_test_failed_at_step">فشل الاختبار في الخطوة %s.</string>
     <string name="periodic_notifications_desc">يجلب التطبيق الرسائل الجديدة بشكل دوري - يستخدم نسبة قليلة من البطارية يوميًا. لا يستخدم التطبيق إشعارات الدفع - لا يتم إرسال البيانات من جهازك إلى الخوادم.</string>
@@ -1989,7 +1989,7 @@
     <string name="group_member_status_pending_approval">موافقة الانتظار</string>
     <string name="onboarding_conditions_privacy_policy_and_conditions_of_use">سياسة الخصوصية وشروط الاستخدام.</string>
     <string name="onboarding_conditions_private_chats_not_accessible">يلتزم المشغلون بما يلي:\n- الاستقلالية\n- تقليل استخدام البيانات الوصفية\n- تشغيل برمجيات مفتوحة المصدر وموثقة</string>
-    <string name="onboarding_conditions_by_using_you_agree">أنت تلتزم بـ:\n- المحتوى القانوني فقط في المجموعات العامة\n- احترام المستخدمين الآخرين — لا للرسائل المزعجة</string>
+    <string name="onboarding_conditions_by_using_you_agree">أنت تلتزم بـ:\n- المحتوى القانوني فقط في المجموعات العامة\n- احترام المستخدمين الآخرين، لا للرسائل المزعجة</string>
     <string name="onboarding_conditions_accept">اقبل</string>
     <string name="link_requires_newer_app_version_please_upgrade">يتطلب هذا الرابط إصدار تطبيق أحدث. يُرجى ترقية التطبيق أو اطلب من جهة اتصالك إرسال رابط متوافق.</string>
     <string name="full_link_button_text">رابط كامل</string>
@@ -2390,7 +2390,7 @@
     <string name="tray_quit">أنهِ SimpleX</string>
     <string name="tray_show">أظهر SimpleX</string>
     <string name="tray_tooltip">SimpleX</string>
-    <string name="tray_tooltip_unread">SimpleX — %d غير مقروءة</string>
+    <string name="tray_tooltip_unread">SimpleX: %d غير مقروءة</string>
     <string name="another_instance_not_responding">قد تكون هناك نُسخة أخرى من التطبيق قيد التشغيل أو لم تُغلق بشكل صحيح. أتريد البدء على أي حال؟</string>
     <string name="another_instance_title">التطبيق يعمل بالفعل</string>
     <string name="relay_status_rejected">رُفض</string>
