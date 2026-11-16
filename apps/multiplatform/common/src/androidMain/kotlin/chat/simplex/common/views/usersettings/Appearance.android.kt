@@ -85,6 +85,13 @@ fun AppearanceScope.AppearanceLayout(
     SectionDividerSpaced()
     FontScaleSection()
 
+    // SENTINEL X: moved here from the developer tools
+    SectionDividerSpaced()
+    SectionView {
+      val unchangedHints = remember { mutableStateOf(unchangedHintPreferences()) }
+      ResetHintsItem(unchangedHints)
+    }
+
     SectionBottomSpacer()
   }
 }

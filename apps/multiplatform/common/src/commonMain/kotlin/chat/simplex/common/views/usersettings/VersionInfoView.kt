@@ -47,7 +47,10 @@ fun VersionInfoView(
         }
       }
     }
-    SectionDividerSpaced()
+    // SENTINEL X: no developer tools section on Android, so no divider before it
+    if (!appPlatform.isAndroid) {
+      SectionDividerSpaced()
+    }
 
     AdvancedSettingsAppSection(showSettingsModal, withAuth)
     SectionBottomSpacer()
