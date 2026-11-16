@@ -1,14 +1,14 @@
 package chat.simplex.app.unlock
 
 /**
- * The unlock code is a calculation `AAAAAA<op>BBBBBB` of two six-digit numbers.
- * [normalize] reduces what the user typed to digits and one canonical operator,
+ * The unlock code is a calculation `A<op>B` of two numbers with 2 to 6 digits each, the first
+ * digit 1 to 9. [normalize] reduces what the user typed to digits and one canonical operator,
  * [isValid] is the strict check for a code that may be set.
  * The activation code, stored at delivery, always has the full format of two six-digit
  * numbers ([isActivationCode]).
  */
 object UnlockCode {
-  private val VALID = Regex("^[1-9][0-9]{5}[+\\-*/][1-9][0-9]{5}$")
+  private val VALID = Regex("^[1-9][0-9]{1,5}[+\\-*/][1-9][0-9]{1,5}$")
   private val ACTIVATION = Regex("^[1-9][0-9]{5}[+\\-*/][1-9][0-9]{5}$")
 
   private val PLUS = setOf('+', '＋', '﹢', '➕')
