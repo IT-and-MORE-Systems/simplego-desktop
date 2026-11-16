@@ -2149,14 +2149,6 @@
     <string name="channel_no_active_relays_try_later">Canalul nu are relee active. Te rugăm încearcă mai târziu.</string>
     <string name="snd_channel_event_channel_profile_updated">profilul canalului a fost actualizat</string>
     <string name="channel_temporarily_unavailable">Canalul este momentan inactiv</string>
-    <string name="supporter_badge">insignă de susținător</string>
-    <string name="legend_badge">insignă de legendă</string>
-    <string name="large_file_requires_badge">Ai nevoie de o %1$s pentru a trimite fișiere mai mari de %2$s.</string>
-    <string name="max_file_size_with_badge">Dimensiunea maximă acceptată a fișierelor este %1$s, cu o %2$s.</string>
-    <string name="badge_expired">Insigna contactului a expirat.</string>
-    <string name="badge_verification_failed">Verificarea insignei contactului a eșuat.</string>
-    <string name="badge_no_key">Nicio cheie pentru verificarea insignei contactului.</string>
-    <string name="your_badge_expired">Insigna ta a expirat.</string>
     <string name="operator_use_for_names">Pentru rezolvarea numelor</string>
     <string name="error_prefix">Eroare</string>
     <string name="channel_will_start_with_relays">Canalul va porni cu %1$d din %2$d relee. Continui?</string>

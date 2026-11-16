@@ -2317,14 +2317,6 @@
     <string name="connect_plan_join_name">Gabung saluran %s</string>
     <string name="connect_plan_connect_to_name">Hubungkan ke %s</string>
     <string name="no_names_servers_enabled">Tidak ada server untuk meresolusi nama.</string>
-    <string name="supporter_badge">lencana pendukung</string>
-    <string name="legend_badge">lencana legenda</string>
-    <string name="large_file_requires_badge">Anda memerlukan %1$s untuk mengirim berkas yang lebih besar dari %2$s.</string>
-    <string name="max_file_size_with_badge">Ukuran berkas maksimum yang didukung adalah %1$s, dengan %2$s.</string>
-    <string name="badge_expired">Lencana kontak telah kedaluwarsa.</string>
-    <string name="badge_verification_failed">Verifikasi lencana kontak gagal.</string>
-    <string name="badge_no_key">Tidak ada kunci untuk memverifikasi lencana kontak.</string>
-    <string name="your_badge_expired">Lencana Anda telah kedaluwarsa.</string>
     <string name="operator_use_for_names">Untuk meresolusi nama</string>
     <string name="badges_level_supporter_file_size">Berkas hingga 2 GB</string>
     <string name="badges_level_supporter_file_storage">Disimpan selama 7 hari</string>

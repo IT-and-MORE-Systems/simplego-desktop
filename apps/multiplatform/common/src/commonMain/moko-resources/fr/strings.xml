@@ -2437,15 +2437,6 @@
     <string name="file_error_expired">Le fichier était disponible jusqu’au %1$s.</string>
     <string name="info_row_file_expires">Fichier disponible jusqu’au</string>
     <string name="info_row_file_expired">Le fichier était disponible jusqu’au</string>
-    <string name="supporter_badge">badge de soutien</string>
-    <string name="legend_badge">badge de légende</string>
-    <string name="large_file_requires_badge">Vous avez besoin d’un %1$s pour envoyer des fichiers de plus de %2$s.</string>
-    <string name="max_file_size_with_badge">La taille maximale de fichier prise en charge est de %1$s, avec un %2$s.</string>
-    <string name="badge_expired">Le badge du contact a expiré.</string>
-    <string name="badge_verification_failed">La vérification du badge du contact a échoué.</string>
-    <string name="badge_no_key">Aucune clé pour vérifier le badge du contact.</string>
-    <string name="your_badge_expired">Votre badge a expiré.</string>
-    <string name="large_file_incognito">Les fichiers de plus de %1$s ne peuvent pas être envoyés dans les conversations incognito.</string>
     <string name="badges_price_monthly">%1$s/mois</string>
     <string name="badges_price_annual">%1$s/an</string>
     <string name="badges_pay_monthly">Payer %1$s/mois</string>

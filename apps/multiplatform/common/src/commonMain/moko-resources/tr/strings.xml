@@ -2408,14 +2408,6 @@
     <string name="relay_test_step_verify">Doğrulama</string>
     <string name="via_relay_hostname">%1$s aracılığıyla</string>
     <string name="content_filter_videos">Videolar</string>
-    <string name="supporter_badge">destekçi rozeti</string>
-    <string name="legend_badge">efsane rozeti</string>
-    <string name="large_file_requires_badge">%2$s boyutundan büyük dosyalar göndermek için %1$s gerekir.</string>
-    <string name="max_file_size_with_badge">Desteklenen en büyük dosya boyutu, %2$s ile %1$s.</string>
-    <string name="badge_expired">Kişinin rozetinin süresi doldu.</string>
-    <string name="badge_verification_failed">Kişinin rozeti doğrulanamadı.</string>
-    <string name="badge_no_key">Kişinin rozetini doğrulamak için anahtar yok.</string>
-    <string name="your_badge_expired">Rozetinizin süresi doldu.</string>
     <string name="cancel_channel_alert_msg">Yeni kanalınız %1$s, %3$d aktarıcının %2$d\'sine bağlandı.\nİptal ederseniz, kanal silinir - yeniden oluşturabilirsiniz.</string>
     <string name="your_profile_shared_with_channel_relays">Profiliniz %1$s kanal aktarıcıları ve aboneleri ile paylaşılacaktır.\nAktarıcılar kanal mesajlarına erişebilir.</string>
     <string name="badges_level_supporter_file_size">2 GB\'a kadar dosyalar</string>

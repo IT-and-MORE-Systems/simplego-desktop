@@ -2127,14 +2127,6 @@
     <string name="server_no_sub">cap subscripció</string>
     <string name="not_connected_to_server_to_receive_messages_no_sub">No esteu connectat(da) al servidor que s\'utilitza per rebre missatges d\'aquesta connexió (sense subscripció).</string>
     <string name="no_names_servers_enabled">No hi ha servidors per resoldre noms.</string>
-    <string name="supporter_badge">insígnia de mecenes</string>
-    <string name="legend_badge">insígnia de llegenda</string>
-    <string name="large_file_requires_badge">Necessiteu una %1$s per enviar fitxers de més de %2$s.</string>
-    <string name="max_file_size_with_badge">La mida màxima de fitxer admesa és %1$s, amb una %2$s.</string>
-    <string name="badge_expired">La insígnia del contacte ha caducat.</string>
-    <string name="badge_verification_failed">No s\'ha pogut verificar la insígnia del contacte.</string>
-    <string name="badge_no_key">No hi ha cap clau per verificar la insígnia del contacte.</string>
-    <string name="your_badge_expired">La vostra insígnia ha caducat.</string>
     <string name="button_delete_member_messages">Suprimir missatges de membre</string>
     <string name="button_delete_member_messages_question">Suprimir missatges de membre?</string>
     <string name="delete_member_messages_confirmation">Suprimir missatges</string>

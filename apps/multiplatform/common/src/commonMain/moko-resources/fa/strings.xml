@@ -2125,14 +2125,6 @@
     <string name="proxy_destination_error_unknown_ca">اثر انگشت در نشانی سرور مقصد با گواهی مطابقت ندارد: ‎%1$s.</string>
     <string name="smp_proxy_error_unknown_ca">اثر انگشت در نشانی سرور انتقال با گواهی مطابقت ندارد: ‎%1$s.</string>
     <string name="network_error_unknown_ca">اثر انگشت در نشانی سرور با گواهی مطابقت ندارد: ‎%1$s.</string>
-    <string name="supporter_badge">نشان حامی</string>
-    <string name="legend_badge">نشان اسطوره</string>
-    <string name="large_file_requires_badge">برای ارسال فایل‌های بزرگ‌تر از %2$s به %1$s نیاز دارید.</string>
-    <string name="max_file_size_with_badge">بیشترین اندازه پشتیبانی‌شده فایل با %2$s، %1$s است.</string>
-    <string name="badge_expired">نشان مخاطب منقضی شده است.</string>
-    <string name="badge_verification_failed">تایید نشان مخاطب ناموفق بود.</string>
-    <string name="badge_no_key">کلیدی برای تایید نشان مخاطب وجود ندارد.</string>
-    <string name="your_badge_expired">نشان شما منقضی شده است.</string>
     <string name="button_delete_member_messages">پاک کردن پیام کاربر</string>
     <string name="operator_use_for_names">برای تفکیک نام‌ها</string>
     <string name="error_prefix">خطا</string>

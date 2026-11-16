@@ -82,7 +82,7 @@ fun CIFileView(
         file.fileStatus is CIFileStatus.RcvInvitation || file.fileStatus is CIFileStatus.RcvAborted -> {
           val prohibited = file.fileProhibited
           if (prohibited != null) {
-            showProhibitedFileAlert(file, prohibited)
+            showProhibitedFileAlert()
           } else {
             chatModel.openWhenReceived(file, smallView)
             receiveFile(file.fileId)
@@ -270,16 +270,10 @@ fun OpenWhenReceivedEffect(file: CIFile, inChatList: Boolean, open: () -> Unit) 
   }
 }
 
-fun showProhibitedFileAlert(file: CIFile, prohibited: FileProhibited) {
-  val badgeIssue = when (prohibited.badgeStatus) {
-    null, BadgeStatus.Active -> ""
-    BadgeStatus.Expired, BadgeStatus.ExpiredOld -> generalGetString(MR.strings.badge_expired)
-    BadgeStatus.Failed -> generalGetString(MR.strings.badge_verification_failed)
-    BadgeStatus.UnknownKey -> generalGetString(MR.strings.badge_no_key)
-  }
+fun showProhibitedFileAlert() {
   AlertManager.shared.showAlertMsg(
     generalGetString(MR.strings.large_file),
-    largeFileMessage(file.fileSize, badgeIssue = badgeIssue)
+    largeFileMessage()
   )
 }
 

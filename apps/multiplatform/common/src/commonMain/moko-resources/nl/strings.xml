@@ -2053,14 +2053,6 @@
     <string name="not_connected_to_server_to_receive_messages_no_sub">U bent niet verbonden met de server die u gebruikt om berichten van deze verbinding te ontvangen (geen abonnement).</string>
     <string name="e2ee_info_e2ee"><![CDATA[Berichten worden beschermd door <b>end-to-end-encryptie</b>.]]></string>
     <string name="no_names_servers_enabled">Geen servers om namen om te zetten.</string>
-    <string name="supporter_badge">supporter-badge</string>
-    <string name="legend_badge">legende-badge</string>
-    <string name="large_file_requires_badge">U heeft een %1$s nodig om bestanden groter dan %2$s te verzenden.</string>
-    <string name="max_file_size_with_badge">De maximaal ondersteunde bestandsgrootte is %1$s, met een %2$s.</string>
-    <string name="badge_expired">De badge van het contact is verlopen.</string>
-    <string name="badge_verification_failed">Verificatie van de badge van het contact is mislukt.</string>
-    <string name="badge_no_key">Geen sleutel om de badge van het contact te verifiëren.</string>
-    <string name="your_badge_expired">Uw badge is verlopen.</string>
     <string name="operator_use_for_names">Om namen om te zetten</string>
     <string name="error_prefix">Fout</string>
     <string name="badges_level_supporter_file_size">Bestanden tot 2 GB</string>

@@ -2145,14 +2145,6 @@
     <string name="one_hand_ui_bottom_bar">Thanh công cụ dưới</string>
     <string name="compose_view_broadcast">Phát sóng</string>
     <string name="channel_no_active_relays_try_later">Kênh hiện không có máy chủ chuyển tiếp nào đang hoạt động. Vui lòng thử tham gia lại sau.</string>
-    <string name="supporter_badge">huy hiệu người ủng hộ</string>
-    <string name="legend_badge">huy hiệu huyền thoại</string>
-    <string name="large_file_requires_badge">Bạn cần có %1$s để gửi tệp lớn hơn %2$s.</string>
-    <string name="max_file_size_with_badge">Kích thước tệp tối đa được hỗ trợ là %1$s khi có %2$s.</string>
-    <string name="badge_expired">Huy hiệu của liên hệ đã hết hạn.</string>
-    <string name="badge_verification_failed">Xác minh huy hiệu của liên hệ thất bại.</string>
-    <string name="badge_no_key">Không có khóa để xác minh huy hiệu của liên hệ.</string>
-    <string name="your_badge_expired">Huy hiệu của bạn đã hết hạn.</string>
     <string name="member_info_section_title_subscriber">Người theo dõi</string>
     <string name="group_member_role_observer_channel">người theo dõi</string>
     <string name="operator_use_for_names">Để phân giải tên</string>

@@ -1029,14 +1029,6 @@
     <string name="icon_descr_file">Fails</string>
     <string name="large_file">Liels fails</string>
     <string name="contact_sent_large_file">Kontakts nosūtīja lielu failu</string>
-    <string name="supporter_badge">atbalstītāja nozīmīte</string>
-    <string name="legend_badge">leģendas nozīmīte</string>
-    <string name="large_file_requires_badge">Lai sūtītu failus, kas lielāki par %2$s, jums nepieciešama %1$s.</string>
-    <string name="max_file_size_with_badge">Maksimālais atbalstītais faila izmērs ir %1$s, ja jums ir %2$s.</string>
-    <string name="badge_expired">Kontakta nozīmītes derīguma termiņš ir beidzies.</string>
-    <string name="badge_verification_failed">Kontakta nozīmītes verifikācija neizdevās.</string>
-    <string name="badge_no_key">Nav atslēgas kontakta nozīmītes verificēšanai.</string>
-    <string name="your_badge_expired">Jūsu nozīmītes derīguma termiņš ir beidzies.</string>
     <string name="maximum_supported_file_size">Maksimālais atbalstītais faila izmērs</string>
     <string name="waiting_for_file">Gaidām failu</string>
     <string name="file_will_be_received_when_contact_completes_uploading">Fails tiks saņemts, kad kontakts pabeigs augšupielādi.</string>

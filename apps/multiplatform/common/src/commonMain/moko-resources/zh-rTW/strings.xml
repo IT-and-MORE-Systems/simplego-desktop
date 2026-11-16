@@ -1987,14 +1987,6 @@
     <string name="reviewed_by_admins">已由管理員審核</string>
     <string name="cant_send_message_member_has_old_version">成員使用舊版本</string>
     <string name="cant_send_commands_alert_text">你必須先連線才能傳送命令。</string>
-    <string name="supporter_badge">支持者徽章</string>
-    <string name="legend_badge">傳奇徽章</string>
-    <string name="large_file_requires_badge">你需要%1$s才能傳送大於 %2$s 的檔案。</string>
-    <string name="max_file_size_with_badge">支援的檔案大小上限為 %1$s（需有%2$s）。</string>
-    <string name="badge_expired">聯絡人的徽章已過期。</string>
-    <string name="badge_verification_failed">聯絡人的徽章驗證失敗。</string>
-    <string name="badge_no_key">沒有可驗證聯絡人徽章的金鑰。</string>
-    <string name="your_badge_expired">你的徽章已過期。</string>
     <string name="disable_automatic_deletion_message">此聊天中的訊息永遠不會被刪除。</string>
     <string name="change_automatic_chat_deletion_message">此操作無法復原——此聊天中早於所選時間傳送和接收的訊息將被刪除。</string>
     <string name="you_can_still_send_messages_to_contact">你可以從「已封存聯絡人」向 %1$s 傳送訊息。</string>

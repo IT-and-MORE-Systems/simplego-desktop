@@ -577,7 +577,7 @@ private fun showDownloadButton(status: CIFileStatus?): Boolean =
 
 private fun receiveFileIfValidSize(file: CIFile, smallView: Boolean, receiveFile: (Long) -> Unit) {
   if (file.fileProhibited != null) {
-    showProhibitedFileAlert(file, file.fileProhibited)
+    showProhibitedFileAlert()
   } else {
     chatModel.openWhenReceived(file, smallView)
     receiveFile(file.fileId)

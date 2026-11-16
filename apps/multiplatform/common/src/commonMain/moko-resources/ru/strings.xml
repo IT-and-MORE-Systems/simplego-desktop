@@ -2482,14 +2482,6 @@
     <string name="close_behavior_dialog_text">Если Вы выберете Закрыть, сообщения не будут доставляться.\nВы можете изменить это позже в настройках Интерфейса.</string>
     <string name="connect_plan_join_name">Вступить в канал %s</string>
     <string name="group_link_requires_newer_version">Эта группа требует более новой версии приложения. Пожалуйста, обновите приложение, чтобы вступить.</string>
-    <string name="supporter_badge">значок «Сторонник»</string>
-    <string name="legend_badge">значок «Легенда»</string>
-    <string name="large_file_requires_badge">Чтобы отправлять файлы больше %2$s, нужен %1$s.</string>
-    <string name="max_file_size_with_badge">Максимальный поддерживаемый размер файла: %1$s, если у Вас есть %2$s.</string>
-    <string name="badge_expired">Срок действия значка контакта истёк.</string>
-    <string name="badge_verification_failed">Не удалось проверить значок контакта.</string>
-    <string name="badge_no_key">Нет ключа для проверки значка контакта.</string>
-    <string name="your_badge_expired">Срок действия Вашего значка истёк.</string>
     <string name="sign_message">Подписать сообщение</string>
     <string name="sign_message_desc">Подпись доказывает, что Вы — автор этого сообщения, и это нельзя будет отрицать.</string>
     <string name="info_row_signed">Подписано</string>

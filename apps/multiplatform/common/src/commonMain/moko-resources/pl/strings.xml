@@ -2140,14 +2140,6 @@
     <string name="chat_main_profile_sent">Twój profil na czacie zostanie wysłany do członków czatu</string>
     <string name="chat_banner_your_contact">Twój kontakt</string>
     <string name="chat_banner_your_group">Twoja grupa</string>
-    <string name="supporter_badge">odznaka wspierającego</string>
-    <string name="legend_badge">odznaka legendy</string>
-    <string name="large_file_requires_badge">Aby wysyłać pliki większe niż %2$s, wymagana jest %1$s.</string>
-    <string name="max_file_size_with_badge">Maksymalny obsługiwany rozmiar pliku to %1$s (wymagana %2$s).</string>
-    <string name="badge_expired">Odznaka kontaktu wygasła.</string>
-    <string name="badge_verification_failed">Weryfikacja odznaki kontaktu nie powiodła się.</string>
-    <string name="badge_no_key">Brak klucza do weryfikacji odznaki kontaktu.</string>
-    <string name="your_badge_expired">Twoja odznaka wygasła.</string>
     <string name="context_user_picker_your_profile">Twój profil</string>
     <string name="your_servers">Twoje serwery</string>
     <string name="you_will_stop_receiving_messages_from_this_chat_chat_history_will_be_preserved">Przestaniesz otrzymywać wiadomości z tego czatu. Historia czatu zostanie zachowana.</string>

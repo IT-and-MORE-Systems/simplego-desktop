@@ -113,9 +113,8 @@ data class ComposeState(
   val progressByTimeout: Boolean = false,
   val useLinkPreviews: Boolean,
   val mentions: MentionedMembers = emptyMap(),
-  // the max file size the user may attach, raised by their active badge unless the chat is incognito; kept in sync on chat switch
-  val maxFileSize: Long = getMaxFileSize(FileProtocol.XFTP),
-  val sendIncognito: Boolean = false
+  // the max file size the user may attach
+  val maxFileSize: Long = getMaxFileSize(FileProtocol.XFTP)
 ) {
   constructor(editingItem: ChatItem, liveMessage: LiveMessage? = null, useLinkPreviews: Boolean): this(
     ComposeMessage(
@@ -319,12 +318,8 @@ private fun isVideoUri(uri: URI): Boolean {
 
 private fun isWebmUri(uri: URI): Boolean = getFileName(uri)?.lowercase()?.endsWith(".webm") == true
 
-// A badge only helps below the largest badge's limit, and not in incognito chats, so outside that
-// the alert is informational as before.
-fun showLargeFileAlert(fileSize: Long, incognito: Boolean, senderProfile: LocalProfile?) {
-  val title = generalGetString(MR.strings.large_file)
-  val text = largeFileMessage(fileSize, incognito, expiredBadgeReason(fileSize, senderProfile))
-  AlertManager.shared.showAlertMsg(title, text)
+fun showLargeFileAlert() {
+  AlertManager.shared.showAlertMsg(generalGetString(MR.strings.large_file), largeFileMessage())
 }
 
 fun MutableState<ComposeState>.processPickedFile(uri: URI?, text: String?) {
@@ -337,7 +332,7 @@ fun MutableState<ComposeState>.processPickedFile(uri: URI?, text: String?) {
         value = value.copy(message = if (text != null) ComposeMessage(text) else value.message, preview = ComposePreview.FilePreview(fileName, uri))
       }
     } else if (fileSize != null) {
-      showLargeFileAlert(fileSize, value.sendIncognito, chatModel.currentUser.value?.profile)
+      showLargeFileAlert()
     } else {
       showWrongUriAlert()
     }
@@ -363,7 +358,7 @@ suspend fun MutableState<ComposeState>.processPickedMedia(uris: List<URI>, text:
             preview = bitmapPreview()
             UploadContent.AnimatedImage(uri)
           } else {
-            showLargeFileAlert(fileSize ?: 0, value.sendIncognito, chatModel.currentUser.value?.profile)
+            showLargeFileAlert()
             null
           }
         } else {
@@ -1430,14 +1425,6 @@ fun ComposeView(
       clearCurrentDraft()
       clearState()
     }
-  }
-  // keep the attach size limit in sync with the chat: the user's active badge raises it, but not in incognito chats where no badge is presented
-  LaunchedEffect(chat.chatInfo) {
-    val incognito = if (chat.chatInfo.profileChangeProhibited) chat.chatInfo.incognito else chatModel.controller.appPrefs.incognito.get()
-    composeState.value = composeState.value.copy(
-      maxFileSize = getMaxFileSize(FileProtocol.XFTP, if (incognito) null else chatModel.currentUser.value?.profile),
-      sendIncognito = incognito
-    )
   }
   if (appPlatform.isDesktop) {
     // the same ComposeView is reused when switching chats, so `chat` captured by onDispose would be the chat opened first, not the current one

@@ -1403,15 +1403,6 @@
     <string name="waiting_for_video">A aguardar o vídeo</string>
     <string name="video_will_be_received_when_contact_completes_uploading">O vídeo será recebido quando o seu contacto terminar de o carregar.</string>
     <string name="video_will_be_received_when_contact_is_online">O vídeo será recebido quando o seu contacto estiver online. Aguarde ou verifique mais tarde!</string>
-    <string name="supporter_badge">distintivo de apoio</string>
-    <string name="legend_badge">distintivo de lenda</string>
-    <string name="large_file_requires_badge">É necessário um %1$s para enviar ficheiros maiores que %2$s.</string>
-    <string name="max_file_size_with_badge">O tamanho máximo de ficheiro suportado é %1$s, com um %2$s.</string>
-    <string name="badge_expired">O distintivo do contacto expirou.</string>
-    <string name="badge_verification_failed">A verificação do distintivo do contacto falhou.</string>
-    <string name="badge_no_key">Sem chave para verificar o distintivo do contacto.</string>
-    <string name="your_badge_expired">O seu distintivo expirou.</string>
-    <string name="large_file_incognito">Os ficheiros maiores que %1$s não podem ser enviados em conversas anónimas.</string>
     <string name="waiting_for_file">A aguardar o ficheiro</string>
     <string name="file_will_be_received_when_contact_completes_uploading">O ficheiro será recebido quando o seu contacto terminar de o carregar.</string>
     <string name="file_will_be_received_when_contact_is_online">O ficheiro será recebido quando o seu contacto estiver online. Aguarde ou verifique mais tarde!</string>

@@ -229,7 +229,7 @@ fun CIImageView(
           when {
             file.fileStatus is CIFileStatus.RcvInvitation || file.fileStatus is CIFileStatus.RcvAborted ->
               if (file.fileProhibited != null) {
-                showProhibitedFileAlert(file, file.fileProhibited)
+                showProhibitedFileAlert()
               } else {
                 chatModel.openWhenReceived(file, smallView)
                 receiveFile(file.fileId)
