@@ -62,6 +62,17 @@ android {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        // For device tests that behave like the release: same application id and signature as
+        // debug (the local debug key), but not debuggable. No release signing key here.
+        create("staging") {
+            initWith(getByName("debug"))
+            isDebuggable = false
+            isJniDebuggable = false
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
+            // The library modules have only debug and release; use their release variant
+            matchingFallbacks += listOf("release")
+        }
     }
     kotlinOptions {
         freeCompilerArgs += "-opt-in=kotlinx.coroutines.DelicateCoroutinesApi"
