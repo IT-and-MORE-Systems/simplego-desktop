@@ -17,3 +17,39 @@ ExactCalculator app, which is licensed under the Apache License, Version 2.0.
 | `mipmap-anydpi-v26/calc_launcher_round.xml` | `res/mipmap-anydpi/ic_launcher_round.xml` | renamed, resource references adapted |
 | `values/calc_launcher_colors.xml` | `res/values/ic_launcher_background.xml` | color renamed |
 | `values*/calc_strings.xml` (86 languages) | `res/values*/strings.xml`, string `app_name` only | string renamed to `calculator_label` |
+
+## Calculator module (`apps/multiplatform/calculator`)
+
+The calculator that the app opens with is the GrapheneOS fork of the AOSP
+ExactCalculator, built as the Android library module `calculator`, together
+with the `crcalc` library it uses. The Java package names are unchanged
+(`com.android.calculator2`, `com.hp.creals`).
+
+- Source: https://github.com/GrapheneOS/platform_packages_apps_ExactCalculator,
+  branch `17`
+- Commit: 15cd49cc3c6ee83329b4f76ac5b261f201eaf7bc (same as above)
+- ExactCalculator: Apache License, Version 2.0, Copyright (C) The Android Open
+  Source Project. NOTICE: `licenses/ExactCalculator-NOTICE.txt` (identical to
+  the `NOTICE` file of this commit).
+- crcalc (`crcalc/src/com/hp/creals`): Apache License, Version 2.0, Copyright
+  (C) 2015 The Android Open Source Project, and the Silicon Graphics and
+  Hewlett-Packard notices it contains. License files:
+  `licenses/crcalc-LICENSE.txt` and `licenses/crcalc-COPYRIGHT.txt` (the
+  original `crcalc/LICENSE` and `crcalc/COPYRIGHT.txt`).
+
+| File in `calculator/src/main/` | Original file | Changes |
+|---|---|---|
+| `java/com/android/calculator2/*.java` | `src/com/android/calculator2/*.java` | copied; the files below are modified |
+| `java/com/hp/creals/*.java` | `crcalc/src/com/hp/creals/*.java` | copied, unchanged |
+| `res/**` | `res/**` | copied; the files below are modified |
+| `assets/licenses.html` | `assets/licenses.html` | copied, unchanged |
+| `AndroidManifest.xml` | `AndroidManifest.xml` | library manifest: no application attributes, no launcher intent filter, no activity label, activities not exported |
+| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()` |
+| `java/com/android/calculator2/KeyMaps.java`, `CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
+| `java/com/android/calculator2/DragLayout.java` | same | `setSystemGestureExclusionRects()` called through `ViewCompat` (API 29 and later only) |
+| `java/com/android/calculator2/FormulaHook.java` | none | added for SENTINEL X: hook interface through which the app receives the formula on "=" |
+| `res/values*/strings.xml` (86 files) | same | string `app_name` removed, `no_history` renamed to `empty_history`, so that they do not clash with the messenger's strings |
+| `res/layout/empty_history_view.xml` | same | reference to `empty_history` |
+
+Each modified file carries a "Modified for SENTINEL X" line under its license
+header.
