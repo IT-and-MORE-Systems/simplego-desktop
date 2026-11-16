@@ -23,9 +23,7 @@ actual fun AdvancedSettingsAppSection(
   showSettingsModal: (@Composable (ChatModel) -> Unit) -> (() -> Unit),
   withAuth: (title: String, desc: String, block: () -> Unit) -> Unit,
 ) {
-  SectionView {
-    SettingsActionItem(painterResource(MR.images.ic_code), stringResource(MR.strings.settings_developer_tools), showSettingsModal { DeveloperView(withAuth) })
-  }
+  // SENTINEL X: no developer tools on Android (chat console, developer options, storage view)
 }
 
 @Composable
