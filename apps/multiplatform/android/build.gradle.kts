@@ -175,6 +175,9 @@ dependencies {
 
     implementation("com.jakewharton:process-phoenix:3.0.0")
 
+    // Argon2id for the unlock code (lightweight API)
+    implementation("org.bouncycastle:bcprov-jdk18on:1.86")
+
     //Camera Permission
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
 

@@ -1,0 +1,138 @@
+package chat.simplex.app.unlock
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+
+class UnlockCodeTest {
+  @get:Rule
+  val tmp = TemporaryFolder()
+
+  // Stands in for the Keystore cipher: reversible, and decrypting fails on a changed blob
+  private class FakeCipher : RecordCipher {
+    override fun encrypt(plaintext: ByteArray): ByteArray = byteArrayOf(7) + plaintext.map { (it.toInt() xor 0x5a).toByte() }
+    override fun decrypt(ciphertext: ByteArray): ByteArray {
+      require(ciphertext[0] == 7.toByte())
+      return ciphertext.drop(1).map { (it.toInt() xor 0x5a).toByte() }.toByteArray()
+    }
+  }
+
+  @Test
+  fun normalizesOperatorsDigitsAndSeparators() {
+    assertEquals("123456+654321", UnlockCode.normalize("123456+654321"))
+    assertEquals("123456-654321", UnlockCode.normalize("123456−654321"))
+    assertEquals("123456-654321", UnlockCode.normalize("123456–654321"))
+    assertEquals("123456*654321", UnlockCode.normalize("123456×654321"))
+    assertEquals("123456*654321", UnlockCode.normalize("123456x654321"))
+    assertEquals("123456/654321", UnlockCode.normalize("123456÷654321"))
+    assertEquals("123456/654321", UnlockCode.normalize("123456:654321"))
+    assertEquals("123456+654321", UnlockCode.normalize(" 123 456 + 654 321 = "))
+    assertEquals("123456+654321", UnlockCode.normalize("123,456+654,321", ',', '.'))
+    assertEquals("123456+654321", UnlockCode.normalize("123.456+654.321", '.', ','))
+    assertEquals("123456+654321", UnlockCode.normalize("123 456+654 321"))
+    // Arabic-Indic digits as shown by the calculator in Arabic locales
+    assertEquals("123456+654321", UnlockCode.normalize("١٢٣٤٥٦+٦٥٤٣٢١"))
+  }
+
+  @Test
+  fun keepsTheDecimalSeparator() {
+    assertEquals("12345.6+654321", UnlockCode.normalize("12345.6+654321", ',', '.'))
+    assertEquals("12345,6+654321", UnlockCode.normalize("12345,6+654321", '.', ','))
+    assertFalse(UnlockCode.isValid(UnlockCode.normalize("12345.6+654321", ',', '.')))
+  }
+
+  @Test
+  fun validatesStrictly() {
+    assertTrue(UnlockCode.isValid("123456+654321"))
+    assertTrue(UnlockCode.isValid("999999/100000"))
+    assertTrue(UnlockCode.isValid("100000-999999"))
+    assertTrue(UnlockCode.isValid("555555*555555"))
+    assertFalse(UnlockCode.isValid("023456+654321"))
+    assertFalse(UnlockCode.isValid("123456+054321"))
+    assertFalse(UnlockCode.isValid("12345+654321"))
+    assertFalse(UnlockCode.isValid("1234567+654321"))
+    assertFalse(UnlockCode.isValid("123456+65432"))
+    assertFalse(UnlockCode.isValid("123456^654321"))
+    assertFalse(UnlockCode.isValid("123456+-654321"))
+    assertFalse(UnlockCode.isValid("123456+654321+1"))
+    assertFalse(UnlockCode.isValid("123456654321"))
+    assertFalse(UnlockCode.isValid(""))
+    assertFalse(UnlockCode.isValid(UnlockCode.normalize("123456+654321)")))
+    assertFalse(UnlockCode.isValid(UnlockCode.normalize("sin(123456)+654321")))
+  }
+
+  @Test
+  fun verifiesOnlyTheStoredCode() {
+    val file = File(tmp.root, "record")
+    val store = UnlockCodeStore(file, FakeCipher())
+    assertFalse(store.hasCode())
+    assertFalse(store.verify("123456+654321"))
+    store.setCode("123456+654321")
+    assertTrue(store.hasCode())
+    assertFalse(String(file.readBytes(), Charsets.ISO_8859_1).contains("123456"))
+    assertTrue(store.verify("123456+654321"))
+    assertTrue(store.verify(UnlockCode.normalize("123.456 + 654.321", '.', ',')))
+    assertFalse(store.verify("123456-654321"))
+    assertFalse(store.verify("123456+654322"))
+    assertFalse(store.verify("654321+123456"))
+    assertFalse(store.verify("123456+654321+0"))
+  }
+
+  @Test
+  fun recordHoldsAlgorithmParametersSaltAndHash() {
+    val record = UnlockCodeHasher().hash("123456+654321")
+    val parts = record.split('$')
+    assertEquals("argon2id", parts[1])
+    assertEquals("v=19", parts[2])
+    assertEquals("m=65536,t=3,p=1", parts[3])
+    assertEquals(16, java.util.Base64.getDecoder().decode(parts[4]).size)
+    assertEquals(32, java.util.Base64.getDecoder().decode(parts[5]).size)
+    // A new random salt for every hash
+    assertFalse(record == UnlockCodeHasher().hash("123456+654321"))
+  }
+
+  @Test
+  fun rejectsChangedRecords() {
+    val hasher = UnlockCodeHasher()
+    val record = hasher.hash("123456+654321")
+    assertTrue(hasher.verify("123456+654321", record))
+    val parts = record.split('$').toMutableList()
+    val hash = parts[5].toCharArray()
+    hash[0] = if (hash[0] == 'A') 'B' else 'A'
+    parts[5] = String(hash)
+    assertFalse(hasher.verify("123456+654321", parts.joinToString("$")))
+    assertFalse(hasher.verify("123456+654321", record.replace("argon2id", "argon2i")))
+    assertFalse(hasher.verify("123456+654321", record.replace("m=65536", "m=1048576")))
+    assertFalse(hasher.verify("123456+654321", "garbage"))
+
+    val file = File(tmp.root, "record")
+    val store = UnlockCodeStore(file, FakeCipher())
+    store.setCode("123456+654321")
+    val blob = file.readBytes()
+    blob[0] = 0
+    file.writeBytes(blob)
+    assertFalse(store.verify("123456+654321"))
+  }
+
+  @Test
+  fun comparesInConstantTime() {
+    assertTrue(UnlockCodeHasher.constantTimeEquals(byteArrayOf(1, 2, 3), byteArrayOf(1, 2, 3)))
+    assertFalse(UnlockCodeHasher.constantTimeEquals(byteArrayOf(1, 2, 3), byteArrayOf(1, 2, 4)))
+    assertFalse(UnlockCodeHasher.constantTimeEquals(byteArrayOf(1, 2, 3), byteArrayOf(1, 2)))
+  }
+
+  @Test
+  fun measuresOneHash() {
+    val hasher = UnlockCodeHasher()
+    hasher.hash("123456+654321") // warm-up
+    val runs = 5
+    val start = System.nanoTime()
+    repeat(runs) { hasher.hash("123456+654321") }
+    val ms = (System.nanoTime() - start) / 1_000_000.0 / runs
+    println("Argon2id m=64 MiB, t=3, p=1: %.0f ms per hash".format(ms))
+  }
+}
