@@ -2586,15 +2586,6 @@
     <string name="tray_tooltip_unread">SimpleX — %d por ler</string>
     <string name="appearance_minimize_to_tray">Fechar para a barra de estado</string>
     <string name="appearance_minimize_to_tray_desc">Funciona em segundo plano para receber mensagens</string>
-    <string name="badge_supports_simplex">%s apoia o SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s apoiou o SimpleX Chat. O distintivo expirou em %2$s.</string>
-    <string name="badge_invested">%s investiu no financiamento colaborativo do SimpleX Chat.</string>
-    <string name="badge_unverified_title">Distintivo não verificado</string>
-    <string name="badge_unverified_desc">Não foi possível verificar este distintivo, pelo que pode não ser genuíno.</string>
-    <string name="badge_unknown_key_title">Não é possível verificar o distintivo</string>
-    <string name="badge_unknown_key_desc">O distintivo foi assinado com uma chave que esta versão da aplicação não reconhece. Atualize a aplicação para verificar este distintivo.</string>
-    <string name="badges_level_supporter">Apoiante</string>
-    <string name="badges_level_legend">Lenda</string>
     <string name="badges_level_supporter_file_size">Ficheiros até 2 GB</string>
     <string name="badges_level_supporter_file_storage">Armazenados durante 7 dias</string>
     <string name="badges_level_legend_file_size">Ficheiros até 5 GB</string>
@@ -2671,7 +2662,6 @@
     <string name="badges_shown_on_your_profile">mostrado no seu perfil</string>
     <string name="badges_ends">Termina</string>
     <string name="badges_prepaid_footer">Sem renovação: o distintivo termina quando os meses pré-pagos se esgotarem.</string>
-    <string name="badges_type_investor">Investidor</string>
     <string name="badges_support_ended_on">O seu distintivo expirou em %1$s.</string>
     <string name="badges_remind_me_later">Lembrar mais tarde</string>
     <string name="badges_dismiss">Dispensar</string>

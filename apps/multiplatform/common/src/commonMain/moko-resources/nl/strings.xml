@@ -2159,15 +2159,6 @@
     <string name="your_badge_expired">Uw badge is verlopen.</string>
     <string name="operator_use_for_names">Om namen om te zetten</string>
     <string name="error_prefix">Fout</string>
-    <string name="badge_supports_simplex">%s steunt SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s steunde SimpleX Chat. De badge is verlopen op %2$s.</string>
-    <string name="badge_invested">%s heeft geïnvesteerd in de crowdfunding van SimpleX Chat.</string>
-    <string name="badge_unverified_title">Niet-geverifieerde badge</string>
-    <string name="badge_unverified_desc">Deze badge kon niet worden geverifieerd en is mogelijk niet echt.</string>
-    <string name="badge_unknown_key_title">Badge kan niet worden geverifieerd</string>
-    <string name="badge_unknown_key_desc">De badge is ondertekend met een sleutel die deze versie van de app niet herkent. Werk de app bij om deze badge te verifiëren.</string>
-    <string name="badges_level_supporter">Supporter</string>
-    <string name="badges_level_legend">Legende</string>
     <string name="badges_level_supporter_file_size">Bestanden tot 2 GB</string>
     <string name="badges_level_supporter_file_storage">7 dagen bewaard</string>
     <string name="badges_level_legend_file_size">Bestanden tot 5 GB</string>
@@ -2257,7 +2248,6 @@
     <string name="badges_shown_on_your_profile">zichtbaar op uw profiel</string>
     <string name="badges_ends">Eindigt</string>
     <string name="badges_prepaid_footer">Geen verlenging: de badge eindigt wanneer de vooruitbetaalde maanden op zijn.</string>
-    <string name="badges_type_investor">Investeerder</string>
     <string name="badges_support_ended_on">Uw badge is verlopen op %1$s.</string>
     <string name="badges_remind_me_later">Herinner me later</string>
     <string name="badges_dismiss">Verbergen</string>

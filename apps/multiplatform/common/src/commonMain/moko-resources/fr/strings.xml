@@ -2529,13 +2529,6 @@
     <string name="tray_tooltip_unread">SimpleX — %d non lus</string>
     <string name="appearance_minimize_to_tray">Fermer dans la zone de notification</string>
     <string name="appearance_minimize_to_tray_desc">Fonctionne en arrière-plan pour recevoir les messages</string>
-    <string name="badge_supports_simplex">%s soutient SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s a soutenu SimpleX Chat. Le badge a expiré le %2$s.</string>
-    <string name="badge_invested">%s a investi dans le financement participatif de SimpleX Chat.</string>
-    <string name="badge_unverified_title">Badge non vérifié</string>
-    <string name="badge_unverified_desc">Ce badge n’a pas pu être vérifié et peut ne pas être authentique.</string>
-    <string name="badge_unknown_key_title">Le badge ne peut pas être vérifié</string>
-    <string name="badge_unknown_key_desc">Le badge est signé avec une clé que cette version de l’application ne reconnaît pas. Mettez à jour l’application pour vérifier ce badge.</string>
     <string name="file_expired">Fichier expiré</string>
     <string name="file_error_expired">Le fichier était disponible jusqu’au %1$s.</string>
     <string name="info_row_file_expires">Fichier disponible jusqu’au</string>
@@ -2549,8 +2542,6 @@
     <string name="badge_no_key">Aucune clé pour vérifier le badge du contact.</string>
     <string name="your_badge_expired">Votre badge a expiré.</string>
     <string name="large_file_incognito">Les fichiers de plus de %1$s ne peuvent pas être envoyés dans les conversations incognito.</string>
-    <string name="badges_level_supporter">Supporter</string>
-    <string name="badges_level_legend">Légende</string>
     <string name="badges_price_monthly">%1$s/mois</string>
     <string name="badges_price_annual">%1$s/an</string>
     <string name="badges_pay_monthly">Payer %1$s/mois</string>
@@ -2597,7 +2588,6 @@
     <string name="badges_shown_on_your_profile">affiché sur votre profil</string>
     <string name="badges_ends">Se termine</string>
     <string name="badges_prepaid_footer">Pas de renouvellement : le badge expire à la fin des mois prépayés.</string>
-    <string name="badges_type_investor">Investisseur</string>
     <string name="badges_support_ended_on">Votre badge a expiré le %1$s.</string>
     <string name="badges_remind_me_later">Me le rappeler plus tard</string>
     <string name="supporter_perks">Avantages du supporter</string>

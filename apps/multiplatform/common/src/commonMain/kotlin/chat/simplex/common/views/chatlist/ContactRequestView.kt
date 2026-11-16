@@ -27,9 +27,8 @@ fun ContactRequestView(contactRequest: ChatInfo.ContactRequest) {
         .padding(start = 8.dp, end = 8.sp.toDp())
         .weight(1F)
     ) {
-      NameWithBadge(
+      Text(
         contactRequest.chatViewName,
-        contactRequest.nameBadge,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         style = MaterialTheme.typography.h3,

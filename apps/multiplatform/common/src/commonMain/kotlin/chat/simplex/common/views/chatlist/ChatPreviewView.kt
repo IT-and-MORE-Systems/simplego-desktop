@@ -152,9 +152,8 @@ fun ChatPreviewView(
           } else {
             Color.Unspecified
           }
-          NameWithBadge(
+          Text(
             cInfo.chatViewName,
-            cInfo.nameBadge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.h3,

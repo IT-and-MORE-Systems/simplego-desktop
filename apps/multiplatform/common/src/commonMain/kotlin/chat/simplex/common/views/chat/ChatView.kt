@@ -1609,8 +1609,8 @@ fun ChatInfoToolbarTitle(cInfo: ChatInfo, imageSize: Dp = 40.dp, iconColor: Colo
         if ((cInfo as? ChatInfo.Direct)?.contact?.verified == true) {
           ContactVerifiedShield()
         }
-        NameWithBadge(
-          cInfo.displayName, cInfo.nameBadge, fontWeight = FontWeight.SemiBold,
+        Text(
+          cInfo.displayName, fontWeight = FontWeight.SemiBold,
           maxLines = 1, overflow = TextOverflow.Ellipsis
         )
       }
@@ -2087,10 +2087,8 @@ fun BoxScope.ChatItemsList(
                         } else {
                           null to 1
                         }
-                      // the name and the badge are one element, so SpaceBetween separates them from the role, not from each other
-                      NameWithBadge(
+                      Text(
                         memberNames(member, prevMember, memCount),
-                        if (prevMember == null && memCount == 1) member.nameBadge else null,
                         Modifier
                           .padding(start = (MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier) + 4.dp)
                           .weight(1f, false),
@@ -2353,17 +2351,8 @@ fun BoxScope.ChatItemsList(
           .background(MaterialTheme.appColors.receivedMessage)
       ) {
         ChatInfoImage(chatInfo, size = alertProfileImageSize, iconColor = MaterialTheme.colors.secondaryVariant.mixWith(MaterialTheme.colors.onBackground, 0.97f))
-        val bannerBadge = chatInfo.nameBadge
         Text(
-          buildAnnotatedString {
-            append(chatInfo.displayName)
-            if (bannerBadge != null) {
-              append(" ")
-              appendInlineContent(id = "nameBadge")
-            }
-          },
-          inlineContent =
-            if (bannerBadge != null) mapOf("nameBadge" to nameBadgeInline(bannerBadge, MaterialTheme.typography.h3.fontSize) { showBadgeInfoAlert(chatInfo.displayName, bannerBadge) }) else emptyMap(),
+          chatInfo.displayName,
           style = MaterialTheme.typography.h3,
           color = MaterialTheme.colors.onBackground,
           textAlign = TextAlign.Center,

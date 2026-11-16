@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 class TerminalChatItemRowTest {
   private val density = Density(1f)
   private val cardGap = with(density) { TERMINAL_PARAGRAPH_GAP.roundToPx() }
-  private val alice = ChatItemSender("alice", null, null, own = false, image = null)
+  private val alice = ChatItemSender("alice", null, own = false, image = null)
   private val placed = mutableMapOf<String, Placed>()
 
   private fun messageTop(sender: ChatItemSender?, message: @Composable (Modifier) -> Unit): Int {

@@ -51,7 +51,6 @@
     <string name="channel_subscriber_count_plural">%1$d odberateľov</string>
     <string name="group_info_section_title_num_members">%1$s členov</string>
     <string name="forward_files_messages_deleted_after_selection_title">%1$s správ nepreposlaných</string>
-    <string name="badge_supported_simplex">%1$s podporilo SimpleX Chat. Odznak vypršal %2$s.</string>
     <string name="contact_wants_to_connect_via_call">%1$s sa s vami chce spojiť prostredníctvom</string>
     <string name="group_new_support_chat_one">1 chat s členom</string>
     <string name="chat_item_ttl_day">1 deň</string>
@@ -294,7 +293,6 @@
     <string name="group_member_role_author">autor</string>
     <string name="auto_accept_contact">Automaticky prijať</string>
     <string name="auto_accept_images">Obrázky prijímať automaticky</string>
-    <string name="badge_unknown_key_title">Odznak nie je možné overiť</string>
     <string name="integrity_msg_bad_id">chybné ID správy</string>
     <string name="alert_title_msg_bad_id">Chybné ID správy</string>
     <string name="turning_off_service_and_periodic">Je aktívna optimalizácia batérie, ktorá vypína službu na pozadí a pravidelné požiadavky na nové správy. Môžete ich znovu zapnúť v nastaveniach.</string>

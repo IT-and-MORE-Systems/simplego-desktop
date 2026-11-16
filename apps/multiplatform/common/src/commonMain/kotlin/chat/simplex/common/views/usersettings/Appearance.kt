@@ -322,8 +322,8 @@ object AppearanceScope {
           },
           terminalRows = {
             Column {
-              TerminalPreviewRow(alice, null, ChatItemSender("alice", null, null, own = false, image = null))
-              TerminalPreviewRow(reply, alice, ChatItemSender("bob", null, null, own = true, image = null))
+              TerminalPreviewRow(alice, null, ChatItemSender("alice", null, own = false, image = null))
+              TerminalPreviewRow(reply, alice, ChatItemSender("bob", null, own = true, image = null))
             }
           }
         )

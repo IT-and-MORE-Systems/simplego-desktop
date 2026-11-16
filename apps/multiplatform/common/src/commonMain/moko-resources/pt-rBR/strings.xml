@@ -2111,7 +2111,6 @@
     <string name="relay_bar_relays_removed">%1$d relays removidos</string>
     <string name="channel_subscriber_count_singular">%1$d inscrito</string>
     <string name="channel_subscriber_count_plural">%1$d inscritos</string>
-    <string name="badge_supported_simplex">%1$s apoiou o SimpleX Chat. O selo expirou em %2$s.</string>
     <string name="accept_contact_request">Aceitar solicitação de contato</string>
     <string name="chat_banner_accept_contact_request">Aceitar solicitação de contato</string>
     <string name="relay_status_accepted">aceito</string>
@@ -2158,7 +2157,6 @@
     <string name="another_instance_not_responding">Outra instância do aplicativo pode estar em execução ou não ter sido encerrada corretamente. Iniciar mesmo assim?</string>
     <string name="another_instance_title">O aplicativo já está em execução</string>
     <string name="app_update_required">É necessário atualizar o aplicativo</string>
-    <string name="badge_unknown_key_title">Não foi possível verificar o selo</string>
     <string name="channel_link">Link do canal</string>
     <string name="connect_via_link_or_qr_code">Conecte-se pelo link ou QR Code</string>
     <string name="onboarding_or_show_qr_code">Ou exiba o QR Code pessoalmente ou na videochamada.</string>
@@ -2451,8 +2449,6 @@
     <string name="tray_tooltip">SimpleX</string>
     <string name="simplex_link_channel">Link do canal SENTINEL X</string>
     <string name="simplex_link_relay">Endereço do relay SENTINEL X</string>
-    <string name="badge_invested">%s contribuiu com o financiamento coletivo do SimpleX Chat.</string>
-    <string name="badge_supports_simplex">%s apoia o SimpleX Chat.</string>
     <string name="member_info_status">Status</string>
     <string name="group_member_role_observer_channel">inscrito</string>
     <string name="member_info_section_title_subscriber">Inscrito</string>
@@ -2531,9 +2527,6 @@
     <string name="close_behavior_dialog_title">Minimizar para a bandeja do sistema?</string>
     <string name="close_behavior_dialog_minimize">Minimizar para a bandeja do sistema</string>
     <string name="tray_tooltip_unread">SimpleX — %d não lidas</string>
-    <string name="badge_unverified_title">Selo não verificado</string>
-    <string name="badge_unverified_desc">Não foi possível verificar este selo, que pode não ser legítimo.</string>
-    <string name="badge_unknown_key_desc">O selo é assinado com uma chave que esta versão do aplicativo não reconhece. Atualize o aplicativo para verificar este selo.</string>
     <string name="group_invitations">Convites em grupo</string>
     <string name="badges_price_monthly">%1$s/mês</string>
     <string name="badges_price_annual">%1$s/ano</string>
@@ -2549,8 +2542,6 @@
     <string name="badges_banner_subtitle">Obtenha seu selo e arquivos melhores</string>
     <string name="badges_how_it_works_button">Como os selos protegem sua privacidade</string>
     <string name="badges_how_it_works_title">Como os selos protegem sua privacidade</string>
-    <string name="badges_type_investor">Investidor</string>
-    <string name="badges_level_legend">Lenda</string>
     <string name="legend_badge">Selo lendário</string>
     <string name="badges_price_loading">Carregando…</string>
     <string name="max_file_size_with_badge">O tamanho máximo de arquivo suportado é %1$s, com %2$s.</string>
@@ -2581,7 +2572,6 @@
     <string name="badges_billing_footer_subscribe">Renova em %1$s. Cancele quando quiser.</string>
     <string name="badges_savings">Economize %1$s</string>
     <string name="badges_support_ended">Seu selo expirou</string>
-    <string name="badges_level_supporter">Apoiador</string>
     <string name="supporter_badge">selo de apoiador</string>
     <string name="supporter_perks">Benefícios para apoiadores</string>
     <string name="badges_error_bad_service_response">O serviço de selos respondeu de forma inesperada: %1$s</string>

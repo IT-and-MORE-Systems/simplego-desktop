@@ -2232,15 +2232,6 @@
     <string name="button_delete_member_messages">پاک کردن پیام کاربر</string>
     <string name="operator_use_for_names">برای تفکیک نام‌ها</string>
     <string name="error_prefix">خطا</string>
-    <string name="badge_supports_simplex">%s از SimpleX Chat حمایت می‌کند.</string>
-    <string name="badge_supported_simplex">%1$s از SimpleX Chat حمایت کرده است. نشان در %2$s منقضی شد.</string>
-    <string name="badge_invested">%s در تأمین مالی جمعی SimpleX Chat سرمایه‌گذاری کرده است.</string>
-    <string name="badge_unverified_title">نشان تاییدنشده</string>
-    <string name="badge_unverified_desc">این نشان قابل تایید نیست و ممکن است اصل نباشد.</string>
-    <string name="badge_unknown_key_title">نشان قابل تایید نیست</string>
-    <string name="badge_unknown_key_desc">این نشان با کلیدی امضا شده است که این نسخه از برنامه آن را نمی‌شناسد. برای تایید این نشان، برنامه را به‌روزرسانی کنید.</string>
-    <string name="badges_level_supporter">حامی</string>
-    <string name="badges_level_legend">اسطوره</string>
     <string name="badges_level_supporter_file_size">فایل‌ها تا ۲ GB</string>
     <string name="badges_level_supporter_file_storage">نگهداری به مدت ۷ روز</string>
     <string name="badges_level_legend_file_size">فایل‌ها تا ۵ GB</string>
@@ -2330,7 +2321,6 @@
     <string name="badges_shown_on_your_profile">نمایش داده‌شده در پروفایل شما</string>
     <string name="badges_ends">پایان</string>
     <string name="badges_prepaid_footer">بدون تمدید: نشان با تمام شدن ماه‌های پیش‌پرداخت‌شده به پایان می‌رسد.</string>
-    <string name="badges_type_investor">سرمایه‌گذار</string>
     <string name="badges_support_ended_on">نشان شما در %1$s منقضی شد.</string>
     <string name="badges_remind_me_later">بعداً یادآوری کن</string>
     <string name="badges_dismiss">بستن</string>

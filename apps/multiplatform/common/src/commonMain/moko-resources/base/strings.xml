@@ -2898,15 +2898,6 @@
   <string name="tray_tooltip_unread">SimpleX — %d unread</string>
   <string name="appearance_minimize_to_tray">Close to tray</string>
   <string name="appearance_minimize_to_tray_desc">Runs in background to receive messages</string>
-  <string name="badge_supports_simplex">%s supports SimpleX Chat.</string>
-  <string name="badge_supported_simplex">%1$s supported SimpleX Chat. The badge expired on %2$s.</string>
-  <string name="badge_invested">%s invested in SimpleX Chat crowdfunding.</string>
-  <string name="badge_unverified_title">Unverified badge</string>
-  <string name="badge_unverified_desc">This badge could not be verified and may not be genuine.</string>
-  <string name="badge_unknown_key_title">Badge cannot be verified</string>
-  <string name="badge_unknown_key_desc">The badge is signed with a key that this version of the app does not recognize. Update the app to verify this badge.</string>
-  <string name="badges_level_supporter">Supporter</string>
-  <string name="badges_level_legend">Legend</string>
   <string name="badges_level_supporter_file_size">Files up to 2 GB</string>
   <string name="badges_level_supporter_file_storage">Stored for 7 days</string>
   <string name="badges_level_legend_file_size">Files up to 5 GB</string>
@@ -2997,7 +2988,6 @@
   <string name="badges_shown_on_your_profile">shown on your profile</string>
   <string name="badges_ends">Ends</string>
   <string name="badges_prepaid_footer">No renewal: the badge ends when the prepaid months run out.</string>
-  <string name="badges_type_investor">Investor</string>
   <string name="badges_support_ended_on">Your badge expired on %1$s.</string>
   <string name="badges_remind_me_later">Remind me later</string>
   <string name="badges_dismiss">Dismiss</string>

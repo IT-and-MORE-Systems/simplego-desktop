@@ -1096,9 +1096,8 @@ fun MemberRow(member: GroupMember, user: Boolean = false, infoPage: Boolean = tr
           if (member.verified) {
             MemberVerifiedShield()
           }
-          NameWithBadge(
+          Text(
             if (showlocalAliasAndFullName) member.localAliasAndFullName else member.chatViewName,
-            member.nameBadge,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = if (member.memberIncognito) Indigo else Color.Unspecified
           )

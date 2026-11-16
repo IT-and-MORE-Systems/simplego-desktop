@@ -309,7 +309,7 @@ private fun TerminalMetaLayout(metaReserved: Boolean, hasOverlay: Boolean, gapBe
 fun Density.metaBaseline(meta: Measured): Int =
   meta[FirstBaseline].takeIf { it != AlignmentLine.Unspecified } ?: ((meta.measuredHeight + 12.sp.toPx() * INTER_CAP_HEIGHT) / 2).roundToInt()
 
-class ChatItemSender(val name: String, val badge: LocalBadge?, val role: String?, val own: Boolean, val image: (@Composable () -> Unit)?)
+class ChatItemSender(val name: String, val role: String?, val own: Boolean, val image: (@Composable () -> Unit)?)
 
 @Composable
 fun chatItemSender(
@@ -323,20 +323,19 @@ fun chatItemSender(
   val dir = cItem.chatDir
   return when {
     cItem.channelIsSender && chatInfo is ChatInfo.Group ->
-      ChatItemSender(chatInfo.chatViewName, null, stringResource(MR.strings.channel_role_label), dir.sent) {
+      ChatItemSender(chatInfo.chatViewName, stringResource(MR.strings.channel_role_label), dir.sent) {
         Box(Modifier.clickable { showChatInfo() }) {
           ProfileImage(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier, chatInfo.groupInfo.image, chatInfo.groupInfo.chatIconName, backgroundColor = MaterialTheme.colors.background)
         }
       }
     dir is CIDirection.DirectRcv ->
-      ChatItemSender(chatInfo.displayName, chatInfo.nameBadge, null, false, null)
+      ChatItemSender(chatInfo.displayName, null, false, null)
     dir is CIDirection.GroupRcv && chatInfo is ChatInfo.Group -> {
       val member = dir.groupMember
       val rangeValue = range.value
       val (prevMember, memCount) = if (rangeValue != null) chatModel.getPrevHiddenMember(member, rangeValue, reversedChatItems.value) else null to 1
       ChatItemSender(
         memberNames(member, prevMember, memCount),
-        if (prevMember == null && memCount == 1) member.nameBadge else null,
         if (memCount == 1) memberRole(member, chatInfo.isChannel) else null,
         false
       ) {
@@ -347,15 +346,15 @@ fun chatItemSender(
     }
     dir is CIDirection.GroupSnd && chatInfo is ChatInfo.Group -> {
       val membership = chatInfo.groupInfo.membership
-      ChatItemSender(membership.displayName, membership.nameBadge, memberRole(membership, chatInfo.isChannel), true) {
+      ChatItemSender(membership.displayName, memberRole(membership, chatInfo.isChannel), true) {
         MemberImage(membership)
       }
     }
     chatInfo.incognito ->
-      ChatItemSender(stringResource(MR.strings.incognito), null, null, true, null)
+      ChatItemSender(stringResource(MR.strings.incognito), null, true, null)
     else -> {
       val user = chatModel.currentUser.value
-      ChatItemSender(user?.displayName ?: "", user?.profile?.localBadge, null, true, null)
+      ChatItemSender(user?.displayName ?: "", null, true, null)
     }
   }
 }
@@ -366,9 +365,8 @@ private fun memberRole(member: GroupMember, isChannel: Boolean): String? =
 @Composable
 private fun SenderNameAndRole(sender: ChatItemSender, modifier: Modifier) {
   Row(modifier) {
-    NameWithBadge(
+    Text(
       sender.name,
-      sender.badge,
       Modifier.weight(1f, false),
       fontSize = MaterialTheme.typography.body1.fontSize,
       fontWeight = FontWeight.SemiBold,

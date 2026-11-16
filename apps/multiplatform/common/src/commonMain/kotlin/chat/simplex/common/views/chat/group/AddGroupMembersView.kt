@@ -353,9 +353,8 @@ fun ContactCheckRow(
   ) {
     ProfileImage(size = 36.dp, contact.image, contact.chatIconName)
     Spacer(Modifier.width(DEFAULT_SPACE_AFTER_ICON))
-    NameWithBadge(
+    Text(
       contact.chatViewName,
-      if (contact.active) contact.profile.localBadge else null,
       Modifier.weight(10f, fill = true),
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,

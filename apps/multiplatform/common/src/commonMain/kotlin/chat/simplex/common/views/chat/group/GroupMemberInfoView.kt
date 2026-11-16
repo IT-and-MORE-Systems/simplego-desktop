@@ -754,18 +754,12 @@ fun GroupMemberInfoHeader(member: GroupMember) {
   ) {
     MemberProfileImage(size = 192.dp, member, color = if (isInDarkTheme()) GroupDark else SettingsSecondaryLight)
     val displayName = member.displayName.trim() // alias if set
-    val badge = member.nameBadge
     val text = buildAnnotatedString {
       if (member.verified) {
         appendInlineContent(id = "shieldIcon")
       }
       append(displayName)
-      if (badge != null) {
-        append(" ")
-        appendInlineContent(id = "nameBadge")
-      }
     }
-    val nameFontSize = MaterialTheme.typography.h1.fontSize
     val inlineContent: Map<String, InlineTextContent> = buildMap {
       put(
         "shieldIcon",
@@ -775,9 +769,6 @@ fun GroupMemberInfoHeader(member: GroupMember) {
           Icon(painterResource(MR.images.ic_verified_user), null, tint = MaterialTheme.colors.secondary)
         }
       )
-      if (badge != null) {
-        put("nameBadge", nameBadgeInline(badge, nameFontSize) { showBadgeInfoAlert(displayName, badge) })
-      }
     }
     val clipboard = LocalClipboardManager.current
     val copyNameToClipboard = fun(name: String) {

@@ -2252,15 +2252,6 @@
     <string name="down_migration_warning_chat_relays">Jeśli dołączyłeś do kanałów lub je utworzyłeś, przestaną one działać na stałe.</string>
     <string name="operator_use_for_names">Żeby rozpoznawać nazwy</string>
     <string name="error_prefix">Błąd</string>
-    <string name="badge_supports_simplex">%s wspiera SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s wspierał(a) SimpleX Chat. Odznaka wygasła %2$s.</string>
-    <string name="badge_invested">%s zainwestował(a) w crowdfunding SimpleX Chat.</string>
-    <string name="badge_unverified_title">Niezweryfikowana odznaka</string>
-    <string name="badge_unverified_desc">Nie można zweryfikować tej odznaki i może ona nie być autentyczna.</string>
-    <string name="badge_unknown_key_title">Nie można zweryfikować odznaki</string>
-    <string name="badge_unknown_key_desc">Odznaka jest podpisana kluczem, którego ta wersja aplikacji nie rozpoznaje. Zaktualizuj aplikację, aby zweryfikować tę odznakę.</string>
-    <string name="badges_level_supporter">Wspierający</string>
-    <string name="badges_level_legend">Legenda</string>
     <string name="badges_level_supporter_file_size">Pliki do 2 GB</string>
     <string name="badges_level_supporter_file_storage">Przechowywane przez 7 dni</string>
     <string name="badges_level_legend_file_size">Pliki do 5 GB</string>
@@ -2350,7 +2341,6 @@
     <string name="badges_shown_on_your_profile">widoczna w Twoim profilu</string>
     <string name="badges_ends">Kończy się</string>
     <string name="badges_prepaid_footer">Bez odnawiania: odznaka kończy się, gdy skończą się opłacone z góry miesiące.</string>
-    <string name="badges_type_investor">Inwestor</string>
     <string name="badges_support_ended_on">Twoja odznaka wygasła %1$s.</string>
     <string name="badges_remind_me_later">Przypomnij mi później</string>
     <string name="badges_dismiss">Ukryj</string>

@@ -2226,15 +2226,6 @@
     <string name="server_address">Servera adrese</string>
     <string name="max_group_mentions_per_message_reached">Sasniegts maksimālais grupas pieminējumu skaits ziņā.</string>
     <string name="error_prefix">Kļūda</string>
-    <string name="badge_supports_simplex">%s atbalsta SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s atbalstīja SimpleX Chat. Nozīmītes derīguma termiņš beidzās %2$s.</string>
-    <string name="badge_invested">%s investēja SimpleX Chat kolektīvajā finansēšanā.</string>
-    <string name="badge_unverified_title">Neverificēta nozīmīte</string>
-    <string name="badge_unverified_desc">Šo nozīmīti neizdevās verificēt, un tā var nebūt īsta.</string>
-    <string name="badge_unknown_key_title">Nozīmīti nevar verificēt</string>
-    <string name="badge_unknown_key_desc">Nozīmīte ir parakstīta ar atslēgu, ko šī lietotnes versija neatpazīst. Atjauniniet lietotni, lai verificētu šo nozīmīti.</string>
-    <string name="badges_level_supporter">Atbalstītājs</string>
-    <string name="badges_level_legend">Leģenda</string>
     <string name="badges_level_supporter_file_size">Faili līdz 2 GB</string>
     <string name="badges_level_supporter_file_storage">Tiek glabāti 7 dienas</string>
     <string name="badges_level_legend_file_size">Faili līdz 5 GB</string>
@@ -2324,7 +2315,6 @@
     <string name="badges_shown_on_your_profile">tiek rādīta jūsu profilā</string>
     <string name="badges_ends">Beidzas</string>
     <string name="badges_prepaid_footer">Bez atjaunošanas: nozīmītes derīgums beidzas, kad beidzas priekšapmaksas mēneši.</string>
-    <string name="badges_type_investor">Investors</string>
     <string name="badges_support_ended_on">Jūsu nozīmītes derīguma termiņš beidzās %1$s.</string>
     <string name="badges_remind_me_later">Atgādināt vēlāk</string>
     <string name="badges_dismiss">Aizvērt</string>

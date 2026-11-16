@@ -253,13 +253,12 @@ fun AppVersionItem(showVersion: () -> Unit, versionInfo: Pair<String, Int?> = ap
   Text(versionInfo.first + (if (versionInfo.second != null) " (" + versionInfo.second + ")" else ""))
 }
 
-@Composable fun ProfilePreview(profileOf: NamedChat, size: Dp = 60.dp, iconColor: Color = MaterialTheme.colors.secondaryVariant, textColor: Color = MaterialTheme.colors.onBackground, stopped: Boolean = false, badge: LocalBadge? = null) {
+@Composable fun ProfilePreview(profileOf: NamedChat, size: Dp = 60.dp, iconColor: Color = MaterialTheme.colors.secondaryVariant, textColor: Color = MaterialTheme.colors.onBackground, stopped: Boolean = false) {
   ProfileImage(size = size, image = profileOf.image, color = iconColor)
   Spacer(Modifier.padding(horizontal = 8.dp))
   Column(Modifier.height(size), verticalArrangement = Arrangement.Center) {
-    NameWithBadge(
+    Text(
       profileOf.displayName,
-      badge,
       style = MaterialTheme.typography.caption,
       fontWeight = FontWeight.Bold,
       color = if (stopped) MaterialTheme.colors.secondary else textColor,

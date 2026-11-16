@@ -54,9 +54,8 @@ fun ContactPreviewView(
                     if (cInfo.contact.verified) {
                         VerifiedIcon()
                     }
-                    NameWithBadge(
+                    Text(
                         cInfo.chatViewName,
-                        cInfo.nameBadge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         color = textColor
@@ -64,9 +63,8 @@ fun ContactPreviewView(
                 }
             is ChatInfo.ContactRequest ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    NameWithBadge(
+                    Text(
                         cInfo.chatViewName,
-                        cInfo.nameBadge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         color = textColor

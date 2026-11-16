@@ -2489,11 +2489,4 @@
     <string name="tray_tooltip_unread">SimpleX — %d 件の未読</string>
     <string name="appearance_minimize_to_tray">閉じる時にトレイへ</string>
     <string name="appearance_minimize_to_tray_desc">メッセージを受信するためにバックグラウンドで実行します</string>
-    <string name="badge_supports_simplex">%s は SimpleX Chat をサポートしています。</string>
-    <string name="badge_supported_simplex">%1$s は SimpleX Chat をサポートしました。バッジは %2$s に期限切れになりました。</string>
-    <string name="badge_invested">%s は SimpleX Chat のクラウドファンディングに出資しました。</string>
-    <string name="badge_unverified_title">未検証のバッジ</string>
-    <string name="badge_unverified_desc">このバッジは検証できず、本物ではない可能性があります。</string>
-    <string name="badge_unknown_key_title">バッジを検証できません</string>
-    <string name="badge_unknown_key_desc">このバッジは、このバージョンのアプリが認識しない鍵で署名されています。このバッジを検証するにはアプリを更新してください。</string>
 </resources>

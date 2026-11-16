@@ -141,8 +141,8 @@ fun MemberSupportChatToolbarTitle(member: GroupMember, imageSize: Dp = 40.dp, ic
         if (member.verified) {
           MemberVerifiedShield()
         }
-        NameWithBadge(
-          member.displayName, member.nameBadge, fontWeight = FontWeight.SemiBold,
+        Text(
+          member.displayName, fontWeight = FontWeight.SemiBold,
           maxLines = 1, overflow = TextOverflow.Ellipsis
         )
       }

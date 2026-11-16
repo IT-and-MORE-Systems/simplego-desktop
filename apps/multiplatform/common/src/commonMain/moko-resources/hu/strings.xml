@@ -2504,13 +2504,6 @@
     <string name="channel_owner_count_plural">%1$d tulajdonos</string>
     <string name="channel_owners_contributors_count">%1$d tulajdonos és közreműködő</string>
     <string name="relay_status_acknowledged_roster">visszaigazolt névsor</string>
-    <string name="badge_supports_simplex">%s támogatja a SimpleX Chatet.</string>
-    <string name="badge_supported_simplex">%1$s támogatta a SimpleX Chatet. A kitűző lejárt ekkor: %2$s.</string>
-    <string name="badge_invested">%s befektetett a SimpleX Chat közösségi finanszírozásába.</string>
-    <string name="badge_unverified_title">Ellenőrizetlen kitűző</string>
-    <string name="badge_unverified_desc">Nem sikerült ellenőrizni ezt a kitűzőt, és lehet, hogy nem eredeti.</string>
-    <string name="badge_unknown_key_title">Nem lehetett ellenőrizni a kitűzőt</string>
-    <string name="badge_unknown_key_desc">A kitűző egy olyan kulccsal van aláírva, amelyet az alkalmazás ezen verziója nem ismer fel. Frissítse az alkalmazást a kitűző ellenőrzéséhez.</string>
     <string name="no_names_servers_enabled">Nincsenek kiszolgálók a nevek feloldásához.</string>
     <string name="operator_use_for_names">Nevek feloldásához</string>
     <string name="connect_plan_connect_to_name">Kapcsolódás hozzá: %s</string>
@@ -2551,8 +2544,6 @@
     <string name="large_file_requires_badge">A(z) %2$s méretnél nagyobb fájlok küldéséhez %1$s szükséges.</string>
     <string name="your_badge_expired">Az Ön kitűzője lejárt.</string>
     <string name="legend_badge">legendás kitűző</string>
-    <string name="badges_level_supporter">Támogató</string>
-    <string name="badges_level_legend">Legenda</string>
     <string name="badges_price_monthly">%1$s/hónap</string>
     <string name="badges_price_annual">%1$s/év</string>
     <string name="badges_pay_monthly">Fizetés: %1$s/hónap</string>
@@ -2599,7 +2590,6 @@
     <string name="badges_shown_on_your_profile">megjelenik az Ön profiljában</string>
     <string name="badges_ends">Lejár</string>
     <string name="badges_prepaid_footer">Nincs megújítás: a kitűző lejár, amikor az előre fizetett hónapok elfogynak.</string>
-    <string name="badges_type_investor">Befektető</string>
     <string name="badges_support_ended_on">Az Ön kitűzője ekkor járt le: %1$s.</string>
     <string name="badges_remind_me_later">Emlékeztetés később</string>
     <string name="supporter_perks">A támogatással járó előnyök</string>

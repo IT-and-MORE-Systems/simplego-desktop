@@ -2545,17 +2545,10 @@
     <string name="channel_owner_count_singular">%1$d владелец</string>
     <string name="channel_owner_count_plural">%1$d владельцев</string>
     <string name="channel_owners_contributors_count">%1$d владельцев и участников канала</string>
-    <string name="badge_supported_simplex">%1$s поддерживал SimpleX Chat. Срок действия бейджа истек %2$s.</string>
     <string name="advanced_settings">Продвинутые настройки</string>
     <string name="another_instance_title">Приложение уже запущено</string>
     <string name="app_update_required">Необходимо обновление приложения</string>
     <string name="relay_status_acknowledged_roster">подтвержденный список</string>
-    <string name="badge_unknown_key_title">Не удалось проверить подлинность значка.</string>
-    <string name="badge_unknown_key_desc">Этот значок подписан ключом, который неизвестен текущей версии приложения. Обновите приложение, чтобы проверить его подлинность.</string>
-    <string name="badge_unverified_desc">Не удалось проверить подлинность этого значка. Возможно, он не является подлинным.</string>
-    <string name="badge_unverified_title">Неподтвержденный значок</string>
-    <string name="badge_invested">%s инвестировал(а) в краудфандинг SimpleX Chat.</string>
-    <string name="badge_supports_simplex">%s поддерживает SimpleX Chat.</string>
     <string name="appearance_minimize_to_tray_desc">Работает в фоновом режиме для получения сообщений</string>
     <string name="no_names_servers_enabled">Нет серверов для разрешения имён.</string>
     <string name="another_instance_not_responding">Другой экземпляр приложения уже запущен или был завершён некорректно. Продолжить запуск?</string>
@@ -2625,8 +2618,6 @@
     <string name="tray_show">Показать SimpleX</string>
     <string name="tray_quit">Выйти из SimpleX</string>
     <string name="tray_tooltip">SimpleX</string>
-    <string name="badges_level_supporter">Сторонник</string>
-    <string name="badges_level_legend">Легенда</string>
     <string name="badges_level_supporter_file_size">Файлы до 2 GB</string>
     <string name="badges_level_supporter_file_storage">Хранятся 7 дней</string>
     <string name="badges_level_legend_file_size">Файлы до 5 GB</string>
@@ -2716,7 +2707,6 @@
     <string name="badges_shown_on_your_profile">отображается в Вашем профиле</string>
     <string name="badges_ends">Заканчивается</string>
     <string name="badges_prepaid_footer">Без продления: значок закончится, когда истекут оплаченные месяцы.</string>
-    <string name="badges_type_investor">Инвестор</string>
     <string name="badges_support_ended_on">Срок действия Вашего значка истёк %1$s.</string>
     <string name="badges_remind_me_later">Напомнить позже</string>
     <string name="badges_dismiss">Закрыть</string>

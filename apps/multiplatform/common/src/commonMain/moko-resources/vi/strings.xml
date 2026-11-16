@@ -2227,7 +2227,6 @@
     <string name="relay_bar_relays_removed">%1$d thiết bị đã bị loại bỏ</string>
     <string name="channel_subscriber_count_singular">%1$d người theo dõi</string>
     <string name="channel_subscriber_count_plural">%1$d người theo dõi</string>
-    <string name="badge_supported_simplex">%1$s đã hỗ trợ SimpleX Chat. Huy hiệu đã hết hạn vào %2$s.</string>
     <string name="advanced_settings">Cài đặt nâng cao</string>
     <string name="a_link_for_one_person">Một đường dẫn cho một người kết nối</string>
     <string name="allow_files_and_media_only_if">Chỉ cho phép tệp và phương tiện nếu người liên hệ của bạn cho phép họ làm điều đó.</string>
@@ -2237,7 +2236,6 @@
     <string name="another_instance_not_responding">Một phiên bản khác của ứng dụng có thể đang chạy hoặc chưa thoát đúng cách. Bạn có muốn tiếp tục không?</string>
     <string name="another_instance_title">Ứng dụng đang được mở</string>
     <string name="no_names_servers_enabled">Không có máy chủ để phân giải tên.</string>
-    <string name="badge_unknown_key_title">Không thể xác nhận huy hiệu</string>
     <string name="chat_banner_bot">Bot ảo</string>
     <string name="both_you_and_your_contact_can_send_files">Cho phép bạn và đối tác của bạn có thể gửi tệp và hình ảnh.</string>
     <string name="one_hand_ui_bottom_bar">Thanh công cụ dưới</string>
@@ -2254,13 +2252,6 @@
     <string name="member_info_section_title_subscriber">Người theo dõi</string>
     <string name="group_member_role_observer_channel">người theo dõi</string>
     <string name="operator_use_for_names">Để phân giải tên</string>
-    <string name="badge_supports_simplex">%s hỗ trợ SimpleX Chat.</string>
-    <string name="badge_invested">%s đã đầu tư vào đợt gây quỹ cộng đồng của SimpleX Chat.</string>
-    <string name="badge_unverified_title">Huy hiệu chưa được xác minh</string>
-    <string name="badge_unverified_desc">Không thể xác minh huy hiệu này và nó có thể không phải là thật.</string>
-    <string name="badge_unknown_key_desc">Huy hiệu được ký bằng một khóa mà phiên bản ứng dụng này không nhận ra. Hãy cập nhật ứng dụng để xác minh huy hiệu này.</string>
-    <string name="badges_level_supporter">Người ủng hộ</string>
-    <string name="badges_level_legend">Huyền thoại</string>
     <string name="badges_level_supporter_file_size">Tệp lên đến 2 GB</string>
     <string name="badges_level_supporter_file_storage">Lưu trữ trong 7 ngày</string>
     <string name="badges_level_legend_file_size">Tệp lên đến 5 GB</string>
@@ -2350,7 +2341,6 @@
     <string name="badges_shown_on_your_profile">hiển thị trên hồ sơ của bạn</string>
     <string name="badges_ends">Kết thúc</string>
     <string name="badges_prepaid_footer">Không gia hạn: huy hiệu kết thúc khi hết số tháng đã trả trước.</string>
-    <string name="badges_type_investor">Nhà đầu tư</string>
     <string name="badges_support_ended_on">Huy hiệu của bạn đã hết hạn vào %1$s.</string>
     <string name="badges_remind_me_later">Nhắc tôi sau</string>
     <string name="badges_dismiss">Bỏ qua</string>

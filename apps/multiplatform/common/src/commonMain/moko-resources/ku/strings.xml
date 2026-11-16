@@ -1019,7 +1019,6 @@
     <string name="creating_channel">Qenal tê çêkirin</string>
     <string name="cancel_creating_channel_question">Çêkirina qenalê betal bike?</string>
     <string name="close_behavior_dialog_close">Aplîkasyonê bigire</string>
-    <string name="badge_supports_simplex">%s pişt dide Simple Chatê.</string>
     <string name="connect_plan_open_new_chat">Siḧbeta nû veke</string>
     <string name="new_message">Mesaja nû</string>
     <string name="smp_servers_new_server">Servera nû</string>

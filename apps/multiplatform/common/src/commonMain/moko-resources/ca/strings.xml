@@ -2238,15 +2238,6 @@
     <string name="remove_member_delete_messages_confirmation">Eliminar membre i els seus missatges</string>
     <string name="operator_use_for_names">Per resoldre noms</string>
     <string name="error_prefix">Error</string>
-    <string name="badge_supports_simplex">%s dona suport a SimpleX Chat.</string>
-    <string name="badge_supported_simplex">%1$s va donar suport a SimpleX Chat. La insígnia va caducar el %2$s.</string>
-    <string name="badge_invested">%s ha invertit en el micromecenatge de SimpleX Chat.</string>
-    <string name="badge_unverified_title">Insígnia no verificada</string>
-    <string name="badge_unverified_desc">Aquesta insígnia no s\'ha pogut verificar i pot no ser autèntica.</string>
-    <string name="badge_unknown_key_title">No es pot verificar la insígnia</string>
-    <string name="badge_unknown_key_desc">La insígnia està signada amb una clau que aquesta versió de l\'aplicació no reconeix. Actualitzeu l\'aplicació per verificar aquesta insígnia.</string>
-    <string name="badges_level_supporter">Mecenes</string>
-    <string name="badges_level_legend">Llegenda</string>
     <string name="badges_level_supporter_file_size">Fitxers de fins a 2 GB</string>
     <string name="badges_level_supporter_file_storage">Desats durant 7 dies</string>
     <string name="badges_level_legend_file_size">Fitxers de fins a 5 GB</string>
@@ -2336,7 +2327,6 @@
     <string name="badges_shown_on_your_profile">es mostra al vostre perfil</string>
     <string name="badges_ends">Acaba</string>
     <string name="badges_prepaid_footer">Sense renovació: la insígnia acaba quan s\'esgoten els mesos prepagats.</string>
-    <string name="badges_type_investor">Inversor</string>
     <string name="badges_support_ended_on">La vostra insígnia va caducar el %1$s.</string>
     <string name="badges_remind_me_later">Recorda-m\'ho més tard</string>
     <string name="badges_dismiss">Descartar</string>

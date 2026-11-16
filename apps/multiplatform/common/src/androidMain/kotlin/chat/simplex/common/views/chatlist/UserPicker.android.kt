@@ -95,9 +95,8 @@ fun UserPickerUserBox(
       }
     }
     val user = userInfo.user
-    NameWithBadge(
+    Text(
       user.displayName,
-      user.profile.localBadge,
       fontWeight = if (user.activeUser) FontWeight.Bold else FontWeight.Normal,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,

@@ -230,8 +230,7 @@ private fun ProfilePickerOption(
   disabled: Boolean,
   onSelected: () -> Unit,
   image: @Composable () -> Unit,
-  onInfo: (() -> Unit)? = null,
-  badge: LocalBadge? = null
+  onInfo: (() -> Unit)? = null
 ) {
   Row(
     Modifier
@@ -244,7 +243,7 @@ private fun ProfilePickerOption(
   ) {
     image()
     TextIconSpaced(false)
-    NameWithBadge(title, badge, Modifier.align(Alignment.CenterVertically))
+    Text(title, Modifier.align(Alignment.CenterVertically))
     if (onInfo != null) {
       Spacer(Modifier.padding(6.dp))
       Column(Modifier
@@ -366,8 +365,7 @@ fun ActiveProfilePicker(
           }
         }
       },
-        image = { ProfileImage(size = 42.dp, image = user.image) },
-        badge = user.profile.localBadge
+        image = { ProfileImage(size = 42.dp, image = user.image) }
     )
   }
 

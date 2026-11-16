@@ -234,8 +234,8 @@ fun SupportChatRow(member: GroupMember, isChannel: Boolean) {
           if (member.verified) {
             MemberVerifiedShield()
           }
-          NameWithBadge(
-            member.chatViewName, member.nameBadge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+          Text(
+            member.chatViewName, maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = if (member.memberIncognito) Indigo else Color.Unspecified
           )
         }

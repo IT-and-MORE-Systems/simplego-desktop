@@ -839,7 +839,6 @@
     <string name="relay_bar_relays_removed">%1$d relays fjernet</string>
     <string name="channel_subscriber_count_singular">%1$d abonnent</string>
     <string name="channel_subscriber_count_plural">%1$d abonnenter</string>
-    <string name="badge_supported_simplex">%1$s støttede SimpleX Chat. Mærket udløb den %2$s.</string>
     <string name="relay_status_accepted">accepteret</string>
     <string name="add_description">Tilføj beskrivelse</string>
     <string name="a_link_for_one_person">Et link til at en enkelt person kan forbinde</string>
@@ -851,7 +850,6 @@
     <string name="allow_chat_with_admins_channel">Tillad abonnenter at chatte med admins.</string>
     <string name="relay_bar_all_relays_failed">Alle relays fejlede</string>
     <string name="relay_bar_all_relays_removed">Alle relays fjernet</string>
-    <string name="badge_unknown_key_title">Mærke kan ikke bekræftes</string>
     <string name="block_subscriber_for_all_question">Blokér abonnent for alle?</string>
     <string name="one_hand_ui_bottom_bar">Værktøjslinje nederst</string>
     <string name="server_no_sub">intet abonnement</string>

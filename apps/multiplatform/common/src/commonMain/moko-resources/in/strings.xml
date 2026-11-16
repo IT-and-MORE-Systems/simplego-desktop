@@ -2243,7 +2243,6 @@
     <string name="relay_bar_relays_removed">%1$d relay dihapus</string>
     <string name="channel_subscriber_count_singular">%1$d pelanggan</string>
     <string name="channel_subscriber_count_plural">%1$d pelanggan</string>
-    <string name="badge_supported_simplex">%1$s mendukung SimpleX Chat. Lencana berakhir pada %2$s.</string>
     <string name="relay_status_accepted">diterima</string>
     <string name="relay_status_acknowledged_roster">daftar yang di akui</string>
     <string name="relay_status_active">aktif</string>
@@ -2261,7 +2260,6 @@
     <string name="another_instance_not_responding">Mungkin ada instance aplikasi lain yang sedang berjalan atau tidak keluar dengan benar. Tetap mulai?</string>
     <string name="another_instance_title">Aplikasi sudah berjalan</string>
     <string name="app_update_required">Pembaruan aplikasi diperlukan</string>
-    <string name="badge_unknown_key_title">Lencana tidak dapat diverifikasi</string>
     <string name="block_subscriber_for_all_question">Blokir pelanggan untuk semua?</string>
     <string name="one_hand_ui_bottom_bar">Bilah bawah</string>
     <string name="compose_view_broadcast">Siaran</string>
@@ -2424,13 +2422,6 @@
     <string name="badge_no_key">Tidak ada kunci untuk memverifikasi lencana kontak.</string>
     <string name="your_badge_expired">Lencana Anda telah kedaluwarsa.</string>
     <string name="operator_use_for_names">Untuk meresolusi nama</string>
-    <string name="badge_supports_simplex">%s mendukung SimpleX Chat.</string>
-    <string name="badge_invested">%s berinvestasi dalam urun dana SimpleX Chat.</string>
-    <string name="badge_unverified_title">Lencana tidak terverifikasi</string>
-    <string name="badge_unverified_desc">Lencana ini tidak dapat diverifikasi dan mungkin tidak asli.</string>
-    <string name="badge_unknown_key_desc">Lencana ditandatangani dengan kunci yang tidak dikenali oleh versi aplikasi ini. Perbarui aplikasi untuk memverifikasi lencana ini.</string>
-    <string name="badges_level_supporter">Pendukung</string>
-    <string name="badges_level_legend">Legenda</string>
     <string name="badges_level_supporter_file_size">Berkas hingga 2 GB</string>
     <string name="badges_level_supporter_file_storage">Disimpan selama 7 hari</string>
     <string name="badges_level_legend_file_size">Berkas hingga 5 GB</string>
@@ -2520,7 +2511,6 @@
     <string name="badges_shown_on_your_profile">ditampilkan di profil Anda</string>
     <string name="badges_ends">Berakhir</string>
     <string name="badges_prepaid_footer">Tanpa perpanjangan: lencana berakhir saat bulan prabayar habis.</string>
-    <string name="badges_type_investor">Investor</string>
     <string name="badges_support_ended_on">Lencana Anda kedaluwarsa pada %1$s.</string>
     <string name="badges_remind_me_later">Ingatkan nanti</string>
     <string name="badges_dismiss">Tutup</string>

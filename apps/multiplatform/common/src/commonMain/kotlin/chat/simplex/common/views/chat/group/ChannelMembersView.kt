@@ -140,9 +140,8 @@ private fun ChannelMemberRow(member: GroupMember, user: Boolean, showRole: Boole
         if (member.verified) {
           MemberVerifiedShield()
         }
-        NameWithBadge(
+        Text(
           member.chatViewName,
-          member.nameBadge,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           color = if (member.memberIncognito) Indigo else Color.Unspecified
