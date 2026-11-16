@@ -15,6 +15,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
 import chat.simplex.app.MainActivity
+import chat.simplex.app.setup.SetupActivity
+import chat.simplex.app.setup.SetupSession
 import chat.simplex.common.model.ChatModel
 import chat.simplex.common.platform.ForResultLaunch
 import chat.simplex.common.views.helpers.AlertManager
@@ -22,6 +24,7 @@ import chat.simplex.common.views.helpers.ModalManager
 import com.android.calculator2.Calculator
 import com.android.calculator2.FormulaHook
 import java.io.File
+import java.lang.ref.WeakReference
 
 /**
  * The app opens as the calculator, the root of the app task. The messenger ([MainActivity])
@@ -55,13 +58,24 @@ object Unlock {
   // Every activity of the app that is not part of the calculator, finished on lock
   private val messengerActivities = LinkedHashSet<Activity>()
 
+  // The calculator while it is in front, for the cancel action of the setup banner
+  private var resumedCalculator: WeakReference<Activity>? = null
+
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, UNLOCK_CODE_FILE), KeystoreRecordCipher(app))
-    hook = UnlockHook(store, ::openMessenger, ::startSetup)
+    hook = UnlockHook(app, store, Activation.store(app), ::openMessenger, ::startSetup, ::setupCodeEntered, ::returnToSetup)
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
         if (!isCalculator(activity)) messengerActivities.add(activity)
+      }
+
+      override fun onActivityResumed(activity: Activity) {
+        if (isCalculator(activity)) resumedCalculator = WeakReference(activity)
+      }
+
+      override fun onActivityPaused(activity: Activity) {
+        if (resumedCalculator?.get() === activity) resumedCalculator = null
       }
 
       override fun onActivityDestroyed(activity: Activity) {
@@ -98,6 +112,8 @@ object Unlock {
     ForResultLaunch.finished()
     if (::hook.isInitialized) hook.clear()
     setupCode = null
+    // A setup in progress is dropped; it starts again from the activation code
+    SetupSession.clear()
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
@@ -117,13 +133,23 @@ object Unlock {
   private fun isCalculator(activity: Activity): Boolean =
     activity.javaClass.name.startsWith("com.android.calculator2.")
 
-  /**
-   * First start: the user typed a calculation in the code format and "=" in the calculator.
-   * The confirmation screen gets [code] through memory, never through the intent.
-   */
-  private fun startSetup(activity: Activity, code: String) {
-    setupCode = code
-    activity.startActivity(Intent(activity, SetUnlockCodeActivity::class.java))
+  /** The activation code and "=" were typed in the calculator: the setup assistant starts. */
+  private fun startSetup(activity: Activity) {
+    SetupSession.start()
+    activity.startActivity(Intent(activity, SetupActivity::class.java))
+  }
+
+  /** "=" in setup mode: the assistant gets [code] through memory, never through the intent. */
+  private fun setupCodeEntered(activity: Activity, code: String) {
+    SetupSession.codeEntered(code)
+    activity.startActivity(Intent(activity, SetupActivity::class.java))
+  }
+
+  /** The cancel action of the setup banner: back to the assistant without a code. */
+  private fun returnToSetup() {
+    SetupSession.cancelCalculator()
+    val calculator = resumedCalculator?.get() ?: return
+    if (SetupSession.active) calculator.startActivity(Intent(calculator, SetupActivity::class.java))
   }
 
   fun takeSetupCode(): String? = setupCode.also { setupCode = null }

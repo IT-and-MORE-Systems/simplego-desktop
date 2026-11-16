@@ -120,6 +120,12 @@
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
+      <!-- "Open calculator" from the system opens this app -->
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.APP_CALCULATOR" />
+      </intent-filter>
     </activity-alias>
 
     <provider
