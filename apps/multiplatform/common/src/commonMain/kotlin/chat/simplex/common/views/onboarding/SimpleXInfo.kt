@@ -82,11 +82,6 @@ private fun SimpleXInfoDesktop(chatModel: ChatModel) {
       }
     }
   }
-  LaunchedEffect(Unit) {
-    if (chatModel.migrationState.value != null && !ModalManager.fullscreen.hasModalsOpen()) {
-      ModalManager.fullscreen.showCustomModal(animated = false) { close -> MigrateToDeviceView(close) }
-    }
-  }
 }
 
 @Composable
@@ -107,11 +102,6 @@ fun SimpleXInfoLayout(
         OnboardingActionButton(user, onboardingStage)
         TextButtonBelowOnboardingButton("", null)
       }
-    }
-  }
-  LaunchedEffect(Unit) {
-    if (chatModel.migrationState.value != null && !ModalManager.fullscreen.hasModalsOpen()) {
-      ModalManager.fullscreen.showCustomModal(animated = false) { close -> MigrateToDeviceView(close) }
     }
   }
 }

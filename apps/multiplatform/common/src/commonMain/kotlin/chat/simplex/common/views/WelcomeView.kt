@@ -239,7 +239,6 @@ private fun CreateFirstProfileMobile(chatModel: ChatModel, close: () -> Unit) {
     val refocusTrigger = remember { mutableStateOf(0) }
     ModalView(
       close = { onboardingBackAction(chatModel, close) },
-      endButtons = { MigrateButton(refocusTrigger) }
     ) {
       val displayName = rememberSaveable { mutableStateOf("") }
       val keyboardState by getKeyboardState()
@@ -317,7 +316,6 @@ private fun CreateFirstProfileDesktop(chatModel: ChatModel, close: () -> Unit) {
   CompositionLocalProvider(LocalAppBarHandler provides rememberAppBarHandler()) {
     ModalView(
       close = { onboardingBackAction(chatModel, close) },
-      endButtons = { MigrateButton(refocusTrigger) }
     ) {
       ColumnWithScrollBar(horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 600.dp).fillMaxHeight().padding(horizontal = DEFAULT_PADDING).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
