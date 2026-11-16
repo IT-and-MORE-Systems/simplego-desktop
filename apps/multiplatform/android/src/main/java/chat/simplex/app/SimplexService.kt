@@ -182,7 +182,7 @@ class SimplexService: Service() {
 
     val builder =  NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
       .setSmallIcon(R.drawable.ntf_service_icon)
-      .setColor(0x88FFFF)
+      .setColor(0xD4AF37)
       .setContentTitle(title)
       .setContentText(text)
       .setContentIntent(pendingIntent)
@@ -397,7 +397,7 @@ class SimplexService: Service() {
 
       val builder =  NotificationCompat.Builder(SimplexApp.context, NOTIFICATION_CHANNEL_ID)
         .setSmallIcon(R.drawable.ntf_service_icon)
-        .setColor(0x88FFFF)
+        .setColor(0xD4AF37)
         .setContentTitle(title)
         .setContentText(description)
         .setContentIntent(pendingIntent)
