@@ -13,13 +13,10 @@ import kotlinx.coroutines.*
  * setup then starts again from the activation code.
  */
 object SetupSession {
-  enum class Page { WELCOME, PROTECTION, NAME, CODE, WORKING, FINISH, ERROR }
+  enum class Page { WELCOME, PROTECTION, NAME, CODE, WEAK_CODE, MISMATCH, ACTIVATION_CODE, WORKING, FINISH, ERROR }
 
   /** The calculator in setup mode: which entry of the personal code it asks for. */
   enum class CalculatorStep { NONE, SET, CONFIRM }
-
-  /** Shown on top of a page after the calculator returned a code. */
-  enum class Dialog { WEAK_CODE, MISMATCH, ACTIVATION_CODE }
 
   /** Not bound to an activity: a lock or a recreated activity does not cut off its work. */
   val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -29,7 +26,6 @@ object SetupSession {
 
   val page = mutableStateOf(Page.WELCOME)
   val name = mutableStateOf("")
-  val dialog = mutableStateOf<Dialog?>(null)
 
   var calculatorStep = CalculatorStep.NONE
     private set
@@ -55,7 +51,6 @@ object SetupSession {
     active = false
     page.value = Page.WELCOME
     name.value = ""
-    dialog.value = null
     calculatorStep = CalculatorStep.NONE
     enteredCode = null
     firstCode = null
@@ -69,7 +64,6 @@ object SetupSession {
    * entry; closing the calculator returns to the code page.
    */
   fun askCalculator(step: CalculatorStep) {
-    dialog.value = null
     if (step == CalculatorStep.SET) {
       firstCode = null
       firstCheck?.cancel()
@@ -127,8 +121,7 @@ object SetupSession {
     firstCheck = null
     enteredCode = null
     calculatorStep = CalculatorStep.NONE
-    page.value = Page.CODE
-    dialog.value = Dialog.ACTIVATION_CODE
+    page.value = Page.ACTIVATION_CODE
   }
 
   /** Back from the calculator without a code. */

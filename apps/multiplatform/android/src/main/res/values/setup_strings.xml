@@ -33,13 +33,18 @@
     <string name="setup_code_hint_digits">Safest: 6 digits per number</string>
     <string name="setup_code_hint_activation">Not the code on the activation card</string>
     <string name="setup_code_button">Enter the code in the calculator</string>
-    <string name="setup_code_is_activation_code">Please choose your own code, not the activation code.</string>
-    <string name="setup_code_weak_title">Weak code</string>
-    <string name="setup_code_weak_text">This code is easy to guess. Use up to 6 digits per number for a strong code.</string>
-    <string name="setup_code_change">Change code</string>
-    <string name="setup_code_use_anyway">Use anyway</string>
-    <string name="setup_confirm_mismatch">The codes do not match.</string>
-    <string name="setup_confirm_new_code">Choose a new code</string>
+
+    <string name="setup_weak_title">Your code is short</string>
+    <string name="setup_weak_text">Short codes are easier to guess. The safest is 6 digits per number.</string>
+    <string name="setup_weak_use_anyway">Use this code anyway</string>
+    <string name="setup_weak_longer">Choose a longer code</string>
+    <string name="setup_mismatch_title">The codes do not match</string>
+    <string name="setup_mismatch_text">Please type the same calculation as the first time.</string>
+    <string name="setup_mismatch_retry">Confirm again</string>
+    <string name="setup_mismatch_new_code">Choose a new code</string>
+    <string name="setup_activation_title">This is the activation code</string>
+    <string name="setup_activation_text">Please choose your own calculation that only you know.</string>
+    <string name="setup_activation_button">Choose your own code</string>
 
     <string name="setup_finish_title">All set, %1$s</string>
     <string name="setup_finish_text">How to use SENTINEL X from now on:</string>

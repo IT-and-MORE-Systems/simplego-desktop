@@ -33,13 +33,18 @@
     <string name="setup_code_hint_digits">Am sichersten: 6 Ziffern pro Zahl</string>
     <string name="setup_code_hint_activation">Nicht den Code der Aktivierungskarte</string>
     <string name="setup_code_button">Code im Rechner eingeben</string>
-    <string name="setup_code_is_activation_code">Bitte wählen Sie einen eigenen Code, nicht den Aktivierungscode.</string>
-    <string name="setup_code_weak_title">Schwacher Code</string>
-    <string name="setup_code_weak_text">Dieser Code ist leicht zu erraten. Verwenden Sie bis zu 6 Ziffern pro Zahl für einen starken Code.</string>
-    <string name="setup_code_change">Code ändern</string>
-    <string name="setup_code_use_anyway">Trotzdem verwenden</string>
-    <string name="setup_confirm_mismatch">Die Codes stimmen nicht überein.</string>
-    <string name="setup_confirm_new_code">Neuen Code wählen</string>
+
+    <string name="setup_weak_title">Ihr Code ist kurz</string>
+    <string name="setup_weak_text">Kurze Codes sind leichter zu erraten. Am sichersten sind 6 Ziffern pro Zahl.</string>
+    <string name="setup_weak_use_anyway">Trotzdem diesen Code verwenden</string>
+    <string name="setup_weak_longer">Längeren Code wählen</string>
+    <string name="setup_mismatch_title">Die Codes stimmen nicht überein</string>
+    <string name="setup_mismatch_text">Bitte tippen Sie dieselbe Rechnung wie beim ersten Mal.</string>
+    <string name="setup_mismatch_retry">Noch einmal bestätigen</string>
+    <string name="setup_mismatch_new_code">Neuen Code wählen</string>
+    <string name="setup_activation_title">Das ist der Aktivierungscode</string>
+    <string name="setup_activation_text">Bitte wählen Sie eine eigene Rechnung, die nur Sie kennen.</string>
+    <string name="setup_activation_button">Eigenen Code wählen</string>
 
     <string name="setup_finish_title">Alles bereit, %1$s</string>
     <string name="setup_finish_text">So benutzen Sie SENTINEL X ab jetzt:</string>

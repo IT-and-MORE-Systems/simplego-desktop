@@ -21,16 +21,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import chat.simplex.app.R
 import chat.simplex.app.TAG
 import chat.simplex.app.setup.SetupSession.CalculatorStep
-import chat.simplex.app.setup.SetupSession.Dialog
 import chat.simplex.app.setup.SetupSession.Page
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.platform.Log
@@ -87,7 +89,7 @@ class SetupActivity : ComponentActivity() {
       CalculatorStep.SET -> when (SetupCode.checkFirst(code) { false }) {
         FirstEntry.WEAK -> {
           SetupSession.setFirstCode(code)
-          SetupSession.dialog.value = Dialog.WEAK_CODE
+          SetupSession.page.value = Page.WEAK_CODE
         }
         else -> {
           SetupSession.acceptFirstCode(applicationContext, code) {}
@@ -104,10 +106,7 @@ class SetupActivity : ComponentActivity() {
           when {
             isActivationCode -> SetupSession.activationCodeChosen()
             first != null && SetupCode.matches(first, code) -> commitSetup(context)
-            else -> {
-              SetupSession.page.value = Page.CODE
-              SetupSession.dialog.value = Dialog.MISMATCH
-            }
+            else -> SetupSession.page.value = Page.MISMATCH
           }
         }
       }
@@ -164,6 +163,7 @@ private fun SetupView(
       Page.PROTECTION -> Page.WELCOME
       Page.NAME -> Page.PROTECTION
       Page.CODE -> Page.NAME
+      Page.WEAK_CODE, Page.MISMATCH, Page.ACTIVATION_CODE -> Page.CODE
       Page.FINISH -> return start()
       Page.WORKING, Page.ERROR -> return
     }
@@ -175,46 +175,80 @@ private fun SetupView(
     Page.PROTECTION -> ProtectionPage(::back)
     Page.NAME -> NamePage(::back)
     Page.CODE -> CodePage(::back) { openCalculator(CalculatorStep.SET) }
+    Page.WEAK_CODE -> WeakCodePage(openCalculator)
+    Page.MISMATCH -> MessagePage(
+      SetupIcons.Shield,
+      setupString(R.string.setup_mismatch_title),
+      setupString(R.string.setup_mismatch_text),
+      primary = setupString(R.string.setup_mismatch_retry),
+      onPrimary = { openCalculator(CalculatorStep.CONFIRM) },
+      secondary = setupString(R.string.setup_mismatch_new_code),
+      onSecondary = { openCalculator(CalculatorStep.SET) }
+    )
+    Page.ACTIVATION_CODE -> MessagePage(
+      SetupIcons.Key,
+      setupString(R.string.setup_activation_title),
+      setupString(R.string.setup_activation_text),
+      primary = setupString(R.string.setup_activation_button),
+      onPrimary = { openCalculator(CalculatorStep.SET) }
+    )
     Page.WORKING -> SetupScreen(primary = null, onPrimary = {}, gap = 0.dp) {
       CircularProgressIndicator(Modifier.size(32.dp), color = SetupColors.Gold, strokeWidth = 3.dp)
     }
     Page.FINISH -> FinishPage(start)
-    Page.ERROR -> SetupScreen(primary = setupString(R.string.setup_try_again), onPrimary = commit, gap = 28.dp) {
-      CircleTile(SetupIcons.Shield, 88.dp, 40.dp)
-      TitleBlock(setupString(R.string.setup_error_title), setupString(R.string.setup_error_text), 30, 10.dp)
-    }
+    Page.ERROR -> MessagePage(
+      SetupIcons.Shield,
+      setupString(R.string.setup_error_title),
+      setupString(R.string.setup_error_text),
+      primary = setupString(R.string.setup_try_again),
+      onPrimary = commit
+    )
   }
+}
 
-  when (SetupSession.dialog.value) {
-    Dialog.WEAK_CODE -> AlertDialog(
-      onDismissRequest = {},
-      title = { Text(setupString(R.string.setup_code_weak_title)) },
-      text = { Text(setupString(R.string.setup_code_weak_text)) },
-      confirmButton = {
-        TextButton({ openCalculator(CalculatorStep.CONFIRM) }) { Text(setupString(R.string.setup_code_use_anyway)) }
-      },
-      dismissButton = {
-        TextButton({ openCalculator(CalculatorStep.SET) }) { Text(setupString(R.string.setup_code_change)) }
+/** Schwach.dc.html: the first code is short. */
+@Composable
+private fun WeakCodePage(openCalculator: (CalculatorStep) -> Unit) {
+  SetupScreen(
+    primary = setupString(R.string.setup_weak_longer),
+    onPrimary = { openCalculator(CalculatorStep.SET) },
+    gap = 28.dp
+  ) {
+    CircleTile(SetupIcons.Shield, 88.dp, 40.dp)
+    TitleBlock(setupString(R.string.setup_weak_title), setupString(R.string.setup_weak_text), 30, 10.dp)
+    Column(Modifier.width(220.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+      StrengthBar(CodeStrength.WEAK.bar, SetupColors.Warning, SetupColors.DigitTile)
+      val label = buildAnnotatedString {
+        append(setupString(R.string.setup_strength_label))
+        append(" ")
+        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = SetupColors.Warning)) {
+          append(setupString(R.string.setup_strength_weak))
+        }
       }
-    )
-    Dialog.MISMATCH -> AlertDialog(
-      onDismissRequest = {},
-      text = { Text(setupString(R.string.setup_confirm_mismatch)) },
-      confirmButton = {
-        TextButton({ openCalculator(CalculatorStep.CONFIRM) }) { Text(setupString(R.string.setup_try_again)) }
-      },
-      dismissButton = {
-        TextButton({ openCalculator(CalculatorStep.SET) }) { Text(setupString(R.string.setup_confirm_new_code)) }
-      }
-    )
-    Dialog.ACTIVATION_CODE -> AlertDialog(
-      onDismissRequest = {},
-      text = { Text(setupString(R.string.setup_code_is_activation_code)) },
-      confirmButton = {
-        TextButton({ openCalculator(CalculatorStep.SET) }) { Text(setupString(R.string.setup_code_change)) }
-      }
-    )
-    null -> {}
+      Text(label, style = setupTextStyle(14, SetupColors.Secondary))
+    }
+    SecondaryPill(setupString(R.string.setup_weak_use_anyway)) { openCalculator(CalculatorStep.CONFIRM) }
+  }
+}
+
+/**
+ * The layout of the code messages, as Schwach.dc.html: centred icon, title, one line, the
+ * primary button at the bottom and, if there is a second choice, a secondary pill in the content.
+ */
+@Composable
+private fun MessagePage(
+  icon: SetupIcon,
+  title: String,
+  text: String,
+  primary: String,
+  onPrimary: () -> Unit,
+  secondary: String? = null,
+  onSecondary: () -> Unit = {}
+) {
+  SetupScreen(primary = primary, onPrimary = onPrimary, gap = 28.dp) {
+    CircleTile(icon, 88.dp, 40.dp)
+    TitleBlock(title, text, 30, 10.dp)
+    if (secondary != null) SecondaryPill(secondary, onSecondary)
   }
 }
 
