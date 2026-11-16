@@ -14,6 +14,8 @@ import java.util.concurrent.Future
 /**
  * Checks the formula on "=" against the stored unlock code. Every other formula is left to the
  * calculator, which calculates as usual: there are no wrong attempts, no counter and no delay.
+ * While no code is stored, a formula in the code format followed by "=" starts the setup with
+ * this formula as the new code; no check runs then.
  *
  * Argon2id takes a noticeable time, so the check starts on one worker thread as soon as the
  * formula has the form of a code. Nothing waits on the main thread: "=" uses the result if it
@@ -23,7 +25,8 @@ import java.util.concurrent.Future
  */
 class UnlockHook(
   private val store: UnlockCodeStore,
-  private val onUnlocked: (Activity) -> Unit
+  private val onUnlocked: (Activity) -> Unit,
+  private val onSetup: (Activity, String) -> Unit
 ) : FormulaHook {
   private val executor: ExecutorService = Executors.newSingleThreadExecutor { r ->
     Thread(r, "formula").apply { isDaemon = true }
@@ -56,7 +59,12 @@ class UnlockHook(
     callback: FormulaHook.EqualsCallback
   ): Int {
     val code = UnlockCode.normalize(formula, groupingSeparator, decimalSeparator)
-    if (!UnlockCode.isValid(code) || !store.hasCode()) return FormulaHook.EVALUATE
+    if (!UnlockCode.isValid(code)) return FormulaHook.EVALUATE
+    if (!store.hasCode()) {
+      clear()
+      onSetup(activity, code)
+      return FormulaHook.CONSUMED
+    }
     if (code != candidate) check(code)
     return when (result) {
       true -> {

@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- First start: setting the unlock code. -->
+<!-- First start: confirming the unlock code typed in the calculator. -->
 <resources>
-    <string name="unlock_setup_title">Set unlock code</string>
-    <string name="unlock_setup_text">Enter the calculation from your code sheet, for example 123456+654321. To open the messenger, type this calculation in the calculator and press =.</string>
+    <string name="unlock_setup_title">Confirm unlock code</string>
+    <string name="unlock_setup_text">Type the calculation you just entered in the calculator once more. From now on, typing this calculation in the calculator and pressing = opens the messenger.</string>
     <string name="unlock_setup_code">Unlock code</string>
-    <string name="unlock_setup_repeat">Repeat unlock code</string>
-    <string name="unlock_setup_invalid">The code must be two six-digit numbers with +, -, × or ÷ between them. Neither number may start with 0.</string>
-    <string name="unlock_setup_mismatch">The two entries are different.</string>
+    <string name="unlock_setup_mismatch">This is not the same calculation. Try again, or cancel and enter the calculation in the calculator again.</string>
     <string name="unlock_setup_failed">The code could not be stored. Please try again.</string>
-    <string name="unlock_setup_save">Set code</string>
+    <string name="unlock_setup_save">Confirm</string>
+    <string name="unlock_setup_cancel">Cancel</string>
 </resources>

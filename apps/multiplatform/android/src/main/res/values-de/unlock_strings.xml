@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Erster Start: Entsperrcode festlegen. -->
+<!-- Erster Start: den im Rechner eingegebenen Entsperrcode bestätigen. -->
 <resources>
-    <string name="unlock_setup_title">Entsperrcode festlegen</string>
-    <string name="unlock_setup_text">Geben Sie die Rechnung von Ihrem Codeblatt ein, zum Beispiel 123456+654321. Um den Messenger zu öffnen, tippen Sie diese Rechnung in den Rechner und drücken =.</string>
+    <string name="unlock_setup_title">Entsperrcode bestätigen</string>
+    <string name="unlock_setup_text">Geben Sie die Rechnung, die Sie gerade im Rechner eingegeben haben, noch einmal ein. Ab jetzt öffnet diese Rechnung im Rechner, gefolgt von =, den Messenger.</string>
     <string name="unlock_setup_code">Entsperrcode</string>
-    <string name="unlock_setup_repeat">Entsperrcode wiederholen</string>
-    <string name="unlock_setup_invalid">Der Code besteht aus zwei sechsstelligen Zahlen mit +, -, × oder ÷ dazwischen. Keine der Zahlen darf mit 0 beginnen.</string>
-    <string name="unlock_setup_mismatch">Die beiden Eingaben stimmen nicht überein.</string>
+    <string name="unlock_setup_mismatch">Das ist nicht dieselbe Rechnung. Versuchen Sie es noch einmal, oder brechen Sie ab und geben Sie die Rechnung erneut im Rechner ein.</string>
     <string name="unlock_setup_failed">Der Code konnte nicht gespeichert werden. Bitte versuchen Sie es noch einmal.</string>
-    <string name="unlock_setup_save">Code festlegen</string>
+    <string name="unlock_setup_save">Bestätigen</string>
+    <string name="unlock_setup_cancel">Abbrechen</string>
 </resources>

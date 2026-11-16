@@ -38,23 +38,19 @@ object Unlock {
 
   private lateinit var hook: UnlockHook
 
+  // The new code between "=" in the calculator and its confirmation, in memory only
+  private var setupCode: String? = null
+
   // Every activity of the app that is not part of the calculator, finished on lock
   private val messengerActivities = LinkedHashSet<Activity>()
 
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, "unlock_code.bin"), KeystoreRecordCipher(app))
-    hook = UnlockHook(store, ::openMessenger)
+    hook = UnlockHook(store, ::openMessenger, ::startSetup)
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
         if (!isCalculator(activity)) messengerActivities.add(activity)
-      }
-
-      override fun onActivityStarted(activity: Activity) {
-        // First start: the unlock code is set before anything else
-        if (activity is Calculator && !store.hasCode()) {
-          activity.startActivity(Intent(activity, SetUnlockCodeActivity::class.java))
-        }
       }
 
       override fun onActivityDestroyed(activity: Activity) {
@@ -81,6 +77,7 @@ object Unlock {
   fun lock() {
     ForResultLaunch.finished()
     if (::hook.isInitialized) hook.clear()
+    setupCode = null
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
@@ -99,6 +96,17 @@ object Unlock {
 
   private fun isCalculator(activity: Activity): Boolean =
     activity.javaClass.name.startsWith("com.android.calculator2.")
+
+  /**
+   * First start: the user typed a calculation in the code format and "=" in the calculator.
+   * The confirmation screen gets [code] through memory, never through the intent.
+   */
+  private fun startSetup(activity: Activity, code: String) {
+    setupCode = code
+    activity.startActivity(Intent(activity, SetUnlockCodeActivity::class.java))
+  }
+
+  fun takeSetupCode(): String? = setupCode.also { setupCode = null }
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */
   fun openMessenger(activity: Activity) {
