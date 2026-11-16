@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einrichtungsassistent, gestartet mit dem Aktivierungscode im Rechner. -->
+<resources>
+    <string name="setup_continue">Weiter</string>
+    <string name="setup_skip">Überspringen</string>
+    <string name="setup_try_again">Erneut versuchen</string>
+
+    <string name="setup_welcome_title">Willkommen bei SENTINEL X</string>
+    <string name="setup_welcome_text">Ihr sicherer Messenger wird jetzt eingerichtet.</string>
+
+    <string name="setup_protection_title">So ist Ihr Messenger geschützt</string>
+    <string name="setup_protection_1">Ihre Kommunikation ist hochsensibel. Der Messenger öffnet sich nur mit Ihrem persönlichen Code.</string>
+    <string name="setup_protection_2">Nach außen ist die App ein Taschenrechner. Er rechnet wie jeder andere.</string>
+    <string name="setup_protection_3">Sie öffnen den Messenger, indem Sie Ihren Code als Rechnung eingeben und = drücken.</string>
+    <string name="setup_protection_4">Sobald Sie die App verlassen oder der Bildschirm ausgeht, sperrt sie sich.</string>
+
+    <string name="setup_name_title">Ihr Name</string>
+    <string name="setup_name_hint">Diesen Namen sehen Ihre Kontakte. Ein Vorname oder Pseudonym genügt.</string>
+    <string name="setup_name_invalid">Dieser Name enthält Zeichen, die nicht verwendet werden können.</string>
+
+    <string name="setup_system_calculator_title">Nur ein Taschenrechner</string>
+    <string name="setup_system_calculator_text">Damit es auf Ihrem Telefon nur einen Taschenrechner gibt, schalten Sie den eingebauten Taschenrechner aus.</string>
+    <string name="setup_system_calculator_open_settings">Einstellungen öffnen</string>
+    <string name="setup_system_calculator_instruction">Tippen Sie auf Deaktivieren</string>
+    <string name="setup_system_calculator_disabled">Der eingebaute Taschenrechner ist ausgeschaltet.</string>
+    <string name="setup_system_calculator_enabled">Der eingebaute Taschenrechner ist noch eingeschaltet.</string>
+
+    <string name="setup_code_title">Ihr Code</string>
+    <string name="setup_code_text">Ihr Code besteht aus zwei Zahlen und einem Rechenzeichen, zum Beispiel 4829+3051. Je länger die Zahlen, desto stärker der Code, bis zu 6 Ziffern pro Zahl.</string>
+    <string name="setup_code_button">Code im Rechner festlegen</string>
+    <string name="setup_code_is_activation_code">Bitte wählen Sie einen eigenen Code, nicht den Aktivierungscode.</string>
+    <string name="setup_code_weak_title">Schwacher Code</string>
+    <string name="setup_code_weak_text">Dieser Code ist leicht zu erraten. Verwenden Sie bis zu 6 Ziffern pro Zahl für einen starken Code.</string>
+    <string name="setup_code_change">Code ändern</string>
+    <string name="setup_code_use_anyway">Trotzdem verwenden</string>
+
+    <string name="setup_confirm_title">Code bestätigen</string>
+    <string name="setup_confirm_text">Bitte geben Sie Ihren Code zur Bestätigung noch einmal im Rechner ein.</string>
+    <string name="setup_confirm_button">Im Rechner bestätigen</string>
+    <string name="setup_confirm_mismatch">Die Codes stimmen nicht überein.</string>
+    <string name="setup_confirm_new_code">Neuen Code wählen</string>
+
+    <string name="setup_finish_title">Einrichtung abgeschlossen</string>
+    <string name="setup_finish_1">Ab jetzt sieht die App aus wie ein Taschenrechner und funktioniert auch so.</string>
+    <string name="setup_finish_2">Geben Sie Ihren Code und = ein, um den Messenger zu öffnen.</string>
+    <string name="setup_finish_3">Wenn Sie die App verlassen oder der Bildschirm ausgeht, sperrt sich der Messenger und nur der Taschenrechner bleibt.</string>
+    <string name="setup_finish_4">Behalten Sie Ihren Code im Kopf. Er ist nirgends lesbar gespeichert, und wir können ihn nicht wiederherstellen.</string>
+    <string name="setup_finish_start">Los geht\'s</string>
+
+    <string name="setup_error_title">Einrichtung nicht abgeschlossen</string>
+    <string name="setup_error_text">Die Einrichtung konnte nicht abgeschlossen werden. Bitte versuchen Sie es noch einmal.</string>
+
+    <!-- Banner über der Anzeige des Rechners im Einrichtungsmodus -->
+    <string name="setup_banner_set">Code festlegen (1 von 2)</string>
+    <string name="setup_banner_confirm">Code bestätigen (2 von 2)</string>
+    <string name="setup_banner_cancel">Abbrechen</string>
+    <string name="setup_strength_weak">Schwach</string>
+    <string name="setup_strength_medium">Mittel</string>
+    <string name="setup_strength_strong">Stark</string>
+</resources>

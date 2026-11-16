@@ -27,6 +27,8 @@
       <action android:name="android.intent.action.VIEW" />
       <data android:mimeType="*/*" />
     </intent>
+    <!-- Setup assistant: whether the built-in calculator is installed and enabled -->
+    <package android:name="com.android.calculator2" />
   </queries>
 
   <!-- enableOnBackInvokedCallback="false": Activity.onBackPressed() overrides are not called on Android 16+ without it.
@@ -92,6 +94,13 @@
         <data android:mimeType="image/*" />
       </intent-filter>
     </activity>
+
+    <!-- Setup assistant, started with the activation code in the calculator -->
+    <activity
+        android:name=".setup.SetupActivity"
+        android:exported="false"
+        android:windowSoftInputMode="adjustResize"
+        android:theme="@style/Theme.SimpleX" />
 
     <!-- First start: set the unlock code -->
     <activity
