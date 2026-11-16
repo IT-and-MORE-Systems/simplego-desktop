@@ -42,6 +42,7 @@ object SetupCommit {
     }
     if (!stored) return false
     if (!deleteActivation(context)) return false
+    SetupLanguage.storeDefault()
     completeOnboarding()
     // As after the upstream onboarding: the background service notice and the service start
     platform.androidChatInitializedAndStarted()

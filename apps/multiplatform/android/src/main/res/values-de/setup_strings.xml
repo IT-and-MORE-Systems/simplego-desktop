@@ -3,6 +3,7 @@
 <resources>
     <string name="setup_continue">Weiter</string>
     <string name="setup_skip">Überspringen</string>
+    <string name="setup_language">Sprache</string>
     <string name="setup_try_again">Erneut versuchen</string>
 
     <string name="setup_welcome_title">Willkommen bei SENTINEL X</string>

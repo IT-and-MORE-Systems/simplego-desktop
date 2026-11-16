@@ -10,6 +10,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import chat.simplex.app.R
 import chat.simplex.app.setup.CodeStrength
 import chat.simplex.app.setup.SetupCode
+import chat.simplex.app.setup.SetupLanguage
 import chat.simplex.app.setup.SetupSession
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.common.ui.theme.SentinelGold
@@ -121,15 +122,15 @@ class UnlockHook(
     val strength = SetupCode.strength(UnlockCode.normalize(formula, groupingSeparator, decimalSeparator))
     val label = when (strength) {
       CodeStrength.NONE -> ""
-      CodeStrength.WEAK -> context.getString(R.string.setup_strength_weak)
-      CodeStrength.MEDIUM -> context.getString(R.string.setup_strength_medium)
-      CodeStrength.STRONG -> context.getString(R.string.setup_strength_strong)
+      CodeStrength.WEAK -> SetupLanguage.string(context, R.string.setup_strength_weak)
+      CodeStrength.MEDIUM -> SetupLanguage.string(context, R.string.setup_strength_medium)
+      CodeStrength.STRONG -> SetupLanguage.string(context, R.string.setup_strength_strong)
     }
     return FormulaHook.Banner(
-      context.getString(title),
+      SetupLanguage.string(context, title),
       label,
       strength.bar,
-      context.getString(R.string.setup_banner_cancel),
+      SetupLanguage.string(context, R.string.setup_banner_cancel),
       Runnable { onSetupCancelled() },
       SentinelGold.toArgb(),
       SentinelOnGold.toArgb()

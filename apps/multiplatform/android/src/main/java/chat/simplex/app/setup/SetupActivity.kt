@@ -20,7 +20,6 @@ import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -61,15 +60,17 @@ class SetupActivity : ComponentActivity() {
     systemCalculator.value = systemCalculatorEnabled()
     setContent {
       SimpleXTheme {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colors.background) {
-          SetupView(
-            systemCalculator = systemCalculator,
-            refreshSystemCalculator = { systemCalculator.value = systemCalculatorEnabled() },
-            openCalculator = ::openCalculator,
-            commit = ::commit,
-            leave = ::leave,
-            start = ::start
-          )
+        SetupLocale {
+          Surface(Modifier.fillMaxSize(), color = MaterialTheme.colors.background) {
+            SetupView(
+              systemCalculator = systemCalculator,
+              refreshSystemCalculator = { systemCalculator.value = systemCalculatorEnabled() },
+              openCalculator = ::openCalculator,
+              commit = ::commit,
+              leave = ::leave,
+              start = ::start
+            )
+          }
         }
       }
     }
@@ -220,18 +221,18 @@ private fun SetupView(
 
   when (page) {
     Page.WELCOME -> SetupPage(
-      title = stringResource(R.string.setup_welcome_title),
-      primary = stringResource(R.string.setup_continue),
+      title = setupString(R.string.setup_welcome_title),
+      primary = setupString(R.string.setup_continue),
       onPrimary = { SetupSession.page.value = Page.PROTECTION },
       // The logo file: res/drawable-nodpi/sentinel_logo.png, see SentinelLogoImage
       top = { SentinelLogoImage(Modifier.align(Alignment.CenterHorizontally).size(200.dp)) }
     ) {
-      Text(stringResource(R.string.setup_welcome_text), style = MaterialTheme.typography.body1)
+      Text(setupString(R.string.setup_welcome_text), style = MaterialTheme.typography.body1)
     }
 
     Page.PROTECTION -> SetupPage(
-      title = stringResource(R.string.setup_protection_title),
-      primary = stringResource(R.string.setup_continue),
+      title = setupString(R.string.setup_protection_title),
+      primary = setupString(R.string.setup_continue),
       onPrimary = { SetupSession.page.value = Page.NAME }
     ) {
       Points(R.string.setup_protection_1, R.string.setup_protection_2, R.string.setup_protection_3, R.string.setup_protection_4)
@@ -241,8 +242,8 @@ private fun SetupView(
       val name = SetupSession.name.value.trim()
       val valid = name.isNotEmpty() && mkValidName(name) == name
       SetupPage(
-        title = stringResource(R.string.setup_name_title),
-        primary = stringResource(R.string.setup_continue),
+        title = setupString(R.string.setup_name_title),
+        primary = setupString(R.string.setup_continue),
         primaryEnabled = valid,
         onPrimary = {
           SetupSession.name.value = name
@@ -250,7 +251,7 @@ private fun SetupView(
           SetupSession.page.value = if (SetupSession.showSystemCalculatorPage) Page.SYSTEM_CALCULATOR else Page.CODE
         }
       ) {
-        Text(stringResource(R.string.setup_name_hint), style = MaterialTheme.typography.body1)
+        Text(setupString(R.string.setup_name_hint), style = MaterialTheme.typography.body1)
         OutlinedTextField(
           value = SetupSession.name.value,
           onValueChange = { SetupSession.name.value = it },
@@ -260,7 +261,7 @@ private fun SetupView(
           modifier = Modifier.fillMaxWidth()
         )
         if (name.isNotEmpty() && !valid) {
-          Text(stringResource(R.string.setup_name_invalid), color = MaterialTheme.colors.error)
+          Text(setupString(R.string.setup_name_invalid), color = MaterialTheme.colors.error)
         }
       }
     }
@@ -269,8 +270,8 @@ private fun SetupView(
       val launcher = rememberLauncherForResult(ActivityResultContracts.StartActivityForResult()) { refreshSystemCalculator() }
       val enabled = systemCalculator.value
       SetupPage(
-        title = stringResource(R.string.setup_system_calculator_title),
-        primary = stringResource(if (enabled == true) R.string.setup_system_calculator_open_settings else R.string.setup_continue),
+        title = setupString(R.string.setup_system_calculator_title),
+        primary = setupString(if (enabled == true) R.string.setup_system_calculator_open_settings else R.string.setup_continue),
         onPrimary = {
           if (enabled == true) {
             try {
@@ -282,15 +283,15 @@ private fun SetupView(
             SetupSession.page.value = Page.CODE
           }
         },
-        secondary = if (enabled == true) stringResource(R.string.setup_skip) else null,
+        secondary = if (enabled == true) setupString(R.string.setup_skip) else null,
         onSecondary = { SetupSession.page.value = Page.CODE }
       ) {
-        Text(stringResource(R.string.setup_system_calculator_text), style = MaterialTheme.typography.body1)
+        Text(setupString(R.string.setup_system_calculator_text), style = MaterialTheme.typography.body1)
         if (enabled == true) {
-          Text(stringResource(R.string.setup_system_calculator_instruction), style = MaterialTheme.typography.body1, fontWeight = FontWeight.Medium)
+          Text(setupString(R.string.setup_system_calculator_instruction), style = MaterialTheme.typography.body1, fontWeight = FontWeight.Medium)
         }
         Text(
-          stringResource(if (enabled == true) R.string.setup_system_calculator_enabled else R.string.setup_system_calculator_disabled),
+          setupString(if (enabled == true) R.string.setup_system_calculator_enabled else R.string.setup_system_calculator_disabled),
           style = MaterialTheme.typography.body2,
           color = MaterialTheme.colors.secondary
         )
@@ -298,67 +299,67 @@ private fun SetupView(
     }
 
     Page.CODE -> SetupPage(
-      title = stringResource(R.string.setup_code_title),
-      primary = stringResource(R.string.setup_code_button),
+      title = setupString(R.string.setup_code_title),
+      primary = setupString(R.string.setup_code_button),
       onPrimary = { openCalculator(CalculatorStep.SET) }
     ) {
-      Text(stringResource(R.string.setup_code_text), style = MaterialTheme.typography.body1)
+      Text(setupString(R.string.setup_code_text), style = MaterialTheme.typography.body1)
       if (SetupSession.activationCodeChosen.value) {
-        Text(stringResource(R.string.setup_code_is_activation_code), color = MaterialTheme.colors.error)
+        Text(setupString(R.string.setup_code_is_activation_code), color = MaterialTheme.colors.error)
       }
     }
 
     Page.CONFIRM -> SetupPage(
-      title = stringResource(R.string.setup_confirm_title),
-      primary = stringResource(R.string.setup_confirm_button),
+      title = setupString(R.string.setup_confirm_title),
+      primary = setupString(R.string.setup_confirm_button),
       onPrimary = { openCalculator(CalculatorStep.CONFIRM) }
     ) {
-      Text(stringResource(R.string.setup_confirm_text), style = MaterialTheme.typography.body1)
+      Text(setupString(R.string.setup_confirm_text), style = MaterialTheme.typography.body1)
     }
 
     Page.FINISH -> SetupPage(
-      title = stringResource(R.string.setup_finish_title),
-      primary = stringResource(R.string.setup_finish_start),
+      title = setupString(R.string.setup_finish_title),
+      primary = setupString(R.string.setup_finish_start),
       onPrimary = start
     ) {
       Points(R.string.setup_finish_1, R.string.setup_finish_2, R.string.setup_finish_3, R.string.setup_finish_4)
     }
 
     Page.ERROR -> SetupPage(
-      title = stringResource(R.string.setup_error_title),
-      primary = stringResource(R.string.setup_try_again),
+      title = setupString(R.string.setup_error_title),
+      primary = setupString(R.string.setup_try_again),
       onPrimary = commit
     ) {
-      Text(stringResource(R.string.setup_error_text), style = MaterialTheme.typography.body1)
+      Text(setupString(R.string.setup_error_text), style = MaterialTheme.typography.body1)
     }
   }
 
   when (SetupSession.dialog.value) {
     Dialog.WEAK_CODE -> AlertDialog(
       onDismissRequest = {},
-      title = { Text(stringResource(R.string.setup_code_weak_title)) },
-      text = { Text(stringResource(R.string.setup_code_weak_text)) },
+      title = { Text(setupString(R.string.setup_code_weak_title)) },
+      text = { Text(setupString(R.string.setup_code_weak_text)) },
       confirmButton = {
         TextButton({
           SetupSession.dialog.value = null
           SetupSession.page.value = Page.CONFIRM
-        }) { Text(stringResource(R.string.setup_code_use_anyway)) }
+        }) { Text(setupString(R.string.setup_code_use_anyway)) }
       },
       dismissButton = {
-        TextButton({ openCalculator(CalculatorStep.SET) }) { Text(stringResource(R.string.setup_code_change)) }
+        TextButton({ openCalculator(CalculatorStep.SET) }) { Text(setupString(R.string.setup_code_change)) }
       }
     )
     Dialog.MISMATCH -> AlertDialog(
       onDismissRequest = {},
-      text = { Text(stringResource(R.string.setup_confirm_mismatch)) },
+      text = { Text(setupString(R.string.setup_confirm_mismatch)) },
       confirmButton = {
-        TextButton({ openCalculator(CalculatorStep.CONFIRM) }) { Text(stringResource(R.string.setup_try_again)) }
+        TextButton({ openCalculator(CalculatorStep.CONFIRM) }) { Text(setupString(R.string.setup_try_again)) }
       },
       dismissButton = {
         TextButton({
           SetupSession.page.value = Page.CODE
           openCalculator(CalculatorStep.SET)
-        }) { Text(stringResource(R.string.setup_confirm_new_code)) }
+        }) { Text(setupString(R.string.setup_confirm_new_code)) }
       }
     )
     null -> {}
@@ -388,7 +389,9 @@ private fun SetupPage(
       Modifier.weight(1f).verticalScroll(rememberScrollState()),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      Spacer(Modifier.height(24.dp))
+      Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        LanguageSwitch()
+      }
       top()
       Text(title, style = MaterialTheme.typography.h4, fontWeight = FontWeight.Bold, color = MaterialTheme.colors.onBackground)
       content()
@@ -418,7 +421,7 @@ private fun Points(vararg texts: Int) {
     for (t in texts) {
       Row {
         Box(Modifier.padding(top = 8.dp, end = 12.dp).size(6.dp).background(MaterialTheme.colors.primary, CircleShape))
-        Text(stringResource(t), style = MaterialTheme.typography.body1)
+        Text(setupString(t), style = MaterialTheme.typography.body1)
       }
     }
   }
