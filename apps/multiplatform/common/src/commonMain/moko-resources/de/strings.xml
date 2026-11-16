@@ -314,7 +314,7 @@
     <string name="your_simplex_contact_address">Ihre SENTINEL X Adresse</string>
     <string name="database_passphrase_and_export">Datenbank-Passwort und -Export</string>
     <string name="about_simplex_chat">Über SENTINEL X</string>
-    <string name="about_app_license_notice">SENTINEL X basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhältst du von deinem SENTINEL X Administrator.</string>
+    <string name="about_app_license_notice">SENTINEL X basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhalten Sie von Ihrem SENTINEL X Administrator.</string>
     <string name="about_app_third_party_notice">Rechner-Symbol und -Name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
     <string name="how_to_use_simplex_chat">Wie man SENTINEL X nutzt</string>
     <string name="markdown_help">Markdown-Hilfe</string>
@@ -817,7 +817,7 @@
     <string name="ttl_h">%dh</string>
     <string name="new_in_version">Neu in %s</string>
     <string name="v_sentinelx_1_0_own_servers">Eigene Server</string>
-    <string name="v_sentinelx_1_0_own_servers_descr">Nachrichten und Dateien laufen ausschließlich über die SENTINEL X Server deiner Gruppe, erreichbar nur über Tor.</string>
+    <string name="v_sentinelx_1_0_own_servers_descr">Nachrichten und Dateien laufen ausschließlich über die SENTINEL X Server Ihrer Gruppe, erreichbar nur über Tor.</string>
     <string name="v_sentinelx_1_0_e2e_encryption">Ende-zu-Ende-Verschlüsselung</string>
     <string name="v_sentinelx_1_0_e2e_encryption_descr">Jeder Chat ist Ende-zu-Ende verschlüsselt, direkte Chats zusätzlich quantenresistent.</string>
     <string name="v_sentinelx_1_0_hidden_profiles">Versteckte Profile</string>
@@ -1015,7 +1015,7 @@
     <string name="learn_more">Mehr erfahren</string>
     <string name="scan_qr_to_connect_to_contact">Um eine Verbindung herzustellen, kann Ihr Kontakt den QR-Code scannen oder den Link in der App verwenden.</string>
     <string name="simplex_address">SENTINEL X Adresse</string>
-    <string name="you_wont_lose_your_contacts_if_delete_address">Du kannst sie jederzeit löschen, bestehende Kontakte bleiben.</string>
+    <string name="you_wont_lose_your_contacts_if_delete_address">Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <string name="customize_theme_title">Design anpassen</string>
     <string name="theme_colors_section_title">Interface-Farben</string>
     <string name="add_address_to_your_profile">Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre SENTINEL X Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre SENTINEL X Kontakte gesendet.</string>
@@ -1026,14 +1026,14 @@
     <string name="auto_accept_contact">Automatisch akzeptieren</string>
     <string name="enter_welcome_message_optional">Geben Sie eine Begrüßungsmeldung ein … (optional)</string>
     <string name="invite_friends">Freunde einladen</string>
-    <string name="email_invite_subject">Lass uns schreiben</string>
+    <string name="email_invite_subject">Lassen Sie uns schreiben</string>
     <string name="profile_update_will_be_sent_to_contacts">Profil-Aktualisierung wird an Ihre SENTINEL X Kontakte gesendet.</string>
     <string name="save_auto_accept_settings">SENTINEL X Adress-Einstellungen speichern</string>
     <string name="save_settings_question">Einstellungen speichern?</string>
     <string name="share_address_with_contacts_question">Die Adresse mit SENTINEL X Kontakten teilen?</string>
     <string name="stop_sharing">Teilen beenden</string>
     <string name="stop_sharing_address">Das Teilen der Adresse beenden?</string>
-    <string name="email_invite_body">Hallo!\nVerbinde dich mit mir über diesen Link: %s</string>
+    <string name="email_invite_body">Hallo!\nVerbinden Sie sich mit mir über diesen Link: %s</string>
     <string name="enter_welcome_message">Geben Sie eine Begrüßungsmeldung ein …</string>
     <string name="group_welcome_preview">Vorschau</string>
     <string name="you_can_share_this_address_with_your_contacts">Sie können diese Adresse mit Ihren Kontakten teilen, um sie mit %s verbinden zu lassen.</string>
@@ -1853,7 +1853,7 @@
     <string name="no_media_servers_configured_for_private_routing">Keine Server für das Herunterladen von Dateien.</string>
     <string name="no_media_servers_configured_for_sending">Keine Server für das Versenden von Dateien.</string>
     <string name="connection_error_quota">Nicht ausgelieferte Nachrichten</string>
-    <string name="share_simplex_address_on_social_media">Deine Adresse ist dauerhaft und kann von mehreren Personen genutzt werden.</string>
+    <string name="share_simplex_address_on_social_media">Ihre Adresse ist dauerhaft und kann von mehreren Personen genutzt werden.</string>
     <string name="connection_security">Verbindungs-Sicherheit</string>
     <string name="share_1_time_link_with_a_friend">Den Einmal-Einladungslink mit einem Freund teilen</string>
     <string name="simplex_address_and_1_time_links_are_safe_to_share">Die SENTINEL X Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.</string>
@@ -2743,7 +2743,7 @@
     <string name="sx_menu_paste_or_scan_desc">Eine Einladung von jemand anderem annehmen.</string>
     <string name="sx_menu_my_address">Meine Adresse</string>
     <string name="sx_menu_create_my_address">Meine Adresse erstellen</string>
-    <string name="sx_menu_address_desc">Dauerhaft, für mehrere Personen. Du kannst sie jederzeit löschen, bestehende Kontakte bleiben.</string>
+    <string name="sx_menu_address_desc">Dauerhaft, für mehrere Personen. Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <!-- SENTINEL X: groups and channels are off -->
     <string name="sx_group_invitations_not_supported">Gruppeneinladungen werden nicht unterstützt</string>
     <string name="sx_groups_not_supported">Gruppen und Kanäle werden nicht unterstützt</string>
