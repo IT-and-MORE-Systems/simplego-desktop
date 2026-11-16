@@ -14,8 +14,8 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Modified for SENTINEL X: banner above the display (formula_hook_banner); areas of the
-  formula hook above and below the display (formula_hook_area).
+  Modified for SENTINEL X: areas of the formula hook above and below the display
+  (formula_hook_area).
   -->
 
 <LinearLayout
@@ -23,8 +23,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
-    <include layout="@layout/formula_hook_banner" />
 
     <include
         android:id="@+id/formula_hook_header"

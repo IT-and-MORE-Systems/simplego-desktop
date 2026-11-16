@@ -40,14 +40,6 @@ public interface FormulaHook {
             char decimalSeparator, EqualsCallback callback);
 
     /**
-     * The banner above the display, or null to hide it. Asked when the calculator resumes and
-     * whenever the formula changed.
-     */
-    default Banner banner(String formula, char groupingSeparator, char decimalSeparator) {
-        return null;
-    }
-
-    /**
      * Fills or hides the two areas that the calculator reserves for the hook in its main layout,
      * both empty FrameLayouts and hidden by default: {@code header} above the display and
      * {@code footer} between the display and the keypad. {@code display} is the calculator's
@@ -55,37 +47,6 @@ public interface FormulaHook {
      */
     default void updateViews(Activity activity, ViewGroup header, ViewGroup footer, View display,
             String formula, char groupingSeparator, char decimalSeparator) {
-    }
-
-    /**
-     * Texts and colors of the banner above the display.
-     */
-    final class Banner {
-        /** Highest value of {@link #strength}. */
-        public static final int STRENGTH_MAX = 3;
-
-        final String title;
-        final String strengthLabel;
-        final int strength;
-        final String cancelLabel;
-        final Runnable onCancel;
-        final int backgroundColor;
-        final int textColor;
-
-        /**
-         * @param strength filled part of the strength bar, 0 to {@link #STRENGTH_MAX}
-         * @param onCancel called on the UI thread when the cancel action is tapped
-         */
-        public Banner(String title, String strengthLabel, int strength, String cancelLabel,
-                Runnable onCancel, int backgroundColor, int textColor) {
-            this.title = title;
-            this.strengthLabel = strengthLabel;
-            this.strength = strength;
-            this.cancelLabel = cancelLabel;
-            this.onCancel = onCancel;
-            this.backgroundColor = backgroundColor;
-            this.textColor = textColor;
-        }
     }
 
     /**
