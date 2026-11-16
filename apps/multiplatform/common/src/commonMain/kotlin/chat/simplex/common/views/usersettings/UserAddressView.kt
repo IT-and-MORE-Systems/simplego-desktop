@@ -306,13 +306,13 @@ private fun UserAddressLayout(
     ) {
       if (userAddress == null) {
         if (!onboarding) {
-          SectionView(generalGetString(MR.strings.for_social_media)) {
+          SectionView(generalGetString(MR.strings.sx_address_for_trusted_people)) {
             CreateAddressButton(createAddress)
           }
           SectionTextFooter(stringResource(MR.strings.sx_menu_address_desc)) // SENTINEL X
 
           SectionDividerSpaced()
-          SectionView(generalGetString(MR.strings.or_to_share_privately)) {
+          SectionView(generalGetString(MR.strings.sx_address_or_one_person)) {
             CreateOneTimeLinkButton()
           }
 
@@ -326,13 +326,13 @@ private fun UserAddressLayout(
 
         if (onboarding) {
           Text(
-            stringResource(MR.strings.onboarding_post_address),
+            stringResource(MR.strings.sx_address_pass_on_personally),
             Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
             style = MaterialTheme.typography.body1
           )
           LinkTextView(userAddress.connLinkContact.simplexChatUri(short = showShortLink.value), true)
           Text(
-            stringResource(MR.strings.onboarding_or_use_qr_code),
+            stringResource(MR.strings.sx_address_or_show_qr),
             Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
             style = MaterialTheme.typography.body1
           )
@@ -343,7 +343,7 @@ private fun UserAddressLayout(
           val savedAddressSettingsState = remember { mutableStateOf(addressSettingsState.value) }
 
           SectionViewWithButton(
-            stringResource(MR.strings.for_social_media),
+            stringResource(MR.strings.sx_address_for_trusted_people),
             titleButton = if (userAddress.connLinkContact.connShortLink != null) {{ ToggleShortLinkButton(showShortLink) }} else null
           ) {
             SimpleXCreatedLinkQRCode(userAddress.connLinkContact, short = showShortLink.value)
@@ -379,7 +379,7 @@ private fun UserAddressLayout(
           }
 
           SectionDividerSpaced()
-          SectionView(generalGetString(MR.strings.or_to_share_privately)) {
+          SectionView(generalGetString(MR.strings.sx_address_or_one_person)) {
             CreateOneTimeLinkButton()
           }
           SectionDividerSpaced()

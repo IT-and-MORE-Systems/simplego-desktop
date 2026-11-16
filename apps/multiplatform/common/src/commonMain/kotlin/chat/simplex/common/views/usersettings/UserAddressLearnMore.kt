@@ -33,17 +33,17 @@ fun UserAddressLearnMore(showCreateAddressButton: Boolean = false) {
     Row {
       Icon(painterResource(MR.images.ic_mail), null, tint = MaterialTheme.colors.secondary)
       Spacer(Modifier.width(DEFAULT_PADDING_HALF))
-      ReadableText(MR.strings.share_address_publicly, style = MaterialTheme.typography.h3.copy(fontWeight = FontWeight.Bold))
+      ReadableText(MR.strings.sx_address_learn_title, style = MaterialTheme.typography.h3.copy(fontWeight = FontWeight.Bold))
     }
-    ReadableText(MR.strings.share_simplex_address_on_social_media)
-    ReadableText(MR.strings.you_wont_lose_your_contacts_if_delete_address)
+    ReadableText(MR.strings.sx_address_learn_text)
+    ReadableText(MR.strings.sx_address_learn_delete)
 
     Row(Modifier.padding(top = DEFAULT_PADDING_HALF)) {
       Icon(painterResource(MR.images.ic_add_link), null, tint = MaterialTheme.colors.secondary)
       Spacer(Modifier.width(DEFAULT_PADDING_HALF))
-      ReadableText(MR.strings.share_1_time_link_with_a_friend, style = MaterialTheme.typography.h3.copy(fontWeight = FontWeight.Bold))
+      ReadableText(MR.strings.sx_one_time_learn_title, style = MaterialTheme.typography.h3.copy(fontWeight = FontWeight.Bold))
     }
-    ReadableText(MR.strings.one_time_link_can_be_used_with_one_contact_only)
+    ReadableText(MR.strings.sx_one_time_learn_text)
     ReadableText(MR.strings.you_can_set_connection_name_to_remember)
 
     if (!showCreateAddressButton) {

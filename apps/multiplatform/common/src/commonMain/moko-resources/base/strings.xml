@@ -2967,8 +2967,21 @@
   <string name="sx_menu_paste_or_scan_desc">Accept an invitation from someone else.</string>
   <string name="sx_menu_my_address">My address</string>
   <string name="sx_menu_create_my_address">Create my address</string>
-  <string name="sx_menu_address_desc">Permanent, for several people. You can delete it at any time; existing contacts stay.</string>
+  <string name="sx_menu_address_desc">Permanent, for several trusted people. You can delete it at any time; existing contacts stay.</string>
   <!-- SENTINEL X: groups and channels are off -->
   <string name="sx_group_invitations_not_supported">Group invitations are not supported</string>
   <string name="sx_groups_not_supported">Groups and channels are not supported</string>
+  <!-- SENTINEL X: address and one-time link in a closed system -->
+  <string name="sx_address_for_trusted_people">For several trusted people</string>
+  <string name="sx_address_or_one_person">Or for exactly one person</string>
+  <string name="sx_address_pass_on_personally">Pass this address on personally to people you trust.</string>
+  <string name="sx_address_or_show_qr">Or show them this QR code.</string>
+  <string name="sx_address_card_create">Create your address</string>
+  <string name="sx_address_card_yours">Your address</string>
+  <string name="sx_address_card_subtitle">For several trusted people</string>
+  <string name="sx_address_learn_title">Address for trusted people</string>
+  <string name="sx_address_learn_text">Your address is for several trusted people. Pass it on personally or show the QR code.</string>
+  <string name="sx_address_learn_delete">You can delete it at any time; existing contacts stay.</string>
+  <string name="sx_one_time_learn_title">One-time link for one person</string>
+  <string name="sx_one_time_learn_text">A one-time link is for exactly one person. It is the safest way for a new contact.</string>
 </resources>

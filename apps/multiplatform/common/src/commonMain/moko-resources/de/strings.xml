@@ -2743,8 +2743,21 @@
     <string name="sx_menu_paste_or_scan_desc">Eine Einladung von jemand anderem annehmen.</string>
     <string name="sx_menu_my_address">Meine Adresse</string>
     <string name="sx_menu_create_my_address">Meine Adresse erstellen</string>
-    <string name="sx_menu_address_desc">Dauerhaft, für mehrere Personen. Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
+    <string name="sx_menu_address_desc">Dauerhaft, für mehrere vertraute Personen. Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <!-- SENTINEL X: groups and channels are off -->
     <string name="sx_group_invitations_not_supported">Gruppeneinladungen werden nicht unterstützt</string>
     <string name="sx_groups_not_supported">Gruppen und Kanäle werden nicht unterstützt</string>
+    <!-- SENTINEL X: address and one-time link in a closed system -->
+    <string name="sx_address_for_trusted_people">Für mehrere vertraute Personen</string>
+    <string name="sx_address_or_one_person">Oder für genau eine Person</string>
+    <string name="sx_address_pass_on_personally">Geben Sie diese Adresse persönlich an Personen weiter, denen Sie vertrauen.</string>
+    <string name="sx_address_or_show_qr">Oder zeigen Sie ihnen diesen QR-Code.</string>
+    <string name="sx_address_card_create">Ihre Adresse erstellen</string>
+    <string name="sx_address_card_yours">Ihre Adresse</string>
+    <string name="sx_address_card_subtitle">Für mehrere vertraute Personen</string>
+    <string name="sx_address_learn_title">Adresse für vertraute Personen</string>
+    <string name="sx_address_learn_text">Ihre Adresse ist für mehrere vertraute Personen. Geben Sie sie persönlich weiter oder zeigen Sie den QR-Code.</string>
+    <string name="sx_address_learn_delete">Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
+    <string name="sx_one_time_learn_title">Einmal-Link für eine Person</string>
+    <string name="sx_one_time_learn_text">Ein Einmal-Link ist für genau eine Person. Er ist der sicherste Weg für einen neuen Kontakt.</string>
 </resources>
