@@ -8,6 +8,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -41,6 +43,13 @@ object Unlock {
   // The new code between "=" in the calculator and its confirmation, in memory only
   private var setupCode: String? = null
 
+  private val main = Handler(Looper.getMainLooper())
+
+  // End of a picker exemption while the app is in the background: lock if it is still there
+  private val exemptionEnded = Runnable {
+    if (!ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) lock()
+  }
+
   // Every activity of the app that is not part of the calculator, finished on lock
   private val messengerActivities = LinkedHashSet<Activity>()
 
@@ -57,10 +66,18 @@ object Unlock {
         messengerActivities.remove(activity)
       }
     })
-    // The app went to the background: dispatched by ProcessLifecycleOwner when its last activity stopped,
-    // except while a picker or camera started for a result is in front
+    // The app went to the background: dispatched by ProcessLifecycleOwner when its last activity stopped.
+    // While a picker or camera started for a result is in front, the lock waits until the result
+    // arrives (the app comes back, ON_START cancels the timer) or the exemption ends after 60 s.
     ProcessLifecycleOwner.get().lifecycle.addObserver(LifecycleEventObserver { _, event ->
-      if (event == Lifecycle.Event.ON_STOP && !ForResultLaunch.active) lock()
+      when (event) {
+        Lifecycle.Event.ON_STOP -> {
+          val left = ForResultLaunch.exemptionLeftMs()
+          if (left > 0) main.postDelayed(exemptionEnded, left) else lock()
+        }
+        Lifecycle.Event.ON_START -> main.removeCallbacks(exemptionEnded)
+        else -> {}
+      }
     })
     // Screen off locks without exception
     ContextCompat.registerReceiver(app, object : BroadcastReceiver() {
@@ -75,6 +92,7 @@ object Unlock {
    * is the next view. Nothing is started from the background.
    */
   fun lock() {
+    main.removeCallbacks(exemptionEnded)
     ForResultLaunch.finished()
     if (::hook.isInitialized) hook.clear()
     setupCode = null
