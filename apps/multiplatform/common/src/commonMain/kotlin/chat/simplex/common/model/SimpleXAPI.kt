@@ -7215,9 +7215,8 @@ data class CreatedConnLink(val connFullLink: String, val connShortLink: String?)
   val cmdString: String get() = connFullLink + (if (connShortLink == null) "" else " $connShortLink")
 }
 
-fun simplexChatLink(uri: String): String =
-  if (uri.startsWith("simplex:/")) uri.replace("simplex:/", "https://simplex.chat/")
-  else uri
+// Shared links keep the simplex:/ form, so that receivers are not pointed to https://simplex.chat.
+fun simplexChatLink(uri: String): String = uri
 
 @Serializable
 sealed class OwnerVerification {
