@@ -18,7 +18,7 @@ object UnlockState {
   // The intent that started the messenger while it was locked, processed after the unlock
   private var pendingIntent: Intent? = null
 
-  /** Only after the unlock code was verified on "=" or was just set on first start. */
+  /** Only after the unlock code was verified on "=". */
   internal fun unlock() {
     unlockedState.value = true
   }

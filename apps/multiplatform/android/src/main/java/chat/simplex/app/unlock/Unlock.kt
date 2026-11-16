@@ -46,9 +46,6 @@ object Unlock {
 
   private lateinit var hook: UnlockHook
 
-  // The new code between "=" in the calculator and its confirmation, in memory only
-  private var setupCode: String? = null
-
   private val main = Handler(Looper.getMainLooper())
 
   // End of a picker exemption while the app is in the background: lock if it is still there
@@ -112,7 +109,6 @@ object Unlock {
     main.removeCallbacks(exemptionEnded)
     ForResultLaunch.finished()
     if (::hook.isInitialized) hook.clear()
-    setupCode = null
     // A setup in progress is dropped; it starts again from the activation code
     SetupSession.clear()
     val wasUnlocked = UnlockState.isUnlocked
@@ -152,8 +148,6 @@ object Unlock {
     val calculator = resumedCalculator?.get() ?: return
     if (SetupSession.active) calculator.startActivity(Intent(calculator, SetupActivity::class.java))
   }
-
-  fun takeSetupCode(): String? = setupCode.also { setupCode = null }
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */
   fun openMessenger(activity: Activity) {

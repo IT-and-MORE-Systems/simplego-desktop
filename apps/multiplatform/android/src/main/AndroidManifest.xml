@@ -102,13 +102,6 @@
         android:windowSoftInputMode="adjustResize"
         android:theme="@style/Theme.SimpleX" />
 
-    <!-- First start: set the unlock code -->
-    <activity
-        android:name=".unlock.SetUnlockCodeActivity"
-        android:exported="false"
-        android:windowSoftInputMode="adjustResize"
-        android:theme="@style/Theme.SimpleX" />
-
     <activity-alias
         android:name=".MainActivity_default"
         android:exported="true"
