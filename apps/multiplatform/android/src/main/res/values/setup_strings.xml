@@ -51,11 +51,16 @@
     <string name="setup_error_title">Setup not completed</string>
     <string name="setup_error_text">The setup could not be completed. Please try again.</string>
 
-    <!-- Banner above the calculator display in setup mode -->
-    <string name="setup_banner_set">Set your code (1 of 2)</string>
-    <string name="setup_banner_confirm">Confirm your code (2 of 2)</string>
-    <string name="setup_banner_cancel">Cancel</string>
+    <!-- The calculator display in setup mode -->
+    <string name="setup_close">Cancel</string>
+    <string name="setup_step">Step %1$d of 2</string>
+    <string name="setup_calc_set_title">Set your code</string>
+    <string name="setup_calc_set_text">Type your calculation, then =</string>
+    <string name="setup_calc_confirm_title">Confirm your code</string>
+    <string name="setup_calc_confirm_text">Type the same calculation again, then =</string>
+    <string name="setup_strength_label">Strength:</string>
     <string name="setup_strength_weak">Weak</string>
     <string name="setup_strength_medium">Medium</string>
     <string name="setup_strength_strong">Strong</string>
+    <string name="setup_calc_first_hidden">For your security, your first code is not shown</string>
 </resources>

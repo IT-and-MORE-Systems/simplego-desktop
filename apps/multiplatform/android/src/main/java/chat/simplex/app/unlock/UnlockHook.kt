@@ -4,17 +4,14 @@ import android.app.Activity
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import androidx.compose.ui.graphics.toArgb
+import android.view.View
+import android.view.ViewGroup
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
-import chat.simplex.app.R
-import chat.simplex.app.setup.CodeStrength
+import chat.simplex.app.setup.SetupCalculatorDisplay
 import chat.simplex.app.setup.SetupCode
-import chat.simplex.app.setup.SetupLanguage
 import chat.simplex.app.setup.SetupSession
 import chat.simplex.app.setup.SetupSession.CalculatorStep
-import chat.simplex.common.ui.theme.SentinelGold
-import chat.simplex.common.ui.theme.SentinelOnGold
 import com.android.calculator2.FormulaHook
 import java.lang.ref.WeakReference
 import java.util.concurrent.ExecutorService
@@ -113,28 +110,20 @@ class UnlockHook(
     }
   }
 
-  override fun banner(formula: String, groupingSeparator: Char, decimalSeparator: Char): FormulaHook.Banner? {
-    val title = when (SetupSession.calculatorStep) {
-      CalculatorStep.NONE -> return null
-      CalculatorStep.SET -> R.string.setup_banner_set
-      CalculatorStep.CONFIRM -> R.string.setup_banner_confirm
-    }
+  // The display of the calculator in setup mode
+  private val setupDisplay = SetupCalculatorDisplay(onSetupCancelled)
+
+  override fun updateViews(
+    activity: Activity,
+    header: ViewGroup,
+    footer: ViewGroup,
+    display: View,
+    formula: String,
+    groupingSeparator: Char,
+    decimalSeparator: Char
+  ) {
     val strength = SetupCode.strength(UnlockCode.normalize(formula, groupingSeparator, decimalSeparator))
-    val label = when (strength) {
-      CodeStrength.NONE -> ""
-      CodeStrength.WEAK -> SetupLanguage.string(context, R.string.setup_strength_weak)
-      CodeStrength.MEDIUM -> SetupLanguage.string(context, R.string.setup_strength_medium)
-      CodeStrength.STRONG -> SetupLanguage.string(context, R.string.setup_strength_strong)
-    }
-    return FormulaHook.Banner(
-      SetupLanguage.string(context, title),
-      label,
-      strength.bar,
-      SetupLanguage.string(context, R.string.setup_banner_cancel),
-      Runnable { onSetupCancelled() },
-      SentinelGold.toArgb(),
-      SentinelOnGold.toArgb()
-    )
+    setupDisplay.update(activity, header, footer, display, SetupSession.calculatorStep, strength)
   }
 
   /** Drops a check in progress and a pending "=", for example when the messenger is locked. */

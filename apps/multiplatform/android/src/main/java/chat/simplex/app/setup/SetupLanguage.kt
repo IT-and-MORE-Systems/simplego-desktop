@@ -38,8 +38,6 @@ object SetupLanguage {
 
   fun of(stored: String?): String = if (stored == ENGLISH) ENGLISH else GERMAN
 
-  fun get(): String = of(pref.get())
-
   /** Changes the app language; the setup screens follow at once, their state is kept. */
   fun set(language: String) {
     pref.set(language)
@@ -54,9 +52,6 @@ object SetupLanguage {
     val conf = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(language)) }
     return context.createConfigurationContext(conf).resources
   }
-
-  /** For texts outside Compose, such as the calculator. */
-  fun string(context: Context, @StringRes id: Int): String = resources(context, get()).getString(id)
 }
 
 /** The setup language, observed: a change recomposes the setup screens. */

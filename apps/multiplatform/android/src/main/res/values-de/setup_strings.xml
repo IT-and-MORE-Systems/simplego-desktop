@@ -51,11 +51,16 @@
     <string name="setup_error_title">Einrichtung nicht abgeschlossen</string>
     <string name="setup_error_text">Die Einrichtung konnte nicht abgeschlossen werden. Bitte versuchen Sie es noch einmal.</string>
 
-    <!-- Banner über der Anzeige des Rechners im Einrichtungsmodus -->
-    <string name="setup_banner_set">Code festlegen (1 von 2)</string>
-    <string name="setup_banner_confirm">Code bestätigen (2 von 2)</string>
-    <string name="setup_banner_cancel">Abbrechen</string>
+    <!-- Die Anzeige des Rechners im Einrichtungsmodus -->
+    <string name="setup_close">Abbrechen</string>
+    <string name="setup_step">Schritt %1$d von 2</string>
+    <string name="setup_calc_set_title">Code festlegen</string>
+    <string name="setup_calc_set_text">Tippen Sie Ihre Rechnung und dann =</string>
+    <string name="setup_calc_confirm_title">Code bestätigen</string>
+    <string name="setup_calc_confirm_text">Tippen Sie dieselbe Rechnung noch einmal und dann =</string>
+    <string name="setup_strength_label">Stärke:</string>
     <string name="setup_strength_weak">Schwach</string>
     <string name="setup_strength_medium">Mittel</string>
     <string name="setup_strength_strong">Stark</string>
+    <string name="setup_calc_first_hidden">Ihr erster Code wird aus Sicherheitsgründen nicht angezeigt</string>
 </resources>
