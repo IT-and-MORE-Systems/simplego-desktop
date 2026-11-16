@@ -1,5 +1,6 @@
 package chat.simplex.common.platform
 
+import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
@@ -10,15 +11,27 @@ import androidx.core.app.ActivityOptionsCompat
 /**
  * Set while a system picker, document creation or camera capture that the app started for a
  * result is in front, so that the app going to the background then does not lock the
- * messenger. It ends when the result arrives. Every launcher that opens another app for a
- * result is created with [rememberLauncherForResult].
+ * messenger. It ends when the result arrives, and the exemption ends at the latest
+ * [MAX_EXEMPTION_MS] after the launch. Every launcher that opens another app for a result is
+ * created with [rememberLauncherForResult].
  */
 object ForResultLaunch {
+  const val MAX_EXEMPTION_MS = 60_000L
+
   @Volatile
   var active: Boolean = false
     private set
 
+  // SystemClock.elapsedRealtime() of the launch
+  @Volatile
+  private var startedAt: Long = 0
+
+  /** Time left of the exemption in milliseconds, 0 if there is none. */
+  fun exemptionLeftMs(): Long =
+    if (!active) 0 else (MAX_EXEMPTION_MS - (SystemClock.elapsedRealtime() - startedAt)).coerceAtLeast(0)
+
   fun started() {
+    startedAt = SystemClock.elapsedRealtime()
     active = true
   }
 
