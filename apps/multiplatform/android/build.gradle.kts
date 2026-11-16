@@ -35,7 +35,7 @@ android {
         manifestPlaceholders["extract_native_libs"] = rootProject.extra["compression.level"] as Int != 0
     }
 
-    // `google` is distributed via Google Play as an app bundle and includes Play Billing.
+    // `google` is distributed via Google Play as an app bundle.
     // `foss` is distributed via F-Droid and as APKs on GitHub, without Play dependencies.
     flavorDimensions += "store"
     productFlavors {
@@ -153,9 +153,6 @@ gradle.taskGraph.whenReady {
     if (hasTask("$projectPath:packageGoogleRelease")) {
         throw GradleException("A release apk must not include Play Billing, use assembleFossRelease or bundleGoogleRelease")
     }
-    if (hasTask("$projectPath:packageFossReleaseBundle")) {
-        throw GradleException("An app bundle must include Play Billing, use bundleGoogleRelease or assembleFossRelease")
-    }
     // `isBundle` above is derived from the whole invocation, so a bundle in it disables abi splits
     if (apkTaskPaths.any { hasTask(it) } && bundleTaskPaths.any { hasTask(it) }) {
         throw GradleException("Build the apks and the bundle in separate invocations, the bundle disables abi splits")
@@ -164,7 +161,6 @@ gradle.taskGraph.whenReady {
 
 dependencies {
     implementation(project(":common"))
-    "googleImplementation"("com.android.billingclient:billing:9.1.0")
     implementation("androidx.core:core-ktx:1.13.1")
     //implementation("androidx.compose.ui:ui:${rootProject.extra["compose.version"] as String}")
     //implementation("androidx.compose.material:material:$compose_version")
