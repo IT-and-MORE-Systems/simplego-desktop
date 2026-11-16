@@ -44,6 +44,10 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun ConnectDesktopView(close: () -> Unit) {
+  if (!LAPTOP_LINK_ENABLED) {
+    LaunchedEffect(Unit) { close() }
+    return
+  }
   val deviceName = remember { controller.appPrefs.deviceNameForRemoteAccess.state }
   val closeWithAlert = {
     if (!connectedToRemote()) {
@@ -470,6 +474,7 @@ private suspend fun updateRemoteCtrls(remoteCtrls: SnapshotStateList<RemoteCtrlI
 }
 
 private fun findKnownDesktop(showConnectScreen: MutableState<Boolean>) {
+  if (!LAPTOP_LINK_ENABLED) return
   withBGApi {
     if (controller.findKnownRemoteCtrl()) {
       chatModel.remoteCtrlSession.value = RemoteCtrlSession(
@@ -499,6 +504,7 @@ private suspend fun connectDesktopAddress(sessionAddress: MutableState<String>, 
 }
 
 private suspend fun connectDesktop(sessionAddress: MutableState<String>, connect: suspend () -> Pair<SomeRemoteCtrl?, ChatError?>): Boolean {
+  if (!LAPTOP_LINK_ENABLED) return false
   val res = connect()
   if (res.first != null) {
     val (rc_, ctrlAppInfo, v) = res.first!!

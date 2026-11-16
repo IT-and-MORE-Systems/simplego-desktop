@@ -375,7 +375,7 @@ private fun GlobalSettingsSection(
 ) {
   val stopped = remember { chatModel.chatRunning }.value == false
 
-  if (appPlatform.isAndroid) {
+  if (appPlatform.isAndroid && LAPTOP_LINK_ENABLED) {
     val text = generalGetString(MR.strings.settings_section_title_use_from_desktop).lowercase().capitalize(Locale.current)
 
     UserPickerOptionRow(
@@ -388,7 +388,7 @@ private fun GlobalSettingsSection(
       },
       disabled = stopped
     )
-  } else {
+  } else if (!appPlatform.isAndroid) {
     UserPickerOptionRow(
       icon = painterResource(MR.images.ic_smartphone_300),
       text = stringResource(if (remember { chat.simplex.common.platform.chatModel.remoteHosts }.isEmpty()) MR.strings.link_a_mobile else MR.strings.linked_mobiles),
