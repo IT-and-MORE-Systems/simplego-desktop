@@ -7,12 +7,9 @@ import android.os.Build
 import android.util.Base64
 import android.webkit.MimeTypeMap
 import androidx.compose.ui.graphics.*
-import androidx.core.graphics.applyCanvas
-import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.scale
 import boofcv.android.ConvertBitmap
 import boofcv.struct.image.GrayU8
-import chat.simplex.common.R
 import chat.simplex.common.helpers.toUri
 import chat.simplex.common.views.helpers.decodeSampledBitmapFromByteArray
 import chat.simplex.common.views.helpers.errorBitmap
@@ -82,17 +79,6 @@ actual fun compressImageData(bitmap: ImageBitmap, usePng: Boolean): ByteArrayOut
 actual fun GrayU8.toImageBitmap(): ImageBitmap = ConvertBitmap.grayToBitmap(this, Bitmap.Config.RGB_565).asImageBitmap()
 
 actual fun ImageBitmap.hasAlpha(): Boolean = hasAlpha
-
-actual fun ImageBitmap.addLogo(size: Float): ImageBitmap = asAndroidBitmap().applyCanvas {
-  val radius = (width * size) / 2
-  val paint = android.graphics.Paint()
-  paint.color = android.graphics.Color.WHITE
-  drawCircle(width / 2f, height / 2f, radius, paint)
-  val logo = androidAppContext.resources.getDrawable(R.drawable.icon_foreground_android_common, null).toBitmap()
-  val logoSize = (width * size * 1.5).toInt()
-  translate((width - logoSize) / 2f, (height - logoSize) / 2f)
-  drawBitmap(logo, null, android.graphics.Rect(0, 0, logoSize, logoSize), null)
-}.asImageBitmap()
 
 actual fun ImageBitmap.scale(width: Int, height: Int): ImageBitmap = asAndroidBitmap().scale(width, height).asImageBitmap()
 

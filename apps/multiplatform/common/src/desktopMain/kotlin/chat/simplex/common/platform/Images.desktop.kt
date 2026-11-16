@@ -130,25 +130,6 @@ actual fun ImageBitmap.hasAlpha(): Boolean {
   return false
 }
 
-actual fun ImageBitmap.addLogo(size: Float): ImageBitmap {
-  val radius = (width * size).toInt()
-  val logoSize = (width * size * 1.5).toInt()
-  val logo: BufferedImage = MR.images.icon_foreground_common.image
-  val original = toAwtImage()
-  val withLogo = BufferedImage(width, height, original.type)
-  val g = withLogo.createGraphics()
-  g.setRenderingHint(
-    RenderingHints.KEY_INTERPOLATION,
-    RenderingHints.VALUE_INTERPOLATION_BILINEAR
-  )
-  g.drawImage(original, 0, 0, width, height, 0, 0, original.width, original.height, null)
-  g.fillRoundRect(width / 2 - radius / 2, height / 2 - radius / 2, radius, radius, radius, radius)
-  g.drawImage(logo, (width - logoSize) / 2, (height - logoSize) / 2, logoSize, logoSize, null)
-  g.dispose()
-
-  return withLogo.toComposeImageBitmap()
-}
-
 actual fun ImageBitmap.scale(width: Int, height: Int): ImageBitmap {
   val original = toAwtImage()
   val resized = BufferedImage(width, height, original.type)
