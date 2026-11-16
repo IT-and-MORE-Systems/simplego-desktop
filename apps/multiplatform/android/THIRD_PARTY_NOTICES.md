@@ -71,3 +71,22 @@ native libraries `libargon2jni.so` and `libargon2native.so` (arm64-v8a).
   user's option; used here under the Apache License 2.0 (license text in
   `licenses/ExactCalculator-NOTICE.txt`).
 - Not modified.
+
+## Fonts: Inter and Space Grotesk
+
+The setup assistant, the calculator display in setup mode and the "SENTINEL X"
+wordmark on the empty chat list use two fonts, both under the SIL Open Font
+License, Version 1.1. They are not modified.
+
+- Inter 3.019 (`common/src/commonMain/moko-resources/fonts/Inter-*.ttf`, the
+  font of the upstream SimpleX Chat app, which the setup reuses). Source:
+  https://github.com/rsms/inter, release 3.19. Copyright (c) 2016-2020 The
+  Inter Project Authors. License text: `licenses/Inter-LICENSE.txt` (the
+  `LICENSE.txt` of tag `v3.19`).
+- Space Grotesk 2.000, variable font with the weight axis 300 to 700
+  (`common/src/androidMain/res/font/space_grotesk.ttf`, the original
+  `fonts/ttf/SpaceGrotesk[wght].ttf`, file renamed). Source:
+  https://github.com/floriankarsten/space-grotesk, commit
+  03507d024a01282884232081fc6011c09ff4e849. Copyright 2020 The Space Grotesk
+  Project Authors. License text: `licenses/SpaceGrotesk-OFL.txt` (the
+  `OFL.txt` of this commit).
