@@ -36,6 +36,10 @@ class MainActivity: FragmentActivity() {
       return
     }
     mainActivity = WeakReference(this)
+    // Recents never shows a snapshot of the messenger; below API 33 see onPause and onResume
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      setRecentsScreenshotEnabled(false)
+    }
     platform.androidSetNightModeIfSupported()
     val c = CurrentColors.value.colors
     platform.androidSetStatusAndNavigationBarAppearance(c.isLight, c.isLight)
@@ -99,11 +103,18 @@ class MainActivity: FragmentActivity() {
 
   override fun onResume() {
     super.onResume()
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && !ChatController.appPrefs.privacyProtectScreen.get()) {
+      window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
     AppLock.recheckAuthState()
   }
 
   override fun onPause() {
     super.onPause()
+    // Below API 33: secure while not in front, so that the snapshot for recents is blank
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+      window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
     /**
      * When new activity is created after a click on notification, the old one receives onPause before
      * recreation but receives onStop after recreation. So using both (onPause and onStop) to prevent

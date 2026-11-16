@@ -2,10 +2,21 @@ package chat.simplex.app.unlock
 
 import android.app.Activity
 import android.app.Application
+import android.content.BroadcastReceiver
 import android.content.ClipData
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.ProcessLifecycleOwner
 import chat.simplex.app.MainActivity
+import chat.simplex.common.model.ChatModel
+import chat.simplex.common.platform.ForResultLaunch
+import chat.simplex.common.views.helpers.AlertManager
+import chat.simplex.common.views.helpers.ModalManager
 import com.android.calculator2.Calculator
 import com.android.calculator2.FormulaHook
 import java.io.File
@@ -13,7 +24,8 @@ import java.io.File
 /**
  * The app opens as the calculator, the root of the app task. The messenger ([MainActivity])
  * is started on top of it in the same task only after the unlock code was entered and "="
- * was pressed.
+ * was pressed. It is locked again as soon as the app goes to the background or the screen
+ * turns off.
  */
 object Unlock {
   private const val URI_GRANT_FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION or
@@ -24,18 +36,65 @@ object Unlock {
   lateinit var store: UnlockCodeStore
     private set
 
+  // Every activity of the app that is not part of the calculator, finished on lock
+  private val messengerActivities = LinkedHashSet<Activity>()
+
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, "unlock_code.bin"), KeystoreRecordCipher(app))
     FormulaHook.Registry.set(UnlockHook(store, ::openMessenger))
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
+      override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+        if (!isCalculator(activity)) messengerActivities.add(activity)
+      }
+
       override fun onActivityStarted(activity: Activity) {
         // First start: the unlock code is set before anything else
         if (activity is Calculator && !store.hasCode()) {
           activity.startActivity(Intent(activity, SetUnlockCodeActivity::class.java))
         }
       }
+
+      override fun onActivityDestroyed(activity: Activity) {
+        messengerActivities.remove(activity)
+      }
     })
+    // The app went to the background: dispatched by ProcessLifecycleOwner when its last activity stopped,
+    // except while a picker or camera started for a result is in front
+    ProcessLifecycleOwner.get().lifecycle.addObserver(LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_STOP && !ForResultLaunch.active) lock()
+    })
+    // Screen off locks without exception
+    ContextCompat.registerReceiver(app, object : BroadcastReceiver() {
+      override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_SCREEN_OFF) lock()
+      }
+    }, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
   }
+
+  /**
+   * Locks and finishes every messenger activity at once, so that the calculator, the task root,
+   * is the next view. Nothing is started from the background.
+   */
+  fun lock() {
+    ForResultLaunch.finished()
+    val wasUnlocked = UnlockState.isUnlocked
+    UnlockState.lock()
+    messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
+    if (wasUnlocked) clearMessengerUi()
+  }
+
+  // In-memory UI state that would otherwise be shown again after the next unlock.
+  // The open chat and its draft are kept, as when the activity is recreated.
+  private fun clearMessengerUi() {
+    ModalManager.closeAllModalsEverywhere()
+    AlertManager.shared.hideAllAlerts()
+    AlertManager.privacySensitive.hideAllAlerts()
+    ChatModel.fullscreenGalleryVisible.value = false
+    ChatModel.sharedContent.value = null
+  }
+
+  private fun isCalculator(activity: Activity): Boolean =
+    activity.javaClass.name.startsWith("com.android.calculator2.")
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */
   fun openMessenger(activity: Activity) {
