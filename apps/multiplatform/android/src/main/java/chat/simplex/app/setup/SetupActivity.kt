@@ -222,7 +222,9 @@ private fun SetupView(
     Page.WELCOME -> SetupPage(
       title = stringResource(R.string.setup_welcome_title),
       primary = stringResource(R.string.setup_continue),
-      onPrimary = { SetupSession.page.value = Page.PROTECTION }
+      onPrimary = { SetupSession.page.value = Page.PROTECTION },
+      // The logo file: res/drawable-nodpi/sentinel_logo.png, see SentinelLogoImage
+      top = { SentinelLogoImage(Modifier.align(Alignment.CenterHorizontally).size(200.dp)) }
     ) {
       Text(stringResource(R.string.setup_welcome_text), style = MaterialTheme.typography.body1)
     }

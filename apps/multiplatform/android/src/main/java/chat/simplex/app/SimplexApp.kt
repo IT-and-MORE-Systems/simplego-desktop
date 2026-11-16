@@ -20,6 +20,7 @@ import androidx.work.*
 import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
 import chat.simplex.app.setup.SetupCommit
+import chat.simplex.app.setup.installSentinelLogo
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.helpers.*
 import chat.simplex.common.model.*
@@ -72,6 +73,7 @@ class SimplexApp: Application(), LifecycleEventObserver {
     initMultiplatform()
     // Before the chat starts: an interrupted setup commit is completed
     SetupCommit.completeIfCommitted(this)
+    installSentinelLogo()
     reconfigureBroadcastReceivers()
     runMigrations()
     tmpDir.deleteRecursively()
