@@ -31,7 +31,6 @@ actual fun appLinkSchemeRegistered(): Boolean = true
 @SuppressLint("StaticFieldLeak")
 lateinit var androidAppContext: Context
 var mainActivity: WeakReference<FragmentActivity> = WeakReference(null)
-var callActivity: WeakReference<ComponentActivity> = WeakReference(null)
 
 fun initHaskell(packageName: String) {
   val s = Semaphore(0)

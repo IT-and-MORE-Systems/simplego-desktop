@@ -79,7 +79,6 @@ private fun initHaskell() {
           !chatModel.controller.appPrefs.appUpdateNoticeShown.get()
           && chatModel.controller.appPrefs.onboardingStage.get() == OnboardingStage.OnboardingComplete
           && chatModel.chats.size > 3
-          && chatModel.activeCallInvitation.value == null
         ) {
           appPrefs.appUpdateNoticeShown.set(true)
           showAppUpdateNotice()

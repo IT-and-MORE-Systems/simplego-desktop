@@ -2,7 +2,6 @@ package chat.simplex.common.platform
 
 import chat.simplex.common.AppLock
 import chat.simplex.common.model.*
-import chat.simplex.common.views.call.RcvCallInvitation
 import chat.simplex.common.views.chatlist.acceptContactRequest
 import chat.simplex.common.views.chatlist.openChat
 import chat.simplex.common.views.helpers.*
@@ -96,23 +95,10 @@ abstract class NtfManager {
     }
   }
 
-  fun acceptCallAction(chatId: ChatId) {
-    AppLock.recheckAuthState()
-    chatModel.clearOverlays.value = true
-    val invitation = chatModel.callInvitations[chatId]
-    if (invitation == null) {
-      AlertManager.shared.showAlertMsg(generalGetString(MR.strings.call_already_ended))
-    } else {
-      chatModel.callManager.acceptIncomingCall(invitation = invitation)
-    }
-  }
-
-  abstract fun notifyCallInvitation(invitation: RcvCallInvitation): Boolean
   abstract fun hasNotificationsForChat(chatId: String): Boolean
   abstract fun cancelNotificationsForChat(chatId: String)
   abstract fun cancelNotificationsForUser(userId: Long)
   abstract fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String? = null, actions: List<Pair<NotificationAction, () -> Unit>> = emptyList())
-  abstract fun cancelCallNotification()
   abstract fun cancelAllNotifications()
   abstract fun showMessage(title: String, text: String)
   // Android only

@@ -297,12 +297,6 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       }
     }
 
-    SectionDividerSpaced()
-
-    SectionView(generalGetString(MR.strings.settings_section_title_calls)) {
-      SettingsActionItem(painterResource(MR.images.ic_electrical_services), stringResource(MR.strings.webrtc_ice_servers), { ModalManager.start.showModal { RTCServersView(m) } })
-    }
-
     if (appPlatform.isAndroid) {
       SectionDividerSpaced()
       SectionView(generalGetString(MR.strings.settings_section_title_network_connection)) {

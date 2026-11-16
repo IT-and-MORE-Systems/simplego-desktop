@@ -199,17 +199,6 @@ object ChatModel {
   val showAdvertiseLAUnavailableAlert = mutableStateOf(false)
   val showChatPreviews by lazy { mutableStateOf(ChatController.appPrefs.privacyShowChatPreviews.get()) }
 
-  // current WebRTC call
-  val callManager = CallManager(this)
-  val callInvitations = mutableStateMapOf<String, RcvCallInvitation>()
-  val activeCallInvitation = mutableStateOf<RcvCallInvitation?>(null)
-  val activeCall = mutableStateOf<Call?>(null)
-  val activeCallViewIsVisible = mutableStateOf<Boolean>(false)
-  val activeCallViewIsCollapsed = mutableStateOf<Boolean>(false)
-  val callCommand = mutableStateListOf<WCallCommand>()
-  val showCallView = mutableStateOf(false)
-  val switchingCall = mutableStateOf(false)
-
   // currently showing invitation
   val showingInvitation = mutableStateOf(null as ShowingInvitation?)
 
@@ -1902,7 +1891,6 @@ data class Contact(
   val active get() = contactStatus == ContactStatus.Active
   override val nextConnect get() = sendMsgToConnect
   val nextSendGrpInv get() = contactGroupMemberId != null && !contactGrpInvSent
-  val callReconnectSupported get() = (activeConn?.peerChatVRange?.maxVersion ?: 0) >= CALL_RECONNECT_VERSION
   override val nextConnectPrepared get() = active && preparedContact != null && (activeConn == null || activeConn.connStatus == ConnStatus.Prepared)
   override val profileChangeProhibited get() = activeConn != null
   val nextAcceptContactRequest get() =
@@ -3661,7 +3649,7 @@ data class ChatItem (
       is CIContent.SndDeleted -> false
       is CIContent.RcvDeleted -> false
       is CIContent.SndCall -> false
-      is CIContent.RcvCall -> false // notification is shown on CallInvitation instead
+      is CIContent.RcvCall -> false
       is CIContent.RcvIntegrityError -> false
       is CIContent.RcvDecryptionError -> false
       is CIContent.RcvMsgErrorContent -> false

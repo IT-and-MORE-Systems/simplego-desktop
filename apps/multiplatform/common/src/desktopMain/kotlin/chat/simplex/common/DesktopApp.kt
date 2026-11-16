@@ -69,11 +69,6 @@ fun showApp() {
                 }
               }
             }
-            chatModel.activeCall.value?.let {
-              withBGApi {
-                chatModel.callManager.endCall(it)
-              }
-            }
           }
         }
       ) {
@@ -181,10 +176,9 @@ private fun ApplicationScope.AppWindow(closedByError: MutableState<Boolean>) {
         }
       }
       var windowFocused by remember { simplexWindowState.windowFocused }
-      val showCallView = ChatModel.showCallView.value
-      LaunchedEffect(windowFocused, showCallView) {
+      LaunchedEffect(windowFocused) {
         val delay = ChatController.appPrefs.laLockDelay.get()
-        if (!windowFocused && !showCallView && ChatModel.showAuthScreen.value && delay > 0) {
+        if (!windowFocused && ChatModel.showAuthScreen.value && delay > 0) {
           delay(delay * 1000L)
           // Trigger auth state check when delay ends (and if it ends)
           AppLock.recheckAuthState()

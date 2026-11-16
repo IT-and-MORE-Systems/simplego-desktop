@@ -93,7 +93,6 @@ fun ChatItemView(
   receiveFile: (Long) -> Unit,
   cancelFile: (Long) -> Unit,
   joinGroup: (Long, () -> Unit) -> Unit,
-  acceptCall: (Contact) -> Unit,
   scrollToItem: (Long) -> Unit,
   scrollToItemId: MutableState<Long?>,
   scrollToQuotedItemFromItem: (Long) -> Unit,
@@ -606,7 +605,7 @@ fun ChatItemView(
 
             @Composable fun CallItem(status: CICallStatus, duration: Int) {
               CompositionLocalProvider(LocalBubbleLayout provides false) {
-                CICallItemView(cInfo, cItem, status, duration, showTimestamp = showTimestamp, acceptCall, cInfo.timedMessagesTTL)
+                CICallItemView(cItem, status, duration, showTimestamp = showTimestamp, cInfo.timedMessagesTTL)
               }
               DeleteItemMenu()
             }
@@ -1534,7 +1533,6 @@ fun PreviewChatItemView(
     receiveFile = { _ -> },
     cancelFile = {},
     joinGroup = { _, _ -> },
-    acceptCall = { _ -> },
     scrollToItem = {},
     scrollToItemId = remember { mutableStateOf(null) },
     scrollToQuotedItemFromItem = {},
@@ -1623,7 +1621,6 @@ fun PreviewChatItemViewDeletedContent() = BubblePreview {
       receiveFile = { _ -> },
       cancelFile = {},
       joinGroup = { _, _ -> },
-      acceptCall = { _ -> },
       scrollToItem = {},
       scrollToItemId = remember { mutableStateOf(null) },
       scrollToQuotedItemFromItem = {},

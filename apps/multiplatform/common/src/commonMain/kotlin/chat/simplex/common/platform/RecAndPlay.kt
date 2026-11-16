@@ -46,18 +46,3 @@ interface AudioPlayerInterface {
 
 expect object AudioPlayer: AudioPlayerInterface
 
-interface SoundPlayerInterface {
-  fun start(scope: CoroutineScope, sound: Boolean)
-  fun stop()
-}
-
-interface CallSoundsPlayerInterface {
-  fun startConnectingCallSound(scope: CoroutineScope)
-  fun startInCallSound(scope: CoroutineScope)
-  fun stop()
-  fun vibrate(times: Int = 1)
-}
-
-expect object SoundPlayer: SoundPlayerInterface
-
-expect object CallSoundsPlayer: CallSoundsPlayerInterface

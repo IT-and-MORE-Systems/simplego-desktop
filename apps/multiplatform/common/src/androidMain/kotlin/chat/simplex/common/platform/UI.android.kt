@@ -84,11 +84,6 @@ actual class GlobalExceptionsHandler: Thread.UncaughtExceptionHandler {
     } else {
       // ChatList, nothing to do. Maybe to show other view except ChatList
     }
-    chatModel.activeCall.value?.let {
-      withBGApi {
-        chatModel.callManager.endCall(it)
-      }
-    }
     if (thread.name == "main") {
       mainActivity.get()?.recreate()
     } else {

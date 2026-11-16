@@ -19,14 +19,11 @@ import androidx.lifecycle.*
 import androidx.work.*
 import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
-import chat.simplex.app.model.NtfManager.AcceptCallAction
-import chat.simplex.app.views.call.CallActivity
 import chat.simplex.common.helpers.*
 import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
-import chat.simplex.common.views.call.*
 import chat.simplex.common.views.database.deleteOldChatArchive
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.OnboardingStage
@@ -188,13 +185,11 @@ class SimplexApp: Application(), LifecycleEventObserver {
     androidAppContext = this
     APPLICATION_ID = BuildConfig.APPLICATION_ID
     ntfManager = object : chat.simplex.common.platform.NtfManager() {
-      override fun notifyCallInvitation(invitation: RcvCallInvitation): Boolean = NtfManager.notifyCallInvitation(invitation)
       override fun hasNotificationsForChat(chatId: String): Boolean = NtfManager.hasNotificationsForChat(chatId)
       override fun cancelNotificationsForChat(chatId: String) = NtfManager.cancelNotificationsForChat(chatId)
       override fun cancelNotificationsForUser(userId: Long) = NtfManager.cancelNotificationsForUser(userId)
       override fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String?, actions: List<Pair<NotificationAction, () -> Unit>>) = NtfManager.displayNotification(user, chatId, displayName, msgText, image, actions.map { it.first })
       override fun androidCreateNtfChannelsMaybeShowAlert() = NtfManager.createNtfChannelsMaybeShowAlert()
-      override fun cancelCallNotification() = NtfManager.cancelCallNotification()
       override fun cancelAllNotifications() = NtfManager.cancelAllNotifications()
       override fun showMessage(title: String, text: String) = NtfManager.showMessage(title, text)
     }
@@ -205,10 +200,6 @@ class SimplexApp: Application(), LifecycleEventObserver {
 
       override fun androidServiceSafeStop() {
         SimplexService.safeStopService()
-      }
-
-      override fun androidCallServiceSafeStop() {
-        CallService.stopService()
       }
 
       override fun androidNotificationsModeChanged(mode: NotificationsMode) {
@@ -266,8 +257,6 @@ class SimplexApp: Application(), LifecycleEventObserver {
         }
       }
 
-      override fun androidIsBackgroundCallAllowed(): Boolean = !SimplexService.isBackgroundRestricted()
-
       override fun androidSetNightModeIfSupported() {
         if (Build.VERSION.SDK_INT < 31) return
         val light = if (CurrentColors.value.name == DefaultTheme.SYSTEM_THEME_NAME) {
@@ -287,7 +276,7 @@ class SimplexApp: Application(), LifecycleEventObserver {
       override fun androidSetStatusAndNavigationBarAppearance(isLightStatusBar: Boolean, isLightNavBar: Boolean, blackNavBar: Boolean, themeBackgroundColor: Color) {
         val window = mainActivity.get()?.window ?: return
         @Suppress("DEPRECATION")
-        val statusLight = isLightStatusBar && chatModel.activeCall.value == null
+        val statusLight = isLightStatusBar
         val navBarLight = isLightNavBar || windowOrientation() == WindowOrientation.LANDSCAPE
         val windowInsetController = ViewCompat.getWindowInsetsController(window.decorView)
         if (windowInsetController?.isAppearanceLightStatusBars != statusLight) {
@@ -313,28 +302,6 @@ class SimplexApp: Application(), LifecycleEventObserver {
         }
       }
 
-      override fun androidStartCallActivity(acceptCall: Boolean, remoteHostId: Long?, chatId: ChatId?) {
-        val context = mainActivity.get() ?: return
-        val intent = Intent(context, CallActivity::class.java)
-          .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-        if (acceptCall) {
-          intent.setAction(AcceptCallAction)
-            .putExtra("remoteHostId", remoteHostId)
-            .putExtra("chatId", chatId)
-        }
-        intent.flags += Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT
-        context.startActivity(intent)
-      }
-
-      override fun androidPictureInPictureAllowed(): Boolean {
-        val appOps = androidAppContext.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-        return appOps.checkOpNoThrow(AppOpsManager.OPSTR_PICTURE_IN_PICTURE, Process.myUid(), packageName) == AppOpsManager.MODE_ALLOWED
-      }
-
-      override fun androidCallEnded() {
-        activeCallDestroyWebView()
-      }
-
       override fun androidRestartNetworkObserver() {
         NetworkObserver.shared.restartNetworkObserver()
       }
@@ -355,19 +322,6 @@ class SimplexApp: Application(), LifecycleEventObserver {
           }
         }
       }
-
-      override suspend fun androidAskToAllowBackgroundCalls(): Boolean {
-        if (SimplexService.isBackgroundRestricted()) {
-          val userChoice: CompletableDeferred<Boolean> = CompletableDeferred()
-          SimplexService.showBGRestrictedInCall {
-            userChoice.complete(it)
-          }
-          return userChoice.await()
-        }
-        return true
-      }
-
-      override fun androidCreateActiveCallState(): Closeable = ActiveCallState()
 
       override val androidApiLevel: Int get() = Build.VERSION.SDK_INT
 

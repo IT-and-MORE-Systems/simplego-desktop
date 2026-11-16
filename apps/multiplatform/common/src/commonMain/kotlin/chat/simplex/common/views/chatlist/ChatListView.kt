@@ -39,7 +39,6 @@ import chat.simplex.common.ui.theme.*
 import SectionItemView
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.platform.*
-import chat.simplex.common.views.call.Call
 import chat.simplex.common.views.chat.item.*
 import chat.simplex.common.views.chat.topPaddingToContent
 import chat.simplex.common.views.newchat.*
@@ -229,14 +228,6 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
     }
   }
 
-  if (searchText.value.text.isEmpty()) {
-    if (appPlatform.isDesktop && !oneHandUI.value) {
-      val call = remember { chatModel.activeCall }.value
-      if (call != null) {
-        ActiveCallInteractiveArea(call)
-      }
-    }
-  }
   if (appPlatform.isAndroid) {
     val wasAllowedToSetupNotifications = rememberSaveable { mutableStateOf(false) }
     val canEnableNotifications = remember { derivedStateOf { chatModel.chatRunning.value == true } }
@@ -533,18 +524,6 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
     if (oneHandUI.value) {
       val sp16 = with(LocalDensity.current) { 16.sp.toDp() }
 
-      if (appPlatform.isDesktop && oneHandUI.value) {
-        val call = remember { chatModel.activeCall }
-        if (call.value != null) {
-          barButtons.add {
-            val c = call.value
-            if (c != null) {
-              ActiveCallInteractiveArea(c)
-              Spacer(Modifier.width(5.dp))
-            }
-          }
-        }
-      }
 
       barButtons.add {
         IconButton(
@@ -732,9 +711,6 @@ private fun ToggleFilterEnabledButton() {
     )
   }
 }
-
-@Composable
-expect fun ActiveCallInteractiveArea(call: Call)
 
 fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
   Log.d(TAG, "connectIfOpenedViaUri: opened via link")

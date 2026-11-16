@@ -26,7 +26,6 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.CreateFirstProfile
 import chat.simplex.common.views.helpers.SimpleButton
 import chat.simplex.common.views.SplashView
-import chat.simplex.common.views.call.*
 import chat.simplex.common.views.chat.ChatView
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.common.views.database.DatabaseErrorView
@@ -98,7 +97,6 @@ fun MainScreen() {
       && showAdvertiseLAAlert
       && chatModel.controller.appPrefs.onboardingStage.get() == OnboardingStage.OnboardingComplete
       && chatModel.chats.size > 3
-      && chatModel.activeCallInvitation.value == null
       && !AlertManager.shared.hasAlertsShown()
     ) {
       AppLock.showLANotice(ChatModel.controller.appPrefs.laNoticeShown) }
@@ -165,9 +163,7 @@ fun MainScreen() {
             }
           }
           if (appPlatform.isAndroid) {
-            AndroidWrapInCallLayout {
-              AndroidScreen(userPickerState)
-            }
+            AndroidScreen(userPickerState)
           } else {
             DesktopScreen(userPickerState)
           }
@@ -202,9 +198,7 @@ fun MainScreen() {
       }
     }
     if (appPlatform.isAndroid) {
-      AndroidWrapInCallLayout {
-        ModalManager.fullscreen.showInView()
-      }
+      ModalManager.fullscreen.showInView()
       SwitchingUsersView()
     }
 
@@ -223,21 +217,6 @@ fun MainScreen() {
         ModalManager.fullscreen.showPasscodeInView()
       }
     }
-    if (!unauthorized.value || chatModel.activeCallViewIsVisible.value) {
-      if (chatModel.showCallView.value) {
-        if (appPlatform.isAndroid) {
-          LaunchedEffect(Unit) {
-            // This if prevents running the activity in the following condition:
-            // - the activity already started before and was destroyed by collapsing active call (start audio call, press back button, go to a launcher)
-            if (!chatModel.activeCallViewIsCollapsed.value) {
-              platform.androidStartCallActivity(false)
-            }
-          }
-        } else {
-          ActiveCallView()
-        }
-      }
-    }
     if (!unauthorized.value) {
       ModalManager.fullscreen.showOneTimePasscodeInView()
       AlertManager.privacySensitive.showInView()
@@ -251,8 +230,6 @@ fun MainScreen() {
         }
       }
     }
-    val invitation = chatModel.activeCallInvitation.value
-    if (invitation != null) IncomingCallAlertView(invitation, chatModel)
     AlertManager.shared.showInView()
 
     LaunchedEffect(Unit) {
@@ -289,22 +266,6 @@ private fun DesktopOnboarding(onboarding: OnboardingStage, chatModel: ChatModel)
         OnboardingStage.Step4_NetworkCommitments -> OnboardingConditionsView(chatModel)
         else -> {}
       }
-    }
-  }
-}
-
-val ANDROID_CALL_TOP_PADDING = 40.dp
-
-@Composable
-fun AndroidWrapInCallLayout(content: @Composable () -> Unit) {
-  val call = remember { chatModel.activeCall}.value
-  val showCallArea = call != null && call.callState != CallState.WaitCapabilities && call.callState != CallState.InvitationAccepted
-  Box {
-    Box(Modifier.padding(top = if (showCallArea) ANDROID_CALL_TOP_PADDING else 0.dp)) {
-      content()
-    }
-    if (call != null && showCallArea) {
-      ActiveCallInteractiveArea(call)
     }
   }
 }

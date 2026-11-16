@@ -269,18 +269,13 @@ object AppLock {
   fun elapsedRealtime(): Long = System.nanoTime() / 1_000_000
 
   fun recheckAuthState() {
-    if (ChatModel.showCallView.value) {
-      // BiometricPrompt drops a prompt requested while MainActivity is stopped (call on lock screen), so request it again
-      if (userAuthorized.value == false) runAuthenticate()
-      return
-    }
     val enteredBackgroundVal = enteredBackground.value
     val delay = ChatController.appPrefs.laLockDelay.get()
     if (enteredBackgroundVal == null || elapsedRealtime() - enteredBackgroundVal >= delay * 1000) {
       if (userAuthorized.value != false) {
         /** [runAuthenticate] will be called in [MainScreen] if needed. Making like this prevents double showing of passcode on start */
         setAuthState()
-      } else if (!ChatModel.activeCallViewIsVisible.value) {
+      } else {
         runAuthenticate()
       }
     }

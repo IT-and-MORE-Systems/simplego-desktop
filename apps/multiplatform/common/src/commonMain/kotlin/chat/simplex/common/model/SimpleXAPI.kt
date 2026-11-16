@@ -70,18 +70,6 @@ val CREATE_MEMBER_CONTACT_VERSION = 2
 // support group knocking (MsgScope)
 val GROUP_KNOCKING_VERSION = 15
 
-val CALL_RECONNECT_VERSION = 22
-
-enum class CallOnLockScreen {
-  DISABLE,
-  SHOW,
-  ACCEPT;
-
-  companion object {
-    val default = SHOW
-  }
-}
-
 enum class SimplexLinkMode {
   DESCRIPTION,
   FULL,
@@ -113,13 +101,10 @@ class AppPreferences {
   val backgroundServiceNoticeShown = mkBoolPreference(SHARED_PREFS_SERVICE_NOTICE_SHOWN, false)
   val backgroundServiceBatteryNoticeShown = mkBoolPreference(SHARED_PREFS_SERVICE_BATTERY_NOTICE_SHOWN, false)
   val autoRestartWorkerVersion = mkIntPreference(SHARED_PREFS_AUTO_RESTART_WORKER_VERSION, 0)
-  val webrtcPolicyRelay = mkBoolPreference(SHARED_PREFS_WEBRTC_POLICY_RELAY, true)
-  val callOnLockScreen: SharedPreference<CallOnLockScreen> = mkSafeEnumPreference(SHARED_PREFS_WEBRTC_CALLS_ON_LOCK_SCREEN, CallOnLockScreen.default)
   val performLA = mkBoolPreference(SHARED_PREFS_PERFORM_LA, false)
   val laMode = mkEnumPreference(SHARED_PREFS_LA_MODE, LAMode.default) { LAMode.values().firstOrNull { it.name == this } }
   val laLockDelay = mkIntPreference(SHARED_PREFS_LA_LOCK_DELAY, 30)
   val laNoticeShown = mkBoolPreference(SHARED_PREFS_LA_NOTICE_SHOWN, false)
-  val webrtcIceServers = mkStrPreference(SHARED_PREFS_WEBRTC_ICE_SERVERS, null)
   val privacyProtectScreen = mkBoolPreference(SHARED_PREFS_PRIVACY_PROTECT_SCREEN, true)
   val privacyAcceptImages = mkBoolPreference(SHARED_PREFS_PRIVACY_ACCEPT_IMAGES, true)
   val privacyLinkPreviews = mkBoolPreference(SHARED_PREFS_PRIVACY_LINK_PREVIEWS, false)
@@ -139,7 +124,6 @@ class AppPreferences {
   // Blur broken on Android 12, see https://github.com/chrisbanes/haze/issues/77. And not available before 12
   val deviceSupportsBlur = appPlatform.isDesktop || (platform.androidApiLevel ?: 0) >= 32
   val appearanceBarsBlurRadius = mkIntPreference(SHARED_PREFS_APPEARANCE_BARS_BLUR_RADIUS, if (deviceSupportsBlur) 50 else 0)
-  val experimentalCalls = mkBoolPreference(SHARED_PREFS_EXPERIMENTAL_CALLS, false)
   val showUnreadAndFavorites = mkBoolPreference(SHARED_PREFS_SHOW_UNREAD_AND_FAVORITES, false)
   val markdownFileTextView = mkBoolPreference(SHARED_PREFS_MARKDOWN_FILE_TEXT_VIEW, false)
   val chatArchiveName = mkStrPreference(SHARED_PREFS_CHAT_ARCHIVE_NAME, null)
@@ -397,13 +381,10 @@ class AppPreferences {
     private const val SHARED_PREFS_CAN_ASK_TO_ENABLE_NOTIFICATIONS = "CanAskToEnableNotifications"
     private const val SHARED_PREFS_SERVICE_NOTICE_SHOWN = "BackgroundServiceNoticeShown"
     private const val SHARED_PREFS_SERVICE_BATTERY_NOTICE_SHOWN = "BackgroundServiceBatteryNoticeShown"
-    private const val SHARED_PREFS_WEBRTC_POLICY_RELAY = "WebrtcPolicyRelay"
-    private const val SHARED_PREFS_WEBRTC_CALLS_ON_LOCK_SCREEN = "CallsOnLockScreen"
     private const val SHARED_PREFS_PERFORM_LA = "PerformLA"
     private const val SHARED_PREFS_LA_MODE = "LocalAuthenticationMode"
     private const val SHARED_PREFS_LA_LOCK_DELAY = "LocalAuthenticationLockDelay"
     private const val SHARED_PREFS_LA_NOTICE_SHOWN = "LANoticeShown"
-    private const val SHARED_PREFS_WEBRTC_ICE_SERVERS = "WebrtcICEServers"
     private const val SHARED_PREFS_PRIVACY_PROTECT_SCREEN = "PrivacyProtectScreen"
     private const val SHARED_PREFS_PRIVACY_ACCEPT_IMAGES = "PrivacyAcceptImages"
     private const val SHARED_PREFS_PRIVACY_TRANSFER_IMAGES_INLINE = "PrivacyTransferImagesInline"
@@ -422,7 +403,6 @@ class AppPreferences {
     private const val SHARED_PREFS_PRIVACY_MEDIA_BLUR_RADIUS = "PrivacyMediaBlurRadius"
     private const val SHARED_PREFS_APPEARANCE_BARS_BLUR_RADIUS = "AppearanceBarsBlurRadius"
     const val SHARED_PREFS_PRIVACY_FULL_BACKUP = "FullBackup"
-    private const val SHARED_PREFS_EXPERIMENTAL_CALLS = "ExperimentalCalls"
     private const val SHARED_PREFS_SHOW_UNREAD_AND_FAVORITES = "ShowUnreadAndFavorites"
     private const val SHARED_PREFS_MARKDOWN_FILE_TEXT_VIEW = "MarkdownFileTextView"
     private const val SHARED_PREFS_CHAT_ARCHIVE_NAME = "ChatArchiveName"
@@ -675,10 +655,6 @@ object ChatController {
     chatModel.users.clear()
     chatModel.users.addAll(users)
     getUserChatData(rhId, keepingChatId = keepingChatId)
-    val invitation = chatModel.callInvitations.values.firstOrNull { inv -> inv.user.userId == toUserId }
-    if (invitation != null && currentUser != null) {
-      chatModel.callManager.reportNewIncomingCall(invitation.copy(user = currentUser))
-    }
   }
 
   suspend fun getUserChatData(rhId: Long?, keepingChatId: String? = null) {
@@ -1955,49 +1931,8 @@ object ChatController {
     return null
   }
 
-  suspend fun apiGetCallInvitations(rh: Long?): List<RcvCallInvitation> {
-    val r = sendCmd(rh, CC.ApiGetCallInvitations())
-    if (r is API.Result && r.res is CR.CallInvitations) return r.res.callInvitations
-    Log.e(TAG, "apiGetCallInvitations bad response: ${r.responseType} ${r.details}")
-    return emptyList()
-  }
-
-  suspend fun apiSendCallInvitation(rh: Long?, contact: Contact, callType: CallType): Boolean {
-    val r = sendCmd(rh, CC.ApiSendCallInvitation(contact, callType))
-    return r.result is CR.CmdOk
-  }
-
   suspend fun apiRejectCall(rh: Long?, contact: Contact): Boolean {
     val r = sendCmd(rh, CC.ApiRejectCall(contact))
-    return r.result is CR.CmdOk
-  }
-
-  suspend fun apiSendCallOffer(rh: Long?, contact: Contact, rtcSession: String, rtcIceCandidates: String, media: CallMediaType, capabilities: CallCapabilities): Boolean {
-    val webRtcSession = WebRTCSession(rtcSession, rtcIceCandidates)
-    val callOffer = WebRTCCallOffer(CallType(media, capabilities), webRtcSession)
-    val r = sendCmd(rh, CC.ApiSendCallOffer(contact, callOffer))
-    return r.result is CR.CmdOk
-  }
-
-  suspend fun apiSendCallAnswer(rh: Long?, contact: Contact, rtcSession: String, rtcIceCandidates: String): Boolean {
-    val answer = WebRTCSession(rtcSession, rtcIceCandidates)
-    val r = sendCmd(rh, CC.ApiSendCallAnswer(contact, answer))
-    return r.result is CR.CmdOk
-  }
-
-  suspend fun apiSendCallExtraInfo(rh: Long?, contact: Contact, rtcSession: String?, rtcIceCandidates: String): Boolean {
-    val extraInfo = WebRTCExtraInfo(rtcSession, rtcIceCandidates)
-    val r = sendCmd(rh, CC.ApiSendCallExtraInfo(contact, extraInfo))
-    return r.result is CR.CmdOk
-  }
-
-  suspend fun apiEndCall(rh: Long?, contact: Contact): Boolean {
-    val r = sendCmd(rh, CC.ApiEndCall(contact))
-    return r.result is CR.CmdOk
-  }
-
-  suspend fun apiCallStatus(rh: Long?, contact: Contact, status: WebRTCCallStatus): Boolean {
-    val r = sendCmd(rh, CC.ApiCallStatus(contact, status))
     return r.result is CR.CmdOk
   }
 
@@ -3213,39 +3148,17 @@ object ChatController {
           chatItemSimpleUpdate(rhId, r.user, r.chatItem_)
         }
       }
+      // Calls are removed: an incoming call invitation is rejected without showing anything,
+      // and the other call events are dropped.
       is CR.CallInvitation -> {
-        chatModel.callManager.reportNewIncomingCall(r.callInvitation.copy(remoteHostId = rhId))
-      }
-      is CR.CallOffer -> {
-        withCall(r, r.contact) { call ->
-          chatModel.activeCall.value = call.copy(callState = CallState.OfferReceived, hasSharedKey = r.sharedKey != null)
-          if (r.askConfirmation) {
-            showUnencryptedCallAlert(call) { processCallOffer(r) }
-          } else {
-            processCallOffer(r)
+        val contact = r.callInvitation.contact
+        withBGApi {
+          if (!apiRejectCall(rhId, contact)) {
+            Log.e(TAG, "apiRejectCall error")
           }
         }
       }
-      is CR.CallAnswer -> {
-        withCall(r, r.contact) { call ->
-          chatModel.activeCall.value = call.copy(callState = CallState.AnswerReceived)
-          chatModel.callCommand.add(WCallCommand.Answer(answer = r.answer.rtcSession, iceCandidates = r.answer.rtcIceCandidates))
-        }
-      }
-      is CR.CallExtraInfo -> {
-        withCall(r, r.contact) { _ ->
-          chatModel.callCommand.add(WCallCommand.Ice(iceCandidates = r.extraInfo.rtcIceCandidates, session = r.extraInfo.rtcSession))
-        }
-      }
-      is CR.CallEnded -> {
-        val invitation = chatModel.callInvitations.remove(r.contact.id)
-        if (invitation != null) {
-          chatModel.callManager.reportCallRemoteEnded(invitation = invitation)
-        }
-        withCall(r, r.contact) { call ->
-          withBGApi { chatModel.callManager.endCall(call) }
-        }
-      }
+      is CR.CallOffer, is CR.CallAnswer, is CR.CallExtraInfo, is CR.CallEnded -> {}
       is CR.ContactSwitch ->
         if (active(r.user)) {
           withContext(Dispatchers.Main) {
@@ -3461,49 +3374,6 @@ object ChatController {
   fun activeUser(rhId: Long?, user: UserLike): Boolean =
     rhId == chatModel.remoteHostId() && user.userId == chatModel.currentUser.value?.userId
 
-  private fun withCall(r: CR, contact: Contact, perform: (Call) -> Unit) {
-    val call = chatModel.activeCall.value
-    if (call != null && call.contact.apiId == contact.apiId) {
-      perform(call)
-    } else {
-      Log.d(TAG, "processReceivedMsg: ignoring ${r.responseType}, not in call with the contact ${contact.id}")
-    }
-  }
-
-  private fun processCallOffer(r: CR.CallOffer) {
-    val useRelay = appPrefs.webrtcPolicyRelay.get()
-    val iceServers = getIceServers()
-    chatModel.callCommand.add(WCallCommand.Offer(
-      offer = r.offer.rtcSession,
-      iceCandidates = r.offer.rtcIceCandidates,
-      media = r.callType.media,
-      aesKey = r.sharedKey,
-      iceServers = iceServers,
-      relay = useRelay,
-      canReconnect = r.contact.callReconnectSupported
-    ))
-  }
-
-  private fun showUnencryptedCallAlert(call: Call, onContinue: () -> Unit) {
-    // the call may have ended, or a new one started with the same contact, while the alert was shown
-    fun offerPending(): Boolean {
-      val c = chatModel.activeCall.value
-      return c != null && c.remoteHostId == call.remoteHostId && c.contact.id == call.contact.id && c.callState == CallState.OfferReceived
-    }
-    val endCall = { if (offerPending()) withBGApi { chatModel.callManager.endCall(call) } }
-    AlertManager.shared.showAlertDialog(
-      title = generalGetString(MR.strings.call_not_encrypted_title),
-      text = generalGetString(MR.strings.call_not_encrypted_desc).format(call.contact.displayName),
-      confirmText = generalGetString(MR.strings.call_service_notification_end_call),
-      onConfirm = { endCall() },
-      dismissText = generalGetString(MR.strings.continue_to_next_step),
-      onDismiss = { if (offerPending()) onContinue() },
-      onDismissRequest = { endCall() },
-      destructive = true,
-      parseHtml = false
-    )
-  }
-
   suspend fun leaveGroup(rh: Long?, groupId: Long) {
     val groupInfo = apiLeaveGroup(rh, groupId)
     if (groupInfo != null) {
@@ -3595,8 +3465,6 @@ object ChatController {
         chatModel.secondaryChatsContext.value?.upsertChatItem(rh, cInfo, cItem)
       }
       if (createdChat) {
-        notify()
-      } else if (cItem.content is CIContent.RcvCall && cItem.content.status == CICallStatus.Missed) {
         notify()
       }
     }
@@ -8593,14 +8461,11 @@ data class AppSettings(
     privacyMediaBlurRadius?.let { def.privacyMediaBlurRadius.set(it) }
     notificationMode?.let { def.notificationsMode.set(it.toNotificationsMode()) }
     notificationPreviewMode?.let { def.notificationPreviewMode.set(it.toNotificationPreviewMode().name) }
-    webrtcPolicyRelay?.let { def.webrtcPolicyRelay.set(it) }
-    webrtcICEServers?.let { def.webrtcIceServers.set(it.joinToString(separator = "\n")) }
     confirmRemoteSessions?.let { def.confirmRemoteSessions.set(it) }
     connectRemoteViaMulticast?.let { def.connectRemoteViaMulticast.set(it) }
     connectRemoteViaMulticastAuto?.let { def.connectRemoteViaMulticastAuto.set(it) }
     developerTools?.let { def.developerTools.set(it) }
     confirmDBUpgrades?.let { def.confirmDBUpgrades.set(it) }
-    androidCallOnLockScreen?.let { def.callOnLockScreen.set(it.toCallOnLockScreen()) }
     iosCallKitEnabled?.let { def.iosCallKitEnabled.set(it) }
     iosCallKitCallsInRecents?.let { def.iosCallKitCallsInRecents.set(it) }
     uiProfileImageCornerRadius?.let { def.profileImageCornerRadius.set(it) }
@@ -8672,14 +8537,11 @@ data class AppSettings(
           privacyMediaBlurRadius = def.privacyMediaBlurRadius.get(),
           notificationMode = AppSettingsNotificationMode.from(def.notificationsMode.get()),
           notificationPreviewMode = AppSettingsNotificationPreviewMode.from(NotificationPreviewMode.valueOf(def.notificationPreviewMode.get()!!)),
-          webrtcPolicyRelay = def.webrtcPolicyRelay.get(),
-          webrtcICEServers = def.webrtcIceServers.get()?.lines(),
           confirmRemoteSessions = def.confirmRemoteSessions.get(),
           connectRemoteViaMulticast = def.connectRemoteViaMulticast.get(),
           connectRemoteViaMulticastAuto = def.connectRemoteViaMulticastAuto.get(),
           developerTools = def.developerTools.get(),
           confirmDBUpgrades = def.confirmDBUpgrades.get(),
-          androidCallOnLockScreen = AppSettingsLockScreenCalls.from(def.callOnLockScreen.get()),
           iosCallKitEnabled = def.iosCallKitEnabled.get(),
           iosCallKitCallsInRecents = def.iosCallKitCallsInRecents.get(),
           uiProfileImageCornerRadius = def.profileImageCornerRadius.get(),
@@ -8751,22 +8613,8 @@ enum class AppSettingsLockScreenCalls {
   @SerialName("show") SHOW,
   @SerialName("accept") ACCEPT;
 
-  fun toCallOnLockScreen(): CallOnLockScreen =
-    when (this) {
-      DISABLE -> CallOnLockScreen.DISABLE
-      SHOW -> CallOnLockScreen.SHOW
-      ACCEPT -> CallOnLockScreen.ACCEPT
-    }
-
   companion object {
     val default = SHOW
-
-    fun from(mode: CallOnLockScreen): AppSettingsLockScreenCalls =
-      when (mode) {
-        CallOnLockScreen.DISABLE -> DISABLE
-        CallOnLockScreen.SHOW -> SHOW
-        CallOnLockScreen.ACCEPT -> ACCEPT
-      }
   }
 }
 

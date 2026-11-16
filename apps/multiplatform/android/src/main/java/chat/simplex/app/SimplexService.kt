@@ -605,48 +605,6 @@ class SimplexService: Service() {
       )
     }
 
-    fun showBGRestrictedInCall(onDismiss: (allowedCall: Boolean) -> Unit) = AlertManager.shared.showAlert {
-      val unrestrict = {
-        askToUnrestrictBackground()
-      }
-      AlertDialog(
-        onDismissRequest = AlertManager.shared::hideAlert,
-        title = {
-          Text(
-            stringResource(MR.strings.system_restricted_background_in_call_title),
-            fontWeight = FontWeight.Bold
-          )
-        },
-        text = {
-          Column {
-            Text(
-              annotatedStringResource(MR.strings.system_restricted_background_in_call_desc),
-              Modifier.padding(bottom = 8.dp)
-            )
-            Text(annotatedStringResource(MR.strings.system_restricted_background_in_call_warn))
-          }
-        },
-        confirmButton = {
-          TextButton(onClick = unrestrict) { Text(stringResource(MR.strings.turn_off_system_restriction_button)) }
-        },
-        shape = RoundedCornerShape(corner = CornerSize(25.dp))
-      )
-      val scope = rememberCoroutineScope()
-      DisposableEffect(Unit) {
-        scope.launch {
-          repeat(10000) {
-            delay(200)
-            if (!isBackgroundRestricted()) {
-              AlertManager.shared.hideAlert()
-            }
-          }
-        }
-        onDispose {
-          onDismiss(!isBackgroundRestricted())
-        }
-      }
-    }
-
     private fun showDisablingServiceNotice(mode: NotificationsMode) = AlertManager.shared.showAlert {
       AlertDialog(
         onDismissRequest = AlertManager.shared::hideAlert,

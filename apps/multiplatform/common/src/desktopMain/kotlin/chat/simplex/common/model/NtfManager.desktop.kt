@@ -3,8 +3,6 @@ package chat.simplex.common.model
 import androidx.compose.ui.graphics.*
 import chat.simplex.common.platform.*
 import chat.simplex.common.simplexWindowState
-import chat.simplex.common.views.call.CallMediaType
-import chat.simplex.common.views.call.RcvCallInvitation
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import com.sshtools.twoslices.*
@@ -20,38 +18,6 @@ object NtfManager {
   private val prevNtfs = arrayListOf<Pair<Pair<Long, ChatId>, Slice>>()
   private val prevNtfsMutex: Mutex = Mutex()
   private val macToaster by lazy { NotificationCenterToaster(ToasterFactory.getSettings()) }
-
-  fun notifyCallInvitation(invitation: RcvCallInvitation): Boolean {
-    if (simplexWindowState.windowFocused.value) return false
-    val contactId = invitation.contact.id
-    Log.d(TAG, "notifyCallInvitation $contactId")
-    val image = invitation.contact.image
-    val text = generalGetString(
-      if (invitation.callType.media == CallMediaType.Video) {
-        if (invitation.sharedKey == null) MR.strings.video_call_no_encryption else MR.strings.encrypted_video_call
-      } else {
-        if (invitation.sharedKey == null) MR.strings.audio_call_no_encryption else MR.strings.encrypted_audio_call
-      }
-    )
-    val previewMode = appPreferences.notificationPreviewMode.get()
-    val title = if (previewMode == NotificationPreviewMode.HIDDEN.name)
-      generalGetString(MR.strings.notification_preview_somebody)
-    else
-      invitation.contact.displayName
-    val largeIcon = if (image == null || previewMode == NotificationPreviewMode.HIDDEN.name)
-      MR.images.icon_foreground_common.image.toComposeImageBitmap()
-    else
-      base64ToBitmap(image)
-
-    val actions = listOf(
-      generalGetString(MR.strings.accept) to { ntfManager.acceptCallAction(invitation.contact.id) },
-      generalGetString(MR.strings.reject) to { ChatModel.callManager.endCall(invitation = invitation) }
-    )
-    displayNotificationViaLib(invitation.user.userId, contactId, title, text, prepareIconPath(largeIcon), actions) {
-      ntfManager.openChatAction(invitation.user.userId, contactId)
-    }
-    return true
-  }
 
   fun showMessage(title: String, text: String) {
     displayNotificationViaLib(-1, "MESSAGE", title, text, null, emptyList()) {}
