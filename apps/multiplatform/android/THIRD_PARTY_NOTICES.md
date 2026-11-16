@@ -53,3 +53,21 @@ with the `crcalc` library it uses. The Java package names are unchanged
 
 Each modified file carries a "Modified for SENTINEL X" line under its license
 header.
+
+## Argon2kt and the Argon2 reference implementation
+
+The unlock code is hashed with Argon2id through the library argon2kt, a JNI
+wrapper around the reference C implementation of Argon2. The app contains its
+native libraries `libargon2jni.so` and `libargon2native.so` (arm64-v8a).
+
+- argon2kt: `com.lambdapioneer.argon2kt:argon2kt:1.6.0` from Maven Central,
+  source https://github.com/lambdapioneer/argon2kt, tag `v1.6.0` (commit
+  226d943ad1c6344a049c08a437e09688ceb07929). MIT License, Copyright (c)
+  Daniel Hugenroth. License text: `licenses/argon2kt-LICENSE.txt`.
+- Argon2 reference implementation (bundled in argon2kt as
+  `lib/src/main/cpp/argon2`): Copyright 2015 Daniel Dinu, Dmitry
+  Khovratovich, Jean-Philippe Aumasson and Samuel Neves, available under the
+  Creative Commons CC0 1.0 License/Waiver or the Apache License 2.0, at the
+  user's option; used here under the Apache License 2.0 (license text in
+  `licenses/ExactCalculator-NOTICE.txt`).
+- Not modified.

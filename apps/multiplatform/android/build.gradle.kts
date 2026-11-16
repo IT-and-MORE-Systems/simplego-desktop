@@ -89,8 +89,6 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            // OSGi metadata of Bouncy Castle and jspecify, not used on Android
-            excludes += "/META-INF/versions/9/OSGI-INF/MANIFEST.MF"
         }
         jniLibs.useLegacyPackaging = rootProject.extra["compression.level"] as Int != 0
     }
@@ -178,8 +176,8 @@ dependencies {
 
     implementation("com.jakewharton:process-phoenix:3.0.0")
 
-    // Argon2id for the unlock code (lightweight API)
-    implementation("org.bouncycastle:bcprov-jdk18on:1.86")
+    // Argon2id for the unlock code: reference C implementation through JNI
+    implementation("com.lambdapioneer.argon2kt:argon2kt:1.6.0")
 
     //Camera Permission
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
@@ -188,6 +186,8 @@ dependencies {
     //implementation("androidx.compose.ui:ui-util:$compose_version")
 
     testImplementation("junit:junit:4.13.2")
+    // Argon2id on the JVM for the unit tests, which cannot load the Android native library
+    testImplementation("org.bouncycastle:bcprov-jdk18on:1.86")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     //androidTestImplementation("androidx.compose.ui:ui-test-junit4:$compose_version")

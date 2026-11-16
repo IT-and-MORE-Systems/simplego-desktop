@@ -68,7 +68,7 @@ class UnlockCodeTest {
   @Test
   fun verifiesOnlyTheStoredCode() {
     val file = File(tmp.root, "record")
-    val store = UnlockCodeStore(file, FakeCipher())
+    val store = UnlockCodeStore(file, FakeCipher(), UnlockCodeHasher(BcArgon2id))
     assertFalse(store.hasCode())
     assertFalse(store.verify("123456+654321"))
     store.setCode("123456+654321")
@@ -84,7 +84,7 @@ class UnlockCodeTest {
 
   @Test
   fun recordHoldsAlgorithmParametersSaltAndHash() {
-    val record = UnlockCodeHasher().hash("123456+654321")
+    val record = UnlockCodeHasher(BcArgon2id).hash("123456+654321")
     val parts = record.split('$')
     assertEquals("argon2id", parts[1])
     assertEquals("v=19", parts[2])
@@ -92,12 +92,12 @@ class UnlockCodeTest {
     assertEquals(16, java.util.Base64.getDecoder().decode(parts[4]).size)
     assertEquals(32, java.util.Base64.getDecoder().decode(parts[5]).size)
     // A new random salt for every hash
-    assertFalse(record == UnlockCodeHasher().hash("123456+654321"))
+    assertFalse(record == UnlockCodeHasher(BcArgon2id).hash("123456+654321"))
   }
 
   @Test
   fun rejectsChangedRecords() {
-    val hasher = UnlockCodeHasher()
+    val hasher = UnlockCodeHasher(BcArgon2id)
     val record = hasher.hash("123456+654321")
     assertTrue(hasher.verify("123456+654321", record))
     val parts = record.split('$').toMutableList()
@@ -110,12 +110,25 @@ class UnlockCodeTest {
     assertFalse(hasher.verify("123456+654321", "garbage"))
 
     val file = File(tmp.root, "record")
-    val store = UnlockCodeStore(file, FakeCipher())
+    val store = UnlockCodeStore(file, FakeCipher(), UnlockCodeHasher(BcArgon2id))
     store.setCode("123456+654321")
     val blob = file.readBytes()
     blob[0] = 0
     file.writeBytes(blob)
     assertFalse(store.verify("123456+654321"))
+  }
+
+  /**
+   * A record stored by the Briefing 05 build (Bouncy Castle Argon2id) must still verify. The same
+   * record was checked against the reference C implementation (argon2-cffi), which argon2kt
+   * wraps; see the Briefing 05b report.
+   */
+  @Test
+  fun verifiesARecordOfTheBouncyCastleBuild() {
+    val record = "\$argon2id\$v=19\$m=65536,t=3,p=1\$diZbgsli0bizbQ21vJQnMQ\$9gUM2lUEVpLeC92JOsqI9KIsxXooFWvmFLmTMgH4/pA"
+    val hasher = UnlockCodeHasher(BcArgon2id)
+    assertTrue(hasher.verify("123456+654321", record))
+    assertFalse(hasher.verify("123456-654321", record))
   }
 
   @Test
@@ -127,12 +140,13 @@ class UnlockCodeTest {
 
   @Test
   fun measuresOneHash() {
-    val hasher = UnlockCodeHasher()
+    val hasher = UnlockCodeHasher(BcArgon2id)
     hasher.hash("123456+654321") // warm-up
     val runs = 5
     val start = System.nanoTime()
     repeat(runs) { hasher.hash("123456+654321") }
     val ms = (System.nanoTime() - start) / 1_000_000.0 / runs
-    println("Argon2id m=64 MiB, t=3, p=1: %.0f ms per hash".format(ms))
+    // Bouncy Castle on the JVM; the app uses the native implementation, which cannot run here
+    println("Argon2id (Bouncy Castle, JVM) m=64 MiB, t=3, p=1: %.0f ms per hash".format(ms))
   }
 }

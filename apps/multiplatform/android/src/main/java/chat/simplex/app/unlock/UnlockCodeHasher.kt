@@ -1,9 +1,35 @@
 package chat.simplex.app.unlock
 
-import org.bouncycastle.crypto.generators.Argon2BytesGenerator
-import org.bouncycastle.crypto.params.Argon2Parameters
+import com.lambdapioneer.argon2kt.Argon2Kt
+import com.lambdapioneer.argon2kt.Argon2Mode
+import com.lambdapioneer.argon2kt.Argon2Version
 import java.security.SecureRandom
 import java.util.Base64
+
+/** Raw Argon2id (version 0x13) hash. */
+fun interface Argon2idFunction {
+  fun hash(password: ByteArray, salt: ByteArray, memoryKiB: Int, iterations: Int, parallelism: Int, length: Int): ByteArray
+}
+
+/**
+ * The reference C implementation of Argon2 through argon2kt (JNI). The hash memory is allocated
+ * by the native code, not on the Java heap.
+ */
+object NativeArgon2id : Argon2idFunction {
+  private val argon2 by lazy { Argon2Kt() }
+
+  override fun hash(password: ByteArray, salt: ByteArray, memoryKiB: Int, iterations: Int, parallelism: Int, length: Int): ByteArray =
+    argon2.hash(
+      mode = Argon2Mode.ARGON2_ID,
+      password = password,
+      salt = salt,
+      tCostInIterations = iterations,
+      mCostInKibibyte = memoryKiB,
+      parallelism = parallelism,
+      hashLengthInBytes = length,
+      version = Argon2Version.V13
+    ).rawHashAsByteArray()
+}
 
 /**
  * Argon2id hash of the normalized unlock code. The record keeps algorithm, parameters, salt
@@ -11,6 +37,7 @@ import java.util.Base64
  * `$argon2id$v=19$m=<KiB>,t=<iterations>,p=<parallelism>$<salt>$<hash>` (Base64 without padding).
  */
 class UnlockCodeHasher(
+  private val argon2: Argon2idFunction = NativeArgon2id,
   private val memoryKiB: Int = MEMORY_KIB,
   private val iterations: Int = ITERATIONS,
   private val parallelism: Int = PARALLELISM,
@@ -18,14 +45,14 @@ class UnlockCodeHasher(
 ) {
   fun hash(code: String): String {
     val salt = ByteArray(SALT_BYTES).also { random.nextBytes(it) }
-    val hash = argon2id(code, salt, memoryKiB, iterations, parallelism, HASH_BYTES)
+    val hash = argon2id(argon2, code, salt, memoryKiB, iterations, parallelism, HASH_BYTES)
     return "\$argon2id\$v=19\$m=$memoryKiB,t=$iterations,p=$parallelism\$${b64(salt)}\$${b64(hash)}"
   }
 
   /** Verifies [code] against [record] with the parameters stored in the record. */
   fun verify(code: String, record: String): Boolean {
     val r = parse(record) ?: return false
-    val actual = argon2id(code, r.salt, r.memoryKiB, r.iterations, r.parallelism, r.hash.size)
+    val actual = argon2id(argon2, code, r.salt, r.memoryKiB, r.iterations, r.parallelism, r.hash.size)
     return constantTimeEquals(actual, r.hash)
   }
 
@@ -59,24 +86,13 @@ class UnlockCodeHasher(
     private const val MAX_ITERATIONS = 16
     private const val MAX_PARALLELISM = 4
 
-    private fun argon2id(code: String, salt: ByteArray, memoryKiB: Int, iterations: Int, parallelism: Int, length: Int): ByteArray {
-      val params = Argon2Parameters.Builder(Argon2Parameters.ARGON2_id)
-        .withVersion(Argon2Parameters.ARGON2_VERSION_13)
-        .withMemoryAsKB(memoryKiB)
-        .withIterations(iterations)
-        .withParallelism(parallelism)
-        .withSalt(salt)
-        .build()
-      val generator = Argon2BytesGenerator()
-      generator.init(params)
-      val out = ByteArray(length)
+    private fun argon2id(argon2: Argon2idFunction, code: String, salt: ByteArray, memoryKiB: Int, iterations: Int, parallelism: Int, length: Int): ByteArray {
       val password = code.toByteArray(Charsets.US_ASCII)
       try {
-        generator.generateBytes(password, out)
+        return argon2.hash(password, salt, memoryKiB, iterations, parallelism, length)
       } finally {
         password.fill(0)
       }
-      return out
     }
 
     fun constantTimeEquals(a: ByteArray, b: ByteArray): Boolean {
