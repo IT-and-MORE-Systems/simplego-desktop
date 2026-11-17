@@ -16,8 +16,8 @@
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
  * in redisplayFormula() and onEquals(); areas of the formula hook above and below the
- * display, updated in redisplayFormula() and onResume(); the label of the decimal point button
- * taken from KeyMaps and updated in onResume(); outside setup mode the display below the
+ * display, updated in redisplayFormula(), onResume() and setState(); the label of the decimal
+ * point button taken from KeyMaps and updated in onResume(); outside setup mode the display below the
  * status bar, the main layout above the navigation bar and the history between both bars where
  * Android draws edge to edge; the base context and the default locale in the system language
  * (SystemLocale).
@@ -484,7 +484,7 @@ public class Calculator extends Activity
         // The default locale may have changed since onCreate()
         ((TextView) findViewById(R.id.pad_numeric).findViewById(R.id.dec_point))
                 .setText(getDecimalSeparator());
-        updateFormulaHookViews(mainFormula());
+        updateFormulaHookViews(displayedFormula());
     }
 
     @Override
@@ -565,6 +565,8 @@ public class Calculator extends Activity
             }
 
             invalidateOptionsMenu();
+            // In the result state the result takes the place of the formula
+            updateFormulaHookViews(displayedFormula());
         }
     }
 
@@ -984,6 +986,11 @@ public class Calculator extends Activity
 
     private String mainFormula() {
         return mEvaluator.getExpr(Evaluator.MAIN_INDEX).toSpannableStringBuilder(this).toString();
+    }
+
+    /** The formula the display shows: none in the result state, where the result replaced it. */
+    private String displayedFormula() {
+        return mCurrentState == CalculatorState.RESULT ? "" : mainFormula();
     }
 
     /**
