@@ -14,9 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
-import chat.simplex.common.ui.theme.DEFAULT_START_MODAL_WIDTH
 import chat.simplex.common.ui.theme.SimpleXTheme
-import chat.simplex.common.views.TerminalView
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.painterResource
@@ -203,30 +201,6 @@ private fun ApplicationScope.AppWindow(closedByError: MutableState<Boolean>) {
             AppLock.appWasHidden()
           }
         })
-      }
-    }
-  }
-  // Reload all strings in all @Composable's after language change at runtime
-  if (remember { ChatController.appPrefs.developerTools.state }.value && remember { ChatController.appPrefs.terminalAlwaysVisible.state }.value && remember { ChatController.appPrefs.appLanguage.state }.value != "") {
-    var hiddenUntilRestart by remember { mutableStateOf(false) }
-    if (!hiddenUntilRestart) {
-      val cWindowState = rememberWindowState(placement = WindowPlacement.Floating, width = DEFAULT_START_MODAL_WIDTH * fontSizeSqrtMultiplier, height =
-      768.dp)
-      Window(state = cWindowState, onCloseRequest = { hiddenUntilRestart = true }, title = stringResource(MR.strings.chat_console)) {
-        val data = remember { ModalData() }
-        SimpleXTheme {
-          CompositionLocalProvider(LocalAppBarHandler provides data.appBarHandler) {
-            ModalView({ hiddenUntilRestart = true }) {
-              TerminalView(true)
-            }
-            ModalManager.floatingTerminal.showInView()
-            DisposableEffect(Unit) {
-              onDispose {
-                ModalManager.floatingTerminal.closeModals()
-              }
-            }
-          }
-        }
       }
     }
   }
