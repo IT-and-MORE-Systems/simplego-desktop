@@ -2994,4 +2994,6 @@
   <string name="sx_servers_none">No servers</string>
   <string name="sx_servers_test">Test servers</string>
   <string name="sx_server_test_passed">Test passed</string>
+  <!-- SENTINEL X: contact request to the support -->
+  <string name="sx_support_waiting">Waiting for confirmation</string>
 </resources>

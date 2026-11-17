@@ -2768,4 +2768,5 @@
     <string name="sx_servers_none">Keine Server</string>
     <string name="sx_servers_test">Server testen</string>
     <string name="sx_server_test_passed">Test bestanden</string>
+    <string name="sx_support_waiting">Wartet auf Bestätigung</string>
 </resources>

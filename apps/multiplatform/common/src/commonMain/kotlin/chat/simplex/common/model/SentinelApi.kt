@@ -36,6 +36,30 @@ object SentinelApi {
     return false
   }
 
+  /** The plan for a link, with the link as the core resolved it; null on any error. */
+  suspend fun connectPlan(userId: Long, link: String): CR.CRConnectionPlan? {
+    val r = send(CC.APIConnectPlan(userId, link))
+    if (r is API.Result && r.res is CR.CRConnectionPlan) return r.res
+    logBad("connectPlan", r)
+    return null
+  }
+
+  /** A contact request with the main profile; the pending connection, or null on any error. */
+  suspend fun connect(userId: Long, connLink: CreatedConnLink): PendingContactConnection? {
+    val r = send(CC.APIConnect(userId, incognito = false, connLink))
+    if (r is API.Result && r.res is CR.SentInvitation) return r.res.connection
+    if (r is API.Result && r.res is CR.SentConfirmation) return r.res.connection
+    logBad("connect", r)
+    return null
+  }
+
+  suspend fun setConnectionAlias(connId: Long, localAlias: String): PendingContactConnection? {
+    val r = send(CC.ApiSetConnectionAlias(connId, localAlias))
+    if (r is API.Result && r.res is CR.ConnectionAliasUpdated) return r.res.toConnection
+    logBad("setConnectionAlias", r)
+    return null
+  }
+
   /** The existing server test: null if it passed; throws if the core sent no test result. */
   suspend fun testServer(userId: Long, server: String): ProtocolTestFailure? {
     val r = send(CC.APITestProtoServer(userId, server))
