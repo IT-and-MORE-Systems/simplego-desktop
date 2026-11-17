@@ -44,8 +44,9 @@ with the `crcalc` library it uses. The Java package names are unchanged
 | `res/**` | `res/**` | copied; the files below are modified |
 | `assets/licenses.html` | `assets/licenses.html` | copied, unchanged |
 | `AndroidManifest.xml` | `AndroidManifest.xml` | library manifest: no application attributes, no launcher intent filter, no activity label, activities not exported |
-| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()`; the areas of the formula hook passed to it in `redisplayFormula()` and `onResume()` |
-| `java/com/android/calculator2/KeyMaps.java`, `CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
+| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()`; the areas of the formula hook passed to it in `redisplayFormula()` and `onResume()`; the label of the decimal point button taken from `KeyMaps` and updated in `onResume()` |
+| `java/com/android/calculator2/KeyMaps.java` | same | switch statements on resource ids replaced by if/else; the decimal point of the output taken from the same locale as the digit grouping instead of the label of the decimal point button |
+| `java/com/android/calculator2/CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
 | `java/com/android/calculator2/DragLayout.java` | same | `setSystemGestureExclusionRects()` called through `ViewCompat` (API 29 and later only) |
 | `java/com/android/calculator2/FormulaHook.java` | none | added for SENTINEL X: hook interface through which the app receives the formula on "=" and fills the areas above and below the display |
 | `res/layout/activity_calculator_port.xml`, `activity_calculator_land.xml`, `activity_calculator_tablet_port.xml` | same | the two areas of the formula hook above and below the display |
