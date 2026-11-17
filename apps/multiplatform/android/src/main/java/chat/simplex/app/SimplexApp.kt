@@ -19,6 +19,7 @@ import androidx.lifecycle.*
 import androidx.work.*
 import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
+import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.helpers.*
@@ -252,6 +253,8 @@ class SimplexApp: Application(), LifecycleEventObserver {
       }
 
       override fun androidChatInitializedAndStarted() {
+        // SENTINEL X: after every start of the chat, exactly the built-in servers
+        withBGApi { BuiltInServers.ensureApplied() }
         // Prevents from showing "Enable notifications" alert when onboarding wasn't complete yet
         if (chatModel.controller.appPrefs.onboardingStage.get() == OnboardingStage.OnboardingComplete) {
           SimplexService.showBackgroundServiceNoticeIfNeeded()

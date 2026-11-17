@@ -2,6 +2,7 @@ package chat.simplex.app.setup
 
 import android.content.Context
 import chat.simplex.app.TAG
+import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.app.unlock.Activation
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.model.ChatController
@@ -17,7 +18,8 @@ import java.io.File
 
 /**
  * The commit point of the setup assistant, after the confirmation matched, in this order:
- * 1. the chat profile with the given name (the upstream create profile API),
+ * 1. the chat profile with the given name (the upstream create profile API), with the built-in
+ *    servers set before the chat starts ([BuiltInServers]),
  * 2. the unlock code record: from here the setup counts as done,
  * 3. the activation record and its Keystore key are deleted,
  * 4. the upstream onboarding is marked as complete.
@@ -75,6 +77,11 @@ object SetupCommit {
     }
     chatModel.currentUser.value = user
     chatModel.localUserCreated.value = true
+    // The built-in servers instead of the operators, before the chat starts
+    if (!BuiltInServers.apply()) {
+      Log.e(TAG, "SetupCommit: cannot set the built-in servers")
+      return false
+    }
     if (chatModel.chatRunning.value != true) {
       try {
         controller.startChat(user)

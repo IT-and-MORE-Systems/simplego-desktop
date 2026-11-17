@@ -168,6 +168,18 @@ android {
     }
 }
 
+// SENTINEL X: the built-in servers and the support address, read from the secret files of
+// sentinelx.secretsDir into a generated source in the build directory, per variant
+androidComponents {
+    onVariants { variant ->
+        val name = "generate${variant.name.replaceFirstChar { it.uppercase() }}BuiltInSecrets"
+        val generate = tasks.register<sentinelx.build.GenerateBuiltInSecrets>(name) {
+            secretsDir.set(sentinelxLocalProperties.getProperty(sentinelx.build.GenerateBuiltInSecrets.KEY) ?: "")
+        }
+        variant.sources.java?.addGeneratedSourceDirectory(generate) { it.outputDir }
+    }
+}
+
 // The graph is checked rather than the requested task, because every aggregate task
 // (assemble, assembleRelease, build, bundle, ...) packages these variants too.
 val projectPath = project.path
