@@ -55,12 +55,12 @@ object BuiltInServers {
   /** Applies the built-in servers to the active profile; false on any error (none is shown). */
   suspend fun apply(): Boolean = mutex.withLock { applyLocked() }
 
-  /** After a start of the chat: applies the built-in servers again if needed. */
-  suspend fun ensureApplied() = mutex.withLock {
-    val userId = chatModel.currentUser.value?.userId ?: return@withLock
-    val current = SentinelApi.getUserServers(userId) ?: return@withLock
+  /** After a start of the chat: applies the built-in servers again if needed; true if they are in use. */
+  suspend fun ensureApplied(): Boolean = mutex.withLock {
+    val userId = chatModel.currentUser.value?.userId ?: return@withLock false
+    val current = SentinelApi.getUserServers(userId) ?: return@withLock false
     val builtInHash = hash(servers)
-    if (!mustApply(prefs().getString(PREF_HASH, null), builtInHash, isApplied(current))) return@withLock
+    if (!mustApply(prefs().getString(PREF_HASH, null), builtInHash, isApplied(current))) return@withLock true
     Log.i(TAG, "BuiltInServers: applying the built-in servers again")
     applyLocked()
   }
