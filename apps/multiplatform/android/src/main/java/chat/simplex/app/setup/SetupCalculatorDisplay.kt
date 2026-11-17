@@ -169,7 +169,7 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
   private fun Strength(strength: CodeStrength) {
     val weak = strength == CodeStrength.WEAK
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      StrengthBar(strength.bar, if (weak) SetupColors.Warning else SetupColors.Gold, SetupColors.LightBarEmpty)
+      StrengthBar(strength.bar, if (weak) SetupColors.LightWarning else SetupColors.Gold, SetupColors.LightBarEmpty)
       val level = when (strength) {
         CodeStrength.NONE, CodeStrength.WEAK -> R.string.setup_strength_weak
         CodeStrength.MEDIUM -> R.string.setup_strength_medium
@@ -178,7 +178,7 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
       val label = buildAnnotatedString {
         append(setupString(R.string.setup_strength_label))
         append(" ")
-        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = if (weak) SetupColors.Warning else SetupColors.LightGoldText)) {
+        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = if (weak) SetupColors.LightWarning else SetupColors.LightGoldText)) {
           append(setupString(level))
         }
       }

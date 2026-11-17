@@ -42,6 +42,8 @@ object SetupColors {
   val LightBarEmpty = Color(0xFFE6E6E8)
   val LightGoldText = Color(0xFF6B5317)
   val LightGoldIcon = Color(0xFF8C6D1F)
+  // "Weak" on the white display: 5.2:1 against white (at least 4.5:1), where Warning has 2.3:1
+  val LightWarning = Color(0xFFC2410C)
 }
 
 /** Headings and the "SENTINEL X" wordmark. */
