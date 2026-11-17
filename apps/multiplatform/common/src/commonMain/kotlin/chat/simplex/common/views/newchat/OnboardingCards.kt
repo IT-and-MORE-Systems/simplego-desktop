@@ -59,7 +59,8 @@ fun hasConversations(chats: List<Chat>): Boolean =
       is ChatInfo.Direct -> !c.contact.chatDeleted && !c.contact.isContactCard
       is ChatInfo.Group -> true
       is ChatInfo.ContactRequest -> false
-      is ChatInfo.ContactConnection -> false
+      // SENTINEL X: the pending support request is shown in the list, not hidden behind the cards
+      is ChatInfo.ContactConnection -> c.contactConnection.pccConnId == SentinelSupport.pendingConnectionId.value
       is ChatInfo.InvalidJSON -> false
     }
   }
