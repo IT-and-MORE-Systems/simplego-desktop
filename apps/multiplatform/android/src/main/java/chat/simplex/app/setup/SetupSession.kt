@@ -13,7 +13,7 @@ import kotlinx.coroutines.*
  * setup then starts again from the activation code.
  */
 object SetupSession {
-  enum class Page { WELCOME, PROTECTION, NAME, CODE, WEAK_CODE, MISMATCH, ACTIVATION_CODE, WORKING, FINISH, ERROR }
+  enum class Page { WELCOME, PROTECTION, NAME, CODE, WEAK_CODE, MISMATCH, ACTIVATION_CODE, WORKING, NOTIFICATIONS, FINISH, ERROR }
 
   /** The calculator in setup mode: which entry of the personal code it asks for. */
   enum class CalculatorStep { NONE, SET, CONFIRM }

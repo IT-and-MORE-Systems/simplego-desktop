@@ -147,7 +147,7 @@ private fun commitSetup(context: Context) {
     }
     if (ok) {
       SetupSession.committed = true
-      SetupSession.page.value = Page.FINISH
+      SetupSession.page.value = if (SetupNotifications.shouldAsk(context)) Page.NOTIFICATIONS else Page.FINISH
     } else {
       SetupSession.page.value = Page.ERROR
     }
@@ -170,6 +170,8 @@ private fun SetupView(
       Page.NAME -> Page.PROTECTION
       Page.CODE -> Page.NAME
       Page.WEAK_CODE, Page.MISMATCH, Page.ACTIVATION_CODE -> Page.CODE
+      // After the commit point: as "Später in den Einstellungen"
+      Page.NOTIFICATIONS -> Page.FINISH
       Page.FINISH -> return start()
       Page.WORKING, Page.ERROR -> return
     }
@@ -201,6 +203,7 @@ private fun SetupView(
     Page.WORKING -> SetupScreen(primary = null, onPrimary = {}, gap = 0.dp) {
       CircularProgressIndicator(Modifier.size(32.dp), color = SetupColors.Gold, strokeWidth = 3.dp)
     }
+    Page.NOTIFICATIONS -> NotificationsPage { SetupSession.page.value = Page.FINISH }
     Page.FINISH -> FinishPage(start)
     Page.ERROR -> MessagePage(
       SetupIcons.Shield,

@@ -49,6 +49,7 @@ object SetupIcons {
   )
   val Check = icon(24f, 2.2f, "M20 6L9 17l-5-5")
   val Shield = icon(24f, 1.8f, "M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6l8-3z", "M12 8.5v4M12 15.5h0")
+  val Bell = icon(24f, 1.6f, "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z", "M10 20.5a2 2 0 0 0 4 0")
   val Bulb = icon(24f, 1.8f, "M12 3a6 6 0 0 1 6 6c0 3.5-2.5 5-3 7h-6c-.5-2-3-3.5-3-7a6 6 0 0 1 6-6zM9.5 20h5")
 
   private fun icon(viewport: Float, strokeWidth: Float, vararg paths: String) =
