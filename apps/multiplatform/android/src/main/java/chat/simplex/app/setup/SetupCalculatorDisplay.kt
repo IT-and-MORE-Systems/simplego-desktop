@@ -28,7 +28,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
@@ -61,6 +65,7 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
     this.strength.value = strength
     val setupMode = step != CalculatorStep.NONE
     if (setupMode && header.childCount == 0) {
+      installOwners(activity)
       header.addView(composeView(activity) { Header() })
       footer.addView(composeView(activity) { Footer() })
       (header.parent as? ViewGroup)?.let { installInsets(activity, header, it, display) }
@@ -208,29 +213,38 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
   }
 }
 
-/**
- * A ComposeView inside the calculator, a plain Activity without the lifecycle and saved state
- * owners that Compose needs: it gets its own, resumed while the view is attached.
- */
-private fun composeView(activity: Activity, content: @Composable () -> Unit): ComposeView {
-  val owner = ViewOwner()
-  return ComposeView(activity).apply {
-    setViewTreeLifecycleOwner(owner)
-    setViewTreeSavedStateRegistryOwner(owner)
+private fun composeView(activity: Activity, content: @Composable () -> Unit): ComposeView =
+  ComposeView(activity).apply {
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
-    addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-      override fun onViewAttachedToWindow(v: View) {}
-      override fun onViewDetachedFromWindow(v: View) = owner.destroy()
-    })
     setContent { SetupLocale(content) }
   }
+
+/**
+ * Compose looks for the lifecycle, view model store and saved state owners from the root view
+ * of the window up (the calculator's DragLayout), also for the recomposer of the window. The
+ * calculator is a plain Activity without them, so its decor view gets its own, before the
+ * first ComposeView is attached. They stay resumed until the decor view is detached, when the
+ * activity is destroyed.
+ */
+private fun installOwners(activity: Activity) {
+  val decor = activity.window.decorView
+  if (decor.findViewTreeLifecycleOwner() != null) return
+  val owner = WindowOwner()
+  decor.setViewTreeLifecycleOwner(owner)
+  decor.setViewTreeViewModelStoreOwner(owner)
+  decor.setViewTreeSavedStateRegistryOwner(owner)
+  decor.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+    override fun onViewAttachedToWindow(v: View) {}
+    override fun onViewDetachedFromWindow(v: View) = owner.destroy()
+  })
 }
 
-private class ViewOwner : LifecycleOwner, SavedStateRegistryOwner {
+private class WindowOwner : LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
   private val registry = LifecycleRegistry(this)
   private val savedState = SavedStateRegistryController.create(this)
 
   override val lifecycle: Lifecycle get() = registry
+  override val viewModelStore = ViewModelStore()
   override val savedStateRegistry: SavedStateRegistry get() = savedState.savedStateRegistry
 
   init {
@@ -240,5 +254,6 @@ private class ViewOwner : LifecycleOwner, SavedStateRegistryOwner {
 
   fun destroy() {
     registry.currentState = Lifecycle.State.DESTROYED
+    viewModelStore.clear()
   }
 }
