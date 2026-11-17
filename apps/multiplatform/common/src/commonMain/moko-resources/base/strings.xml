@@ -2985,4 +2985,7 @@
   <string name="sx_address_learn_delete">You can delete it at any time; existing contacts stay.</string>
   <string name="sx_one_time_learn_title">One-time link for one person</string>
   <string name="sx_one_time_learn_text">A one-time link is for exactly one person. It is the safest way for a new contact.</string>
+  <!-- SENTINEL X: notifications allowed later from the settings -->
+  <string name="sx_notifications_permission_hint">Notifications are not allowed. You only notice new messages when you open the messenger.</string>
+  <string name="sx_notifications_permission_allow">Allow notifications</string>
 </resources>

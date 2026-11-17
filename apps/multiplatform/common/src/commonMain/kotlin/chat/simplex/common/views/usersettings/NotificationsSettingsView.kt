@@ -55,6 +55,7 @@ fun NotificationsSettingsLayout(
       }
     }
     // SENTINEL X: no hint that asks for the battery exception, it is granted at delivery
+    NotificationsPermissionHint()
     SectionBottomSpacer()
   }
 }

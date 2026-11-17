@@ -2761,4 +2761,6 @@
     <string name="sx_address_learn_delete">Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <string name="sx_one_time_learn_title">Einmal-Link für eine Person</string>
     <string name="sx_one_time_learn_text">Ein Einmal-Link ist für genau eine Person. Er ist der sicherste Weg für einen neuen Kontakt.</string>
+    <string name="sx_notifications_permission_hint">Mitteilungen sind nicht erlaubt. Neue Nachrichten bemerken Sie erst, wenn Sie den Messenger öffnen.</string>
+    <string name="sx_notifications_permission_allow">Mitteilungen erlauben</string>
 </resources>
