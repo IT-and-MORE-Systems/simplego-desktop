@@ -19,7 +19,8 @@
  * display, updated in redisplayFormula() and onResume(); the label of the decimal point button
  * taken from KeyMaps and updated in onResume(); outside setup mode the display below the
  * status bar, the main layout above the navigation bar and the history between both bars where
- * Android draws edge to edge.
+ * Android draws edge to edge; the base context and the default locale in the system language
+ * (SystemLocale).
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -45,6 +46,7 @@ import android.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.content.ClipData;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -366,6 +368,11 @@ public class Calculator extends Activity
             // Request evaluation when we know display width.
             mResultText.setShouldEvaluateResult(CalculatorResult.SHOULD_REQUIRE, this);
         }
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(SystemLocale.attach(this, newBase));
     }
 
     @Override
