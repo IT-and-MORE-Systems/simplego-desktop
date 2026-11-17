@@ -137,6 +137,7 @@ actual class VideoPlayer actual constructor(
   }
 
   override fun play(resetOnEnd: Boolean) {
+    if (!vlcAvailableOrAlert()) return
     if (progress.value == duration.value) {
       progress.value = 0
     }
@@ -173,13 +174,16 @@ actual class VideoPlayer actual constructor(
     CoroutineScope(playerThread.asCoroutineDispatcher()).launch {
       if (isReleased.get()) return@launch
       isReleased.set(true)
-      if (player.isPlaying) {
-        player.stop()
-      }
-      if (usePool) {
-        putPlayer(mediaPlayerComponent)
-      } else {
-        player.release()
+      // SENTINEL X: without VLC no player was created, and touching it would try to create one
+      if (vlcAvailable) {
+        if (player.isPlaying) {
+          player.stop()
+        }
+        if (usePool) {
+          putPlayer(mediaPlayerComponent)
+        } else {
+          player.release()
+        }
       }
       if (remove) {
         VideoPlayerHolder.players.remove(uri to gallery)
@@ -193,6 +197,8 @@ actual class VideoPlayer actual constructor(
   private fun setPreviewAndDuration() {
     // It freezes main thread, doing it in IO thread
     CoroutineScope(Dispatchers.IO).launch {
+      // SENTINEL X: without VLC keep the preview and duration from the message
+      if (!vlcAvailable) return@launch
       val previewAndDuration = VideoPlayerHolder.previewsAndDurations.getOrPut(uri) { getBitmapFromVideo(defaultPreview, uri, withAlertOnException = false) }
       withContext(Dispatchers.Main) {
         preview.value = previewAndDuration.preview ?: defaultPreview
@@ -219,6 +225,9 @@ actual class VideoPlayer actual constructor(
     }
 
     suspend fun getBitmapFromVideo(defaultPreview: ImageBitmap?, uri: URI?, withAlertOnException: Boolean = true): VideoPlayerInterface.PreviewAndDuration = withContext(previewThread.asCoroutineDispatcher()) {
+      if (!(if (withAlertOnException) vlcAvailableOrAlert() else vlcAvailable)) {
+        return@withContext VideoPlayerInterface.PreviewAndDuration(preview = defaultPreview, timestamp = 0L, duration = 0L)
+      }
       val mediaComponent = getOrCreateHelperPlayer()
       val player = mediaComponent.mediaPlayer()
       if (uri == null || !uri.toFile().exists()) {
@@ -267,7 +276,8 @@ actual class VideoPlayer actual constructor(
     // Reads container metadata to tell whether there is a video track at all, without decoding a frame.
     // libvlc signals the end of parsing with an event, so no polling or frame-decoding budget is needed.
     suspend fun hasVideoTrack(uri: URI): Boolean = withContext(previewThread.asCoroutineDispatcher()) {
-      if (!uri.toFile().exists()) return@withContext false
+      // SENTINEL X: without VLC the content cannot be read, so the file is sent as a file
+      if (!uri.toFile().exists() || !vlcAvailable) return@withContext false
       val media = try {
         vlcPreviewFactory.media().newMedia(uri.toFile().absolutePath)
       } catch (e: Exception) {
