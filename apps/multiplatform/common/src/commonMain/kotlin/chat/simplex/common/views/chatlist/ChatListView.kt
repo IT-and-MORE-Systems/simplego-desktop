@@ -184,12 +184,8 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
     if (noticesShown) return@LaunchedEffect
     // SENTINEL X: no automatic What's New after updates; the call still records the current version
     shouldShowWhatsNew(chatModel)
-    val showUpdatedConditions = chatModel.conditions.value.conditionsAction?.shouldShowNotice ?: false
-    if (showUpdatedConditions) {
-      delay(1000L)
-      noticesShown = true
-      ModalManager.center.showCustomModal { close -> WhatsNewView(close = close, updatedConditions = showUpdatedConditions) }
-    }
+    // SENTINEL X: no "updated conditions" notice; the operators are off, the app uses only its
+    // built-in servers and accepts no operator conditions
   }
 
   if (appPlatform.isDesktop) {
