@@ -17,7 +17,9 @@
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
  * in redisplayFormula() and onEquals(); areas of the formula hook above and below the
  * display, updated in redisplayFormula() and onResume(); the label of the decimal point button
- * taken from KeyMaps and updated in onResume().
+ * taken from KeyMaps and updated in onResume(); outside setup mode the display below the
+ * status bar, the main layout above the navigation bar and the history between both bars where
+ * Android draws edge to edge.
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -53,6 +55,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;
@@ -286,6 +291,11 @@ public class Calculator extends Activity
     // Whether the display is one line.
     private boolean mIsOneLine;
 
+    // Insets of the system bars where the calculator is drawn edge to edge, see applySystemBarInsets()
+    private int mStatusBarTop;
+    private int mNavigationBarBottom;
+    private int mDisplayPaddingTop;
+
     /**
      * Map the old saved state to a new state reflecting requested result reevaluation.
      */
@@ -424,6 +434,13 @@ public class Calculator extends Activity
         mDragLayout.removeDragCallback(this);
         mDragLayout.addDragCallback(this);
         mDragLayout.setCloseCallback(this);
+        mDisplayPaddingTop = mDisplayView.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(mDragLayout, (v, insets) -> {
+            mStatusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            mNavigationBarBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+            applySystemBarInsets();
+            return insets;
+        });
 
         mFormulaText.setOnContextMenuClickListener(mOnFormulaContextMenuClickListener);
         mFormulaText.setOnDisplayMemoryOperationsListener(mOnDisplayMemoryOperationsListener);
@@ -916,6 +933,38 @@ public class Calculator extends Activity
         }
         hook.updateViews(this, (ViewGroup) header, (ViewGroup) footer, mDisplayView, formula,
                 formulaGroupingSeparator(), formulaDecimalSeparator());
+        applySystemBarInsets();
+    }
+
+    /**
+     * Where Android draws the calculator edge to edge (target SDK 36 on Android 16 and later,
+     * which ignores the theme's opt-out), keeps it clear of the system bars as the setup display
+     * of the formula hook does in setup mode: the display starts below the status bar, with dark
+     * status bar icons on its white background, and the main layout ends above the navigation
+     * bar, with the keypad colour behind it; the history between both bars. In setup mode the
+     * hook's header starts below the status bar instead and the hook sets the rest. Elsewhere
+     * the insets are 0.
+     */
+    private void applySystemBarInsets() {
+        findViewById(R.id.history_frame).setPadding(0, mStatusBarTop, 0, mNavigationBarBottom);
+        final View header = findViewById(R.id.formula_hook_header);
+        final boolean setupMode = header != null && header.getVisibility() == View.VISIBLE;
+        mDisplayView.setPadding(mDisplayView.getPaddingLeft(),
+                setupMode ? mDisplayPaddingTop : mDisplayPaddingTop + mStatusBarTop,
+                mDisplayView.getPaddingRight(), mDisplayView.getPaddingBottom());
+        if (setupMode) {
+            return;
+        }
+        mMainCalculator.setPadding(mMainCalculator.getPaddingLeft(), mMainCalculator.getPaddingTop(),
+                mMainCalculator.getPaddingRight(), mNavigationBarBottom);
+        if (mNavigationBarBottom > 0) {
+            mMainCalculator.setBackgroundColor(
+                    ContextCompat.getColor(this, R.color.pad_numeric_background_color));
+        }
+        if (mStatusBarTop > 0) {
+            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                    .setAppearanceLightStatusBars(true);
+        }
     }
 
     private static char formulaGroupingSeparator() {
