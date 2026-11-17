@@ -3,7 +3,6 @@ package chat.simplex.app.setup
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -34,6 +33,7 @@ import chat.simplex.app.R
 import chat.simplex.app.TAG
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.app.setup.SetupSession.Page
+import chat.simplex.app.unlock.ScreenCapture
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.platform.Log
 import chat.simplex.common.views.mkValidName
@@ -54,7 +54,7 @@ class SetupActivity : ComponentActivity() {
       return
     }
     // The name and the setup state are not for screenshots or the recents screen
-    window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+    ScreenCapture.secure(window)
     enableEdgeToEdge(SystemBarStyle.dark(AndroidColor.TRANSPARENT), SystemBarStyle.dark(AndroidColor.TRANSPARENT))
     setContent {
       MaterialTheme(colors = darkColors(primary = SetupColors.Gold, background = SetupColors.Background, surface = SetupColors.Card)) {

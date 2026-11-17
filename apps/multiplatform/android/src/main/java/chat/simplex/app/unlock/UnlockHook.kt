@@ -124,7 +124,7 @@ class UnlockHook(
   ) {
     val code = UnlockCode.normalize(formula, groupingSeparator, decimalSeparator)
     setupDisplay.update(activity, header, footer, display, SetupSession.calculatorStep, SetupCode.strength(code))
-    RecentsPreview.update(activity, RecentsPreview.isCodeShaped(code, setupMode))
+    RecentsPreview.update(activity)
   }
 
   /** Drops a check in progress and a pending "=", for example when the messenger is locked. */

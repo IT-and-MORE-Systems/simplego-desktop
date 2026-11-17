@@ -1,5 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.compose")
@@ -7,6 +9,15 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// SENTINEL X keys of the git-ignored local.properties (buildSrc, package sentinelx.build)
+val sentinelxLocalProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.isFile) file.inputStream().use { load(it) }
+}
+val sentinelxAllowScreenCapture = sentinelx.build.ScreenCapture.parse(
+    sentinelxLocalProperties.getProperty(sentinelx.build.ScreenCapture.KEY)
+)
 
 android {
     compileSdk = 36
@@ -57,8 +68,11 @@ android {
             manifestPlaceholders["app_name"] = rootProject.extra["app.name"] as String
             // Provider can"t be the same for different apps on the same device
             manifestPlaceholders["provider_authorities"] = "app.numeris.calculator${rootProject.extra["application_id.suffix"]}.provider"
+            // Also staging, which starts from debug
+            buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "$sentinelxAllowScreenCapture")
         }
         release {
+            buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "false")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -167,6 +181,12 @@ gradle.taskGraph.whenReady {
     // `isBundle` above is derived from the whole invocation, so a bundle in it disables abi splits
     if (apkTaskPaths.any { hasTask(it) } && bundleTaskPaths.any { hasTask(it) }) {
         throw GradleException("Build the apks and the bundle in separate invocations, the bundle disables abi splits")
+    }
+    val buildsRelease = allTasks.any { it.project.path == projectPath && it.name.contains("Release") }
+    try {
+        sentinelx.build.ScreenCapture.checkRelease(sentinelxAllowScreenCapture, buildsRelease)
+    } catch (e: IllegalStateException) {
+        throw GradleException(e.message ?: "", e)
     }
 }
 
