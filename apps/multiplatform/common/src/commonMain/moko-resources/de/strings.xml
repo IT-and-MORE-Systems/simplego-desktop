@@ -2763,4 +2763,9 @@
     <string name="sx_one_time_learn_text">Ein Einmal-Link ist für genau eine Person. Er ist der sicherste Weg für einen neuen Kontakt.</string>
     <string name="sx_notifications_permission_hint">Mitteilungen sind nicht erlaubt. Neue Nachrichten bemerken Sie erst, wenn Sie den Messenger öffnen.</string>
     <string name="sx_notifications_permission_allow">Mitteilungen erlauben</string>
+    <string name="sx_server_role_messages">Nachrichten</string>
+    <string name="sx_server_role_files">Dateien</string>
+    <string name="sx_servers_none">Keine Server</string>
+    <string name="sx_servers_test">Server testen</string>
+    <string name="sx_server_test_passed">Test bestanden</string>
 </resources>

@@ -2988,4 +2988,10 @@
   <!-- SENTINEL X: notifications allowed later from the settings -->
   <string name="sx_notifications_permission_hint">Notifications are not allowed. You only notice new messages when you open the messenger.</string>
   <string name="sx_notifications_permission_allow">Allow notifications</string>
+  <!-- SENTINEL X: read-only server list -->
+  <string name="sx_server_role_messages">Messages</string>
+  <string name="sx_server_role_files">Files</string>
+  <string name="sx_servers_none">No servers</string>
+  <string name="sx_servers_test">Test servers</string>
+  <string name="sx_server_test_passed">Test passed</string>
 </resources>

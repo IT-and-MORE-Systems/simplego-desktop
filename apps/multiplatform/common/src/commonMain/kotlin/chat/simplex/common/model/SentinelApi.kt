@@ -35,4 +35,12 @@ object SentinelApi {
     logBad("setUserServers", r)
     return false
   }
+
+  /** The existing server test: null if it passed; throws if the core sent no test result. */
+  suspend fun testServer(userId: Long, server: String): ProtocolTestFailure? {
+    val r = send(CC.APITestProtoServer(userId, server))
+    if (r is API.Result && r.res is CR.ServerTestResult) return r.res.testFailure
+    logBad("testServer", r)
+    throw Exception("testServer: ${r.responseType}")
+  }
 }
