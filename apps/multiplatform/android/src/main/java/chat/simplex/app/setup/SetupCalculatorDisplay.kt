@@ -2,8 +2,10 @@ package chat.simplex.app.setup
 
 import android.app.Activity
 import android.graphics.drawable.Drawable
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -39,6 +41,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import chat.simplex.app.R
 import chat.simplex.app.setup.SetupSession.CalculatorStep
+import com.android.calculator2.R as CalcR
 
 /**
  * The display of the calculator in setup mode, as in CodeEingabe.dc.html and
@@ -48,6 +51,13 @@ import chat.simplex.app.setup.SetupSession.CalculatorStep
  * strength bar (step 1) or the note that the first code is not shown (step 2). The formula
  * and the keypad stay the calculator's own. Outside setup mode both areas are hidden and the
  * calculator looks as always.
+ *
+ * Keypad: the number and operator keys keep exactly the height they have outside setup mode.
+ * As in CodeEingabe.dc.html and CodeBestaetigen.dc.html, setup mode shows neither the advanced
+ * row (where it is stacked above the number pad, on tall screens) nor the calculator's toolbar
+ * (DEG/RAD, overflow) nor its result line, and the formula sits at the bottom of the display;
+ * the keypad gets the height the weights of the main layout give it outside setup mode, and the
+ * display takes the rest, so header and footer take their space from the display area.
  *
  * Insets: the calculator draws edge to edge where Android enforces it (target SDK 36 on
  * Android 16 and later). In setup mode the header starts below the status bar inset, the
@@ -101,6 +111,26 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
     private val displayElevation = display.elevation
     private var lightStatusBar: Boolean? = null
 
+    // The children of the main layout that share its height by weight outside setup mode: the
+    // advanced pad where it is stacked above the number pad, and the child that holds the
+    // number pad (its row, or the pager of the pads on smaller screens)
+    private val advanced: View? = main.findViewById<View>(CalcR.id.pad_advanced)?.takeIf { it.parent === main }
+    private val keypad: View? = generateSequence(main.findViewById<View>(CalcR.id.pad_numeric)) { it.parent as? View }
+      .firstOrNull { it.parent === main }
+    private val keypadParams = (keypad?.layoutParams as? LinearLayout.LayoutParams)?.let { LinearLayout.LayoutParams(it) }
+    private val displayParams = (display.layoutParams as? LinearLayout.LayoutParams)?.let { LinearLayout.LayoutParams(it) }
+    private val toolbar: View? = display.findViewById(CalcR.id.toolbar)
+    private val toolbarHeight = toolbar?.layoutParams?.height ?: 0
+    private val result: View? = display.findViewById(CalcR.id.result)
+    private val resultHeight = result?.layoutParams?.height ?: 0
+    private val displayGravity = (display as? LinearLayout)?.gravity
+
+    init {
+      main.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+        if (setupMode && updateKeypadHeight()) main.post { keypad?.requestLayout() }
+      }
+    }
+
     fun apply(activity: Activity) {
       val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
       if (setupMode) {
@@ -108,6 +138,14 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
         main.setBackgroundColor(ContextCompat.getColor(activity, com.android.calculator2.R.color.pad_numeric_background_color))
         // The white display continues into the keypad without the display's shadow
         display.elevation = 0f
+        if (keypad != null && keypadParams != null && displayParams != null && toolbar != null && result != null) {
+          toolbar.layoutParams = toolbar.layoutParams.apply { height = 0 }
+          result.layoutParams = result.layoutParams.apply { height = 0 }
+          (display as? LinearLayout)?.gravity = Gravity.BOTTOM
+          advanced?.visibility = View.GONE
+          display.layoutParams = LinearLayout.LayoutParams(displayParams).apply { height = 0; weight = 1f }
+          if (updateKeypadHeight()) keypad.requestLayout()
+        }
         if (statusBarTop > 0) {
           if (lightStatusBar == null) lightStatusBar = controller.isAppearanceLightStatusBars
           controller.isAppearanceLightStatusBars = true
@@ -116,9 +154,57 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
         main.setPadding(main.paddingLeft, main.paddingTop, main.paddingRight, paddingBottom)
         main.background = background
         display.elevation = displayElevation
+        if (keypad != null && keypadParams != null && displayParams != null && toolbar != null && result != null) {
+          toolbar.layoutParams = toolbar.layoutParams.apply { height = toolbarHeight }
+          result.layoutParams = result.layoutParams.apply { height = resultHeight }
+          displayGravity?.let { (display as? LinearLayout)?.gravity = it }
+          advanced?.visibility = View.VISIBLE
+          display.layoutParams = LinearLayout.LayoutParams(displayParams)
+          keypad.layoutParams = LinearLayout.LayoutParams(keypadParams)
+        }
         lightStatusBar?.let { controller.isAppearanceLightStatusBars = it }
         lightStatusBar = null
       }
+    }
+
+    /**
+     * Sets the keypad row to the height LinearLayout gives it outside setup mode, computed as
+     * LinearLayout distributes the height left by the display among the weighted children.
+     * Returns whether the height changed; nothing before the main layout has its size.
+     */
+    fun updateKeypadHeight(): Boolean {
+      val keypad = keypad ?: return false
+      val keypadParams = keypadParams ?: return false
+      val height = main.height - main.paddingTop - main.paddingBottom
+      val width = main.width - main.paddingLeft - main.paddingRight
+      if (height <= 0 || width <= 0) return false
+      // The display outside setup mode: as now, plus its toolbar, its single line result (the
+      // minimum height the result sets itself) and the status bar padding the calculator gives
+      // it there
+      display.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+      val resultLine = result?.minimumHeight ?: 0
+      var excess = height - (display.measuredHeight + toolbarHeight + resultLine + statusBarTop)
+      val weighted = (0 until main.childCount).map { main.getChildAt(it) }.mapNotNull { child ->
+        when (child) {
+          keypad -> child to keypadParams.weight
+          advanced -> child to (child.layoutParams as LinearLayout.LayoutParams).weight
+          else -> null
+        }
+      }
+      var weights = weighted.sumOf { it.second.toDouble() }.toFloat()
+      var keypadHeight = 0
+      for ((child, weight) in weighted) {
+        if (weight <= 0f) continue
+        val share = (weight * excess / weights).toInt()
+        excess -= share
+        weights -= weight
+        if (child === keypad) keypadHeight = share + keypadParams.height.coerceAtLeast(0)
+      }
+      if (keypadHeight <= 0) return false
+      val current = keypad.layoutParams as LinearLayout.LayoutParams
+      if (current.height == keypadHeight && current.weight == 0f) return false
+      keypad.layoutParams = LinearLayout.LayoutParams(current).apply { this.height = keypadHeight; weight = 0f }
+      return true
     }
   }
 
