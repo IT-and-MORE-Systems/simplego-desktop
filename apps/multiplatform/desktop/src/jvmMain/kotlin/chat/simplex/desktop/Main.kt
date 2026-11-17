@@ -11,15 +11,12 @@ import androidx.compose.ui.input.pointer.*
 import chat.simplex.common.acquireSingleInstance
 import chat.simplex.common.installOpenUriHandler
 import chat.simplex.common.linkFromArgs
-import chat.simplex.common.model.ChatController.appPrefs
-import chat.simplex.common.model.size
 import chat.simplex.common.platform.*
 import chat.simplex.common.platform.DesktopPlatform
 import chat.simplex.common.showApp
 import chat.simplex.common.singleInstanceLock
 import chat.simplex.common.startShowFileWatcher
 import chat.simplex.common.views.helpers.*
-import chat.simplex.common.views.onboarding.OnboardingStage
 import kotlinx.coroutines.*
 import java.io.File
 
@@ -37,7 +34,6 @@ fun main(args: Array<String>) {
     //System.setProperty("skiko.renderApi", "SOFTWARE")
     initHaskell()
     runMigrations()
-    setupUpdateChecker()
     initApp()
     registerLinkSchemes()
     tmpDir.deleteRecursively()
@@ -71,31 +67,7 @@ private fun initHaskell() {
   //discoverVlcLibs(File(File(vlcDir, "vlc"), "plugins").absolutePath)
   initHS()
 
-  platform = object: PlatformInterface {
-    @Composable
-    override fun desktopShowAppUpdateNotice() {
-      fun showNoticeIfNeeded() {
-        if (
-          !chatModel.controller.appPrefs.appUpdateNoticeShown.get()
-          && chatModel.controller.appPrefs.onboardingStage.get() == OnboardingStage.OnboardingComplete
-          && chatModel.chats.size > 3
-        ) {
-          appPrefs.appUpdateNoticeShown.set(true)
-          showAppUpdateNotice()
-        }
-      }
-      // Will show notice if chats were loaded before that moment and number of chats > 3
-      LaunchedEffect(Unit) {
-        showNoticeIfNeeded()
-      }
-      // Will show notice if chats were loaded later (a lot of chats/slow query) and number of chats > 3
-      KeyChangeEffect(chatModel.chats.size) { oldSize ->
-        if (oldSize == 0) {
-          showNoticeIfNeeded()
-        }
-      }
-    }
-  }
+  platform = object: PlatformInterface {}
 }
 
 private fun windowsLoadRequiredLibs(libsTmpDir: File, vlcDir: File) {
