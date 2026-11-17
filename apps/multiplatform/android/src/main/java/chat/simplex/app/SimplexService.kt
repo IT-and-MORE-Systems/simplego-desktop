@@ -427,6 +427,7 @@ class SimplexService: Service() {
 
     private fun getPreferences(context: Context): SharedPreferences = context.getSharedPreferences(SHARED_PREFS_ID, Context.MODE_PRIVATE)
 
+    @Suppress("UNUSED_PARAMETER")
     fun showBackgroundServiceNoticeIfNeeded(showOffAlert: Boolean = true) {
       val appPrefs = ChatController.appPrefs
       val mode = appPrefs.notificationsMode.get()
@@ -434,37 +435,14 @@ class SimplexService: Service() {
       // Nothing to do if mode is OFF. Can be selected on on-boarding stage
       if (mode == NotificationsMode.OFF) return
 
-      if (!appPrefs.backgroundServiceNoticeShown.get()) {
-        // the branch for the new users who have never seen service notice
-        if (!mode.requiresIgnoringBattery || isBackgroundAllowed()) {
-          showBGServiceNotice(mode)
-        } else if (isBackgroundRestricted()) {
-          showBGServiceNoticeSystemRestricted(mode, showOffAlert)
-        } else if (!isIgnoringBatteryOptimizations()) {
-          showBGServiceNoticeIgnoreOptimization(mode, showOffAlert)
-        }
-        // set both flags, so that if the user doesn't allow ignoring optimizations, the service will be disabled without additional notice
-        appPrefs.backgroundServiceNoticeShown.set(true)
-        appPrefs.backgroundServiceBatteryNoticeShown.set(true)
-      } else if (mode.requiresIgnoringBattery && isBackgroundRestricted()) {
-        // the branch for users who have app installed, and have seen the service notice,
-        // but the service is running AND system background restriction is on OR the battery optimization for the app is in RESTRICTED state
-        showBGServiceNoticeSystemRestricted(mode, showOffAlert)
-        if (!appPrefs.backgroundServiceBatteryNoticeShown.get()) {
-          appPrefs.backgroundServiceBatteryNoticeShown.set(true)
-        }
-      } else if (mode.requiresIgnoringBattery && !isIgnoringBatteryOptimizations()) {
-        // the branch for users who have app installed, and have seen the service notice,
-        // but the battery optimization for the app is in OPTIMIZED state (Android 12+) AND the service is running
-        showBGServiceNoticeIgnoreOptimization(mode, showOffAlert)
-        if (!appPrefs.backgroundServiceBatteryNoticeShown.get()) {
-          appPrefs.backgroundServiceBatteryNoticeShown.set(true)
-        }
-      } else {
-        // service or periodic mode was chosen and battery optimization is disabled
-        SimplexApp.context.schedulePeriodicServiceRestartWorker()
-        SimplexApp.context.schedulePeriodicWakeUp()
-      }
+      // SENTINEL X: the battery optimisation exception is granted at delivery with adb. The app
+      // never shows the background service notice or asks for the exception or for lifting a
+      // background restriction, and never turns the mode off for a missing exception. The
+      // workers check the exception themselves (allowToStartServiceAfterAppExit).
+      appPrefs.backgroundServiceNoticeShown.set(true)
+      appPrefs.backgroundServiceBatteryNoticeShown.set(true)
+      SimplexApp.context.schedulePeriodicServiceRestartWorker()
+      SimplexApp.context.schedulePeriodicWakeUp()
     }
 
     private fun showBGServiceNotice(mode: NotificationsMode) = AlertManager.shared.showAlert {
