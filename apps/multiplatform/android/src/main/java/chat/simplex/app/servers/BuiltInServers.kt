@@ -63,16 +63,21 @@ object BuiltInServers {
     val userId = chatModel.currentUser.value?.userId
     val current = userId?.let { SentinelApi.getUserServers(it) }
     if (current == null) {
-      Log.e(TAG, "BuiltInServers: failed")
+      logResult("failed")
       return@withLock false
     }
     if (!mustApply(prefs().getString(PREF_HASH, null), hash(servers), isApplied(current))) {
-      Log.i(TAG, "BuiltInServers: ok")
+      logResult("ok")
       return@withLock true
     }
     val applied = applyLocked()
-    Log.i(TAG, if (applied) "BuiltInServers: reapplied" else "BuiltInServers: failed")
+    logResult(if (applied) "reapplied" else "failed")
     applied
+  }
+
+  // The result only, also without the developer tools (the app's Log.i needs them), never an address
+  private fun logResult(result: String) {
+    android.util.Log.i(TAG, "BuiltInServers: $result")
   }
 
   private suspend fun applyLocked(): Boolean {
