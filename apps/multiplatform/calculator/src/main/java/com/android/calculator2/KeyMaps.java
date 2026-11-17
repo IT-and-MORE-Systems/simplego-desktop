@@ -14,7 +14,8 @@
  * limitations under the License.
  *
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
- * resource ids are not constant in a library module.
+ * resource ids are not constant in a library module; the decimal point of the output taken
+ * from the same locale as the digit grouping instead of the label of the decimal point button.
  */
 
 package com.android.calculator2;
@@ -565,8 +566,8 @@ public class KeyMaps {
             addButtonToFunMap(R.id.fun_log);
 
             // Set locale-dependent character "constants"
-            mDecimalPt =
-                DecimalFormatSymbols.getInstance().getDecimalSeparator();
+            final DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance();
+            mDecimalPt = symbols.getDecimalSeparator();
                 // We recognize this in keyboard input, even if we use
                 // a different character.
             Resources res = mActivity.getResources();
@@ -588,12 +589,16 @@ public class KeyMaps {
             sOutputForResultChar.put(')', ")");
             sOutputForResultChar.put('l', "l");
             sOutputForResultChar.put('n', "n");
-            sOutputForResultChar.put(',',
-                    String.valueOf(DecimalFormatSymbols.getInstance().getGroupingSeparator()));
+            sOutputForResultChar.put(',', String.valueOf(symbols.getGroupingSeparator()));
             sOutputForResultChar.put('\u221A', "\u221A"); // SQUARE ROOT
             sOutputForResultChar.put('\u03C0', "\u03C0"); // GREEK SMALL LETTER PI
             addButtonToOutputMap('-', R.id.op_sub);
-            addButtonToOutputMap('.', R.id.dec_point);
+            // Not the label of the decimal point button, which keeps the locale of the moment the
+            // activity was created: the default locale changes at runtime (the app language of
+            // the messenger, reset to the system language on a configuration change), and a
+            // label from another locale can equal the grouping separator, so that "123.456"
+            // could be a grouped whole number or a decimal number.
+            sOutputForResultChar.put('.', mDecimalPt == '\u066b' ? "," : String.valueOf(mDecimalPt));
             for (int i = 0; i <= 9; ++i) {
                 addButtonToOutputMap((char)('0' + i), keyForDigVal(i));
             }

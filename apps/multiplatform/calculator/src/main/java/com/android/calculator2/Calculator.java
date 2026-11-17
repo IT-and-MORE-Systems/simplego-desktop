@@ -16,7 +16,8 @@
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
  * in redisplayFormula() and onEquals(); areas of the formula hook above and below the
- * display, updated in redisplayFormula() and onResume().
+ * display, updated in redisplayFormula() and onResume(); the label of the decimal point button
+ * taken from KeyMaps and updated in onResume().
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -87,7 +88,6 @@ import java.io.ObjectInput;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutput;
 import java.io.ObjectOutputStream;
-import java.text.DecimalFormatSymbols;
 
 import static com.android.calculator2.CalculatorFormula.OnFormulaContextMenuClickListener;
 
@@ -457,6 +457,9 @@ public class Calculator extends Activity
         mMainCalculator.setImportantForAccessibility(
                 mDragLayout.isOpen() ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                         : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        // The default locale may have changed since onCreate()
+        ((TextView) findViewById(R.id.pad_numeric).findViewById(R.id.dec_point))
+                .setText(getDecimalSeparator());
         updateFormulaHookViews(mainFormula());
     }
 
@@ -1598,12 +1601,11 @@ public class Calculator extends Activity
     }
 
     /**
-     * Since we only support LTR format, using the RTL comma does not make sense.
+     * The decimal point as KeyMaps writes it in the formula and the result, in the current
+     * locale. Since we only support LTR format, KeyMaps replaces the RTL comma with ",".
      */
     private String getDecimalSeparator() {
-        final char defaultSeparator = DecimalFormatSymbols.getInstance().getDecimalSeparator();
-        final char rtlComma = '\u066b';
-        return defaultSeparator == rtlComma ? "," : String.valueOf(defaultSeparator);
+        return KeyMaps.translateResult(".");
     }
 
     /**
