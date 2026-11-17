@@ -85,8 +85,12 @@ fun showApp() {
 private fun ApplicationScope.AppWindow(closedByError: MutableState<Boolean>) {
   // Creates file if not exists; comes with proper defaults
   val state = getStoredWindowState()
+  // SENTINEL X: the window starts maximized on every start. It stays decorated on purpose: an undecorated
+  // window in WindowPlacement.Maximized can cover the whole screen like fullscreen on Linux (compose-multiplatform
+  // issue 1553), which would hide the shell bars. The title bar is hidden by the compositor rule for this app_id.
+  // The stored geometry is only the floating size and position used after leaving the maximized state.
   val windowState: WindowState = rememberWindowState(
-    placement = WindowPlacement.Floating,
+    placement = WindowPlacement.Maximized,
     width = state.width.dp,
     height = state.height.dp,
     position = WindowPosition(state.x.dp, state.y.dp)
@@ -94,12 +98,15 @@ private fun ApplicationScope.AppWindow(closedByError: MutableState<Boolean>) {
 
   val storingJob: MutableState<Job> = remember { mutableStateOf(Job()) }
   LaunchedEffect(
+    windowState.placement,
     windowState.position.x.value,
     windowState.position.y.value,
     windowState.size.width.value,
     windowState.size.height.value
   ) {
     storingJob.value.cancel()
+    // SENTINEL X: Compose reports the maximized size and position too; storing them would replace the floating geometry.
+    if (windowState.placement != WindowPlacement.Floating) return@LaunchedEffect
     storingJob.value = launch {
       delay(1000L)
       storeWindowState(
