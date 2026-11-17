@@ -18,10 +18,12 @@ import java.security.MessageDigest
  * accepted. Everything goes through the existing core commands (get, validate, set user
  * servers), sent without the chat console ([SentinelApi]).
  *
- * - At the commit point of the setup, before the chat starts: [apply].
- * - After every start of the chat: [ensureApplied] applies them again if the built-in list
- *   changed (a new APK, for example with a new password) or the profile does not use exactly
- *   them. Only a hash of the applied list is stored, never the list.
+ * The core accepts the server commands only while the chat runs. So on every start of the chat,
+ * at the commit point of the setup too, [ensureApplied] runs right after the core started and
+ * before anything else (SentinelChatStart): it applies the servers again if the built-in list
+ * changed (a new APK, for example with a new password) or the profile does not use exactly
+ * them, and the chat stops again if that fails. Only a hash of the applied list is stored,
+ * never the list.
  */
 object BuiltInServers {
   data class Server(val protocol: ServerProtocol, val address: String)
@@ -52,17 +54,25 @@ object BuiltInServers {
   fun mustApply(storedHash: String?, builtInHash: String, appliedNow: Boolean): Boolean =
     storedHash != builtInHash || !appliedNow
 
-  /** Applies the built-in servers to the active profile; false on any error (none is shown). */
-  suspend fun apply(): Boolean = mutex.withLock { applyLocked() }
-
-  /** After a start of the chat: applies the built-in servers again if needed; true if they are in use. */
+  /**
+   * Checks that exactly the built-in servers are in use and applies them again if not; true if
+   * they are in use. Called on every start of the chat (SentinelChatStart), right after the core
+   * started, and before the support request. Logs only the result.
+   */
   suspend fun ensureApplied(): Boolean = mutex.withLock {
-    val userId = chatModel.currentUser.value?.userId ?: return@withLock false
-    val current = SentinelApi.getUserServers(userId) ?: return@withLock false
-    val builtInHash = hash(servers)
-    if (!mustApply(prefs().getString(PREF_HASH, null), builtInHash, isApplied(current))) return@withLock true
-    Log.i(TAG, "BuiltInServers: applying the built-in servers again")
-    applyLocked()
+    val userId = chatModel.currentUser.value?.userId
+    val current = userId?.let { SentinelApi.getUserServers(it) }
+    if (current == null) {
+      Log.e(TAG, "BuiltInServers: failed")
+      return@withLock false
+    }
+    if (!mustApply(prefs().getString(PREF_HASH, null), hash(servers), isApplied(current))) {
+      Log.i(TAG, "BuiltInServers: ok")
+      return@withLock true
+    }
+    val applied = applyLocked()
+    Log.i(TAG, if (applied) "BuiltInServers: reapplied" else "BuiltInServers: failed")
+    applied
   }
 
   private suspend fun applyLocked(): Boolean {
@@ -75,9 +85,11 @@ object BuiltInServers {
       return false
     }
     if (!SentinelApi.setUserServers(userId, target)) return false
+    // Read back: exactly our servers, the operators off
+    val after = SentinelApi.getUserServers(userId) ?: return false
+    if (!isApplied(after)) return false
     prefs().edit().putString(PREF_HASH, hash(servers)).apply()
     ChatController.getServerOperators(null)?.let { chatModel.conditions.value = it }
-    Log.i(TAG, "BuiltInServers: applied ${servers.count { it.protocol == ServerProtocol.SMP }} SMP and ${servers.count { it.protocol == ServerProtocol.XFTP }} XFTP servers")
     return true
   }
 

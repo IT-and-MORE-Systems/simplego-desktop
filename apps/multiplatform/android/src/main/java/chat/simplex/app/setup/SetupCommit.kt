@@ -18,8 +18,9 @@ import java.io.File
 
 /**
  * The commit point of the setup assistant, after the confirmation matched, in this order:
- * 1. the chat profile with the given name (the upstream create profile API), with the built-in
- *    servers set before the chat starts ([BuiltInServers]),
+ * 1. the chat profile with the given name (the upstream create profile API) and the chat
+ *    started with the built-in servers applied first ([BuiltInServers]); if they cannot be
+ *    applied the chat is stopped again and the setup shows its error page,
  * 2. the unlock code record: from here the setup counts as done,
  * 3. the activation record and its Keystore key are deleted,
  * 4. the upstream onboarding is marked as complete.
@@ -77,11 +78,8 @@ object SetupCommit {
     }
     chatModel.currentUser.value = user
     chatModel.localUserCreated.value = true
-    // The built-in servers instead of the operators, before the chat starts
-    if (!BuiltInServers.apply()) {
-      Log.e(TAG, "SetupCommit: cannot set the built-in servers")
-      return false
-    }
+    // The built-in servers before anything else: startChat applies them right after the core
+    // started (SentinelChatStart) and stops the chat again if that fails
     if (chatModel.chatRunning.value != true) {
       try {
         controller.startChat(user)
@@ -89,6 +87,19 @@ object SetupCommit {
         Log.e(TAG, "SetupCommit: cannot start the chat: ${e.javaClass.simpleName}")
         return false
       }
+      if (chatModel.chatRunning.value != true) {
+        Log.e(TAG, "SetupCommit: the built-in servers are not in use, the chat is stopped")
+        return false
+      }
+    } else if (!BuiltInServers.ensureApplied()) {
+      Log.e(TAG, "SetupCommit: the built-in servers are not in use, stopping the chat")
+      try {
+        controller.apiStopChat()
+      } catch (e: Exception) {
+        Log.e(TAG, "SetupCommit: cannot stop the chat: ${e.javaClass.simpleName}")
+      }
+      chatModel.chatRunning.value = false
+      return false
     }
     // A profile left by an interrupted earlier attempt gets the name chosen now
     if (!created && user.profile.displayName != name) {

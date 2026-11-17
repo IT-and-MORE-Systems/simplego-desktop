@@ -3,6 +3,7 @@ package chat.simplex.app.support
 import android.content.Context
 import chat.simplex.app.TAG
 import chat.simplex.app.servers.BuiltInSecrets
+import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.Log
 import chat.simplex.common.platform.androidAppContext
@@ -32,7 +33,6 @@ object SupportContact {
 
   private fun prefs() = androidAppContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-  /** Call after the built-in servers are in use, so that the request uses only them. */
   fun ensureRequested() {
     val p = prefs()
     if (p.contains(PREF_CONN_ID)) SentinelSupport.pendingConnectionId.value = p.getLong(PREF_CONN_ID, 0)
@@ -57,6 +57,8 @@ object SupportContact {
     val userId = chatModel.currentUser.value?.userId ?: return false
     val p = prefs()
     if (!p.getBoolean(PREF_SENT, false)) {
+      // The request creates a connection: only with exactly the built-in servers in use
+      if (!BuiltInServers.ensureApplied()) return false
       val plan = SentinelApi.connectPlan(userId, BuiltInSecrets.SUPPORT_ADDRESS) ?: return false
       val addressPlan = (plan.connectionPlan as? ConnectionPlan.ContactAddress)?.contactAddressPlan
       when (addressPlan) {

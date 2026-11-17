@@ -200,6 +200,8 @@ class SimplexApp: Application(), LifecycleEventObserver {
       override fun cancelAllNotifications() = NtfManager.cancelAllNotifications()
       override fun showMessage(title: String, text: String) = NtfManager.showMessage(title, text)
     }
+    // SENTINEL X: on every start of the chat, exactly the built-in servers before anything else
+    SentinelChatStart.serversInUse = { BuiltInServers.ensureApplied() }
     platform = object : PlatformInterface {
       override suspend fun androidServiceStart() {
         SimplexService.start()
@@ -254,9 +256,9 @@ class SimplexApp: Application(), LifecycleEventObserver {
       }
 
       override fun androidChatInitializedAndStarted() {
-        // SENTINEL X: after every start of the chat, exactly the built-in servers; then, only with
-        // them in use, the contact request to the support until it was sent once
-        withBGApi { if (BuiltInServers.ensureApplied()) SupportContact.ensureRequested() }
+        // SENTINEL X: the contact request to the support until it was sent once (it checks the
+        // built-in servers itself before it connects)
+        SupportContact.ensureRequested()
         // Prevents from showing "Enable notifications" alert when onboarding wasn't complete yet
         if (chatModel.controller.appPrefs.onboardingStage.get() == OnboardingStage.OnboardingComplete) {
           SimplexService.showBackgroundServiceNoticeIfNeeded()
