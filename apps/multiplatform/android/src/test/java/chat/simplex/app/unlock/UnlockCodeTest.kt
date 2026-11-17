@@ -7,6 +7,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
 class UnlockCodeTest {
   @get:Rule
@@ -87,6 +89,37 @@ class UnlockCodeTest {
     // point; such a formula stays a decimal number for the hook and never matches
     assertFalse(UnlockCode.isValid(code("735.184+962.371", '.' to '.')))
     assertFalse(UnlockCode.isActivationCode(code("482,917×305,186", ',' to ',')))
+  }
+
+  @Test
+  fun recognisesCodesInTheNumberFormatOfEverySystemLanguage() {
+    // The calculator follows the language of the phone, whatever the app language is
+    val tags = listOf(
+      "en-US", "en-GB", "de-DE", "de-AT", "de-CH", "fr-FR", "fr-CH", "it-IT", "es-ES", "pt-BR", "nl-NL",
+      "sv-SE", "nb-NO", "fi-FI", "pl-PL", "cs-CZ", "ru-RU", "uk-UA", "tr-TR", "el-GR", "ar-EG", "fa-IR",
+      "hi-IN", "bn-BD", "th-TH", "ja-JP", "zh-CN", "ko-KR"
+    )
+    for (tag in tags) {
+      val s = DecimalFormatSymbols.getInstance(Locale.forLanguageTag(tag))
+      // As KeyMaps writes the decimal point: the Arabic decimal separator is shown as ","
+      val decimal = if (s.decimalSeparator == '٫') ',' else s.decimalSeparator
+      fun number(digits: String, fraction: String = ""): String {
+        val grouped = StringBuilder()
+        digits.forEachIndexed { i, c ->
+          if (i > 0 && (digits.length - i) % 3 == 0) grouped.append(s.groupingSeparator)
+          grouped.append(s.zeroDigit + (c - '0'))
+        }
+        if (fraction.isNotEmpty()) grouped.append(decimal).append(fraction.map { s.zeroDigit + (it - '0') }.joinToString(""))
+        return grouped.toString()
+      }
+      fun code(formula: String) = UnlockCode.normalize(formula, s.groupingSeparator, decimal)
+
+      assertEquals(tag, "735184+962371", code(number("735184") + "+" + number("962371")))
+      assertTrue(tag, UnlockCode.isValid(code(number("4829") + "+" + number("3051"))))
+      assertTrue(tag, UnlockCode.isActivationCode(code(number("482917") + "×" + number("305186"))))
+      assertFalse(tag, UnlockCode.isValid(code(number("735184", "5") + "+" + number("962371"))))
+      assertFalse(tag, UnlockCode.isActivationCode(code(number("482917") + "×" + number("305186", "5"))))
+    }
   }
 
   @Test
