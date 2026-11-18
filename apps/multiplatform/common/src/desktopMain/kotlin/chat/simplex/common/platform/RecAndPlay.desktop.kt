@@ -18,9 +18,9 @@ import kotlin.math.max
 // on the render thread while vlcPreviewFactory is built on the preview thread) corrupts the ServiceLoader
 // enumeration and throws NoSuchElementException from CompoundEnumeration.nextElement.
 private val vlcFactoryLock = Any()
-internal val vlcFactory: MediaPlayerFactory by lazy { synchronized(vlcFactoryLock) { MediaPlayerFactory() } }
+internal val vlcFactory: MediaPlayerFactory by lazy { synchronized(vlcFactoryLock) { newVlcFactory() } }
 // No hardware acceleration - more secure for previews
-internal val vlcPreviewFactory: MediaPlayerFactory by lazy { synchronized(vlcFactoryLock) { MediaPlayerFactory("--avcodec-hw=none") } }
+internal val vlcPreviewFactory: MediaPlayerFactory by lazy { synchronized(vlcFactoryLock) { newVlcFactory("--avcodec-hw=none") } }
 
 // SENTINEL X: VLC comes from the system packages and can be missing. vlcj then throws on the first use
 // (UnsatisfiedLinkError, later NativeLibraryMappingException): audio playback crashed the window, and
