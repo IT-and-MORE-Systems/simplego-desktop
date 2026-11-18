@@ -388,7 +388,7 @@ private fun GlobalSettingsSection(
       },
       disabled = stopped
     )
-  } else if (!appPlatform.isAndroid) {
+  } else if (!appPlatform.isAndroid && LAPTOP_LINK_ENABLED) {
     UserPickerOptionRow(
       icon = painterResource(MR.images.ic_smartphone_300),
       text = stringResource(if (remember { chat.simplex.common.platform.chatModel.remoteHosts }.isEmpty()) MR.strings.link_a_mobile else MR.strings.linked_mobiles),
