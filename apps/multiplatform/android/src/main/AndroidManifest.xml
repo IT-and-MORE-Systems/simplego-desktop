@@ -141,6 +141,16 @@
         android:enabled="true"
         android:exported="false" />
 
+    <!-- SENTINEL X: channel names and the service notification follow the language of the phone -->
+    <receiver
+        android:name=".notifications.CalculatorNotification$LocaleChangedReceiver"
+        android:enabled="true"
+        android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.LOCALE_CHANGED" />
+      </intent-filter>
+    </receiver>
+
     <!-- SimplexService foreground service -->
     <service
         android:name=".SimplexService"

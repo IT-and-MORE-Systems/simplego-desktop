@@ -13,6 +13,7 @@ ExactCalculator app, which is licensed under the Apache License, Version 2.0.
 | File in this repository (under `src/main/res/`) | Original file | Changes |
 |---|---|---|
 | `drawable/calc_launcher_foreground.xml` | `res/drawable/ic_launcher_foreground.xml` | file renamed, content unchanged |
+| `drawable/calc_notification_icon.xml` | `res/drawable/ic_launcher_foreground.xml` | notification icon: the same path at 24 dp without the launcher scaling, filled white |
 | `mipmap-anydpi-v26/calc_launcher.xml` | `res/mipmap-anydpi/ic_launcher.xml` | renamed, resource references adapted |
 | `mipmap-anydpi-v26/calc_launcher_round.xml` | `res/mipmap-anydpi/ic_launcher_round.xml` | renamed, resource references adapted |
 | `values/calc_launcher_colors.xml` | `res/values/ic_launcher_background.xml` | color renamed |

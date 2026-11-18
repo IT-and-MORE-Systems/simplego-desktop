@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Names of the notification channels as Android shows them in the app info, in the language
+  of the phone (CalculatorNotification). Neutral names: nothing points to a messenger.
+-->
+<resources>
+    <string name="ntf_channel_background">Hintergrund</string>
+    <string name="ntf_channel_notifications">Mitteilungen</string>
+</resources>
