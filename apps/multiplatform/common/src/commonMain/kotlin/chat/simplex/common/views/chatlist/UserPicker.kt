@@ -118,7 +118,7 @@ fun UserPicker(
         } catch (e: Exception) {
           Log.e(TAG, "Error updating users ${e.stackTraceToString()}")
         }
-        if (!appPlatform.isDesktop) return@collect
+        if (!appPlatform.isDesktop || !LAPTOP_LINK_ENABLED) return@collect
         try {
           val updatedHosts = chatModel.controller.listRemoteHosts()?.sortedBy { it.hostDeviceName } ?: emptyList()
           if (remoteHosts != updatedHosts) {
@@ -132,7 +132,7 @@ fun UserPicker(
   }
   LaunchedEffect(Unit) {
     // Controller.ctrl can be null when self-destructing activates
-    if (controller.hasChatCtrl()) {
+    if (LAPTOP_LINK_ENABLED && controller.hasChatCtrl()) {
       withBGApi {
         controller.reloadRemoteHosts()
       }
@@ -177,7 +177,7 @@ fun UserPicker(
 
     @Composable
     fun FirstSection() {
-      if (remoteHosts.isNotEmpty()) {
+      if (LAPTOP_LINK_ENABLED && remoteHosts.isNotEmpty()) {
         val currentRemoteHost = remember { chatModel.currentRemoteHost }.value
         val localDeviceActive = currentRemoteHost == null && chatModel.localUserCreated.value == true
 
