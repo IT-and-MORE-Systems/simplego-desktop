@@ -499,10 +499,15 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
   if (stopped) {
     barButtons.add {
       IconButton(onClick = {
-        AlertManager.shared.showAlertMsg(
-          generalGetString(MR.strings.chat_is_stopped_indication),
-          generalGetString(MR.strings.you_can_start_chat_via_setting_or_by_restarting_the_app)
-        )
+        // SENTINEL X: after a failed server check its own message, with "Erneut versuchen"
+        if (SentinelServerCheck.showsMessage(chatStopped = true, SentinelServerCheck.failed.value)) {
+          SentinelServerCheck.showMessage()
+        } else {
+          AlertManager.shared.showAlertMsg(
+            generalGetString(MR.strings.chat_is_stopped_indication),
+            generalGetString(MR.strings.you_can_start_chat_via_setting_or_by_restarting_the_app)
+          )
+        }
       }) {
         Icon(
           painterResource(MR.images.ic_report_filled),

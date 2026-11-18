@@ -1,0 +1,104 @@
+package chat.simplex.common.model
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import chat.simplex.common.platform.Log
+import chat.simplex.common.platform.TAG
+import chat.simplex.common.platform.chatModel
+import chat.simplex.common.platform.platform
+import chat.simplex.common.ui.theme.*
+import chat.simplex.common.views.helpers.*
+import chat.simplex.res.*
+import dev.icerock.moko.resources.compose.stringResource
+
+/**
+ * SENTINEL X: the chat was stopped because the server check after its start failed
+ * ([SentinelChatStart]). Only then does "Keine Verbindung zu Ihren Servern" replace the upstream
+ * "Der Chat wurde beendet": once automatically when the check fails, and again on a tap on the
+ * red warning icon of the chat list or on the database item of the settings. "Erneut versuchen"
+ * runs the chat start again, and with it the server check. Every other reason for a stopped
+ * chat keeps the upstream text.
+ */
+object SentinelServerCheck {
+  /** True from a failed server check until the next check. */
+  val failed = mutableStateOf(false)
+
+  @Volatile
+  private var messageQueued = false
+
+  /** Whether a tap on a stopped indicator shows this message instead of the upstream one. */
+  fun showsMessage(chatStopped: Boolean, checkFailed: Boolean): Boolean = chatStopped && checkFailed
+
+  /** The result of the check on every start of the chat; a failed check shows the message once. */
+  fun checked(serversInUse: Boolean) {
+    failed.value = !serversInUse
+    if (!serversInUse) showMessage()
+  }
+
+  /** Shows the message, unless it is already shown. */
+  fun showMessage() {
+    if (messageQueued) return
+    messageQueued = true
+    AlertManager.shared.showAlertDialogButtonsColumn(
+      title = generalGetString(MR.strings.sx_server_check_failed_title),
+      text = generalGetString(MR.strings.sx_server_check_failed_text),
+      onDismissRequest = { messageQueued = false }
+    ) {
+      // A later start that passed the check (for example in the setup) makes a waiting message obsolete
+      if (!failed.value) {
+        LaunchedEffect(Unit) {
+          messageQueued = false
+          AlertManager.shared.hideAlert()
+        }
+      }
+      Box(
+        Modifier
+          .fillMaxWidth()
+          .padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF)
+          .height(56.dp)
+          .clip(RoundedCornerShape(16.dp))
+          .background(SentinelGold)
+          .clickable(role = Role.Button) {
+            messageQueued = false
+            AlertManager.shared.hideAlert()
+            retry()
+          },
+        contentAlignment = Alignment.Center
+      ) {
+        Text(
+          stringResource(MR.strings.sx_server_check_failed_retry),
+          color = SentinelOnGold,
+          fontSize = 17.sp,
+          fontWeight = FontWeight.SemiBold
+        )
+      }
+    }
+  }
+
+  /** The chat start of the app, as after the chat was turned off; a failed check shows the message again. */
+  private fun retry() {
+    withLongRunningApi {
+      val user = chatModel.currentUser.value ?: return@withLongRunningApi
+      try {
+        chatModel.controller.startChat(user)
+        if (chatModel.chatRunning.value == true) platform.androidChatStartedAfterBeingOff()
+      } catch (e: Throwable) {
+        Log.e(TAG, "SentinelServerCheck: chat start failed: ${e.javaClass.simpleName}")
+        chatModel.chatRunning.value = false
+        AlertManager.shared.showAlertMsg(generalGetString(MR.strings.error_starting_chat), e.toString())
+      }
+    }
+  }
+}

@@ -2996,4 +2996,8 @@
   <string name="sx_server_test_passed">Test passed</string>
   <!-- SENTINEL X: contact request to the support -->
   <string name="sx_support_waiting">Waiting for confirmation</string>
+  <!-- SENTINEL X: the chat was stopped because the server check after its start failed -->
+  <string name="sx_server_check_failed_title">No connection to your servers</string>
+  <string name="sx_server_check_failed_text">The messenger could not set up its servers and was stopped for your safety. No connection was made. Please try again. If this message appears again, please contact your SENTINEL X representative.</string>
+  <string name="sx_server_check_failed_retry">Try again</string>
 </resources>

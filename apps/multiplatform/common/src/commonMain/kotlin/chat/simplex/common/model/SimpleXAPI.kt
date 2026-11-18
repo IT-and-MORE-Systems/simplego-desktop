@@ -591,7 +591,9 @@ object ChatController {
       apiStartChat()
       // SENTINEL X: exactly the built-in servers before anything else can use a connection;
       // without them the chat stops again
-      if (!SentinelChatStart.serversInUse()) {
+      val serversInUse = SentinelChatStart.serversInUse()
+      SentinelServerCheck.checked(serversInUse)
+      if (!serversInUse) {
         apiStopChat()
         chatModel.chatRunning.value = false
         Log.e(TAG, "startChat: stopped, the built-in servers are not in use")
