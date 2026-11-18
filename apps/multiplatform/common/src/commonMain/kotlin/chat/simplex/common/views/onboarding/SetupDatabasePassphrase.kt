@@ -20,6 +20,7 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.database.*
 import chat.simplex.common.views.helpers.*
+import chat.simplex.common.views.remote.LAPTOP_LINK_ENABLED
 import chat.simplex.res.*
 import kotlinx.coroutines.delay
 
@@ -35,8 +36,10 @@ fun SetupDatabasePassphrase(m: ChatModel) {
   fun nextStep() {
     if (appPlatform.isAndroid || chatModel.currentUser.value != null) {
       m.controller.appPrefs.onboardingStage.set(OnboardingStage.Step3_ChooseServerOperators)
-    } else {
+    } else if (LAPTOP_LINK_ENABLED) {
       m.controller.appPrefs.onboardingStage.set(OnboardingStage.LinkAMobile)
+    } else {
+      m.controller.appPrefs.onboardingStage.set(OnboardingStage.Step2_CreateProfile)
     }
   }
   SetupDatabasePassphraseLayout(
