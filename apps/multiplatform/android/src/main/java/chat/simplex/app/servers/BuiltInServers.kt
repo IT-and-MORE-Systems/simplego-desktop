@@ -43,17 +43,6 @@ object BuiltInServers {
 
   private fun prefs() = androidAppContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-  /** SHA-256 of the list, independent of its order. */
-  fun hash(list: List<Server>): String {
-    val text = list.map { "${it.protocol.name.lowercase()} ${it.address}" }.sorted().joinToString("\n")
-    return MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
-      .joinToString("") { "%02x".format(it) }
-  }
-
-  /** Whether the list has to be applied again: it changed since, or the profile does not use exactly it. */
-  fun mustApply(storedHash: String?, builtInHash: String, appliedNow: Boolean): Boolean =
-    storedHash != builtInHash || !appliedNow
-
   /**
    * Checks that exactly the built-in servers are in use and applies them again if not; true if
    * they are in use. Called on every start of the chat (SentinelChatStart), right after the core
@@ -66,7 +55,7 @@ object BuiltInServers {
       logResult("failed")
       return@withLock false
     }
-    if (!mustApply(prefs().getString(PREF_HASH, null), hash(servers), isApplied(current))) {
+    if (!BuiltInServerRules.mustApply(prefs().getString(PREF_HASH, null), BuiltInServerRules.hash(servers), isApplied(current))) {
       logResult("ok")
       return@withLock true
     }
@@ -93,7 +82,7 @@ object BuiltInServers {
     // Read back: exactly our servers, the operators off
     val after = SentinelApi.getUserServers(userId) ?: return false
     if (!isApplied(after)) return false
-    prefs().edit().putString(PREF_HASH, hash(servers)).apply()
+    prefs().edit().putString(PREF_HASH, BuiltInServerRules.hash(servers)).apply()
     ChatController.getServerOperators(null)?.let { chatModel.conditions.value = it }
     return true
   }
@@ -157,4 +146,21 @@ object BuiltInServers {
     }
     return updated + added
   }
+}
+
+/**
+ * The apply-again rule of [BuiltInServers], apart from it so that it can be tested without
+ * loading the built-in list.
+ */
+object BuiltInServerRules {
+  /** SHA-256 of the list, independent of its order. */
+  fun hash(list: List<BuiltInServers.Server>): String {
+    val text = list.map { "${it.protocol.name.lowercase()} ${it.address}" }.sorted().joinToString("\n")
+    return MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+      .joinToString("") { "%02x".format(it) }
+  }
+
+  /** Whether the list has to be applied again: it changed since, or the profile does not use exactly it. */
+  fun mustApply(storedHash: String?, builtInHash: String, appliedNow: Boolean): Boolean =
+    storedHash != builtInHash || !appliedNow
 }
