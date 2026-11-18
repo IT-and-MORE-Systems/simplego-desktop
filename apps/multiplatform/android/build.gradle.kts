@@ -18,6 +18,9 @@ val sentinelxLocalProperties = Properties().apply {
 val sentinelxAllowScreenCapture = sentinelx.build.ScreenCapture.parse(
     sentinelxLocalProperties.getProperty(sentinelx.build.ScreenCapture.KEY)
 )
+val sentinelxFailServerCheck = sentinelx.build.FailServerCheck.parse(
+    sentinelxLocalProperties.getProperty(sentinelx.build.FailServerCheck.KEY)
+)
 
 android {
     compileSdk = 36
@@ -70,9 +73,11 @@ android {
             manifestPlaceholders["provider_authorities"] = "app.numeris.calculator${rootProject.extra["application_id.suffix"]}.provider"
             // Also staging, which starts from debug
             buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "$sentinelxAllowScreenCapture")
+            buildConfigField("boolean", "SENTINELX_FAIL_SERVER_CHECK", "$sentinelxFailServerCheck")
         }
         release {
             buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "false")
+            buildConfigField("boolean", "SENTINELX_FAIL_SERVER_CHECK", "false")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -197,6 +202,7 @@ gradle.taskGraph.whenReady {
     val buildsRelease = allTasks.any { it.project.path == projectPath && it.name.contains("Release") }
     try {
         sentinelx.build.ScreenCapture.checkRelease(sentinelxAllowScreenCapture, buildsRelease)
+        sentinelx.build.FailServerCheck.checkRelease(sentinelxFailServerCheck, buildsRelease)
     } catch (e: IllegalStateException) {
         throw GradleException(e.message ?: "", e)
     }
