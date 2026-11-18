@@ -37,6 +37,7 @@ import chat.simplex.common.model.ChatModel.controller
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.usersettings.*
+import chat.simplex.common.views.usersettings.networkAndServers.sentinelMaskedHost
 import chat.simplex.common.platform.*
 import chat.simplex.common.views.chat.group.ChatTTLOption
 import chat.simplex.common.views.chat.item.LocalTerminalLayout
@@ -1008,10 +1009,11 @@ private fun ServerImage(subStatus: SubscriptionStatus) {
 
 @Composable
 fun SimplexServers(text: String, servers: List<String>) {
-  val info = servers.joinToString(separator = ", ") { it.substringAfter("@") }
+  // SENTINEL X: on Android the masked hosts, and a tap copies only what is shown
+  val info = servers.joinToString(separator = ", ") { if (appPlatform.isAndroid) sentinelMaskedHost(it) else it.substringAfter("@") }
   val clipboardManager: ClipboardManager = LocalClipboardManager.current
   InfoRowEllipsis(text, info) {
-    clipboardManager.setText(AnnotatedString(servers.joinToString(separator = ",")))
+    clipboardManager.setText(AnnotatedString(if (appPlatform.isAndroid) info else servers.joinToString(separator = ",")))
     showToast(generalGetString(MR.strings.copied))
   }
 }

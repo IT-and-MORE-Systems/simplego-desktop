@@ -289,5 +289,5 @@ suspend fun testServerConnection(server: UserServer, m: ChatModel): Pair<UserSer
     server.copy(tested = false) to null
   }
 
-fun serverHostname(srv: String): String =
-  parseServerAddress(srv)?.hostnames?.firstOrNull() ?: srv
+// SENTINEL X: masked on Android, in alerts and in the message info too
+fun serverHostname(srv: String): String = sentinelShownHost(srv)

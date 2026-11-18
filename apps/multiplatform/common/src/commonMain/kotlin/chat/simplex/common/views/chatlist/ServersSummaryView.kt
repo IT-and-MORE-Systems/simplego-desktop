@@ -41,7 +41,6 @@ import chat.simplex.common.model.RemoteHostInfo
 import chat.simplex.common.model.SMPServerSubs
 import chat.simplex.common.model.SMPServerSummary
 import chat.simplex.common.model.SMPTotals
-import chat.simplex.common.model.ServerAddress.Companion.parseServerAddress
 import chat.simplex.common.model.ServerProtocol
 import chat.simplex.common.model.ServerSessions
 import chat.simplex.common.model.XFTPServerSummary
@@ -50,6 +49,8 @@ import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.usersettings.SettingsPreferenceItem
+import chat.simplex.common.views.usersettings.networkAndServers.sentinelShownAddress
+import chat.simplex.common.views.usersettings.networkAndServers.sentinelShownHost
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
@@ -168,11 +169,8 @@ private fun ServerSessionsView(sess: ServerSessions) {
   }
 }
 
-private fun serverAddress(server: String): String {
-  val address =  parseServerAddress(server)
-
-  return address?.hostnames?.first() ?: server
-}
+// SENTINEL X: masked on Android, as in the server screen
+private fun serverAddress(server: String): String = sentinelShownHost(server)
 
 @Composable
 private fun SMPServerView(srvSumm: SMPServerSummary, statsStartedAt: Instant, rh: RemoteHostInfo?) {
@@ -532,7 +530,7 @@ fun XFTPServerSummaryLayout(summary: XFTPServerSummary, statsStartedAt: Instant,
   SectionView(generalGetString(MR.strings.server_address)) {
     SelectionContainer {
       Text(
-        summary.xftpServer,
+        sentinelShownAddress(summary.xftpServer),
         Modifier.padding(start = DEFAULT_PADDING, top = 5.dp, end = DEFAULT_PADDING, bottom = 10.dp),
         style = TextStyle(
           fontFamily = FontFamily.Monospace, fontSize = 16.sp,
@@ -560,7 +558,7 @@ fun SMPServerSummaryLayout(summary: SMPServerSummary, statsStartedAt: Instant, r
   SectionView(generalGetString(MR.strings.server_address)) {
     SelectionContainer {
       Text(
-        summary.smpServer,
+        sentinelShownAddress(summary.smpServer),
         Modifier.padding(start = DEFAULT_PADDING, top = 5.dp, end = DEFAULT_PADDING, bottom = 10.dp),
         style = TextStyle(
           fontFamily = FontFamily.Monospace, fontSize = 16.sp,

@@ -556,7 +556,8 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
     val summary = serversSummary.value
     ModalManager.start.showModalCloseable(
       endButtons = {
-        if (summary != null) {
+        // SENTINEL X: no share button on Android, it would export the server addresses
+        if (summary != null && !appPlatform.isAndroid) {
           ShareButton {
             val json = Json {
               prettyPrint = true

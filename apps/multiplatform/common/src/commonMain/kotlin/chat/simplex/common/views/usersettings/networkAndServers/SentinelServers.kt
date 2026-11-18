@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.Log
 import chat.simplex.common.platform.TAG
+import chat.simplex.common.platform.appPlatform
 import chat.simplex.common.platform.chatModel
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
@@ -120,3 +121,15 @@ fun sentinelMaskedHost(address: String): String {
   val name = host.removeSuffix(suffix)
   return if (name.length <= 8) "...$suffix" else "${name.take(4)}...${name.takeLast(4)}$suffix"
 }
+
+/**
+ * The host of a server address wherever a screen or an alert shows one: masked on Android
+ * ([sentinelMaskedHost]), the first host as upstream on the desktop, which keeps the upstream
+ * server screen.
+ */
+fun sentinelShownHost(address: String, masked: Boolean = appPlatform.isAndroid): String =
+  if (masked) sentinelMaskedHost(address) else ServerAddress.parseServerAddress(address)?.hostnames?.firstOrNull() ?: address
+
+/** A full server address where upstream shows one: only the masked host on Android, unchanged on the desktop. */
+fun sentinelShownAddress(address: String, masked: Boolean = appPlatform.isAndroid): String =
+  if (masked) sentinelMaskedHost(address) else address

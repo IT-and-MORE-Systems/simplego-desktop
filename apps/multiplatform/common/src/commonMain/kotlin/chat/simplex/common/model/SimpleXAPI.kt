@@ -4670,7 +4670,7 @@ sealed class UserServersError {
         is ProxyMissing -> this.user?.let { "${userStr(it)} ${generalGetString(MR.strings.no_message_servers_configured_for_private_routing)}" }
           ?: generalGetString(MR.strings.no_message_servers_configured_for_private_routing)
 
-        is TooManyHosts -> String.format(generalGetString(MR.strings.server_has_too_many_hosts), ServerAddress.parseServerAddress(this.tooManyHostsServer)?.hostnames?.firstOrNull() ?: this.tooManyHostsServer)
+        is TooManyHosts -> String.format(generalGetString(MR.strings.server_has_too_many_hosts), serverHostname(this.tooManyHostsServer)) // SENTINEL X: masked on Android
 
         else -> null
       }
