@@ -132,6 +132,7 @@ fun HelpAndSupportView(
   }
 }
 
+// SENTINEL X: an implementation with content starts with its own SectionDividerSpaced(), the version screen adds none
 @Composable
 expect fun AdvancedSettingsAppSection(
   showSettingsModal: (@Composable (ChatModel) -> Unit) -> (() -> Unit),
