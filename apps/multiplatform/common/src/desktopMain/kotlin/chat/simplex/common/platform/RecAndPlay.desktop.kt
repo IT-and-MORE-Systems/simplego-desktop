@@ -37,10 +37,9 @@ internal val vlcAvailable: Boolean by lazy {
 
 internal fun vlcAvailableOrAlert(): Boolean {
   if (!vlcAvailable) {
-    // SENTINEL X: English only until the text is added to the shared string resources
     AlertManager.shared.showAlertMsg(
-      title = "VLC not found",
-      text = "Voice messages and videos use the VLC libraries of the system. Install the packages libvlc5, vlc-plugin-base and vlc-plugin-video-output, then restart the app."
+      title = generalGetString(MR.strings.sx_vlc_not_found_title),
+      text = generalGetString(MR.strings.sx_vlc_not_found_text)
     )
   }
   return vlcAvailable
