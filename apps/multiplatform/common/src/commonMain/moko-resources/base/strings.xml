@@ -3000,4 +3000,6 @@
   <string name="sx_server_check_failed_title">No connection to your servers</string>
   <string name="sx_server_check_failed_text">The messenger could not set up its servers and was stopped for your safety. No connection was made. Please try again. If this message appears again, please contact your SENTINEL X representative.</string>
   <string name="sx_server_check_failed_retry">Try again</string>
+  <!-- SENTINEL X: socks_proxy_setting_limitations without the sentence about calls, which are removed -->
+  <string name="sx_socks_proxy_setting_limitations"><![CDATA[<b>Please note</b>: message and file relays are connected via SOCKS proxy.]]></string>
 </resources>

@@ -975,7 +975,9 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
         }
       }
     }
-    if (!oneHandUICardShown.value) {
+    // SENTINEL X: no upstream hint cards on Android: the toolbar position is not offered as a
+    // feature, and the one-time link is in the "Start" menu
+    if (!oneHandUICardShown.value && !appPlatform.isAndroid) {
       item {
         ToggleChatListCard()
       }
@@ -986,7 +988,7 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
       } }
       ChatListNavLinkView(chat, nextChatSelected)
     }
-    if (!addressCreationCardShown.value) {
+    if (!addressCreationCardShown.value && !appPlatform.isAndroid) {
       item {
         ChatListFeatureCards()
       }

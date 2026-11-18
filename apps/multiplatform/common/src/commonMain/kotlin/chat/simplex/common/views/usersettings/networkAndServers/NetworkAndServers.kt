@@ -272,7 +272,8 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       }
     }
     if (currentRemoteHost == null && networkUseSocksProxy.value) {
-      SectionTextFooter(annotatedStringResource(MR.strings.socks_proxy_setting_limitations))
+      // SENTINEL X: without the sentence about calls, which are removed
+      SectionTextFooter(annotatedStringResource(MR.strings.sx_socks_proxy_setting_limitations))
     }
 
     // SENTINEL X: nothing to save on Android, the servers are read only
