@@ -63,6 +63,33 @@ object CalculatorNotification {
       .build()
 
   /**
+   * New message, contact connected, contact request, deleted message, error: title and icon on
+   * the message channel, with the priority and grouping of upstream. Sound and vibration are
+   * set by the caller as upstream did.
+   */
+  fun message(context: Context, contentIntent: PendingIntent): NotificationCompat.Builder =
+    builder(context, NtfManager.MessageChannel, contentIntent)
+      .setPriority(NotificationCompat.PRIORITY_HIGH)
+      .setGroup(NtfManager.MessageGroup)
+      .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+      .setAutoCancel(true)
+
+  /** The summary of the message group: the same title and icon, no text and no count. */
+  fun messageSummary(context: Context, contentIntent: PendingIntent): Notification =
+    builder(context, NtfManager.MessageChannel, contentIntent)
+      .setGroup(NtfManager.MessageGroup)
+      .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+      .setGroupSummary(true)
+      .build()
+
+  /** A database problem found by the background service: title and icon, silent, without time. */
+  fun databaseProblem(context: Context, contentIntent: PendingIntent): Notification =
+    builder(context, SimplexService.NOTIFICATION_CHANNEL_ID, contentIntent)
+      .setSilent(true)
+      .setShowWhen(false)
+      .build()
+
+  /**
    * "Hintergrund" / "Background": the lowest importance Android allows for the notification of
    * a foreground service, so silent, without vibration and without a badge. Android keeps the
    * importance of an existing channel; it has been low since upstream.

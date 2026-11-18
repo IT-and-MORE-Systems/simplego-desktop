@@ -17,7 +17,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.work.*
@@ -360,17 +359,9 @@ class SimplexService: Service() {
         else -> generalGetString(MR.strings.database_initialization_error_desc)
       }
 
-      val builder =  NotificationCompat.Builder(SimplexApp.context, NOTIFICATION_CHANNEL_ID)
-        .setSmallIcon(R.drawable.ntf_service_icon)
-        .setColor(0xD4AF37)
-        .setContentTitle(title)
-        .setContentText(description)
-        .setContentIntent(pendingIntent)
-        .setSilent(true)
-        .setShowWhen(false)
-
+      // SENTINEL X: only the calculator's name, not title or description; the app shows the problem when it is opened
       val notificationManager = SimplexApp.context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-      notificationManager.notify(PASSPHRASE_NOTIFICATION_ID, builder.build())
+      notificationManager.notify(PASSPHRASE_NOTIFICATION_ID, CalculatorNotification.databaseProblem(SimplexApp.context, pendingIntent))
     }
 
     fun cancelPassphraseNotification() {
