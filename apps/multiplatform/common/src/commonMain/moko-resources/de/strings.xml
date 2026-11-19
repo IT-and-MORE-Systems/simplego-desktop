@@ -2474,10 +2474,10 @@
     <string name="close_behavior_dialog_minimize">In den Infobereich minimieren</string>
     <string name="close_behavior_dialog_title">In den Infobereich minimieren?</string>
     <string name="appearance_minimize_to_tray">In den Infobereich minimieren</string>
-    <string name="tray_quit">SimpleX beenden</string>
-    <string name="tray_show">SimpleX anzeigen</string>
-    <string name="tray_tooltip">SimpleX</string>
-    <string name="tray_tooltip_unread">SimpleX: %d ungelesen</string>
+    <string name="tray_quit">SENTINEL X beenden</string>
+    <string name="tray_show">SENTINEL X anzeigen</string>
+    <string name="tray_tooltip">SENTINEL X</string>
+    <string name="tray_tooltip_unread">SENTINEL X: %d ungelesen</string>
     <string name="error_deleting_message">Fehler beim Löschen der Nachricht</string>
     <string name="from_history">Aus dem Nachrichtenverlauf</string>
     <string name="another_instance_title">App ist bereits gestartet</string>
