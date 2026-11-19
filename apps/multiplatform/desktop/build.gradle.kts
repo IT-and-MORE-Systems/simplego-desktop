@@ -40,6 +40,12 @@ compose {
         )
       }
       mainClass = "chat.simplex.desktop.MainKt"
+      // SENTINEL X: setAppWmClass() needs the package of sun.awt.X11.XToolkit opened to set the
+      // window's WM_CLASS. Only the Linux distribution gets the option; the package does not exist
+      // in java.desktop on the other platforms.
+      if (System.getProperty("os.name", "generic").toDefaultLowerCase().contains("linux")) {
+        jvmArgs += listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED")
+      }
       nativeDistributions {
         copyright = "(c) 2020-2026 SimpleX Chat"
         // For debugging via VisualVM

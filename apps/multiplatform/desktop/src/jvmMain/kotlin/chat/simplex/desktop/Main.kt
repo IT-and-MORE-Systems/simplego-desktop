@@ -22,6 +22,9 @@ import java.io.File
 
 fun main(args: Array<String>) {
   try {
+    // SENTINEL X: before anything can create a window, so every window of this process carries
+    // our WM_CLASS. It initializes AWT, so it stays inside the try like showApp (see below).
+    setAppWmClass()
     val link = linkFromArgs(args)
     if (!acquireSingleInstance(link)) return
     link?.let { chatModel.appOpenUrl.value = null to it }
