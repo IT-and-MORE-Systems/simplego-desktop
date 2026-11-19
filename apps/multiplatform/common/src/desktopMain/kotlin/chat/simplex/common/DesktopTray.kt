@@ -60,10 +60,11 @@ fun ApplicationScope.SimplexTray() {
       }
     }
   }
+  // the _light icons are the white ones, for a dark panel
   val iconRes = if (unread > 0) {
-    if (isInDarkTheme()) MR.images.ic_simplex_tray_dot_light else MR.images.ic_simplex_tray_dot
+    if (isInDarkTheme()) MRdesktopMain.images.sentinelx_tray_dot_light else MRdesktopMain.images.sentinelx_tray_dot
   } else {
-    if (isInDarkTheme()) MR.images.ic_simplex_tray_light else MR.images.ic_simplex
+    if (isInDarkTheme()) MRdesktopMain.images.sentinelx_tray_light else MRdesktopMain.images.sentinelx_tray
   }
   val tooltip =
     if (unread > 0) stringResource(MR.strings.tray_tooltip_unread, unread)
