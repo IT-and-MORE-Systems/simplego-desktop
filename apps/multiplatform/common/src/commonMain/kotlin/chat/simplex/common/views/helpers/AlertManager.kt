@@ -427,7 +427,7 @@ class AlertManager {
   }
 }
 
-private fun alertTitle(title: String): (@Composable () -> Unit)? {
+internal fun alertTitle(title: String): (@Composable () -> Unit)? {
   return {
     Text(
       title,
@@ -439,7 +439,7 @@ private fun alertTitle(title: String): (@Composable () -> Unit)? {
 }
 
 @Composable
-private fun AlertContent(
+internal fun AlertContent(
   text: String?,
   hostDevice: Pair<Long?, String>?,
   extraPadding: Boolean = false,

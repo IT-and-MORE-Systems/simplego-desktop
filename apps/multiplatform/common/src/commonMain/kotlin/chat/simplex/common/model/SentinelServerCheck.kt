@@ -3,8 +3,11 @@ package chat.simplex.common.model
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.AlertDialog
 import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
@@ -47,43 +50,57 @@ object SentinelServerCheck {
     if (!serversInUse) showMessage()
   }
 
-  /** Shows the message, unless it is already shown. */
+  /**
+   * Shows the message, unless it is already shown. The texts are read when the message is drawn:
+   * a check that fails at app start runs before the app language is applied.
+   */
   fun showMessage() {
     if (messageQueued) return
     messageQueued = true
-    AlertManager.shared.showAlertDialogButtonsColumn(
-      title = generalGetString(MR.strings.sx_server_check_failed_title),
-      text = generalGetString(MR.strings.sx_server_check_failed_text),
-      onDismissRequest = { messageQueued = false }
-    ) {
-      // A later start that passed the check (for example in the setup) makes a waiting message obsolete
-      if (!failed.value) {
-        LaunchedEffect(Unit) {
+    AlertManager.shared.showAlert {
+      AlertDialog(
+        onDismissRequest = {
           messageQueued = false
           AlertManager.shared.hideAlert()
-        }
+        },
+        title = alertTitle(stringResource(MR.strings.sx_server_check_failed_title)),
+        buttons = {
+          AlertContent(stringResource(MR.strings.sx_server_check_failed_text), null, extraPadding = true) { RetryButton() }
+        },
+        shape = RoundedCornerShape(corner = CornerSize(25.dp))
+      )
+    }
+  }
+
+  @Composable
+  private fun RetryButton() {
+    // A later start that passed the check (for example in the setup) makes a waiting message obsolete
+    if (!failed.value) {
+      LaunchedEffect(Unit) {
+        messageQueued = false
+        AlertManager.shared.hideAlert()
       }
-      Box(
-        Modifier
-          .fillMaxWidth()
-          .padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF)
-          .height(56.dp)
-          .clip(RoundedCornerShape(16.dp))
-          .background(SentinelGold)
-          .clickable(role = Role.Button) {
-            messageQueued = false
-            AlertManager.shared.hideAlert()
-            retry()
-          },
-        contentAlignment = Alignment.Center
-      ) {
-        Text(
-          stringResource(MR.strings.sx_server_check_failed_retry),
-          color = SentinelOnGold,
-          fontSize = 17.sp,
-          fontWeight = FontWeight.SemiBold
-        )
-      }
+    }
+    Box(
+      Modifier
+        .fillMaxWidth()
+        .padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF)
+        .height(56.dp)
+        .clip(RoundedCornerShape(16.dp))
+        .background(SentinelGold)
+        .clickable(role = Role.Button) {
+          messageQueued = false
+          AlertManager.shared.hideAlert()
+          retry()
+        },
+      contentAlignment = Alignment.Center
+    ) {
+      Text(
+        stringResource(MR.strings.sx_server_check_failed_retry),
+        color = SentinelOnGold,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.SemiBold
+      )
     }
   }
 
