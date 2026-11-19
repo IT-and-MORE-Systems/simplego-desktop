@@ -219,29 +219,6 @@ private fun BoxScope.SentinelChatListContent(listState: LazyListState) {
   }
 }
 
-/** The single Start button of the chat list design (M1): full width, the gold gradient, the handle bar inside. */
-@Composable
-fun SentinelStartButtonWide(onClick: () -> Unit) {
-  val palette = sentinelPalette()
-  val shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 36.dp, bottomEnd = 36.dp)
-  Box(
-    Modifier
-      .fillMaxWidth()
-      .height(72.dp)
-      .sentinelGlow(shape)
-      .clip(shape)
-      .sentinelGoldBackground()
-      .clickable(role = Role.Button, onClick = onClick),
-    contentAlignment = Alignment.Center
-  ) {
-    Row(Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-      SentinelIconView(SentinelIcons.Menu, 20.dp, palette.onGold)
-      Text(stringResource(MR.strings.sx_menu_start), style = sentinelTextStyle(18f, palette.onGold, FontWeight.SemiBold))
-    }
-    SentinelHandle(palette.handleOnGold)
-  }
-}
-
 /** The 44 x 4 dp handle bar, 9 dp above the bottom edge of its segment. */
 @Composable
 fun BoxScope.SentinelHandle(color: Color) {

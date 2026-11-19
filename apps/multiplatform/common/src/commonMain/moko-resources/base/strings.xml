@@ -3010,4 +3010,15 @@
   <string name="sx_chats_filter_notes">Notes</string>
   <string name="sx_chats_list_clear">Show all chats</string>
   <string name="sx_notes_local_only">Only on this device</string>
+  <!-- SENTINEL X: dock -->
+  <string name="sx_dock_contact">Contact</string>
+  <string name="sx_dock_contact_description">New contact: scan or paste a link</string>
+  <string name="sx_dock_start_description">Start: tap opens the menu, double tap locks, hold opens the security centre</string>
+  <string name="sx_dock_shield">Secure</string>
+  <string name="sx_dock_shield_connecting">Connecting</string>
+  <string name="sx_dock_shield_offline">Offline</string>
+  <string name="sx_dock_shield_description">Security centre: %s</string>
+  <string name="sx_security_connected">Securely connected</string>
+  <string name="sx_security_connecting">Connecting</string>
+  <string name="sx_security_no_connection">No connection</string>
 </resources>

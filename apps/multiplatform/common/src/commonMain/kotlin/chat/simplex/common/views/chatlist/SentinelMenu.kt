@@ -236,7 +236,7 @@ private fun MenuRow(icon: Painter, text: String, subtitle: String? = null, disab
 }
 
 // Same screens and arguments as the rows of the new chat sheet.
-private fun showNewContactView(option: NewChatOption) {
+internal fun showNewContactView(option: NewChatOption) {
   connectProgressManager.cancelConnectProgress()
   val closeAll = { ModalManager.start.closeModals() }
   ModalManager.start.showModalCloseable(endButtons = { AddContactLearnMoreButton() }) { _ ->
