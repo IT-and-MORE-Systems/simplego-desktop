@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.fragment.app.FragmentActivity
 import chat.simplex.app.model.NtfManager
 import chat.simplex.app.model.NtfManager.getUserIdFromIntent
+import chat.simplex.app.unlock.MessengerSystemBars
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.app.unlock.UnlockState
 import chat.simplex.common.*
@@ -107,6 +108,14 @@ class MainActivity: FragmentActivity() {
       window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
     AppLock.recheckAuthState()
+    // SENTINEL X: the handle of the dock replaces Android's navigation handle
+    if (UnlockState.isUnlocked) MessengerSystemBars.hideNavigationBar(this)
+  }
+
+  override fun onWindowFocusChanged(hasFocus: Boolean) {
+    super.onWindowFocusChanged(hasFocus)
+    // A dialog or the keyboard may have shown the bars again
+    if (hasFocus && UnlockState.isUnlocked) MessengerSystemBars.hideNavigationBar(this)
   }
 
   override fun onPause() {
