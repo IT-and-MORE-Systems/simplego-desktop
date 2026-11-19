@@ -2773,4 +2773,12 @@
     <string name="sx_server_check_failed_text">Der Messenger konnte seine Server nicht einrichten und wurde zu Ihrer Sicherheit angehalten. Es wurde keine Verbindung aufgebaut. Bitte versuchen Sie es erneut. Erscheint diese Meldung wieder, wenden Sie sich bitte an Ihren SENTINEL X Ansprechpartner.</string>
     <string name="sx_server_check_failed_retry">Erneut versuchen</string>
     <string name="sx_socks_proxy_setting_limitations"><![CDATA[<b>Bitte beachten Sie</b>: Die Nachrichten- und Datei-Router sind per SOCKS-Proxy verbunden.]]></string>
+    <!-- SENTINEL X: chat list -->
+    <string name="sx_chats_title">Gespräche</string>
+    <string name="sx_chats_filter">Filter</string>
+    <string name="sx_chats_filter_all">Alle</string>
+    <string name="sx_chats_filter_contacts">Kontakte</string>
+    <string name="sx_chats_filter_notes">Notizen</string>
+    <string name="sx_chats_list_clear">Alle Chats zeigen</string>
+    <string name="sx_notes_local_only">Nur auf diesem Gerät</string>
 </resources>

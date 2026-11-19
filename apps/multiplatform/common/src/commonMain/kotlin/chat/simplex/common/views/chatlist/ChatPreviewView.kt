@@ -221,10 +221,12 @@ fun ChatPreviewView(
     }
   }
 
+  // SENTINEL X: [sentinelStyle] and one line for the chat list design (LocalSentinelChatRows)
   @Composable
-  fun chatPreviewText() {
+  fun chatPreviewText(sentinelStyle: TextStyle? = null) {
     val previewText = chatPreviewInfoText()
     val ci = chat.chatItems.lastOrNull()
+    val maxLines = if (sentinelStyle != null) 1 else 2
     if (chatModelDraftChatId == chat.id && chatModelDraft != null) {
       val sp20 = with(LocalDensity.current) { 20.sp.toDp() }
       val (text: CharSequence, inlineTextContent) = remember(chatModelDraft) { chatModelDraft.message.text to messageDraft(chatModelDraft, sp20) }
@@ -234,9 +236,9 @@ fun ChatPreviewView(
         formattedText,
         toggleSecrets = false,
         linkMode = linkMode,
-        maxLines = 2,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
-        style = TextStyle(
+        style = sentinelStyle ?: TextStyle(
           fontFamily = Inter,
           fontSize = 15.sp,
           color = if (isInDarkTheme()) MessagePreviewDark else MessagePreviewLight,
@@ -246,7 +248,10 @@ fun ChatPreviewView(
         modifier = Modifier.fillMaxWidth()
       )
     } else if (ci?.content?.hasMsgContent != true && previewText != null) {
-      Text(previewText.first, color = previewText.second)
+      if (sentinelStyle != null) SentinelPreviewText(previewText.first, previewText.second)
+      else Text(previewText.first, color = previewText.second)
+    } else if (sentinelStyle != null && ci == null && cInfo is ChatInfo.Local) {
+      SentinelPreviewText(stringResource(MR.strings.sx_notes_local_only))
     } else if (ci != null && showChatPreviews) {
       val (text: CharSequence, inlineTextContent) = when {
         ci.meta.itemDeleted != null -> markedDeletedText(ci, chat.chatInfo) to null
@@ -289,9 +294,9 @@ fun ChatPreviewView(
         toggleSecrets = false,
         linkMode = linkMode,
         senderBold = true,
-        maxLines = 2,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
-        style = TextStyle(
+        style = sentinelStyle ?: TextStyle(
           fontFamily = Inter,
           fontSize = 15.sp,
           color = if (isInDarkTheme()) MessagePreviewDark else MessagePreviewLight,
@@ -397,6 +402,21 @@ fun ChatPreviewView(
     } else {
       IncognitoIcon(chat.chatInfo.incognito)
     }
+  }
+
+  // SENTINEL X: the row of the chat list design
+  if (LocalSentinelChatRows.current) {
+    val n = chat.chatStats.unreadCount
+    SentinelChatRowLayout(
+      disc = { SentinelChatDisc(cInfo) },
+      name = cInfo.chatViewName,
+      time = getTimestampText(chat.chatItems.lastOrNull()?.takeIf { it.content !is CIContent.ChatBanner }?.meta?.itemTs ?: chat.chatInfo.chatTs),
+      unread = if (n > 0) unreadCountStr(n) else if (chat.chatStats.unreadChat) "" else null,
+      unreadMuted = disabled || (!chat.chatInfo.ntfsEnabled(false) && (cInfo is ChatInfo.Direct || cInfo is ChatInfo.Group)),
+    ) {
+      chatPreviewText(sentinelPreviewStyle())
+    }
+    return
   }
 
   Box(contentAlignment = Alignment.Center) {

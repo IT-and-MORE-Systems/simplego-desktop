@@ -23,6 +23,11 @@ import dev.icerock.moko.resources.compose.stringResource
 
 @Composable
 fun ContactConnectionView(contactConnection: PendingContactConnection) {
+  // SENTINEL X: the row of the chat list design
+  if (LocalSentinelChatRows.current) {
+    SentinelContactConnectionRow(contactConnection)
+    return
+  }
   Row {
     Box(Modifier.size(72.dp * fontSizeSqrtMultiplier), contentAlignment = Alignment.Center) {
       ProfileImage(size = 54.dp * fontSizeSqrtMultiplier, null, if (contactConnection.initiated) MR.images.ic_add_link else MR.images.ic_link)

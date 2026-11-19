@@ -200,7 +200,12 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
   val searchText = rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
   val listState = rememberLazyListState(lazyListState.first, lazyListState.second)
   Box(Modifier.fillMaxSize()) {
-    if (oneHandUI.value) {
+    if (appPlatform.isAndroid) {
+      // SENTINEL X: the chat list of the approved design, with the Start button at the bottom
+      SentinelChatListScreen(listState) {
+        SentinelStartButtonWide { userPickerState.value = AnimatedViewState.VISIBLE }
+      }
+    } else if (oneHandUI.value) {
       ChatListWithLoadingScreen(searchText, listState)
       Column(Modifier.align(Alignment.BottomCenter)) {
         ChatListToolbar(
