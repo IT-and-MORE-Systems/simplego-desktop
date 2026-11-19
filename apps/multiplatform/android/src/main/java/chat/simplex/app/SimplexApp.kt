@@ -204,6 +204,8 @@ class SimplexApp: Application(), LifecycleEventObserver {
     // SENTINEL X: on every start of the chat, exactly the built-in servers before anything else
     // (the test switch of debug and staging builds fails the check without touching any server)
     SentinelChatStart.serversInUse = { !FailServerCheck.on && BuiltInServers.ensureApplied() }
+    // SENTINEL X: the double tap on Start locks as leaving the app does
+    SentinelLock.lockNow = { Unlock.lock() }
     platform = object : PlatformInterface {
       override suspend fun androidServiceStart() {
         SimplexService.start()
