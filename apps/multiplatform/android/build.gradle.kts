@@ -116,6 +116,11 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    // SENTINEL X: the unit tests of the notifications build real notifications with Robolectric,
+    // which needs the merged resources (the calculator label and the channel names)
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -237,6 +242,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // Argon2id on the JVM for the unit tests, which cannot load the Android native library
     testImplementation("org.bouncycastle:bcprov-jdk18on:1.86")
+    // Notifications built and read on the JVM (CalculatorNotificationTest)
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     //androidTestImplementation("androidx.compose.ui:ui-test-junit4:$compose_version")
