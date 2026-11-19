@@ -2,6 +2,7 @@ package chat.simplex.common.platform
 
 import chat.simplex.common.model.*
 import chat.simplex.common.simplexWindowState
+import chat.simplex.common.ui.theme.DefaultTheme
 import chat.simplex.common.views.database.deleteOldChatArchive
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.OnboardingStage
@@ -32,6 +33,7 @@ fun initApp() {
   applyAppLocale()
   leaveLinkAMobileStage()
   resetDeveloperPreferences()
+  startDarkByDefault()
   deleteOldChatArchive()
   if (DatabaseUtils.ksSelfDestructPassword.get() == null) {
     initChatControllerOnStart()
@@ -61,6 +63,18 @@ private fun resetDeveloperPreferences() {
     if (it.get()) it.set(false)
   }
   if (prefs.logLevel.get() != LogLevel.WARNING) prefs.logLevel.set(LogLevel.WARNING)
+}
+
+// SENTINEL X: the app starts in the dark SENTINEL X theme, whatever the system reports. The shared default of
+// CurrentTheme is SYSTEM, which gives the light theme wherever no dark mode is detected (no gsettings, as under
+// labwc). It is only written while the settings have no CurrentTheme at all, so a mode chosen in Appearance,
+// System included, is kept. It runs before anything reads the theme (CurrentColors).
+private const val CURRENT_THEME_PREF = "CurrentTheme" // AppPreferences.SHARED_PREFS_CURRENT_THEME
+
+private fun startDarkByDefault() {
+  if (!settings.hasKey(CURRENT_THEME_PREF)) {
+    ChatController.appPrefs.currentTheme.set(DefaultTheme.SIMPLEX.themeName)
+  }
 }
 
 private fun applyAppLocale() {
