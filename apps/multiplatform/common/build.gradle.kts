@@ -79,6 +79,7 @@ kotlin {
         // Markdown
         implementation("com.mikepenz:multiplatform-markdown-renderer:0.34.0")
         implementation("com.mikepenz:multiplatform-markdown-renderer-m2:0.34.0")
+        implementation("org.bouncycastle:bcprov-jdk18on:1.86")
       }
     }
     val commonTest by getting {
