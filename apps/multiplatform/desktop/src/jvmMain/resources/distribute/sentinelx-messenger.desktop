@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=SENTINEL X Messenger
-Comment=Private messaging
-Exec=/opt/sentinelx/messenger-desktop/bin/sentinelx-messenger %u
-Icon=sentinelx-messenger
-Categories=Network;Chat;
-StartupWMClass=sentinelx-messenger

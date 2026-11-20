@@ -74,7 +74,7 @@ compose {
           //, TargetFormat.AppImage // Gradle doesn't sync on Mac with it
         )
         linux {
-          iconFile.set(project.file("src/jvmMain/resources/distribute/sentinelx-messenger.png"))
+          iconFile.set(project.file("src/jvmMain/resources/distribute/simplego-messenger.png"))
           appCategory = "Messenger"
         }
         windows {
@@ -130,8 +130,8 @@ compose {
         if (os.contains("mac") || os.contains("win")) {
           packageName = "SimpleX"
         } else {
-          // SENTINEL X: also the name of the launcher, bin/sentinelx-messenger
-          packageName = "sentinelx-messenger"
+          // SENTINEL X: also the name of the launcher, bin/simplego-messenger
+          packageName = "simplego-messenger"
         }
         // Packaging requires to have version like MAJOR.MINOR.PATCH
         var adjustedVersion = rootProject.extra["desktop.version_name"] as String

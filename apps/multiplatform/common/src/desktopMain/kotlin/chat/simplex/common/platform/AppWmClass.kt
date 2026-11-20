@@ -11,7 +11,7 @@ import java.awt.Toolkit
 // has to be set before the first window is created. The distribution opens the package for this
 // (--add-opens in desktop/build.gradle.kts); without it the field stays as AWT set it.
 // Any failure only logs, and the app then starts with the name AWT derived.
-const val APP_WM_CLASS = "sentinelx-messenger"
+const val APP_WM_CLASS = "simplego-messenger"
 private const val AWT_APP_CLASS_NAME = "awtAppClassName"
 
 fun setAppWmClass() {

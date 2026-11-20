@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SENTINEL X Messenger
+Comment=Private messaging
+Exec=/opt/simplego/messenger/bin/simplego-messenger %u
+Icon=simplego-messenger
+Categories=Network;Chat;
+StartupWMClass=simplego-messenger

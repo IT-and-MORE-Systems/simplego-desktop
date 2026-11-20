@@ -6,11 +6,14 @@ import java.util.*
 private val home = System.getProperty("user.home")
 // SENTINEL X: our own folder name for settings, data and temporary files (tmpDir in
 // Files.desktop.kt), so the app never reads or writes the folders of an upstream SimpleX
-// install on the same machine. There is no migration from those folders.
-internal const val APP_DIR_NAME = "sentinelx-messenger"
+// install or of an earlier sentinelx-messenger test build on the same machine. There is no
+// migration from those folders.
+internal const val APP_DIR_NAME = "simplego-messenger"
 private val unixConfigPath = (System.getenv("XDG_CONFIG_HOME") ?: "$home/.config") + "/" + APP_DIR_NAME
 internal val unixDataHome = System.getenv("XDG_DATA_HOME") ?: "$home/.local/share"
 private val unixDataPath = "$unixDataHome/$APP_DIR_NAME"
+// SENTINEL X: where a preinstalled laptop finds its activation file; read from Desktop 08 on.
+internal const val PREINSTALLED_ACTIVATION_PATH = "/etc/simplego/activation/messenger.sxact"
 // DesktopPlatform's constants read this file's paths, so an eager value is null when the enum initializes first.
 val desktopPlatform by lazy { detectDesktopPlatform() }
 
