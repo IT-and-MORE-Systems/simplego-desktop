@@ -72,8 +72,12 @@ object SxactVectors {
     }
   }
 
+  // The desktop tests find the files on the class path. Android unit tests do not put commonTest
+  // resources there, so they are read from the module folder, the working directory of both test tasks.
   fun resource(name: String): ByteArray =
-    SxactVectors::class.java.getResourceAsStream("/sxact/$name")?.use { it.readBytes() } ?: fail("missing test resource sxact/$name")
+    SxactVectors::class.java.getResourceAsStream("/sxact/$name")?.use { it.readBytes() }
+      ?: java.io.File("src/commonTest/resources/sxact/$name").takeIf { it.isFile }?.readBytes()
+      ?: fail("missing test resource sxact/$name")
 }
 
 fun hex(s: String): ByteArray = ByteArray(s.length / 2) { s.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
