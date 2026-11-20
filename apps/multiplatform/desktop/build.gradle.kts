@@ -50,7 +50,7 @@ compose {
         copyright = "(c) 2020-2026 SimpleX Chat"
         // SENTINEL X: vendor and description have no per platform setting; only Linux is built here.
         vendor = "IT & MORE Systems"
-        description = "SENTINEL X Messenger"
+        description = "SimpleGo"
         // For debugging via VisualVM
         if (debugJava) {
           modules("jdk.zipfs", "jdk.unsupported", "jdk.management.agent")

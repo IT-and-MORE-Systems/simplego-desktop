@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=SENTINEL X Messenger
+Name=SimpleGo
 Comment=Private messaging
 Exec=/opt/simplego/messenger/bin/simplego-messenger %u
 Icon=simplego-messenger
