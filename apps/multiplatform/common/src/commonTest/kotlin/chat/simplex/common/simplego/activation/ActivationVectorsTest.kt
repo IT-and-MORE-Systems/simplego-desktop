@@ -3,7 +3,7 @@ package chat.simplex.common.simplego.activation
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
-/** The test vectors of sentinelx-provisioning c78e906, as far as the container goes. */
+/** All 49 cases of the test vectors of sentinelx-provisioning c78e906. */
 class ActivationVectorsTest {
   private val vectors = SxactVectors.all
 
@@ -15,6 +15,7 @@ class ActivationVectorsTest {
       assertEquals(TEST_PUBLIC_KEY_HEX, v.trustedPublicKeyHex, v.name)
       if (v.expected != "ok") assertNotNull(RefusalReason.fromCode(v.expected), "${v.name}: no reason for ${v.expected}")
     }
+    assertEquals(49, vectors.count { it.kind == "any" || it.kind == "activation" || it.kind == "update" })
   }
 
   /** Kind `any`: refused in steps 1 to 3, before any code or update key is used. */
@@ -60,21 +61,53 @@ class ActivationVectorsTest {
   }
 
   @Test
-  fun updateCasesPassTheContainerOrStopAtTheUpdateKey() {
-    for (v in vectors.filter { it.kind == "update" }) {
-      val verified = assertSuccess(VerifiedActivationFile.read(v.bytes, v.trustedKeys), v.name)
-      val installation = v.installation!!
-      assertEquals(installation.updateKeyIdHex, updateKeyId(hex(installation.updateKeyHex)).toHex(), v.name)
-      val result = refusalsAsResult { verified.decryptWithUpdateKeys(listOf(hex(installation.updateKeyHex))) }
-      when (v.expected) {
-        "wrong_update_key" -> assertRefused(RefusalReason.WRONG_UPDATE_KEY, result, v.name)
-        "kind_mismatch" -> assertSuccess(result, v.name)
-        else -> {
-          assertEquals(ActivationFileKind.UPDATE, verified.kind, v.name)
-          assertDecryptedPayloadIsTheFilesOwn(v, assertSuccess(result, v.name))
-        }
+  fun updateCasesGiveTheirPayloadOrTheirReason() {
+    val cases = vectors.filter { it.kind == "update" }
+    assertEquals(12, cases.size)
+    for (v in cases) {
+      val i = v.installation!!
+      assertEquals(i.updateKeyIdHex, updateKeyId(hex(i.updateKeyHex)).toHex(), v.name)
+      val installation = ActivationInstallation(i.customerRef, DeviceClass.fromJson(i.deviceClass)!!, listOf(hex(i.updateKeyHex)), i.lastSequence)
+      val result = ActivationImport.importUpdate(v.bytes, v.trustedKeys, installation)
+      if (v.expected == "ok") {
+        assertPayloadIs(v, assertSuccess(result, v.name))
+      } else {
+        assertRefused(RefusalReason.fromCode(v.expected)!!, result, v.name)
       }
     }
+  }
+
+  /** After an ok activation and update the installation keeps the update key and the sequence (README). */
+  @Test
+  fun activationThenUpdatesInOrder() {
+    val activation = vectors.single { it.name == "activation-phone" }
+    val p = assertSuccess(ActivationImport.importActivation(activation.bytes, activation.trustedKeys, activation.code!!, DeviceClass.PHONE))
+    var installation = ActivationInstallation(p.customerRef, p.deviceClass, listOf(p.updateKey()!!), p.sequence)
+    var applied = AppliedConfiguration.of(p)
+
+    val first = vectors.single { it.name == "update-phone" }
+    val u1 = assertSuccess(ActivationImport.importUpdate(first.bytes, first.trustedKeys, installation))
+    assertFalse(summariseUpdate(applied, u1).hasChanges)
+    installation = ActivationInstallation(installation.customerRef, installation.deviceClass, installation.updateKeys, u1.sequence)
+    applied = AppliedConfiguration.of(u1)
+    assertRefused(RefusalReason.REPLAYED_SEQUENCE, ActivationImport.importUpdate(first.bytes, first.trustedKeys, installation))
+
+    val rotate = vectors.single { it.name == "update-phone-rotate-key" }
+    val u3 = assertSuccess(ActivationImport.importUpdate(rotate.bytes, rotate.trustedKeys, installation))
+    val summary = summariseUpdate(applied, u3)
+    assertEquals(NetworkMode.TOR_REQUIRED, summary.oldNetworkMode)
+    assertEquals(NetworkMode.TOR_OPTIONAL, summary.newNetworkMode)
+    assertTrue(summary.networkModeLessStrict)
+    assertTrue(summary.supportAddressChanged)
+    assertEquals(listOf("smp", "xftp"), summary.serversAdded.map { it.protocol })
+    assertEquals(listOf("smp-a.example.invalid"), summary.serversAdded[0].hosts.drop(1))
+    assertEquals(2, summary.serversRemoved.size)
+    val newKey = u3.updateKey()!!
+    assertEquals(rotate.expectedPayload!!.getValue("update_key").jsonPrimitive.content, newKey.toHex())
+    // after the rotation an update under the old key is no longer for this installation
+    installation = ActivationInstallation(installation.customerRef, installation.deviceClass, listOf(newKey), u3.sequence)
+    val sequence3 = vectors.single { it.name == "update-phone-sequence-3" }
+    assertRefused(RefusalReason.WRONG_UPDATE_KEY, ActivationImport.importUpdate(sequence3.bytes, sequence3.trustedKeys, installation))
   }
 
   /** Every field of `expected_payload`, and no update key where it has none. */
@@ -99,11 +132,5 @@ class ActivationVectorsTest {
         (if (e.containsKey("update_key")) setOf("update_key") else emptySet()),
       e.keys, "${v.name}: a field this test does not compare"
     )
-  }
-
-  private fun assertDecryptedPayloadIsTheFilesOwn(v: SxactVectors.Vector, plaintext: ByteArray) {
-    val json = Json.parseToJsonElement(String(plaintext, Charsets.UTF_8)).jsonObject
-    val expected = v.expectedPayload ?: return
-    assertEquals(expected.getValue("file_id").jsonPrimitive.content, json.getValue("file_id").jsonPrimitive.content, v.name)
   }
 }
