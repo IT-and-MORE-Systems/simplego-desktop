@@ -1,5 +1,5 @@
 <resources>
-  <string name="app_name">SENTINEL X</string>
+  <string name="app_name">SimpleGo</string>
 
   <string name="thousand_abbreviation">k</string>
 
@@ -24,7 +24,7 @@
   <string name="connect_plan_you_are_admin">You are an admin</string>
   <string name="connect_plan_you_are_owner">You are an owner</string>
   <string name="error_parsing_uri_title">Invalid link</string>
-  <string name="error_parsing_uri_desc">Please check that SENTINEL X link is correct.</string>
+  <string name="error_parsing_uri_desc">Please check that SimpleGo link is correct.</string>
   <string name="app_link_not_supported">Update the app to open this link.</string>
 
   <!-- MainActivity.kt -->
@@ -107,13 +107,13 @@
   <string name="description_via_one_time_link_incognito">incognito via one-time link</string>
 
   <!-- FormattedText, SimpleX links - ChatModel.kt -->
-  <string name="simplex_link_contact">SENTINEL X contact address</string>
-  <string name="simplex_link_invitation">SENTINEL X one-time invitation</string>
-  <string name="simplex_link_group">SENTINEL X group link</string>
-  <string name="simplex_link_channel">SENTINEL X channel link</string>
-  <string name="simplex_link_relay">SENTINEL X relay address</string>
+  <string name="simplex_link_contact">SimpleGo contact address</string>
+  <string name="simplex_link_invitation">SimpleGo one-time invitation</string>
+  <string name="simplex_link_group">SimpleGo group link</string>
+  <string name="simplex_link_channel">SimpleGo channel link</string>
+  <string name="simplex_link_relay">SimpleGo relay address</string>
   <string name="simplex_link_connection">via %1$s</string>
-  <string name="simplex_link_mode">SENTINEL X links</string>
+  <string name="simplex_link_mode">SimpleGo links</string>
   <string name="simplex_link_mode_description">Description</string>
   <string name="simplex_link_mode_full">Full link</string>
   <string name="simplex_link_mode_browser">Via browser</string>
@@ -253,7 +253,7 @@
   <string name="icon_descr_instant_notifications">Instant notifications</string>
   <string name="service_notifications">Instant notifications!</string>
   <string name="service_notifications_disabled">Instant notifications are disabled!</string>
-  <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[To improve privacy, <b>SENTINEL X runs in background</b> instead of using push notifications.]]></string>
+  <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[To improve privacy, <b>SimpleGo runs in background</b> instead of using push notifications.]]></string>
   <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>It can be disabled via settings</b>: notifications will still be shown while the app is running.]]></string>
   <string name="turn_off_battery_optimization"><![CDATA[<b>Allow it</b> in the next dialog to receive notifications instantly.]]></string>
   <string name="turning_off_service_and_periodic">Battery optimization is active, turning off background service and periodic requests for new messages. You can re-enable them via settings.</string>
@@ -263,7 +263,7 @@
   <string name="turn_off_battery_optimization_button">Allow</string>
   <string name="turn_off_system_restriction_button">Open app settings</string>
   <string name="disable_notifications_button">Disable notifications</string>
-  <string name="system_restricted_background_desc">SENTINEL X can\'t run in background. You will receive the notifications only when the app is running.</string>
+  <string name="system_restricted_background_desc">SimpleGo can\'t run in background. You will receive the notifications only when the app is running.</string>
   <string name="system_restricted_background_warn"><![CDATA[To enable notifications, please choose <b>App battery usage</b> / <b>Unrestricted</b> in the app settings.]]></string>
   <string name="enter_passphrase_notification_title">Passphrase is needed</string>
   <string name="enter_passphrase_notification_desc">To receive notifications, please, enter the database passphrase</string>
@@ -302,10 +302,10 @@
   <string name="error_showing_desktop_notification">Error showing notification, contact developers.</string>
 
   <!-- local authentication notice - SimpleXAPI.kt -->
-  <string name="la_notice_title_simplex_lock">SENTINEL X Lock</string>
-  <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">To protect your information, turn on SENTINEL X Lock.\nYou will be prompted to complete authentication before this feature is enabled.</string>
+  <string name="la_notice_title_simplex_lock">SimpleGo Lock</string>
+  <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">To protect your information, turn on SimpleGo Lock.\nYou will be prompted to complete authentication before this feature is enabled.</string>
   <string name="la_notice_turn_on">Turn on</string>
-  <string name="la_lock_mode">SENTINEL X Lock mode</string>
+  <string name="la_lock_mode">SimpleGo Lock mode</string>
   <string name="la_lock_mode_system">System authentication</string>
   <string name="la_lock_mode_passcode">Passcode entry</string>
   <string name="la_auth_failed">Authentication failed</string>
@@ -321,22 +321,22 @@
   <string name="la_please_remember_to_store_password">Please remember or store it securely - there is no way to recover a lost password!</string>
 
   <!-- LocalAuthentication.kt -->
-  <string name="auth_simplex_lock_turned_on">SENTINEL X Lock turned on</string>
+  <string name="auth_simplex_lock_turned_on">SimpleGo Lock turned on</string>
   <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">You will be required to authenticate when you start or resume the app after 30 seconds in background.</string>
   <string name="auth_unlock">Unlock</string>
   <string name="auth_log_in_using_credential">Log in using your credential</string>
-  <string name="auth_enable_simplex_lock">Enable SENTINEL X Lock</string>
-  <string name="auth_disable_simplex_lock">Disable SENTINEL X Lock</string>
+  <string name="auth_enable_simplex_lock">Enable SimpleGo Lock</string>
+  <string name="auth_disable_simplex_lock">Disable SimpleGo Lock</string>
   <string name="auth_confirm_credential">Confirm your credential</string>
   <string name="auth_unavailable">Authentication unavailable</string>
-  <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Device authentication is not enabled. You can turn on SENTINEL X Lock via Settings, once you enable device authentication.</string>
-  <string name="auth_device_authentication_is_disabled_turning_off">Device authentication is disabled. Turning off SENTINEL X Lock.</string>
+  <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Device authentication is not enabled. You can turn on SimpleGo Lock via Settings, once you enable device authentication.</string>
+  <string name="auth_device_authentication_is_disabled_turning_off">Device authentication is disabled. Turning off SimpleGo Lock.</string>
   <string name="auth_stop_chat">Stop chat</string>
   <string name="auth_open_chat_console">Open chat console</string>
   <string name="auth_open_chat_profiles">Change chat profiles</string>
   <string name="auth_open_migration_to_another_device">Open migration screen</string>
-  <string name="lock_not_enabled">SENTINEL X Lock not enabled!</string>
-  <string name="you_can_turn_on_lock">You can turn on SENTINEL X Lock via Settings.</string>
+  <string name="lock_not_enabled">SimpleGo Lock not enabled!</string>
+  <string name="you_can_turn_on_lock">You can turn on SimpleGo Lock via Settings.</string>
 
   <!-- Chat Alerts - ChatItemView.kt -->
   <string name="message_delivery_error_title">Message delivery error</string>
@@ -487,7 +487,7 @@
   <string name="open_to_accept">Open to accept</string>
   <string name="contact_should_accept">contact should accept…</string>
   <string name="connect_with_contact_name_question">Connect with %1$s?</string>
-  <string name="search_or_paste_simplex_link">Search or paste SENTINEL X link</string>
+  <string name="search_or_paste_simplex_link">Search or paste SimpleGo link</string>
 
   <!-- ChatView.kt -->
   <string name="no_selected_chat">No selected chat</string>
@@ -588,7 +588,7 @@
   <string name="compose_send_direct_message_to_connect">Send direct message to connect</string>
   <string name="compose_forward_messages_n">Forwarding %1$s messages</string>
   <string name="compose_save_messages_n">Saving %1$s messages</string>
-  <string name="simplex_links_not_allowed">SENTINEL X links not allowed</string>
+  <string name="simplex_links_not_allowed">SimpleGo links not allowed</string>
   <string name="files_and_media_not_allowed">Files and media not allowed</string>
   <string name="voice_messages_not_allowed">Voice messages not allowed</string>
   <string name="compose_message_placeholder">Message</string>
@@ -794,7 +794,7 @@
   <string name="gallery_video_button">Video</string>
 
   <!-- help - ChatHelpView.kt -->
-  <string name="thank_you_for_installing_simplex">Thank you for installing SENTINEL X!</string>
+  <string name="thank_you_for_installing_simplex">Thank you for installing SimpleGo!</string>
   <string name="to_start_a_new_chat_help_header">To start a new chat</string>
   <string name="chat_help_tap_button">Tap button</string>
   <string name="above_then_preposition_continuation">above, then:</string>
@@ -903,7 +903,7 @@
   <string name="one_time_link_can_be_used_with_one_contact_only"><![CDATA[1-time link can be used <i>with one contact only</i> - share in person or via any messenger.]]></string>
   <string name="you_can_set_connection_name_to_remember">You can set connection name, to remember who the link was shared with.</string>
   <string name="connection_security">Connection security</string>
-  <string name="simplex_address_and_1_time_links_are_safe_to_share">SENTINEL X address and 1-time links are safe to share via any messenger.</string>
+  <string name="simplex_address_and_1_time_links_are_safe_to_share">SimpleGo address and 1-time links are safe to share via any messenger.</string>
   <string name="to_protect_against_your_link_replaced_compare_codes">To protect against your link being replaced, you can compare contact security codes.</string>
   <string name="address_or_1_time_link">Address or 1-time link?</string>
 
@@ -921,7 +921,7 @@
   <string name="paste_link">Paste link</string>
   <string name="one_time_link">One-time invitation link</string>
   <string name="one_time_link_short">1-time link</string>
-  <string name="simplex_address">SENTINEL X address</string>
+  <string name="simplex_address">SimpleGo address</string>
   <string name="or_show_this_qr_code">Or show this code</string>
   <string name="full_link_button_text">Full link</string>
   <string name="short_link_button_text">Short link</string>
@@ -937,12 +937,12 @@
   <string name="retry_verb">Retry</string>
   <string name="share_this_1_time_link">Share this 1-time invite link</string>
   <string name="paste_the_link_you_received">Paste the link you received</string>
-  <string name="the_text_you_pasted_is_not_a_link">The text you pasted is not a SENTINEL X link.</string>
+  <string name="the_text_you_pasted_is_not_a_link">The text you pasted is not a SimpleGo link.</string>
   <string name="tap_to_paste_link">Tap to paste link</string>
   <string name="loading_profile">Loading profile…</string>
 
   <string name="invalid_qr_code">Invalid QR code</string>
-  <string name="code_you_scanned_is_not_simplex_link_qr_code">The code you scanned is not a SENTINEL X link QR code.</string>
+  <string name="code_you_scanned_is_not_simplex_link_qr_code">The code you scanned is not a SimpleGo link QR code.</string>
 
   <string name="deleted_chats">Archived contacts</string>
   <string name="no_filtered_contacts">No filtered contacts</string>
@@ -969,17 +969,17 @@
 
   <!-- settings - SettingsView.kt -->
   <string name="your_settings">Your settings</string>
-  <string name="your_simplex_contact_address">Your SENTINEL X address</string>
+  <string name="your_simplex_contact_address">Your SimpleGo address</string>
   <string name="your_chat_profiles">Your chat profiles</string>
   <string name="create_chat_profile">Create chat profile</string>
   <string name="database_passphrase_and_export">Database passphrase &amp; export</string>
-  <string name="about_simplex_chat">About SENTINEL X</string>
-  <string name="about_app_license_notice">SENTINEL X is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0). The complete source code of this app is available from your SENTINEL X administrator.</string>
+  <string name="about_simplex_chat">About SimpleGo</string>
+  <string name="about_app_license_notice">SimpleGo is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0). The complete source code of this app is available from your SimpleGo administrator.</string>
   <string name="about_app_third_party_notice">Calculator icon and name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
   <string name="how_to_use_simplex_chat">How to use it</string>
   <string name="markdown_help">Markdown help</string>
   <string name="markdown_in_messages">Markdown in messages</string>
-  <string name="chat_lock">SENTINEL X Lock</string>
+  <string name="chat_lock">SimpleGo Lock</string>
   <string name="chat_console">Chat console</string>
   <string name="message_servers">Message servers</string>
   <string name="smp_servers_preset_address">Preset server address</string>
@@ -1122,11 +1122,11 @@
   <string name="all_your_contacts_will_remain_connected">All your contacts will remain connected.</string>
   <string name="all_your_contacts_will_remain_connected_update_sent">All your contacts will remain connected. Profile update will be sent to your contacts.</string>
   <string name="share_link">Share link</string>
-  <string name="add_address_to_your_profile">Add address to your profile, so that your SENTINEL X contacts can share it with other people. Profile update will be sent to your SENTINEL X contacts.</string>
-  <string name="create_simplex_address">Create SENTINEL X address</string>
-  <string name="share_with_contacts">Share with SENTINEL X contacts</string>
-  <string name="share_address_with_contacts_question">Share address with SENTINEL X contacts?</string>
-  <string name="profile_update_will_be_sent_to_contacts">Profile update will be sent to your SENTINEL X contacts.</string>
+  <string name="add_address_to_your_profile">Add address to your profile, so that your SimpleGo contacts can share it with other people. Profile update will be sent to your SimpleGo contacts.</string>
+  <string name="create_simplex_address">Create SimpleGo address</string>
+  <string name="share_with_contacts">Share with SimpleGo contacts</string>
+  <string name="share_address_with_contacts_question">Share address with SimpleGo contacts?</string>
+  <string name="profile_update_will_be_sent_to_contacts">Profile update will be sent to your SimpleGo contacts.</string>
   <string name="stop_sharing_address">Stop sharing address?</string>
   <string name="stop_sharing">Stop sharing</string>
   <string name="auto_accept_contact">Auto-accept</string>
@@ -1134,17 +1134,17 @@
   <string name="address_welcome_message">Welcome message</string>
   <string name="enter_welcome_message_optional">Enter welcome message… (optional)</string>
   <string name="save_settings_question">Save settings?</string>
-  <string name="save_auto_accept_settings">Save SENTINEL X address settings</string>
+  <string name="save_auto_accept_settings">Save SimpleGo address settings</string>
   <string name="delete_address">Delete address</string>
   <string name="invite_friends">Invite friends</string>
   <string name="email_invite_subject">Let\'s talk</string>
   <string name="email_invite_body">Hi!\nConnect to me via this link: %s</string>
   <string name="for_social_media">For social media</string>
   <string name="or_to_share_privately">Or to share privately</string>
-  <string name="simplex_address_or_1_time_link">SENTINEL X address or 1-time link?</string>
+  <string name="simplex_address_or_1_time_link">SimpleGo address or 1-time link?</string>
   <string name="create_1_time_link">Create 1-time link</string>
   <string name="new_1_time_link">New 1-time link</string>
-  <string name="onboarding_send_1_time_link">Send the link via any messenger - it\'s secure. Ask to paste into SENTINEL X.</string>
+  <string name="onboarding_send_1_time_link">Send the link via any messenger - it\'s secure. Ask to paste into SimpleGo.</string>
   <string name="onboarding_or_show_qr_code">Or show QR in person or via video call.</string>
   <string name="onboarding_post_address">Use this address in your social media profile, website, or email signature.</string>
   <string name="onboarding_or_use_qr_code">Or use this QR - print or show online.</string>
@@ -1175,7 +1175,7 @@
   <string name="edit_description">Edit description</string>
   <string name="enter_description_optional">Enter description (optional)</string>
   <string name="your_current_profile">Your current profile</string>
-  <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Your profile is stored on your device and shared only with your contacts. SENTINEL X servers cannot see your profile.</string>
+  <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Your profile is stored on your device and shared only with your contacts. SimpleGo servers cannot see your profile.</string>
   <string name="edit_image">Edit image</string>
   <string name="delete_image">Delete image</string>
   <string name="save_admission_question">Save admission settings?</string>
@@ -2076,7 +2076,7 @@
   <string name="theme_system">System</string>
   <string name="theme_light">Light</string>
   <string name="theme_dark">Dark</string>
-  <string name="theme_simplex">SENTINEL X</string>
+  <string name="theme_simplex">SimpleGo</string>
   <string name="theme_black">Black</string>
 
   <!-- Languages -->
@@ -2161,7 +2161,7 @@
   <string name="message_reactions">Message reactions</string>
   <string name="voice_messages">Voice messages</string>
   <string name="files_and_media">Files and media</string>
-  <string name="simplex_links">SENTINEL X links</string>
+  <string name="simplex_links">SimpleGo links</string>
   <string name="recent_history">Visible history</string>
   <string name="audio_video_calls">Audio/video calls</string>
   <string name="feature_enabled">enabled</string>
@@ -2226,8 +2226,8 @@
   <string name="prohibit_message_reactions_group">Prohibit messages reactions.</string>
   <string name="allow_to_send_files">Allow to send files and media.</string>
   <string name="prohibit_sending_files">Prohibit sending files and media.</string>
-  <string name="allow_to_send_simplex_links">Allow to send SENTINEL X links.</string>
-  <string name="prohibit_sending_simplex_links">Prohibit sending SENTINEL X links</string>
+  <string name="allow_to_send_simplex_links">Allow to send SimpleGo links.</string>
+  <string name="prohibit_sending_simplex_links">Prohibit sending SimpleGo links</string>
   <string name="enable_sending_recent_history">Send up to 100 last messages to new members.</string>
   <string name="disable_sending_recent_history">Do not send history to new members.</string>
   <string name="enable_sending_member_reports">Allow to report messsages to moderators.</string>
@@ -2246,8 +2246,8 @@
   <string name="message_reactions_are_prohibited">Message reactions are prohibited.</string>
   <string name="group_members_can_send_files">Members can send files and media.</string>
   <string name="files_are_prohibited_in_group">Files and media are prohibited.</string>
-  <string name="group_members_can_send_simplex_links">Members can send SENTINEL X links.</string>
-  <string name="simplex_links_are_prohibited_in_group">SENTINEL X links are prohibited.</string>
+  <string name="group_members_can_send_simplex_links">Members can send SimpleGo links.</string>
+  <string name="simplex_links_are_prohibited_in_group">SimpleGo links are prohibited.</string>
   <string name="recent_history_is_sent_to_new_members">Up to 100 last messages are sent to new members.</string>
   <string name="recent_history_is_not_sent_to_new_members">History is not sent to new members.</string>
   <string name="group_members_can_send_reports">Members can report messsages to moderators.</string>
@@ -2274,7 +2274,7 @@
   <string name="group_members_can_add_message_reactions_channel">Subscribers can add message reactions.</string>
   <string name="group_members_can_send_voice_channel">Subscribers can send voice messages.</string>
   <string name="group_members_can_send_files_channel">Subscribers can send files and media.</string>
-  <string name="group_members_can_send_simplex_links_channel">Subscribers can send SENTINEL X links.</string>
+  <string name="group_members_can_send_simplex_links_channel">Subscribers can send SimpleGo links.</string>
   <string name="group_members_can_send_reports_channel">Subscribers can report messsages to moderators.</string>
   <string name="recent_history_is_sent_to_new_members_channel">Up to 100 last messages are sent to new subscribers.</string>
   <string name="recent_history_is_not_sent_to_new_members_channel">History is not sent to new subscribers.</string>
@@ -2335,7 +2335,7 @@
   <string name="whats_new">What\'s new</string>
   <string name="new_in_version">New in %s</string>
   <string name="v_sentinelx_1_0_own_servers">Your own servers</string>
-  <string name="v_sentinelx_1_0_own_servers_descr">Messages and files go only through the SENTINEL X servers of your group, reachable only over Tor.</string>
+  <string name="v_sentinelx_1_0_own_servers_descr">Messages and files go only through the SimpleGo servers of your group, reachable only over Tor.</string>
   <string name="v_sentinelx_1_0_e2e_encryption">End-to-end encryption</string>
   <string name="v_sentinelx_1_0_e2e_encryption_descr">Every chat is end-to-end encrypted; direct chats also with quantum-resistant encryption.</string>
   <string name="v_sentinelx_1_0_hidden_profiles">Hidden profiles</string>
@@ -2453,7 +2453,7 @@
   <string name="connect_plan_you_are_already_connecting_to_vName"><![CDATA[You are already connecting to <b>%1$s</b>.]]></string>
   <string name="connect_plan_already_connecting">Already connecting!</string>
   <string name="connect_plan_you_are_already_connecting_via_this_one_time_link">You are already connecting via this one-time link!</string>
-  <string name="connect_plan_this_is_your_own_simplex_address">This is your own SENTINEL X address!</string>
+  <string name="connect_plan_this_is_your_own_simplex_address">This is your own SimpleGo address!</string>
   <string name="connect_plan_repeat_connection_request">Repeat connection request?</string>
   <string name="connect_plan_you_have_already_requested_connection_via_this_address">You have already requested connection via this address!</string>
   <string name="connect_plan_join_your_group">Join your group?</string>
@@ -2784,10 +2784,10 @@
   <string name="close_behavior_dialog_text">If you choose Close, messages won\'t be received.\nYou can change it later in Appearance settings.</string>
   <string name="close_behavior_dialog_close">Close the app</string>
   <string name="close_behavior_dialog_minimize">Minimize to tray</string>
-  <string name="tray_show">Show SENTINEL X</string>
-  <string name="tray_quit">Quit SENTINEL X</string>
-  <string name="tray_tooltip">SENTINEL X</string>
-  <string name="tray_tooltip_unread">SENTINEL X: %d unread</string>
+  <string name="tray_show">Show SimpleGo</string>
+  <string name="tray_quit">Quit SimpleGo</string>
+  <string name="tray_tooltip">SimpleGo</string>
+  <string name="tray_tooltip_unread">SimpleGo: %d unread</string>
   <string name="appearance_minimize_to_tray">Close to tray</string>
   <string name="appearance_minimize_to_tray_desc">Runs in background to receive messages</string>
   <string name="badges_level_supporter_file_size">Files up to 2 GB</string>

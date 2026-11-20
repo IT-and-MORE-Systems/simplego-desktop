@@ -36,11 +36,11 @@
     <string name="description_via_one_time_link">через одноразовую ссылку</string>
     <string name="description_via_one_time_link_incognito">инкогнито через одноразовую ссылку</string>
     <!-- FormattedText, SimpleX links - ChatModel.kt -->
-    <string name="simplex_link_contact">SENTINEL X ссылка-контакт</string>
-    <string name="simplex_link_invitation">SENTINEL X одноразовая ссылка</string>
-    <string name="simplex_link_group">SENTINEL X ссылка группы</string>
+    <string name="simplex_link_contact">SimpleGo ссылка-контакт</string>
+    <string name="simplex_link_invitation">SimpleGo одноразовая ссылка</string>
+    <string name="simplex_link_group">SimpleGo ссылка группы</string>
     <string name="simplex_link_connection">через %1$s</string>
-    <string name="simplex_link_mode">Ссылки SENTINEL X</string>
+    <string name="simplex_link_mode">Ссылки SimpleGo</string>
     <string name="simplex_link_mode_description">Описание</string>
     <string name="simplex_link_mode_full">Полная ссылка</string>
     <string name="simplex_link_mode_browser">В браузере</string>
@@ -82,7 +82,7 @@
     <string name="icon_descr_instant_notifications">Мгновенные уведомления</string>
     <string name="service_notifications">Мгновенные уведомления!</string>
     <string name="service_notifications_disabled">Мгновенные уведомления выключены!</string>
-    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Чтобы улучшить конфиденциальность, <b>SENTINEL X выполняется в фоне</b> вместо уведомлений через сервер.]]></string>
+    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Чтобы улучшить конфиденциальность, <b>SimpleGo выполняется в фоне</b> вместо уведомлений через сервер.]]></string>
     <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Он может быть выключен через Настройки</b> - Вы продолжите получать уведомления о сообщениях пока приложение запущено.]]></string>
     <string name="turn_off_battery_optimization"><![CDATA[<b>Разрешите это</b> в следующем окне, чтобы получать уведомления мгновенно.]]></string>
     <string name="turning_off_service_and_periodic">Оптимизация батареи включена, поэтому сервис уведомлений выключен. Вы можете снова включить его через Настройки.</string>
@@ -120,20 +120,20 @@
     <string name="notification_new_contact_request">Новый запрос на соединение</string>
     <string name="notification_contact_connected">Соединен(а)</string>
     <!-- local authentication notice - SimpleXAPI.kt -->
-    <string name="la_notice_title_simplex_lock">Блокировка SENTINEL X</string>
-    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Чтобы защитить Вашу информацию, включите блокировку SENTINEL X. \nВам будет нужно пройти аутентификацию для включения блокировки.</string>
+    <string name="la_notice_title_simplex_lock">Блокировка SimpleGo</string>
+    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Чтобы защитить Вашу информацию, включите блокировку SimpleGo. \nВам будет нужно пройти аутентификацию для включения блокировки.</string>
     <string name="la_notice_turn_on">Включить</string>
     <!-- LocalAuthentication.kt -->
-    <string name="auth_simplex_lock_turned_on">Блокировка SENTINEL X включена</string>
+    <string name="auth_simplex_lock_turned_on">Блокировка SimpleGo включена</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">Вы будете аутентифицированы при запуске и возобновлении приложения, которое было 30 секунд в фоновом режиме.</string>
     <string name="auth_unlock">Разблокировать</string>
     <string name="auth_log_in_using_credential">Пройдите аутентификацию</string>
-    <string name="auth_enable_simplex_lock">Включить блокировку SENTINEL X</string>
-    <string name="auth_disable_simplex_lock">Отключить блокировку SENTINEL X</string>
+    <string name="auth_enable_simplex_lock">Включить блокировку SimpleGo</string>
+    <string name="auth_disable_simplex_lock">Отключить блокировку SimpleGo</string>
     <string name="auth_confirm_credential">Пройдите аутентификацию</string>
     <string name="auth_unavailable">Аутентификация недоступна</string>
-    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Аутентификация устройства не включена. Вы можете включить блокировку SENTINEL X в Настройках после включения аутентификации.</string>
-    <string name="auth_device_authentication_is_disabled_turning_off">Аутентификация устройства выключена. Отключение блокировки SENTINEL X.</string>
+    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Аутентификация устройства не включена. Вы можете включить блокировку SimpleGo в Настройках после включения аутентификации.</string>
+    <string name="auth_device_authentication_is_disabled_turning_off">Аутентификация устройства выключена. Отключение блокировки SimpleGo.</string>
     <string name="auth_stop_chat">Остановить чат</string>
     <string name="auth_open_chat_console">Открыть консоль</string>
     <!-- Chat Alerts - ChatItemView.kt -->
@@ -246,7 +246,7 @@
     <string name="gallery_video_button">Видео</string>
     <string name="choose_file">Файл</string>
     <!-- help - ChatHelpView.kt -->
-    <string name="thank_you_for_installing_simplex">Спасибо, что установили SENTINEL X!</string>
+    <string name="thank_you_for_installing_simplex">Спасибо, что установили SimpleGo!</string>
     <string name="to_start_a_new_chat_help_header">Чтобы начать новый чат</string>
     <string name="chat_help_tap_button">Нажмите кнопку</string>
     <string name="above_then_preposition_continuation">сверху, затем:</string>
@@ -309,13 +309,13 @@
     <string name="one_time_link">Одноразовая ссылка</string>
     <!-- settings - SettingsView.kt -->
     <string name="your_settings">Настройки</string>
-    <string name="your_simplex_contact_address">Ваш адрес SENTINEL X</string>
+    <string name="your_simplex_contact_address">Ваш адрес SimpleGo</string>
     <string name="database_passphrase_and_export">Пароль и экспорт базы</string>
-    <string name="about_simplex_chat">Информация о SENTINEL X</string>
+    <string name="about_simplex_chat">Информация о SimpleGo</string>
     <string name="how_to_use_simplex_chat">Как использовать</string>
     <string name="markdown_help">Форматирование сообщений</string>
     <string name="markdown_in_messages">Форматирование сообщений</string>
-    <string name="chat_lock">Блокировка SENTINEL X</string>
+    <string name="chat_lock">Блокировка SimpleGo</string>
     <string name="chat_console">Консоль</string>
     <string name="smp_servers_preset_address">Адрес сервера по умолчанию</string>
     <string name="smp_servers_add">Добавить сервер</string>
@@ -361,7 +361,7 @@
     <string name="display_name__field">Имя профиля:</string>
     <string name="full_name__field">Полное имя:</string>
     <string name="your_current_profile">Ваш активный профиль</string>
-    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Ваш профиль хранится на Вашем устройстве и отправляется только Вашим контактам. Серверы SENTINEL X не могут получить доступ к Вашему профилю.</string>
+    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Ваш профиль хранится на Вашем устройстве и отправляется только Вашим контактам. Серверы SimpleGo не могут получить доступ к Вашему профилю.</string>
     <string name="edit_image">Поменять аватар</string>
     <string name="delete_image">Удалить аватар</string>
     <string name="save_preferences_question">Сохранить предпочтения?</string>
@@ -931,7 +931,7 @@
     <string name="la_auth_failed">Ошибка аутентификации</string>
     <string name="la_no_app_password">Нет кода доступа</string>
     <string name="la_lock_mode_passcode">Ввод кода доступа</string>
-    <string name="la_lock_mode">Режим Блокировки SENTINEL X</string>
+    <string name="la_lock_mode">Режим Блокировки SimpleGo</string>
     <string name="la_lock_mode_system">Системная аутентификация</string>
     <string name="la_could_not_be_verified">Ошибка аутентификации; попробуйте ещё раз.</string>
     <string name="la_immediately">Сразу</string>
@@ -950,7 +950,7 @@
     <string name="la_seconds">%d секунд</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d сообщений не удалось расшифровать.</string>
     <string name="decryption_error">Ошибка расшифровки</string>
-    <string name="lock_not_enabled">Блокировка SENTINEL X не включена!</string>
+    <string name="lock_not_enabled">Блокировка SimpleGo не включена!</string>
     <string name="alert_title_msg_bad_hash">Ошибка хэша сообщения</string>
     <string name="alert_text_msg_bad_hash">Хэш предыдущего сообщения отличается</string>
     <string name="confirm_passcode">Подтвердить код</string>
@@ -990,11 +990,11 @@
     <string name="la_please_remember_to_store_password">Пожалуйста, запомните или сохраните его - восстановить потерянный код доступа невозможно!</string>
     <string name="revoke_file__action">Отозвать файл</string>
     <string name="stop_rcv_file__title">Остановить приём файла?</string>
-    <string name="you_can_turn_on_lock">Вы можете включить Блокировку SENTINEL X через Настройки.</string>
+    <string name="you_can_turn_on_lock">Вы можете включить Блокировку SimpleGo через Настройки.</string>
     <string name="only_you_can_add_message_reactions">Только Вы можете добавлять реакции на сообщения.</string>
     <string name="both_you_and_your_contact_can_add_message_reactions">И Вы, и Ваш контакт можете добавлять реакции на сообщения.</string>
     <string name="one_time_link_short">Одноразовая ссылка</string>
-    <string name="simplex_address">Адрес SENTINEL X</string>
+    <string name="simplex_address">Адрес SimpleGo</string>
     <string name="enabled_self_destruct_passcode">Включить код самоуничтожения</string>
     <string name="all_app_data_will_be_cleared">Все данные приложения будут удалены.</string>
     <string name="if_you_enter_self_destruct_code">Если Вы введёте код самоуничтожения при открытии приложения:</string>
@@ -1011,7 +1011,7 @@
     <string name="send_disappearing_message_custom_time">Пользовательское время</string>
     <string name="send_disappearing_message_send">Отправить</string>
     <string name="invite_friends">Пригласить друзей</string>
-    <string name="save_auto_accept_settings">Сохранить настройки адреса SENTINEL X</string>
+    <string name="save_auto_accept_settings">Сохранить настройки адреса SimpleGo</string>
     <string name="change_self_destruct_mode">Изменить режим самоуничтожения</string>
     <string name="change_self_destruct_passcode">Изменить код самоуничтожения</string>
     <string name="self_destruct">Самоуничтожение</string>
@@ -1044,8 +1044,8 @@
     <string name="prohibit_message_reactions_group">Запретить реакции на сообщения.</string>
     <string name="custom_time_unit_seconds">секунд</string>
     <string name="theme_colors_section_title">Цвета интерфейса</string>
-    <string name="share_address_with_contacts_question">Поделиться адресом с контактами SENTINEL X?</string>
-    <string name="profile_update_will_be_sent_to_contacts">Обновление профиля будет отправлено Вашим SENTINEL X контактам.</string>
+    <string name="share_address_with_contacts_question">Поделиться адресом с контактами SimpleGo?</string>
+    <string name="profile_update_will_be_sent_to_contacts">Обновление профиля будет отправлено Вашим SimpleGo контактам.</string>
     <string name="learn_more">Узнать больше</string>
     <string name="if_you_cant_meet_in_person">Если Вы не можете встретиться лично, покажите QR-код во время видеозвонка или поделитесь ссылкой.</string>
     <string name="scan_qr_to_connect_to_contact">Чтобы соединиться с Вами, Ваш контакт может отсканировать QR-код или использовать ссылку в приложении.</string>
@@ -1053,9 +1053,9 @@
     <string name="your_contacts_will_remain_connected">Ваши контакты сохранятся.</string>
     <string name="customize_theme_title">Настроить тему</string>
     <string name="all_your_contacts_will_remain_connected_update_sent">Все Ваши контакты сохранятся. Обновлённый профиль будет отправлен Вашим контактам.</string>
-    <string name="add_address_to_your_profile">Добавьте адрес в свой профиль, чтобы Ваши SENTINEL X контакты могли поделиться им. Профиль будет отправлен Вашим SENTINEL X контактам.</string>
-    <string name="create_simplex_address">Создать адрес SENTINEL X</string>
-    <string name="share_with_contacts">Поделиться с контактами SENTINEL X</string>
+    <string name="add_address_to_your_profile">Добавьте адрес в свой профиль, чтобы Ваши SimpleGo контакты могли поделиться им. Профиль будет отправлен Вашим SimpleGo контактам.</string>
+    <string name="create_simplex_address">Создать адрес SimpleGo</string>
+    <string name="share_with_contacts">Поделиться с контактами SimpleGo</string>
     <string name="stop_sharing_address">Прекратить делиться адресом?</string>
     <string name="auto_accept_contact">Автоприём</string>
     <string name="enter_welcome_message_optional">Введите приветственное сообщение... (опционально)</string>
@@ -1070,7 +1070,7 @@
     <string name="dark_theme">Тёмная тема</string>
     <string name="import_theme">Импорт темы</string>
     <string name="import_theme_error">Ошибка импорта темы</string>
-    <string name="theme_simplex">SENTINEL X</string>
+    <string name="theme_simplex">SimpleGo</string>
     <string name="color_secondary">Вторичный</string>
     <string name="color_surface">Меню и диалоги</string>
     <string name="export_theme">Экспорт темы</string>
@@ -1175,7 +1175,7 @@
     <string name="turn_off_battery_optimization_button">Разрешить</string>
     <string name="turn_off_system_restriction_button">Открыть настройки приложения</string>
     <string name="disable_notifications_button">Выключить уведомления</string>
-    <string name="system_restricted_background_desc">SENTINEL X не может выполняться в фоне. Вы получите уведомления только когда приложение запущено.</string>
+    <string name="system_restricted_background_desc">SimpleGo не может выполняться в фоне. Вы получите уведомления только когда приложение запущено.</string>
     <string name="no_info_on_delivery">Нет информации от доставке</string>
     <string name="connect__a_new_random_profile_will_be_shared">Будет отправлен новый случайный профиль.</string>
     <string name="connect__your_profile_will_be_shared">Ваш профиль %1$s будет отправлен.</string>
@@ -1309,7 +1309,7 @@
     <string name="contact_tap_to_connect">Нажмите, чтобы соединиться</string>
     <string name="this_device_name">Имя этого устройства</string>
     <string name="connect_plan_you_are_already_in_group_vName"><![CDATA[Вы уже состоите в группе <b>%1$s</b>.]]></string>
-    <string name="connect_plan_this_is_your_own_simplex_address">Это ваш собственный адрес SENTINEL X!</string>
+    <string name="connect_plan_this_is_your_own_simplex_address">Это ваш собственный адрес SimpleGo!</string>
     <string name="unblock_member_question">Разблокировать члена группы?</string>
     <string name="settings_section_title_use_from_desktop">Использовать с компьютера</string>
     <string name="session_code">Код сессии</string>
@@ -1367,8 +1367,8 @@
     <string name="remote_host_disconnected_from"><![CDATA[Отсоединён от мобильного <b>%s</b> по причине: %s]]></string>
     <string name="error_creating_message">Ошибка создания сообщения</string>
     <string name="error_deleting_note_folder">Ошибка удаления заметки</string>
-    <string name="search_or_paste_simplex_link">Искать или вставить ссылку SENTINEL X</string>
-    <string name="code_you_scanned_is_not_simplex_link_qr_code">Этот QR-код не является SENTINEL X-ccылкой.</string>
+    <string name="search_or_paste_simplex_link">Искать или вставить ссылку SimpleGo</string>
+    <string name="code_you_scanned_is_not_simplex_link_qr_code">Этот QR-код не является SimpleGo-ccылкой.</string>
     <string name="keep_unused_invitation_question">Оставить неиспользованное приглашение?</string>
     <string name="remote_ctrl_was_disconnected_title">Соединение остановлено</string>
     <string name="restart_chat_button">Перезапустить чат</string>
@@ -1390,7 +1390,7 @@
     <string name="agent_critical_error_desc">Пожалуйста, сообщите об этом разработчикам: \n%s \n \nРекомендовано перезапустить приложение.</string>
     <string name="failed_to_create_user_invalid_title">Ошибка имени!</string>
     <string name="failed_to_create_user_invalid_desc">Ошибка имени профиля. Пожалуйста, выберите другое имя.</string>
-    <string name="the_text_you_pasted_is_not_a_link">Вставленный текст не является SENTINEL X-ссылкой.</string>
+    <string name="the_text_you_pasted_is_not_a_link">Вставленный текст не является SimpleGo-ссылкой.</string>
     <string name="creating_link">Создаётся ссылка…</string>
     <string name="tap_to_paste_link">Нажмите, чтобы вставить ссылку</string>
     <string name="invalid_qr_code">Ошибка QR-кода</string>
@@ -1522,12 +1522,12 @@
     <string name="recipients_can_not_see_who_message_from">Получатели не видят от кого это сообщение.</string>
     <string name="forwarded_description">переслано</string>
     <string name="files_and_media_not_allowed">Файлы и медиа не разрешены</string>
-    <string name="simplex_links_not_allowed">Ссылки SENTINEL X не разрешены</string>
+    <string name="simplex_links_not_allowed">Ссылки SimpleGo не разрешены</string>
     <string name="voice_messages_not_allowed">Голосовые сообщения не разрешены</string>
-    <string name="simplex_links">Ссылки SENTINEL X</string>
-    <string name="allow_to_send_simplex_links">Разрешить отправлять ссылки SENTINEL X.</string>
-    <string name="prohibit_sending_simplex_links">Запретить отправку ссылок SENTINEL X</string>
-    <string name="group_members_can_send_simplex_links">Члены группы могут отправлять ссылки SENTINEL X.</string>
+    <string name="simplex_links">Ссылки SimpleGo</string>
+    <string name="allow_to_send_simplex_links">Разрешить отправлять ссылки SimpleGo.</string>
+    <string name="prohibit_sending_simplex_links">Запретить отправку ссылок SimpleGo</string>
+    <string name="group_members_can_send_simplex_links">Члены группы могут отправлять ссылки SimpleGo.</string>
     <string name="feature_roles_admins">админы</string>
     <string name="feature_roles_all_members">все члены</string>
     <string name="feature_roles_owners">владельцы</string>
@@ -1536,7 +1536,7 @@
     <string name="saved_from_chat_item_info_title">Сохранено из</string>
     <string name="feature_enabled_for">Включено для</string>
     <string name="forward_chat_item">Переслать</string>
-    <string name="simplex_links_are_prohibited_in_group">Ссылки SENTINEL X запрещены в этой группе.</string>
+    <string name="simplex_links_are_prohibited_in_group">Ссылки SimpleGo запрещены в этой группе.</string>
     <string name="forward_message">Переслать сообщение…</string>
     <string name="settings_section_title_files">Файлы</string>
     <string name="message_queue_info_none">нет</string>
@@ -1806,7 +1806,7 @@
     <string name="forward_files_not_accepted_receive_files">Загрузить</string>
     <string name="forward_files_messages_deleted_after_selection_title">%1$s сообщений не переслано</string>
     <string name="forward_multiple">Переслать сообщения…</string>
-    <string name="error_parsing_uri_desc">Проверьте правильность ссылки SENTINEL X.</string>
+    <string name="error_parsing_uri_desc">Проверьте правильность ссылки SimpleGo.</string>
     <string name="error_parsing_uri_title">Ошибка ссылки</string>
     <string name="settings_section_title_chat_database">База данных</string>
     <string name="delete_messages_cannot_be_undone_warning">Сообщения будут удалены - это нельзя отменить!</string>
@@ -1871,14 +1871,14 @@
     <string name="maximum_message_size_reached_forwarding">Чтобы отправить сообщение, скопируйте и уменьшите его размер.</string>
     <string name="share_1_time_link_with_a_friend">Поделитесь одноразовой ссылкой с другом</string>
     <string name="share_address_publicly">Поделитесь адресом</string>
-    <string name="share_simplex_address_on_social_media">Поделитесь SENTINEL X адресом в социальных сетях.</string>
-    <string name="simplex_address_and_1_time_links_are_safe_to_share">Адрес SENTINEL X и одноразовые ссылки безопасно отправлять через любой мессенджер.</string>
+    <string name="share_simplex_address_on_social_media">Поделитесь SimpleGo адресом в социальных сетях.</string>
+    <string name="simplex_address_and_1_time_links_are_safe_to_share">Адрес SimpleGo и одноразовые ссылки безопасно отправлять через любой мессенджер.</string>
     <string name="you_can_set_connection_name_to_remember">Вы можете установить имя соединения, чтобы запомнить кому Вы отправили ссылку.</string>
     <string name="smp_servers_new_server">Новый сервер</string>
     <string name="create_1_time_link">Создать одноразовую ссылку</string>
     <string name="for_social_media">Для социальных сетей</string>
     <string name="or_to_share_privately">Или поделиться конфиденциально</string>
-    <string name="simplex_address_or_1_time_link">Адрес SENTINEL X или одноразовая ссылка?</string>
+    <string name="simplex_address_or_1_time_link">Адрес SimpleGo или одноразовая ссылка?</string>
     <string name="address_settings">Настройки адреса</string>
     <string name="add_your_team_members_to_conversations">Добавьте сотрудников в разговор.</string>
     <string name="business_address">Бизнес-адрес</string>
@@ -2121,7 +2121,7 @@
     <string name="support_chat">Чат с админами</string>
     <string name="rcv_group_event_user_accepted">Вы приняты</string>
     <string name="group_new_support_chat_one">1 чат с членом группы</string>
-    <string name="simplex_link_channel">SENTINEL X ссылка канала</string>
+    <string name="simplex_link_channel">SimpleGo ссылка канала</string>
     <string name="add_short_link">Обновить адрес</string>
     <string name="accept_contact_request">Принять запрос на соединение</string>
     <string name="compose_view_add_message">Добавить сообщение</string>
@@ -2198,7 +2198,7 @@
     <string name="error_marking_member_support_chat_read">Ошибка прочтения чата</string>
     <string name="smp_proxy_error_unknown_ca">Хэш в адресе пересылающего сервера не соответствует сертификату: %1$s.</string>
     <string name="network_error_unknown_ca">Хэш в адресе сервера не соответствует сертификату: %1$s.</string>
-    <string name="simplex_link_relay">Адрес релея SENTINEL X</string>
+    <string name="simplex_link_relay">Адрес релея SimpleGo</string>
     <string name="proxy_destination_error_unknown_ca">Хэш в адресе сервера назначения не соответствует сертификату: %1$s.</string>
     <string name="button_delete_member_messages">Удалить сообщения члена группы</string>
     <string name="button_delete_member_messages_question">Удалить сообщения члена группы?</string>
@@ -2319,7 +2319,7 @@
     <string name="save_and_notify_channel_subscribers">Сохранить и уведомить подписчиков канала</string>
     <string name="save_channel_profile">Сохранить профиль канала</string>
     <string name="link_previews_alert_desc">Отправка картинки ссылки может раскрыть Ваш IP-адрес веб-сайту. Вы можете изменить это в настройках безопасности позже.</string>
-    <string name="onboarding_send_1_time_link">Отправьте ссылку через любой мессенджер - это безопасно. Попросите вставить её в SENTINEL X.</string>
+    <string name="onboarding_send_1_time_link">Отправьте ссылку через любой мессенджер - это безопасно. Попросите вставить её в SimpleGo.</string>
     <string name="error_relay_test_server_auth">Для подключения к релею требуется авторизация, проверьте пароль.</string>
     <string name="server_warning">Предупреждение сервера</string>
     <string name="share_channel">Поделиться каналом…</string>
@@ -2401,7 +2401,7 @@
     <string name="group_members_can_add_message_reactions_channel">Подписчики могут добавлять реакции на сообщения.</string>
     <string name="group_members_can_send_voice_channel">Подписчики могут отправлять голосовые сообщения.</string>
     <string name="group_members_can_send_files_channel">Подписчики могут отправлять файлы и медиа.</string>
-    <string name="group_members_can_send_simplex_links_channel">Подписчики могут отправлять ссылки SENTINEL X.</string>
+    <string name="group_members_can_send_simplex_links_channel">Подписчики могут отправлять ссылки SimpleGo.</string>
     <string name="group_members_can_send_reports_channel">Подписчики могут отправлять сообщения о нарушениях модераторам.</string>
     <string name="recent_history_is_sent_to_new_members_channel">До 100 последних сообщений отправляется новым подписчикам.</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">История не отправляется новым подписчикам.</string>

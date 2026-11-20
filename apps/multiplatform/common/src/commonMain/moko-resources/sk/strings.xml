@@ -15,7 +15,7 @@
     <string name="connect_plan_open_group">Otvoriť skupinu</string>
     <string name="connect_plan_open_new_group">Otvoriť novú skupinu</string>
     <string name="error_parsing_uri_title">Neplatný odkaz</string>
-    <string name="error_parsing_uri_desc">Prosím skontrolujte, že SENTINEL X odkaz je správny.</string>
+    <string name="error_parsing_uri_desc">Prosím skontrolujte, že SimpleGo odkaz je správny.</string>
     <string name="opening_database">Otváranie databázy…</string>
     <string name="database_migration_in_progress">Prebieha migrácia databázy.\nMôže to trvať niekoľko minút.</string>
     <string name="non_content_uri_alert_title">Neplatná cesta súboru</string>
@@ -68,7 +68,7 @@
     <string name="abort_switch_receiving_address">Prerušiť zmenu adresy</string>
     <string name="abort_switch_receiving_address_question">Prerušiť zmenu adresy?</string>
     <string name="onboarding_network_about_operators">O operátoroch</string>
-    <string name="about_simplex_chat">O SENTINEL X</string>
+    <string name="about_simplex_chat">O SimpleGo</string>
     <string name="above_then_preposition_continuation">vyššie, potom:</string>
     <string name="color_primary">Sfarbenie</string>
     <string name="network_enable_socks_info">Pristupovať k serverom cez SOCKS proxy na porte %d? Pred povolením tejto možnosti musí byť spustená proxy.</string>
@@ -127,7 +127,7 @@
     <string name="enable_sending_member_reports">Povoliť nahlasovanie správ moderátorom.</string>
     <string name="allow_to_send_disappearing">Povoliť posielanie miznúcich správ.</string>
     <string name="allow_to_send_files">Povoliť posielanie súborov a médií.</string>
-    <string name="allow_to_send_simplex_links">Povoliť posielanie SENTINEL X odkazov.</string>
+    <string name="allow_to_send_simplex_links">Povoliť posielanie SimpleGo odkazov.</string>
     <string name="allow_to_send_voice">Povoliť posielanie hlasových správ.</string>
     <string name="allow_voice_messages_question">Povoliť hlasové správy?</string>
     <string name="allow_your_contacts_adding_message_reactions">Povoliť kontaktom pridávať reakcie na správy.</string>
@@ -201,7 +201,7 @@
     <string name="create_another_profile_button">Vytvoriť profil</string>
     <string name="create_group">Vytvoriť tajnú skupinu</string>
     <string name="create_secret_group_title">Vytvorenie tajnej skupiny</string>
-    <string name="create_simplex_address">Vytvoriť SENTINEL X adresu</string>
+    <string name="create_simplex_address">Vytvoriť SimpleGo adresu</string>
     <string name="create_your_profile">Vytvorte si svoj profil</string>
     <string name="create_your_public_address">Vytvorte si verejnú adresu</string>
     <string name="creating_channel">Vytváram kanál</string>
@@ -275,7 +275,7 @@
     <string name="channel_full_name_field">Celý názov kanálu:</string>
     <string name="rcv_group_event_member_accepted">prijal %1$s</string>
     <string name="acknowledgement_errors">Chyby potvrdenia</string>
-    <string name="add_address_to_your_profile">Pridajte adresu na váš profil, aby ju vaše SENTINEL X kontakty mohli zdieľať s ostatnými ľudmi. Aktualizácia profilu bude odoslaná vašim kontaktom.</string>
+    <string name="add_address_to_your_profile">Pridajte adresu na váš profil, aby ju vaše SimpleGo kontakty mohli zdieľať s ostatnými ľudmi. Aktualizácia profilu bude odoslaná vašim kontaktom.</string>
     <string name="full_backup">Zálohovať dáta aplikácie</string>
     <string name="report_item_archived_by">%s archivoval hlásenie</string>
     <string name="network_session_mode_user_description"><![CDATA[Oddelené pripojenie TCP (a prihlasovací údaj SOCKS) bude použité <b>pre každý chatový profil ktorý máte v aplikácii</b>.]]></string>
@@ -1173,7 +1173,7 @@
     <string name="group_members_can_send_dms">Členovia môžu posielať priame správy.</string>
     <string name="group_members_can_send_disappearing">Členovia môžu posielať miznúce správy.</string>
     <string name="group_members_can_send_files">Členovia môžu posielať súbory a médiá.</string>
-    <string name="group_members_can_send_simplex_links">Členovia môžu posielať SENTINEL X odkazy.</string>
+    <string name="group_members_can_send_simplex_links">Členovia môžu posielať SimpleGo odkazy.</string>
     <string name="group_members_can_send_voice">Členovia môžu posielať hlasové správy.</string>
     <string name="note_folder_local_display_name">Súkromné poznámky</string>
     <string name="image_descr_qr_code">QR kód</string>
@@ -1186,7 +1186,7 @@
     <string name="smp_servers_save">Uložiť servery</string>
     <string name="smp_save_servers_question">Uložiť servery?</string>
     <string name="save_settings_question">Uložiť nastavenia?</string>
-    <string name="save_auto_accept_settings">Uložiť nastavenia SENTINEL X adresy</string>
+    <string name="save_auto_accept_settings">Uložiť nastavenia SimpleGo adresy</string>
     <string name="save_welcome_message_question">Uložiť uvítaciu správu?</string>
     <string name="badges_period_one_month">1 mesiac</string>
 </resources>
