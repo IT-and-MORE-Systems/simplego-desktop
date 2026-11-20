@@ -14,6 +14,7 @@ import chat.simplex.common.linkFromArgs
 import chat.simplex.common.platform.*
 import chat.simplex.common.platform.DesktopPlatform
 import chat.simplex.common.showApp
+import chat.simplex.common.simplego.desktop.DesktopActivationKeys
 import chat.simplex.common.singleInstanceLock
 import chat.simplex.common.startShowFileWatcher
 import chat.simplex.common.views.helpers.*
@@ -21,6 +22,8 @@ import kotlinx.coroutines.*
 import java.io.File
 
 fun main(args: Array<String>) {
+  // SimpleGo: the build flag, before anything could ask which activation keys are trusted
+  DesktopActivationKeys.configure(ActivationBuildConfig.TRUST_TEST_KEY)
   try {
     // SENTINEL X: before anything can create a window, so every window of this process carries
     // our WM_CLASS. It initializes AWT, so it stays inside the try like showApp (see below).
