@@ -36,11 +36,11 @@
     <string name="description_via_one_time_link">über einen Einmal-Link</string>
     <string name="description_via_one_time_link_incognito">Inkognito über einen Einmal-Link</string>
     <!-- FormattedText, SimpleX links - ChatModel.kt -->
-    <string name="simplex_link_contact">SENTINEL X Kontaktadressen-Link</string>
-    <string name="simplex_link_invitation">SENTINEL X Einmal-Einladungslink</string>
-    <string name="simplex_link_group">SENTINEL X Gruppen-Link</string>
+    <string name="simplex_link_contact">SimpleGo Kontaktadressen-Link</string>
+    <string name="simplex_link_invitation">SimpleGo Einmal-Einladungslink</string>
+    <string name="simplex_link_group">SimpleGo Gruppen-Link</string>
     <string name="simplex_link_connection">über %1$s</string>
-    <string name="simplex_link_mode">SENTINEL X Links</string>
+    <string name="simplex_link_mode">SimpleGo Links</string>
     <string name="simplex_link_mode_description">Beschreibung</string>
     <string name="simplex_link_mode_full">Vollständiger Link</string>
     <string name="simplex_link_mode_browser">Über den Browser</string>
@@ -82,7 +82,7 @@
     <string name="icon_descr_instant_notifications">Sofortige Benachrichtigungen</string>
     <string name="service_notifications">Sofortige Benachrichtigungen!</string>
     <string name="service_notifications_disabled">Sofortige Benachrichtigungen sind deaktiviert!</string>
-    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Um Ihre Privatsphäre zu schützen, <b>läuft SENTINEL X im Hintergrund ab</b>, anstatt Push-Benachrichtigungen zu nutzen.]]></string>
+    <string name="to_preserve_privacy_simplex_has_background_service_instead_of_push_notifications_it_uses_a_few_pc_battery"><![CDATA[Um Ihre Privatsphäre zu schützen, <b>läuft SimpleGo im Hintergrund ab</b>, anstatt Push-Benachrichtigungen zu nutzen.]]></string>
     <string name="it_can_disabled_via_settings_notifications_still_shown"><![CDATA[<b>Diese können über die Einstellungen deaktiviert werden</b>. Solange die App läuft, werden Benachrichtigungen weiterhin angezeigt.]]></string>
     <string name="turn_off_battery_optimization"><![CDATA[Um Benachrichtigungen sofort zu erhalten, <b>Erlauben Sie es</b> im nächsten Dialog.]]></string>
     <string name="turning_off_service_and_periodic">Die Akkuoptimierung ist aktiv, der Hintergrunddienst und die periodische Nachfrage nach neuen Nachrichten ist abgeschaltet. Sie können diese Funktion in den Einstellungen wieder aktivieren.</string>
@@ -120,20 +120,20 @@
     <string name="notification_new_contact_request">Neue Kontaktanfrage</string>
     <string name="notification_contact_connected">Verbunden</string>
     <!-- local authentication notice - SimpleXAPI.kt -->
-    <string name="la_notice_title_simplex_lock">SENTINEL X Sperre</string>
-    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Um Ihre Informationen zu schützen, schalten Sie die SENTINEL X Sperre ein.\nSie werden aufgefordert, die Authentifizierung abzuschließen, bevor diese Funktion aktiviert wird.</string>
+    <string name="la_notice_title_simplex_lock">SimpleGo Sperre</string>
+    <string name="la_notice_to_protect_your_information_turn_on_simplex_lock_you_will_be_prompted_to_complete_authentication_before_this_feature_is_enabled">Um Ihre Informationen zu schützen, schalten Sie die SimpleGo Sperre ein.\nSie werden aufgefordert, die Authentifizierung abzuschließen, bevor diese Funktion aktiviert wird.</string>
     <string name="la_notice_turn_on">Aktivieren</string>
     <!-- LocalAuthentication.kt -->
-    <string name="auth_simplex_lock_turned_on">SENTINEL X Sperre aktiviert</string>
+    <string name="auth_simplex_lock_turned_on">SimpleGo Sperre aktiviert</string>
     <string name="auth_you_will_be_required_to_authenticate_when_you_start_or_resume">Sie müssen sich authentifizieren, wenn Sie die im Hintergrund befindliche App nach 30 Sekunden starten oder fortsetzen.</string>
     <string name="auth_unlock">Entsperren</string>
     <string name="auth_log_in_using_credential">Melden Sie sich mit Ihren Zugangsdaten an</string>
-    <string name="auth_enable_simplex_lock">SENTINEL X Sperre aktivieren</string>
-    <string name="auth_disable_simplex_lock">SENTINEL X Sperre deaktivieren</string>
+    <string name="auth_enable_simplex_lock">SimpleGo Sperre aktivieren</string>
+    <string name="auth_disable_simplex_lock">SimpleGo Sperre deaktivieren</string>
     <string name="auth_confirm_credential">Bestätigen Sie Ihre Zugangsdaten</string>
     <string name="auth_unavailable">Authentifizierung nicht verfügbar</string>
-    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Geräteauthentifizierung ist nicht aktiviert. Sie können die SENTINEL X Sperre über die Einstellungen aktivieren, sobald Sie die Geräteauthentifizierung aktiviert haben.</string>
-    <string name="auth_device_authentication_is_disabled_turning_off">Geräteauthentifizierung ist deaktiviert. SENTINEL X Sperre wird ausgeschaltet.</string>
+    <string name="auth_device_authentication_is_not_enabled_you_can_turn_on_in_settings_once_enabled">Geräteauthentifizierung ist nicht aktiviert. Sie können die SimpleGo Sperre über die Einstellungen aktivieren, sobald Sie die Geräteauthentifizierung aktiviert haben.</string>
+    <string name="auth_device_authentication_is_disabled_turning_off">Geräteauthentifizierung ist deaktiviert. SimpleGo Sperre wird ausgeschaltet.</string>
     <string name="auth_stop_chat">Chat beenden</string>
     <string name="auth_open_chat_console">Chat-Konsole öffnen</string>
     <!-- Chat Alerts - ChatItemView.kt -->
@@ -246,7 +246,7 @@
     <string name="gallery_image_button">Bild</string>
     <string name="gallery_video_button">Video</string>
     <!-- help - ChatHelpView.kt -->
-    <string name="thank_you_for_installing_simplex">Danke, dass Sie SENTINEL X installiert haben!</string>
+    <string name="thank_you_for_installing_simplex">Danke, dass Sie SimpleGo installiert haben!</string>
     <string name="to_start_a_new_chat_help_header">Um einen neuen Chat zu starten</string>
     <string name="chat_help_tap_button">Schaltfläche tippen</string>
     <string name="above_then_preposition_continuation">Danach die gewünschte Aktion auswählen:</string>
@@ -311,15 +311,15 @@
     <string name="one_time_link">Einmal-Einladungslink</string>
     <!-- settings - SettingsView.kt -->
     <string name="your_settings">Einstellungen</string>
-    <string name="your_simplex_contact_address">Ihre SENTINEL X Adresse</string>
+    <string name="your_simplex_contact_address">Ihre SimpleGo Adresse</string>
     <string name="database_passphrase_and_export">Datenbank-Passwort und -Export</string>
-    <string name="about_simplex_chat">Über SENTINEL X</string>
-    <string name="about_app_license_notice">SENTINEL X basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhalten Sie von Ihrem SENTINEL X Administrator.</string>
+    <string name="about_simplex_chat">Über SimpleGo</string>
+    <string name="about_app_license_notice">SimpleGo basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhalten Sie von Ihrem SimpleGo Administrator.</string>
     <string name="about_app_third_party_notice">Rechner-Symbol und -Name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
-    <string name="how_to_use_simplex_chat">Wie man SENTINEL X nutzt</string>
+    <string name="how_to_use_simplex_chat">Wie man SimpleGo nutzt</string>
     <string name="markdown_help">Markdown-Hilfe</string>
     <string name="markdown_in_messages">Markdown in Nachrichten</string>
-    <string name="chat_lock">SENTINEL X Sperre</string>
+    <string name="chat_lock">SimpleGo Sperre</string>
     <string name="chat_console">Chat-Konsole</string>
     <string name="smp_servers_preset_address">Voreingestellte Serveradresse</string>
     <string name="smp_servers_add">Server hinzufügen</string>
@@ -365,7 +365,7 @@
     <string name="display_name__field">Profilname:</string>
     <string name="full_name__field">Vollständiger Name:</string>
     <string name="your_current_profile">Mein aktuelles Chat-Profil</string>
-    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Ihr Profil wird auf Ihrem Gerät gespeichert und nur mit Ihren Kontakten geteilt. SENTINEL X Server können Ihr Profil nicht sehen.</string>
+    <string name="your_profile_is_stored_on_device_and_shared_only_with_contacts_simplex_cannot_see_it">Ihr Profil wird auf Ihrem Gerät gespeichert und nur mit Ihren Kontakten geteilt. SimpleGo Server können Ihr Profil nicht sehen.</string>
     <string name="edit_image">Bild bearbeiten</string>
     <string name="delete_image">Bild löschen</string>
     <string name="save_preferences_question">Präferenzen speichern?</string>
@@ -817,7 +817,7 @@
     <string name="ttl_h">%dh</string>
     <string name="new_in_version">Neu in %s</string>
     <string name="v_sentinelx_1_0_own_servers">Eigene Server</string>
-    <string name="v_sentinelx_1_0_own_servers_descr">Nachrichten und Dateien laufen ausschließlich über die SENTINEL X Server Ihrer Gruppe, erreichbar nur über Tor.</string>
+    <string name="v_sentinelx_1_0_own_servers_descr">Nachrichten und Dateien laufen ausschließlich über die SimpleGo Server Ihrer Gruppe, erreichbar nur über Tor.</string>
     <string name="v_sentinelx_1_0_e2e_encryption">Ende-zu-Ende-Verschlüsselung</string>
     <string name="v_sentinelx_1_0_e2e_encryption_descr">Jeder Chat ist Ende-zu-Ende verschlüsselt, direkte Chats zusätzlich quantenresistent.</string>
     <string name="v_sentinelx_1_0_hidden_profiles">Versteckte Profile</string>
@@ -973,8 +973,8 @@
     <string name="la_auth_failed">Authentifizierung fehlgeschlagen</string>
     <string name="alert_title_msg_bad_id">Falsche Nachrichten-ID</string>
     <string name="network_socks_toggle_use_socks_proxy">SOCKS-Proxy nutzen</string>
-    <string name="la_lock_mode">SENTINEL X Sperrmodus</string>
-    <string name="lock_not_enabled">SENTINEL X Sperre ist nicht aktiviert!</string>
+    <string name="la_lock_mode">SimpleGo Sperrmodus</string>
+    <string name="lock_not_enabled">SimpleGo Sperre ist nicht aktiviert!</string>
     <string name="disable_onion_hosts_when_not_supported"><![CDATA[Setzen Sie <i>Verwende .onion-Hosts</i> auf \"Nein\", wenn der SOCKS-Proxy sie nicht unterstützt.]]></string>
     <string name="submit_passcode">Bestätigen</string>
     <string name="la_mode_system">System</string>
@@ -982,7 +982,7 @@
     <string name="alert_text_msg_bad_id">Die ID der nächsten Nachricht ist falsch (kleiner oder gleich der vorherigen). \nDies kann passieren, wenn es einen Fehler gegeben hat oder die Verbindung kompromittiert wurde.</string>
     <string name="alert_text_decryption_error_n_messages_failed_to_decrypt">%1$d Nachrichten konnten nicht entschlüsselt werden.</string>
     <string name="alert_text_msg_bad_hash">Der Hash der vorherigen Nachricht unterscheidet sich.</string>
-    <string name="you_can_turn_on_lock">Sie können die SENTINEL X Sperre über die Einstellungen aktivieren.</string>
+    <string name="you_can_turn_on_lock">Sie können die SimpleGo Sperre über die Einstellungen aktivieren.</string>
     <string name="network_socks_proxy_settings">SOCKS-Proxy-Einstellungen</string>
     <string name="la_lock_mode_system">System-Authentifizierung</string>
     <string name="smp_server_test_upload_file">Datei hochladen</string>
@@ -1014,23 +1014,23 @@
     <string name="error_setting_address">Fehler bei der Adresseinstellung</string>
     <string name="learn_more">Mehr erfahren</string>
     <string name="scan_qr_to_connect_to_contact">Um eine Verbindung herzustellen, kann Ihr Kontakt den QR-Code scannen oder den Link in der App verwenden.</string>
-    <string name="simplex_address">SENTINEL X Adresse</string>
+    <string name="simplex_address">SimpleGo Adresse</string>
     <string name="you_wont_lose_your_contacts_if_delete_address">Sie können sie jederzeit löschen, bestehende Kontakte bleiben.</string>
     <string name="customize_theme_title">Design anpassen</string>
     <string name="theme_colors_section_title">Interface-Farben</string>
-    <string name="add_address_to_your_profile">Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre SENTINEL X Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre SENTINEL X Kontakte gesendet.</string>
+    <string name="add_address_to_your_profile">Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre SimpleGo Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre SimpleGo Kontakte gesendet.</string>
     <string name="all_your_contacts_will_remain_connected_update_sent">Alle Ihre Kontakte bleiben verbunden. Es wird eine Profilaktualisierung an Ihre Kontakte gesendet.</string>
-    <string name="create_simplex_address">SENTINEL X Adresse erstellen</string>
-    <string name="share_with_contacts">Mit SENTINEL X Kontakten teilen</string>
+    <string name="create_simplex_address">SimpleGo Adresse erstellen</string>
+    <string name="share_with_contacts">Mit SimpleGo Kontakten teilen</string>
     <string name="your_contacts_will_remain_connected">Ihre Kontakte bleiben weiterhin verbunden.</string>
     <string name="auto_accept_contact">Automatisch akzeptieren</string>
     <string name="enter_welcome_message_optional">Geben Sie eine Begrüßungsmeldung ein … (optional)</string>
     <string name="invite_friends">Freunde einladen</string>
     <string name="email_invite_subject">Lassen Sie uns schreiben</string>
-    <string name="profile_update_will_be_sent_to_contacts">Profil-Aktualisierung wird an Ihre SENTINEL X Kontakte gesendet.</string>
-    <string name="save_auto_accept_settings">SENTINEL X Adress-Einstellungen speichern</string>
+    <string name="profile_update_will_be_sent_to_contacts">Profil-Aktualisierung wird an Ihre SimpleGo Kontakte gesendet.</string>
+    <string name="save_auto_accept_settings">SimpleGo Adress-Einstellungen speichern</string>
     <string name="save_settings_question">Einstellungen speichern?</string>
-    <string name="share_address_with_contacts_question">Die Adresse mit SENTINEL X Kontakten teilen?</string>
+    <string name="share_address_with_contacts_question">Die Adresse mit SimpleGo Kontakten teilen?</string>
     <string name="stop_sharing">Teilen beenden</string>
     <string name="stop_sharing_address">Das Teilen der Adresse beenden?</string>
     <string name="email_invite_body">Hallo!\nVerbinden Sie sich mit mir über diesen Link: %s</string>
@@ -1044,7 +1044,7 @@
     <string name="color_received_message">Empfangene Nachricht</string>
     <string name="color_secondary">Zweite Farbe</string>
     <string name="color_sent_message">Gesendete Nachricht</string>
-    <string name="theme_simplex">SENTINEL X</string>
+    <string name="theme_simplex">SimpleGo</string>
     <string name="one_time_link_short">Einmal-Link</string>
     <string name="color_primary_variant">Erste Akzentfarbe</string>
     <string name="continue_to_next_step">Weiter</string>
@@ -1215,7 +1215,7 @@
     <string name="turn_off_battery_optimization_button">Erlauben</string>
     <string name="disable_notifications_button">Benachrichtigungen deaktivieren</string>
     <string name="turn_off_system_restriction_button">App-Einstellungen öffnen</string>
-    <string name="system_restricted_background_desc">SENTINEL X kann nicht im Hintergrund ablaufen. Sie erhalten Benachrichtigungen nur dann, solange die App läuft.</string>
+    <string name="system_restricted_background_desc">SimpleGo kann nicht im Hintergrund ablaufen. Sie erhalten Benachrichtigungen nur dann, solange die App läuft.</string>
     <string name="system_restricted_background_warn"><![CDATA[Wählen Sie bitte in den App-Einstellungen <b>App-Akkuverbrauch</b> / <b>Unbeschränkt</b> , um Benachrichtigungen zu aktivieren.]]></string>
     <string name="rcv_group_event_n_members_connected">%s, %s und %d weitere Mitglieder wurden mit Ihnen verbunden</string>
     <string name="rcv_group_event_2_members_connected">%s und %s wurden mit Ihnen verbunden</string>
@@ -1266,7 +1266,7 @@
     <string name="connect_plan_connect_to_yourself">Mit Ihnen selbst verbinden?</string>
     <string name="contact_tap_to_connect">Zum Verbinden tippen</string>
     <string name="connect_plan_you_are_already_in_group_vName"><![CDATA[Sie sind bereits Mitglied in der Gruppe <b>%1$s</b>.]]></string>
-    <string name="connect_plan_this_is_your_own_simplex_address">Das ist Ihre eigene SENTINEL X Adresse!</string>
+    <string name="connect_plan_this_is_your_own_simplex_address">Das ist Ihre eigene SimpleGo Adresse!</string>
     <string name="correct_name_to">Richtiger Name für %s?</string>
     <string name="delete_messages__question">Sollen %d Nachrichten gelöscht werden?</string>
     <string name="connect_with_contact_name_question">Mit %1$s verbinden?</string>
@@ -1365,8 +1365,8 @@
     <string name="disable_sending_recent_history">Den Nachrichtenverlauf nicht an neue Mitglieder senden.</string>
     <string name="or_show_this_qr_code">Oder diesen QR-Code anzeigen</string>
     <string name="recent_history_is_sent_to_new_members">Bis zu 100 der letzten Nachrichten werden an neue Mitglieder gesendet.</string>
-    <string name="code_you_scanned_is_not_simplex_link_qr_code">Der von Ihnen gescannte Code ist kein SENTINEL X Link-QR-Code.</string>
-    <string name="the_text_you_pasted_is_not_a_link">Der von Ihnen eingefügte Text ist kein SENTINEL X Link.</string>
+    <string name="code_you_scanned_is_not_simplex_link_qr_code">Der von Ihnen gescannte Code ist kein SimpleGo Link-QR-Code.</string>
+    <string name="the_text_you_pasted_is_not_a_link">Der von Ihnen eingefügte Text ist kein SimpleGo Link.</string>
     <string name="enable_camera_access">Kamera-Zugriff aktivieren</string>
     <string name="you_can_view_invitation_link_again">Den Einladungslink können Sie in den Details der Verbindung nochmals sehen.</string>
     <string name="keep_unused_invitation_question">Nicht genutzte Einladung behalten?</string>
@@ -1383,7 +1383,7 @@
     <string name="tap_to_scan">Zum Scannen tippen</string>
     <string name="keep_invitation_link">Behalten</string>
     <string name="tap_to_paste_link">Tippen, um den Link einzufügen</string>
-    <string name="search_or_paste_simplex_link">Suchen oder SENTINEL X Link einfügen</string>
+    <string name="search_or_paste_simplex_link">Suchen oder SimpleGo Link einfügen</string>
     <string name="chat_is_stopped_you_should_transfer_database">Der Chat wurde gestoppt. Wenn diese Datenbank bereits auf einem anderen Gerät von Ihnen verwendet wurde, sollten Sie diese dorthin zurück übertragen, bevor Sie den Chat starten.</string>
     <string name="start_chat_question">Chat starten?</string>
     <string name="show_internal_errors">Interne Fehler anzeigen</string>
@@ -1530,17 +1530,17 @@
     <string name="network_type_network_wifi">WiFi</string>
     <string name="network_type_ethernet">Kabelgebundenes Netzwerk</string>
     <string name="files_and_media_not_allowed">Dateien und Medien sind nicht erlaubt</string>
-    <string name="simplex_links_not_allowed">SENTINEL X Links sind nicht erlaubt</string>
+    <string name="simplex_links_not_allowed">SimpleGo Links sind nicht erlaubt</string>
     <string name="voice_messages_not_allowed">Sprachnachrichten sind nicht erlaubt</string>
-    <string name="simplex_links">SENTINEL X Links</string>
-    <string name="group_members_can_send_simplex_links">Mitglieder können SENTINEL X Links versenden.</string>
+    <string name="simplex_links">SimpleGo Links</string>
+    <string name="group_members_can_send_simplex_links">Mitglieder können SimpleGo Links versenden.</string>
     <string name="feature_roles_admins">Administratoren</string>
     <string name="feature_roles_all_members">Alle Mitglieder</string>
     <string name="feature_enabled_for">Aktiviert für</string>
     <string name="feature_roles_owners">Eigentümer</string>
-    <string name="simplex_links_are_prohibited_in_group">SENTINEL X Links sind nicht erlaubt.</string>
-    <string name="prohibit_sending_simplex_links">Das Senden von SENTINEL X Links nicht erlauben.</string>
-    <string name="allow_to_send_simplex_links">Das Senden von SENTINEL X Links erlauben.</string>
+    <string name="simplex_links_are_prohibited_in_group">SimpleGo Links sind nicht erlaubt.</string>
+    <string name="prohibit_sending_simplex_links">Das Senden von SimpleGo Links nicht erlauben.</string>
+    <string name="allow_to_send_simplex_links">Das Senden von SimpleGo Links erlauben.</string>
     <string name="forward_chat_item">Weiterleiten</string>
     <string name="forwarded_from_chat_item_info_title">Weitergeleitet aus</string>
     <string name="forward_message">Nachricht weiterleiten…</string>
@@ -1800,7 +1800,7 @@
     <string name="chat_database_exported_save">Sie können das exportierte Archiv speichern.</string>
     <string name="reset_all_hints">Alle Hinweise zurücksetzen</string>
     <string name="new_message">Neue Nachricht</string>
-    <string name="error_parsing_uri_desc">Bitte überprüfen Sie, ob der SENTINEL X Link korrekt ist.</string>
+    <string name="error_parsing_uri_desc">Bitte überprüfen Sie, ob der SimpleGo Link korrekt ist.</string>
     <string name="error_parsing_uri_title">Ungültiger Link</string>
     <string name="settings_section_title_chat_database">Chat-Datenbank</string>
     <string name="switching_profile_error_title">Fehler beim Wechseln des Profils</string>
@@ -1856,13 +1856,13 @@
     <string name="share_simplex_address_on_social_media">Ihre Adresse ist dauerhaft und kann von mehreren Personen genutzt werden.</string>
     <string name="connection_security">Verbindungs-Sicherheit</string>
     <string name="share_1_time_link_with_a_friend">Den Einmal-Einladungslink mit einem Freund teilen</string>
-    <string name="simplex_address_and_1_time_links_are_safe_to_share">Die SENTINEL X Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.</string>
+    <string name="simplex_address_and_1_time_links_are_safe_to_share">Die SimpleGo Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.</string>
     <string name="you_can_set_connection_name_to_remember">Sie können einen Verbindungsnamen festlegen, um sich zu merken, mit wem der Link geteilt wurde.</string>
     <string name="address_settings">Adress-Einstellungen</string>
     <string name="create_1_time_link">Einmal-Link erstellen</string>
     <string name="for_social_media">Für soziale Medien</string>
     <string name="or_to_share_privately">Oder zum privaten Teilen</string>
-    <string name="simplex_address_or_1_time_link">SENTINEL X Adresse oder Einmal-Link?</string>
+    <string name="simplex_address_or_1_time_link">SimpleGo Adresse oder Einmal-Link?</string>
     <string name="onboarding_choose_server_operators">Server-Betreiber</string>
     <string name="onboarding_network_operators">Netzwerk-Betreiber</string>
     <string name="onboarding_network_operators_app_will_use_different_operators">Die App verwendet für jede Unterhaltung Server von unterschiedlichen Betreibern, um Ihre Privatsphäre zu schützen.</string>
@@ -2082,7 +2082,7 @@
     <string name="unsupported_connection_link">Verbindungs-Link wird nicht unterstützt</string>
     <string name="short_link_button_text">Verkürzter Link</string>
     <string name="full_link_button_text">Vollständiger Link</string>
-    <string name="simplex_link_channel">SENTINEL X Kanallink</string>
+    <string name="simplex_link_channel">SimpleGo Kanallink</string>
     <string name="link_requires_newer_app_version_please_upgrade">Für diesen Link wird eine neuere App-Version benötigt. Bitte aktualisieren Sie die App oder bitten Sie Ihren Kontakt einen kompatiblen Link zu senden.</string>
     <string name="network_smp_web_port_all">Alle Server</string>
     <string name="network_smp_web_port_off">Aus</string>
@@ -2211,7 +2211,7 @@
     <string name="sanitize_links_toggle">Link-Tracking entfernen</string>
     <string name="chat_banner_connect_to_use_bot">Verbinden tippen, um den Bot zu nutzen.</string>
     <string name="cant_send_commands_alert_text">Um Befehle senden zu können, müssen Sie verbunden sein.</string>
-    <string name="simplex_link_relay">SENTINEL X Relais-Adresse</string>
+    <string name="simplex_link_relay">SimpleGo Relais-Adresse</string>
     <string name="error_marking_member_support_chat_read">Fehler beim Markieren als gelesen</string>
     <string name="proxy_destination_error_unknown_ca">Fingerabdruck in der Zielserveradresse stimmt nicht mit dem Zertifikat überein: %1$s.</string>
     <string name="smp_proxy_error_unknown_ca">Fingerabdruck in der Weiterleitungsserveradresse stimmt nicht mit dem Zertifikat überein: %1$s.</string>
@@ -2404,7 +2404,7 @@
     <string name="new_1_time_link">Neuer Einmal-Link</string>
     <string name="onboarding_or_show_qr_code">Oder den QR‑Code persönlich oder per Videoanruf zeigen.</string>
     <string name="onboarding_or_use_qr_code">Oder diesen QR‑Code verwenden, ausgedruckt oder online.</string>
-    <string name="onboarding_send_1_time_link">Den Link über einen beliebigen Messenger versenden. Es ist sicher. Bitte in SENTINEL X einfügen.</string>
+    <string name="onboarding_send_1_time_link">Den Link über einen beliebigen Messenger versenden. Es ist sicher. Bitte in SimpleGo einfügen.</string>
     <string name="talk_to_someone">Mit Jemandem sprechen</string>
     <string name="onboarding_post_address">Diese Adresse in Ihrem Social‑Media‑Profil, auf Ihrer Webseite oder in Ihrer E‑Mail‑Signatur verwenden.</string>
     <string name="your_public_address">Ihre öffentliche Adresse</string>
@@ -2421,7 +2421,7 @@
     <string name="group_members_can_add_message_reactions_channel">Abonnenten können eine Reaktion auf Nachrichten geben.</string>
     <string name="group_members_can_send_voice_channel">Abonnenten können Sprachnachrichten versenden.</string>
     <string name="group_members_can_send_files_channel">Abonnenten können Dateien und Medien versenden.</string>
-    <string name="group_members_can_send_simplex_links_channel">Abonnenten können SENTINEL X Links versenden.</string>
+    <string name="group_members_can_send_simplex_links_channel">Abonnenten können SimpleGo Links versenden.</string>
     <string name="group_members_can_send_reports_channel">Abonnenten können Nachrichten an Moderatoren melden.</string>
     <string name="recent_history_is_sent_to_new_members_channel">Bis zu 100 der letzten Nachrichten werden an neue Abonnenten gesendet.</string>
     <string name="recent_history_is_not_sent_to_new_members_channel">Der Nachrichtenverlauf wird nicht an neue Abonnenten gesendet.</string>
@@ -2770,7 +2770,7 @@
     <string name="sx_server_test_passed">Test bestanden</string>
     <string name="sx_support_waiting">Wartet auf Bestätigung</string>
     <string name="sx_server_check_failed_title">Keine Verbindung zu Ihren Servern</string>
-    <string name="sx_server_check_failed_text">Der Messenger konnte seine Server nicht einrichten und wurde zu Ihrer Sicherheit angehalten. Es wurde keine Verbindung aufgebaut. Bitte versuchen Sie es erneut. Erscheint diese Meldung wieder, wenden Sie sich bitte an Ihren SENTINEL X Ansprechpartner.</string>
+    <string name="sx_server_check_failed_text">Der Messenger konnte seine Server nicht einrichten und wurde zu Ihrer Sicherheit angehalten. Es wurde keine Verbindung aufgebaut. Bitte versuchen Sie es erneut. Erscheint diese Meldung wieder, wenden Sie sich bitte an Ihren SimpleGo Ansprechpartner.</string>
     <string name="sx_server_check_failed_retry">Erneut versuchen</string>
     <string name="sx_socks_proxy_setting_limitations"><![CDATA[<b>Bitte beachten Sie</b>: Die Nachrichten- und Datei-Router sind per SOCKS-Proxy verbunden.]]></string>
     <!-- SENTINEL X: chat list -->
