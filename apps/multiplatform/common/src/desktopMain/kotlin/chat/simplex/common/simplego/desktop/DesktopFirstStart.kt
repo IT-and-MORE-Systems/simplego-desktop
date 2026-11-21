@@ -130,12 +130,12 @@ object DesktopFirstStart {
    * so the notice is recorded as shown, with the same call upstream makes when it shows it.
    */
   private suspend fun conditionsNoticeShown() {
-    val conditions = ChatController.getServerOperators(null) ?: return
-    if (conditions.conditionsAction?.shouldShowNotice != true) return
-    if (ChatController.setConditionsNotified(null, conditions.currentConditions.conditionsId)) {
-      val updated = ChatController.getServerOperators(null) ?: return
-      withContext(Dispatchers.Main) { chatModel.conditions.value = updated }
+    var conditions = ChatController.getServerOperators(null) ?: return
+    if (conditions.conditionsAction?.shouldShowNotice == true && ChatController.setConditionsNotified(null, conditions.currentConditions.conditionsId)) {
+      conditions = ChatController.getServerOperators(null) ?: return
     }
+    // The app's state was read before the operators were switched off, so it is always refreshed
+    withContext(Dispatchers.Main) { chatModel.conditions.value = conditions }
   }
 
   private fun lockNetworkSettings() {
