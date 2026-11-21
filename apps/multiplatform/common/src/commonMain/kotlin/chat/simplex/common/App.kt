@@ -154,6 +154,8 @@ fun MainScreen() {
         }
       }
       remember { chatModel.chatDbEncrypted }.value == null || localUserCreated == null -> SplashView()
+      // SimpleGo: on the desktop the activation replaces upstream's first-start steps
+      SimpleGoFirstStart.isShown() -> SimpleGoFirstStart.view()
       onboarding == OnboardingStage.OnboardingComplete -> {
         Box {
           showAdvertiseLAAlert = true
