@@ -220,7 +220,7 @@ private data class VersionDescription(
 
 private val versionDescriptions: List<VersionDescription> = listOf(
   VersionDescription(
-    version = "SENTINEL X 1.0",
+    version = "SimpleGo 1.0",
     features = listOf(
       VersionFeature(
         icon = MR.images.ic_dns,

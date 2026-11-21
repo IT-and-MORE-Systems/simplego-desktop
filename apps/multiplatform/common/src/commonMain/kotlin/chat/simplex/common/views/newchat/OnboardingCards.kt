@@ -350,7 +350,7 @@ fun ConnectOnboardingView() {
       userScrollEnabled = !appPlatform.isDesktop
     ) { page ->
       when (page) {
-        0 -> OnboardingPageLayout(title = "SENTINEL X", wordmark = true) { isLandscape ->
+        0 -> OnboardingPageLayout(title = "SimpleGo", wordmark = true) { isLandscape ->
           CardPair(isLandscape, CARD_HEIGHT_RATIO,
             card1 = {
               OnboardingCardView(
