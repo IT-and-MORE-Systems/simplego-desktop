@@ -16,9 +16,17 @@ enum class SupportOutcome {
   FAILED,
 }
 
+/** One attempt and, where the core named it, the support contact's connection. */
+class SupportAttempt(val outcome: SupportOutcome, val connectionId: Long? = null)
+
 /** The chat core as far as the support request needs it; the tests use a fake. */
 interface SupportContactCore {
-  suspend fun requestContact(supportAddress: String): SupportOutcome
+  suspend fun requestContact(supportAddress: String): SupportAttempt
+  /**
+   * For a request sent before the connection was kept (Desktop 08): the pending contact request
+   * made through a contact address, if there is exactly one; null otherwise.
+   */
+  fun findPendingRequest(): Long?
 }
 
 /**
@@ -37,7 +45,10 @@ class SupportRequest(
 ) {
   private val running = AtomicBoolean(false)
 
-  /** One attempt, if the record still needs one. Returns null when nothing was tried. */
+  /**
+   * One attempt, if the record still needs one. Returns null when nothing was tried. A request sent
+   * before its connection was kept gets the connection found once, without sending anything.
+   */
   suspend fun ensureRequested(): SupportOutcome? {
     if (!running.compareAndSet(false, true)) return null
     try {
@@ -47,15 +58,28 @@ class SupportRequest(
         null
       } ?: return null
       try {
-        if (record.supportRequestedAt != null) return null
-        val outcome = try {
+        if (record.supportRequestedAt != null) {
+          if (record.supportConnectionId == null) {
+            core.findPendingRequest()?.let { id ->
+              val found = record.withSupportConnection(id)
+              try {
+                store.write(found)
+              } finally {
+                found.wipe()
+              }
+            }
+          }
+          return null
+        }
+        val attempt = try {
           core.requestContact(record.configuration.supportAddress)
         } catch (e: Exception) {
-          SupportOutcome.FAILED
+          SupportAttempt(SupportOutcome.FAILED)
         }
+        val outcome = attempt.outcome
         log("SupportRequest: ${outcome.name.lowercase()}")
         if (outcome != SupportOutcome.FAILED) {
-          val sent = record.withSupportRequested(now())
+          val sent = record.withSupportRequested(now(), attempt.connectionId)
           try {
             store.write(sent)
           } finally {
@@ -80,12 +104,12 @@ class SupportRequest(
 class CoreSupportContact(private val userId: Long) : SupportContactCore {
   private suspend fun send(cmd: CC): API = ChatController.sendCmd(null, cmd, log = false)
 
-  override suspend fun requestContact(supportAddress: String): SupportOutcome {
-    if (chatModel.chatRunning.value != true) return SupportOutcome.FAILED
+  override suspend fun requestContact(supportAddress: String): SupportAttempt {
+    if (chatModel.chatRunning.value != true) return SupportAttempt(SupportOutcome.FAILED)
     val planned = send(CC.APIConnectPlan(userId, supportAddress))
-    if (planned !is API.Result || planned.res !is CR.CRConnectionPlan) return SupportOutcome.FAILED
+    if (planned !is API.Result || planned.res !is CR.CRConnectionPlan) return SupportAttempt(SupportOutcome.FAILED)
     val plan = planned.res.connectionPlan
-    return when ((plan as? ConnectionPlan.ContactAddress)?.contactAddressPlan) {
+    return when (val addressPlan = (plan as? ConnectionPlan.ContactAddress)?.contactAddressPlan) {
       is ContactAddressPlan.Ok -> {
         val r = send(CC.APIConnect(userId, incognito = false, planned.res.connLink))
         val pending = when {
@@ -94,17 +118,26 @@ class CoreSupportContact(private val userId: Long) : SupportContactCore {
           else -> null
         }
         if (pending == null) {
-          SupportOutcome.FAILED
+          SupportAttempt(SupportOutcome.FAILED)
         } else {
           withContext(Dispatchers.Main) { chatModel.chatsContext.updateContactConnection(null, pending) }
-          SupportOutcome.SENT
+          SupportAttempt(SupportOutcome.SENT, pending.pccConnId)
         }
       }
       // already requested or connected, for example after the record was written again
-      is ContactAddressPlan.ConnectingConfirmReconnect, is ContactAddressPlan.ConnectingProhibit,
-      is ContactAddressPlan.Known, is ContactAddressPlan.ContactViaAddress -> SupportOutcome.DONE
-      is ContactAddressPlan.OwnLink -> SupportOutcome.DONE
-      null -> if (plan is ConnectionPlan.Error) SupportOutcome.FAILED else SupportOutcome.DONE
+      is ContactAddressPlan.ConnectingProhibit -> SupportAttempt(SupportOutcome.DONE, addressPlan.contact.activeConn?.connId)
+      is ContactAddressPlan.Known -> SupportAttempt(SupportOutcome.DONE, addressPlan.contact.activeConn?.connId)
+      is ContactAddressPlan.ContactViaAddress -> SupportAttempt(SupportOutcome.DONE, addressPlan.contact.activeConn?.connId)
+      is ContactAddressPlan.ConnectingConfirmReconnect -> SupportAttempt(SupportOutcome.DONE, findPendingRequest())
+      is ContactAddressPlan.OwnLink -> SupportAttempt(SupportOutcome.DONE)
+      null -> SupportAttempt(if (plan is ConnectionPlan.Error) SupportOutcome.FAILED else SupportOutcome.DONE)
     }
   }
+
+  // The pending connection does not carry the address it was made with, so it is found as the one
+  // contact request made through a contact address (not a group link)
+  override fun findPendingRequest(): Long? = chatModel.chatsContext.chats.value
+    .mapNotNull { (it.chatInfo as? ChatInfo.ContactConnection)?.contactConnection }
+    .filter { it.viaContactUri && it.groupLinkId == null }
+    .singleOrNull()?.pccConnId
 }

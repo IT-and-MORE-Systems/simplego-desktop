@@ -101,7 +101,7 @@ object DesktopFirstStart {
     }
     try {
       val userId = chatModel.currentUser.value?.userId
-      val result = if (userId == null) null else ActivationApplier(CoreActivationChatCore(userId)).apply(record.configuration, TorOptionalChoice.TOR)
+      val result = if (userId == null) null else ActivationApplier(CoreActivationChatCore(userId)).apply(record.configuration, record.torOptionalChoice)
       val applied = result is ActivationApplyResult.Applied
       withContext(Dispatchers.Main) { flow.onApplyResult(applied) }
       if (!applied || userId == null) {

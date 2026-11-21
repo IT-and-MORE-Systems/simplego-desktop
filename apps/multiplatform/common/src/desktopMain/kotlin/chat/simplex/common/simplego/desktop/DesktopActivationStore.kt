@@ -37,12 +37,39 @@ class ActivationRecord(
   val imports: List<ImportedFile>,
   /** When the contact request to the support address was sent, once; null until then. */
   val supportRequestedAt: String? = null,
+  /** The connection of the support contact, from the request; null until it is known. */
+  val supportConnectionId: Long? = null,
+  /** In `tor_optional`, the user's choice; Tor until the user chooses otherwise. */
+  val torOptionalChoice: TorOptionalChoice = TorOptionalChoice.TOR,
+  /** When this laptop was activated, UTC seconds; null in records written before it was kept. */
+  val activatedAt: Long? = null,
 ) {
   private val key: ByteArray = updateKey.copyOf()
 
-  /** The record after the support request was sent. */
-  fun withSupportRequested(at: String): ActivationRecord =
-    ActivationRecord(customerRef, deviceClass, networkMode, lastSequence, key, configuration, imports, at)
+  private fun copy(
+    supportRequestedAt: String? = this.supportRequestedAt,
+    supportConnectionId: Long? = this.supportConnectionId,
+    torOptionalChoice: TorOptionalChoice = this.torOptionalChoice,
+  ) = ActivationRecord(
+    customerRef, deviceClass, networkMode, lastSequence, key, configuration, imports,
+    supportRequestedAt, supportConnectionId, torOptionalChoice, activatedAt
+  )
+
+  /** The record after the support request was sent; [connectionId] when the core named the connection. */
+  fun withSupportRequested(at: String, connectionId: Long? = null): ActivationRecord =
+    copy(supportRequestedAt = at, supportConnectionId = connectionId ?: supportConnectionId)
+
+  /** The record with the support contact's connection found after an earlier request. */
+  fun withSupportConnection(connectionId: Long): ActivationRecord = copy(supportConnectionId = connectionId)
+
+  /** The record with the user's `tor_optional` choice. */
+  fun withTorOptionalChoice(choice: TorOptionalChoice): ActivationRecord = copy(torOptionalChoice = choice)
+
+  /**
+   * When this laptop was activated, UTC seconds: [activatedAt], or for an older record the
+   * activation file's issued_at.
+   */
+  fun activationDate(): Long? = activatedAt ?: imports.firstOrNull { it.kind == ActivationFileKind.ACTIVATION }?.let { issuedAtSeconds(it.issuedAt) }
 
   init {
     require(key.size == 32) { "a 32-byte update key" }
@@ -61,7 +88,8 @@ class ActivationRecord(
     return try {
       ActivationRecord(
         customerRef, deviceClass, update.networkMode, update.sequence, newKey ?: key, AppliedConfiguration.of(update),
-        imports + ImportedFile(update.fileId, update.kind, update.issuedAt), supportRequestedAt
+        imports + ImportedFile(update.fileId, update.kind, update.issuedAt), supportRequestedAt, supportConnectionId,
+        torOptionalChoice, activatedAt
       )
     } finally {
       newKey?.fill(0)
@@ -75,14 +103,15 @@ class ActivationRecord(
       "${imports.size} imported files)"
 
   companion object {
-    /** The record after an activation that passed the import. */
-    fun fromActivation(activation: ActivationPayload): ActivationRecord {
+    /** The record after an activation that passed the import, activated at [activatedAt] (UTC seconds). */
+    fun fromActivation(activation: ActivationPayload, activatedAt: Long? = null): ActivationRecord {
       require(activation.kind == ActivationFileKind.ACTIVATION)
       val key = requireNotNull(activation.updateKey()) { "an activation carries an update key" }
       return try {
         ActivationRecord(
           activation.customerRef, activation.deviceClass, activation.networkMode, activation.sequence, key,
-          AppliedConfiguration.of(activation), listOf(ImportedFile(activation.fileId, activation.kind, activation.issuedAt))
+          AppliedConfiguration.of(activation), listOf(ImportedFile(activation.fileId, activation.kind, activation.issuedAt)),
+          activatedAt = activatedAt
         )
       } finally {
         key.fill(0)
@@ -170,12 +199,20 @@ private class StoredActivation(
   val configuration: StoredConfiguration,
   val imports: List<StoredImport>,
   @SerialName("support_requested_at") val supportRequestedAt: String? = null,
+  @SerialName("support_connection_id") val supportConnectionId: Long? = null,
+  @SerialName("tor_optional_choice") val torOptionalChoice: String? = null,
+  @SerialName("activated_at") val activatedAt: Long? = null,
 ) {
   fun toRecord(): ActivationRecord {
     fun bad(what: String): Nothing = throw ActivationStoreException("$FORMAT_NAME: invalid $what")
     if (format != FORMAT) bad("format")
     val device = DeviceClass.fromJson(deviceClass) ?: bad("device_class")
     val mode = NetworkMode.fromJson(networkMode) ?: bad("network_mode")
+    val choice = when (torOptionalChoice) {
+      null, CHOICE_TOR -> TorOptionalChoice.TOR
+      CHOICE_DIRECT -> TorOptionalChoice.DIRECT
+      else -> bad("tor_optional_choice")
+    }
     val key = lowerHexToBytes(updateKey.key, 32) ?: bad("update key")
     try {
       if (lowerHexToBytes(updateKey.id, 16) == null || updateKeyIdHex(key) != updateKey.id) bad("update key id")
@@ -183,7 +220,7 @@ private class StoredActivation(
       return ActivationRecord(
         customerRef, device, mode, lastSequence, key,
         AppliedConfiguration(mode, configuration.smp, configuration.xftp, configuration.supportAddress), imported,
-        supportRequestedAt
+        supportRequestedAt, supportConnectionId, choice, activatedAt
       )
     } finally {
       key.fill(0)
@@ -192,6 +229,8 @@ private class StoredActivation(
 
   companion object {
     const val FORMAT = 1
+    const val CHOICE_TOR = "tor"
+    const val CHOICE_DIRECT = "direct"
     const val FORMAT_NAME = DesktopActivationStore.FILE_NAME
 
     fun of(r: ActivationRecord): StoredActivation {
@@ -203,6 +242,9 @@ private class StoredActivation(
           StoredConfiguration(r.configuration.smpServers, r.configuration.xftpServers, r.configuration.supportAddress),
           r.imports.map { StoredImport(it.fileId, it.kind.json, it.issuedAt) },
           r.supportRequestedAt,
+          r.supportConnectionId,
+          if (r.torOptionalChoice == TorOptionalChoice.DIRECT) CHOICE_DIRECT else CHOICE_TOR,
+          r.activatedAt,
         )
       } finally {
         key.fill(0)
@@ -229,3 +271,10 @@ private class StoredImport(
 )
 
 private fun updateKeyIdHex(key: ByteArray): String = updateKeyId(key).toHex()
+
+/** issued_at of the format (RFC 3339, UTC) in seconds, or null when it cannot be read. */
+internal fun issuedAtSeconds(issuedAt: String): Long? = try {
+  kotlinx.datetime.Instant.parse(issuedAt).epochSeconds
+} catch (e: IllegalArgumentException) {
+  null
+}

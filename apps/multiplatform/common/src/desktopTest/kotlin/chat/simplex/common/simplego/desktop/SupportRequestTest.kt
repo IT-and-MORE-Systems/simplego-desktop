@@ -19,13 +19,18 @@ class SupportRequestTest {
     dir.deleteRecursively()
   }
 
-  private class FakeCore(var outcomes: MutableList<SupportOutcome>) : SupportContactCore {
+  private class FakeCore(var outcomes: MutableList<SupportOutcome>, val connectionId: Long? = null, val pending: Long? = null) : SupportContactCore {
     val addresses = mutableListOf<String>()
+    var searches = 0
     var gate: CompletableDeferred<Unit>? = null
-    override suspend fun requestContact(supportAddress: String): SupportOutcome {
+    override suspend fun requestContact(supportAddress: String): SupportAttempt {
       addresses += supportAddress
       gate?.await()
-      return outcomes.removeAt(0)
+      return SupportAttempt(outcomes.removeAt(0), connectionId)
+    }
+    override fun findPendingRequest(): Long? {
+      searches++
+      return pending
     }
   }
 
@@ -64,7 +69,8 @@ class SupportRequestTest {
   fun anErrorCountsAsFailed() = runBlocking {
     activated()
     val throwing = object : SupportContactCore {
-      override suspend fun requestContact(supportAddress: String): SupportOutcome = throw IllegalStateException("no network")
+      override suspend fun requestContact(supportAddress: String): SupportAttempt = throw IllegalStateException("no network")
+      override fun findPendingRequest(): Long? = null
     }
     assertEquals(SupportOutcome.FAILED, request(throwing).ensureRequested())
     assertNull(store.read()!!.supportRequestedAt)
@@ -98,6 +104,32 @@ class SupportRequestTest {
     core.gate!!.complete(Unit)
     assertEquals(SupportOutcome.SENT, first.await())
     assertEquals(1, core.addresses.size)
+  }
+
+  @Test
+  fun theConnectionOfTheRequestIsKept() = runBlocking {
+    activated()
+    val core = FakeCore(mutableListOf(SupportOutcome.SENT), connectionId = 17L)
+    assertEquals(SupportOutcome.SENT, request(core).ensureRequested())
+    assertEquals(17L, store.read()!!.supportConnectionId)
+    assertNull(request(core).ensureRequested())
+    assertEquals(0, core.searches, "a known connection is not searched for")
+  }
+
+  @Test
+  fun anEarlierRequestGetsItsConnectionFoundOnce() = runBlocking {
+    // a record from Desktop 08: the request was sent, its connection not kept
+    store.write(ActivationRecord.fromActivation(payload).withSupportRequested("2026-11-20T12:00:00Z"))
+    val notFound = FakeCore(mutableListOf(), pending = null)
+    assertNull(request(notFound).ensureRequested())
+    assertNull(store.read()!!.supportConnectionId)
+    val found = FakeCore(mutableListOf(), pending = 23L)
+    assertNull(request(found).ensureRequested())
+    assertEquals(23L, store.read()!!.supportConnectionId)
+    assertTrue(found.addresses.isEmpty(), "nothing is sent")
+    assertEquals("2026-11-20T12:00:00Z", store.read()!!.supportRequestedAt)
+    assertNull(request(found).ensureRequested())
+    assertEquals(1, found.searches, "once stored, never searched again")
   }
 
   @Test

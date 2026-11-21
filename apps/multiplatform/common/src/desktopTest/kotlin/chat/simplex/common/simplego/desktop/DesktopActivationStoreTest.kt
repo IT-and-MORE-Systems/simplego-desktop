@@ -116,6 +116,52 @@ class DesktopActivationStoreTest {
   }
 
   @Test
+  fun theChoiceTheActivationDateAndTheSupportConnectionRoundTrip() {
+    val payload = desktopActivation()
+    val store = DesktopActivationStore(dir)
+    store.write(ActivationRecord.fromActivation(payload, activatedAt = 1_763_712_000L))
+    var r = assertNotNull(store.read())
+    assertEquals(TorOptionalChoice.TOR, r.torOptionalChoice, "Tor until the user chooses otherwise")
+    assertEquals(1_763_712_000L, r.activatedAt)
+    assertEquals(1_763_712_000L, r.activationDate())
+    assertNull(r.supportConnectionId)
+    assertContains(store.file.readText(), "\"tor_optional_choice\": \"tor\"")
+    store.write(r.withTorOptionalChoice(TorOptionalChoice.DIRECT).withSupportRequested("2026-11-21T12:00:00Z", 42L))
+    r = assertNotNull(store.read())
+    assertEquals(TorOptionalChoice.DIRECT, r.torOptionalChoice)
+    assertEquals(42L, r.supportConnectionId)
+    assertEquals("2026-11-21T12:00:00Z", r.supportRequestedAt)
+    assertEquals(1_763_712_000L, r.activatedAt, "kept through every change")
+    // an update keeps them too
+    val update = vector("update-desktop")
+    val u = assertSuccess(ActivationImport.importUpdate(update.bytes, update.trustedKeys, r.installation()))
+    val updated = r.withUpdate(u)
+    assertEquals(TorOptionalChoice.DIRECT, updated.torOptionalChoice)
+    assertEquals(42L, updated.supportConnectionId)
+    assertEquals(1_763_712_000L, updated.activatedAt)
+  }
+
+  @Test
+  fun anOlderRecordFallsBackToTheFilesIssuedAt() {
+    val payload = desktopActivation()
+    val store = DesktopActivationStore(dir)
+    store.write(ActivationRecord.fromActivation(payload))
+    // a record of Desktop 08: none of the new fields
+    val old = store.file.readText()
+      .replace(Regex(",\\s*\"support_connection_id\": null"), "")
+      .replace(Regex(",\\s*\"tor_optional_choice\": \"tor\""), "")
+      .replace(Regex(",\\s*\"activated_at\": null"), "")
+    assertFalse(old.contains("activated_at") || old.contains("tor_optional_choice") || old.contains("support_connection_id"))
+    store.file.writeText(old)
+    val r = assertNotNull(store.read())
+    assertNull(r.activatedAt)
+    assertEquals(TorOptionalChoice.TOR, r.torOptionalChoice)
+    assertEquals(kotlinx.datetime.Instant.parse(payload.issuedAt).epochSeconds, r.activationDate(), "issued_at of the activation file")
+    store.file.writeText(old.replace("\"format\": 1", "\"format\": 1, \"tor_optional_choice\": \"maybe\""))
+    assertFailsWith<ActivationStoreException> { store.read() }
+  }
+
+  @Test
   fun theRecordShowsNoSecret() {
     val payload = desktopActivation()
     val record = ActivationRecord.fromActivation(payload)
