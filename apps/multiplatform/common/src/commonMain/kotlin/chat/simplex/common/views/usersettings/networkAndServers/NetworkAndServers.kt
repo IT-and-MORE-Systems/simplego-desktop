@@ -48,6 +48,11 @@ import kotlinx.coroutines.*
 
 @Composable
 fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
+  // SimpleGo: while activated, the desktop's own connection page replaces the whole view
+  SimpleGoNetworkLock.page?.let {
+    it(closeNetworkAndServers)
+    return
+  }
   val currentRemoteHost by remember { chatModel.currentRemoteHost }
   // It's not a state, just a one-time value. Shouldn't be used in any state-related situations
   val netCfg = remember { chatModel.controller.getNetCfg() }
