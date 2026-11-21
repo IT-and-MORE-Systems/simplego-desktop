@@ -2,6 +2,7 @@ package chat.simplex.common.platform
 
 import chat.simplex.common.model.*
 import chat.simplex.common.simplexWindowState
+import chat.simplex.common.simplego.desktop.DesktopFirstStart
 import chat.simplex.common.ui.theme.DefaultTheme
 import chat.simplex.common.views.database.deleteOldChatArchive
 import chat.simplex.common.views.helpers.*
@@ -35,8 +36,10 @@ fun initApp() {
   resetDeveloperPreferences()
   startDarkByDefault()
   deleteOldChatArchive()
+  // SimpleGo: the activation decides the first start and is applied at every start of the chat
+  DesktopFirstStart.install()
   if (DatabaseUtils.ksSelfDestructPassword.get() == null) {
-    initChatControllerOnStart()
+    DesktopFirstStart.initChatController()
   }
   // LALAL
   //testCrypto()

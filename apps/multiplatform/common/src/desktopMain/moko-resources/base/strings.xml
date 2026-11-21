@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SimpleGo: the activation at first start of the desktop app (Briefing Desktop 08, section 2) -->
+    <string name="sg_act_steps">Setup steps</string>
+    <string name="sg_act_language">Language</string>
+    <string name="sg_act_activate_title">Activate SimpleGo</string>
+    <string name="sg_act_activate_body">You need the activation file and your activation card with the code. We sent you both separately.</string>
+    <string name="sg_act_drop_title">Drag the activation file here</string>
+    <string name="sg_act_drop_caption">or choose it below · ending .sxact</string>
+    <string name="sg_act_choose_file">Choose file</string>
+    <string name="sg_act_choose_other_file">Choose another file</string>
+    <string name="sg_act_checking_origin">Checking where the file comes from</string>
+    <string name="sg_act_checking">Checking</string>
+    <string name="sg_act_refused_title">This file was not issued by IT &amp; MORE Systems.</string>
+    <string name="sg_act_refused_body">SimpleGo does not use it. Please choose the file you received from us.</string>
+    <string name="sg_act_code_title">Enter the code</string>
+    <string name="sg_act_code_body">Type the calculation from your activation card.</string>
+    <string name="sg_act_preinstalled">Placed on this laptop</string>
+    <string name="sg_act_issued_by">Issued by IT &amp; MORE Systems</string>
+    <string name="sg_act_code_label">Activation code</string>
+    <string name="sg_act_code_hint">Type x for × and a colon for ÷.</string>
+    <string name="sg_act_code_wrong">The code does not match this file. Please check your card.</string>
+    <string name="sg_act_activate">Activate</string>
+    <string name="sg_act_one_moment">One moment</string>
+    <string name="sg_act_activated_title">Activated</string>
+    <string name="sg_act_activated_body">SimpleGo connects only to your own servers.</string>
+    <string name="sg_act_node_laptop">This laptop</string>
+    <string name="sg_act_node_tor">Tor</string>
+    <string name="sg_act_node_server">Your server</string>
+    <string name="sg_act_row_connection">Connection</string>
+    <string name="sg_act_row_servers">Servers</string>
+    <string name="sg_act_row_support">Support</string>
+    <string name="sg_act_mode_tor_required">Tor only</string>
+    <string name="sg_act_mode_tor_optional">Tor, can be changed</string>
+    <string name="sg_act_mode_direct">Direct, without Tor</string>
+    <string name="sg_act_fixed_setting">Fixed setting</string>
+    <string name="sg_act_own_servers">%d own servers</string>
+    <string name="sg_act_support_request_sent">Request being sent</string>
+    <string name="sg_act_continue">Continue</string>
+    <string name="sg_act_name_title">Your name</string>
+    <string name="sg_act_name_body">This is how your contacts see you. The name stays on this laptop and with your contacts.</string>
+    <string name="sg_act_name_label">Name</string>
+    <string name="sg_act_name_placeholder">First name or initials</string>
+    <string name="sg_act_start">Start SimpleGo</string>
+    <string name="sg_act_welcome">Welcome, %s</string>
+    <string name="sg_act_ready_body">Your support contact is in the chat list and waits for confirmation.</string>
+    <string name="sg_act_go_to_chats">Go to chats</string>
+    <string name="sg_act_apply_failed_title">The connection settings could not be applied.</string>
+    <string name="sg_act_apply_failed_body">SimpleGo makes no connection until this succeeds. Please try again or contact your administrator.</string>
+    <string name="sg_act_try_again">Try again</string>
+</resources>

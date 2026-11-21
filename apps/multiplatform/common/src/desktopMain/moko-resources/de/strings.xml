@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SimpleGo: the activation at first start of the desktop app (Briefing Desktop 08, section 2) -->
+    <string name="sg_act_steps">Schritte der Einrichtung</string>
+    <string name="sg_act_language">Sprache</string>
+    <string name="sg_act_activate_title">SimpleGo aktivieren</string>
+    <string name="sg_act_activate_body">Sie brauchen die Aktivierungsdatei und Ihre Aktivierungskarte mit dem Code. Beides haben Sie getrennt von uns erhalten.</string>
+    <string name="sg_act_drop_title">Aktivierungsdatei hierher ziehen</string>
+    <string name="sg_act_drop_caption">oder unten auswählen · Endung .sxact</string>
+    <string name="sg_act_choose_file">Datei auswählen</string>
+    <string name="sg_act_choose_other_file">Andere Datei wählen</string>
+    <string name="sg_act_checking_origin">Herkunft der Datei wird geprüft</string>
+    <string name="sg_act_checking">Wird geprüft</string>
+    <string name="sg_act_refused_title">Diese Datei stammt nicht von IT &amp; MORE Systems.</string>
+    <string name="sg_act_refused_body">SimpleGo verwendet sie nicht. Bitte wählen Sie die Datei, die Sie von uns erhalten haben.</string>
+    <string name="sg_act_code_title">Code eingeben</string>
+    <string name="sg_act_code_body">Geben Sie die Rechnung von Ihrer Aktivierungskarte ein.</string>
+    <string name="sg_act_preinstalled">Auf diesem Laptop bereitgelegt</string>
+    <string name="sg_act_issued_by">Ausgestellt von IT &amp; MORE Systems</string>
+    <string name="sg_act_code_label">Aktivierungscode</string>
+    <string name="sg_act_code_hint">Für × können Sie x tippen, für ÷ einen Doppelpunkt.</string>
+    <string name="sg_act_code_wrong">Der Code passt nicht zu dieser Datei. Bitte prüfen Sie Ihre Karte.</string>
+    <string name="sg_act_activate">Aktivieren</string>
+    <string name="sg_act_one_moment">Einen Moment</string>
+    <string name="sg_act_activated_title">Aktiviert</string>
+    <string name="sg_act_activated_body">SimpleGo verbindet sich nur mit Ihren eigenen Servern.</string>
+    <string name="sg_act_node_laptop">Dieser Laptop</string>
+    <string name="sg_act_node_tor">Tor</string>
+    <string name="sg_act_node_server">Ihr Server</string>
+    <string name="sg_act_row_connection">Verbindung</string>
+    <string name="sg_act_row_servers">Server</string>
+    <string name="sg_act_row_support">Support</string>
+    <string name="sg_act_mode_tor_required">Nur über Tor</string>
+    <string name="sg_act_mode_tor_optional">Über Tor, umstellbar</string>
+    <string name="sg_act_mode_direct">Direkt, ohne Tor</string>
+    <string name="sg_act_fixed_setting">Fest eingestellt</string>
+    <string name="sg_act_own_servers">%d eigene Server</string>
+    <string name="sg_act_support_request_sent">Anfrage wird gesendet</string>
+    <string name="sg_act_continue">Weiter</string>
+    <string name="sg_act_name_title">Ihr Name</string>
+    <string name="sg_act_name_body">So sehen Ihre Kontakte Sie. Der Name bleibt auf diesem Laptop und bei Ihren Kontakten.</string>
+    <string name="sg_act_name_label">Name</string>
+    <string name="sg_act_name_placeholder">Vorname oder Kürzel</string>
+    <string name="sg_act_start">SimpleGo starten</string>
+    <string name="sg_act_welcome">Willkommen, %s</string>
+    <string name="sg_act_ready_body">Ihr Support-Kontakt steht in der Chatliste und wartet auf Bestätigung.</string>
+    <string name="sg_act_go_to_chats">Zu den Chats</string>
+    <string name="sg_act_apply_failed_title">Die Verbindungseinstellungen konnten nicht übernommen werden.</string>
+    <string name="sg_act_apply_failed_body">SimpleGo stellt keine Verbindung her, bis das gelingt. Bitte versuchen Sie es erneut oder wenden Sie sich an Ihren Administrator.</string>
+    <string name="sg_act_try_again">Erneut versuchen</string>
+</resources>
