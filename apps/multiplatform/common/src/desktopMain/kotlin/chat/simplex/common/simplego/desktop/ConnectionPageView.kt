@@ -386,10 +386,10 @@ private fun LeaveTorDialog(reduced: Boolean, actions: ConnectionPageActions) {
       .focusRequester(focus)
       .focusable()
       .onPreviewKeyEvent {
-        if (it.key == Key.Escape && it.type == KeyEventType.KeyDown) {
-          actions.keepTor()
-          true
-        } else false
+        // the window closes the settings on Esc's key-up, so the dialog takes both and closes on the key-up
+        if (it.key != Key.Escape) return@onPreviewKeyEvent false
+        if (it.type == KeyEventType.KeyUp) actions.keepTor()
+        true
       }
       .padding(24.dp),
     contentAlignment = Alignment.Center
