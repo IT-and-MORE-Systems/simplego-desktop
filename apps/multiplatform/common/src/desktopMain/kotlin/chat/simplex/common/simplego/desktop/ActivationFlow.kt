@@ -136,7 +136,11 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
 
   fun canChooseFile(): Boolean = !busy && (step == ActivationStep.FILE || step == ActivationStep.REFUSED)
 
-  /** Step 1 while checking: shown at least [MIN_CHECKING_MS], until the signature check answered. */
+  /**
+   * Step 1 while checking, until the signature check answered and at least as long as the design file
+   * shows it: [CHECKING_MS] for a chosen file, [PREINSTALLED_CHECKING_MS] for the preinstalled one,
+   * which is checked while step 1 is still opening.
+   */
   fun chooseFile(name: String, bytes: ByteArray, preinstalled: Boolean = false): Job? {
     if (!canChooseFile() || activated) return null
     file?.wipe()
@@ -149,7 +153,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     val started = env.now()
     return scope.launch {
       val verified = withContext(env.work) { VerifiedActivationFile.read(chosen.bytes(), env.trustedKeys()) }
-      val left = MIN_CHECKING_MS - (env.now() - started)
+      val left = (if (preinstalled) PREINSTALLED_CHECKING_MS else CHECKING_MS) - (env.now() - started)
       if (left > 0) env.delay(left)
       busy = false
       when {
@@ -393,7 +397,10 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
   fun readyViaTor(): Boolean = summary?.networkMode != NetworkMode.DIRECT
 
   companion object {
-    const val MIN_CHECKING_MS = 700L
+    // the design file's timing (activation-desktop-v2: choose() 1100 ms, the preinstalled file 2600 ms);
+    // Desktop 08 asks for at least 700 ms
+    const val CHECKING_MS = 1_100L
+    const val PREINSTALLED_CHECKING_MS = 2_600L
     const val WRONG_CODE_DELAY_MS = 2_000L
     const val MAX_NAME_LENGTH = 40
     // One byte more than the format allows, so a larger file is refused as too large

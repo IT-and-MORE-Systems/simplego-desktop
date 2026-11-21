@@ -99,7 +99,17 @@ class ActivationFlowTest {
     assertEquals(ActivationStep.CODE, f.step)
     assertTrue(f.file!!.preinstalled)
     assertTrue(f.fileCardPreinstalled(), "step 2 names it Placed on this laptop")
-    assertEquals(listOf(ActivationFlow.MIN_CHECKING_MS), env.delays, "the check is shown at least 700 ms")
+    assertEquals(listOf(ActivationFlow.PREINSTALLED_CHECKING_MS), env.delays, "the preinstalled file's check is shown 2600 ms, as in the design")
+  }
+
+  @Test
+  fun aChosenFileIsCheckedAsLongAsTheDesignShowsIt() = runBlocking {
+    val (f, env) = flow(activated = false)
+    f.begin()
+    f.chooseFile("simplego-aktivierung.sxact", desktop.bytes)!!.join()
+    assertEquals(ActivationStep.CODE, f.step)
+    assertEquals(listOf(ActivationFlow.CHECKING_MS), env.delays, "1100 ms, as in the design, and at least 700 ms")
+    assertTrue(ActivationFlow.CHECKING_MS >= 700 && ActivationFlow.PREINSTALLED_CHECKING_MS >= 700)
   }
 
   @Test
@@ -214,7 +224,7 @@ class ActivationFlowTest {
     assertEquals(NetworkMode.TOR_REQUIRED, f.summary!!.networkMode)
     assertEquals(2, f.summary!!.serverCount, "one SMP and one XFTP server")
     assertTrue(f.isShown(hasProfile = true), "the flow stays until Go to chats")
-    assertEquals(listOf<Long?>(1_763_712_000L), env.activatedAt, "the record keeps when it was activated, UTC seconds")
+    assertEquals(listOf<Long?>(env.clock / 1000), env.activatedAt, "the record keeps when it was activated, UTC seconds")
     assertEquals(ActivatedRow(NetworkMode.TOR_REQUIRED, locked = true), f.activatedRow())
     assertFalse(f.backVisible(), "no way back after the activation")
   }
