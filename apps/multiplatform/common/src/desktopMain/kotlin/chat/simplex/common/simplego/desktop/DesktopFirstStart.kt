@@ -112,6 +112,7 @@ object DesktopFirstStart {
       lockNetworkSettings()
       val prefs = ChatController.appPrefs
       if (prefs.onboardingStage.get() != OnboardingStage.OnboardingComplete) prefs.onboardingStage.set(OnboardingStage.OnboardingComplete)
+      conditionsNoticeShown()
       if (record.supportRequestedAt == null) {
         scope.launch(Dispatchers.Default) {
           SupportRequest(store, CoreSupportContact(userId), { Clock.System.now().toString() }, { Log.i(TAG, it) }).ensureRequested()
@@ -120,6 +121,20 @@ object DesktopFirstStart {
       return true
     } finally {
       record.wipe()
+    }
+  }
+
+  /**
+   * Upstream shows the server operators' updated conditions once on the first chat list, the last part of
+   * its first start, which the desktop does not show any more. The activation switches the operators off,
+   * so the notice is recorded as shown, with the same call upstream makes when it shows it.
+   */
+  private suspend fun conditionsNoticeShown() {
+    val conditions = ChatController.getServerOperators(null) ?: return
+    if (conditions.conditionsAction?.shouldShowNotice != true) return
+    if (ChatController.setConditionsNotified(null, conditions.currentConditions.conditionsId)) {
+      val updated = ChatController.getServerOperators(null) ?: return
+      withContext(Dispatchers.Main) { chatModel.conditions.value = updated }
     }
   }
 
