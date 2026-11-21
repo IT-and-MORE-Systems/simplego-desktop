@@ -107,7 +107,10 @@ fun SettingsLayout(
         painterResource(MR.images.ic_wifi_tethering),
         // SimpleGo: titled "Connection" while the desktop is activated
         SimpleGoNetworkLock.settingsTitle?.invoke() ?: stringResource(MR.strings.network_and_servers),
-        showCustomModal { _, close -> NetworkAndServersView(close) },
+        // SimpleGo: while activated, the page opens beside the settings list
+        if (SimpleGoNetworkLock.locked) {
+          { ModalManager.center.closeModals(); ModalManager.center.showCustomModal { close -> NetworkAndServersView(close) } }
+        } else showCustomModal { _, close -> NetworkAndServersView(close) },
         disabled = stopped
       )
       if (appPlatform == AppPlatform.ANDROID) {
