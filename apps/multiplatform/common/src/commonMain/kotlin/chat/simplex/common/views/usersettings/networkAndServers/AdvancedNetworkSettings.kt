@@ -142,7 +142,12 @@ fun ModalData.AdvancedNetworkSettingsView(showModal: (@Composable ModalData.() -
   }
 
   // the proxy address is kept, the SOCKS proxy settings have their own reset
-  fun resetCfg(): NetCfg = NetCfg.sentinelxDefaults.withProxy(controller.appPrefs.networkProxy.get())
+  fun resetCfg(): NetCfg = if (SimpleGoNetworkLock.locked) {
+    // SimpleGo: while activated, the SOCKS proxy and the onion hosts stay as the activation set them
+    NetCfg.sentinelxDefaults.copy(socksProxy = savedCfg.value.socksProxy).withOnionHosts(savedCfg.value.onionHosts)
+  } else {
+    NetCfg.sentinelxDefaults.withProxy(controller.appPrefs.networkProxy.get())
+  }
 
   fun reset() {
     val newCfg = resetCfg()
