@@ -40,7 +40,7 @@ class DesktopActivationStoreTest {
     assertEquals(DeviceClass.DESKTOP, r.deviceClass)
     assertEquals(NetworkMode.TOR_REQUIRED, r.networkMode)
     assertEquals(0, r.lastSequence)
-    assertEquals(listOf(payload.updateKey()!!.toHex()), r.updateKeys().map { it.toHex() })
+    assertEquals(payload.updateKey()!!.toHex(), r.updateKey().toHex())
     assertEquals(payload.smpServers, r.configuration.smpServers)
     assertEquals(payload.xftpServers, r.configuration.xftpServers)
     assertEquals(payload.supportAddress, r.configuration.supportAddress)
@@ -64,14 +64,14 @@ class DesktopActivationStoreTest {
   }
 
   @Test
-  fun updatesKeepTheEarlierKeysAndTheRecordOfEveryFile() {
+  fun aRotatingUpdateReplacesTheKeyAndTheRecordOfEveryFileIsKept() {
     val activation = vector("activation-phone")
     val a = assertSuccess(ActivationImport.importActivation(activation.bytes, activation.trustedKeys, activation.code!!, DeviceClass.PHONE))
     var record = ActivationRecord.fromActivation(a)
     val first = vector("update-phone")
     record = record.withUpdate(assertSuccess(ActivationImport.importUpdate(first.bytes, first.trustedKeys, record.installation())))
     assertEquals(1, record.lastSequence)
-    assertEquals(1, record.updateKeys().size)
+    assertEquals(a.updateKey()!!.toHex(), record.updateKey().toHex(), "an update without a new key keeps the key")
     val rotate = vector("update-phone-rotate-key")
     val u3 = assertSuccess(ActivationImport.importUpdate(rotate.bytes, rotate.trustedKeys, record.installation()))
     val summary = summariseUpdate(record.configuration, u3)
@@ -79,16 +79,21 @@ class DesktopActivationStoreTest {
     record = record.withUpdate(u3)
     assertEquals(3, record.lastSequence)
     assertEquals(NetworkMode.TOR_OPTIONAL, record.networkMode)
-    assertEquals(listOf(u3.updateKey()!!.toHex(), a.updateKey()!!.toHex()), record.updateKeys().map { it.toHex() })
+    assertEquals(u3.updateKey()!!.toHex(), record.updateKey().toHex())
     assertEquals(listOf("activation", "update", "update"), record.imports.map { it.kind.json })
 
     val store = DesktopActivationStore(dir)
     store.write(record)
+    val text = store.file.readText()
+    // the earlier key is not kept
+    assertNotContains(text, a.updateKey()!!.toHex())
+    assertNotContains(text, "update_keys")
     val back = assertNotNull(store.read())
-    assertEquals(record.updateKeys().map { it.toHex() }, back.updateKeys().map { it.toHex() })
+    assertEquals(record.updateKey().toHex(), back.updateKey().toHex())
     assertEquals(record.imports, back.imports)
     assertEquals(NetworkMode.TOR_OPTIONAL, back.configuration.networkMode)
-    // only the current key is offered to the update import
+    assertEquals(listOf(u3.updateKey()!!.toHex()), back.installation().updateKeys.map { it.toHex() })
+    // an update under the replaced key is not accepted any more
     val old = vector("update-phone-sequence-3")
     assertRefused(RefusalReason.WRONG_UPDATE_KEY, ActivationImport.importUpdate(old.bytes, old.trustedKeys, back.installation()))
   }

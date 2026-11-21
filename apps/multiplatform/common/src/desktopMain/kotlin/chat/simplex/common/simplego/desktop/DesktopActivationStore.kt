@@ -22,42 +22,39 @@ class ImportedFile(val fileId: String, val kind: ActivationFileKind, val issuedA
 
 /**
  * What the desktop keeps after an activation and its updates (format document section 6, steps 7):
- * customer, device class, network mode, the last applied sequence, the update keys (the current one
- * first, then the earlier ones), the applied configuration and the record of every imported file.
- * It holds the update keys and the server passwords, so [toString] shows neither.
+ * customer, device class, network mode, the last applied sequence, the current update key, the
+ * applied configuration and the record of every imported file. An installation accepts updates only
+ * under its current update key (decision D6), so a rotating update replaces the key and no earlier
+ * key is kept. It holds the update key and the server passwords, so [toString] shows neither.
  */
 class ActivationRecord(
   val customerRef: String,
   val deviceClass: DeviceClass,
   val networkMode: NetworkMode,
   val lastSequence: Long,
-  updateKeys: List<ByteArray>,
+  updateKey: ByteArray,
   val configuration: AppliedConfiguration,
   val imports: List<ImportedFile>,
 ) {
-  private val keys: List<ByteArray> = updateKeys.map { it.copyOf() }
+  private val key: ByteArray = updateKey.copyOf()
 
   init {
-    require(keys.isNotEmpty() && keys.all { it.size == 32 }) { "at least one 32-byte update key" }
+    require(key.size == 32) { "a 32-byte update key" }
   }
 
-  /** Copies; the caller wipes them. */
-  fun updateKeys(): List<ByteArray> = keys.map { it.copyOf() }
+  /** A copy; the caller wipes it. */
+  fun updateKey(): ByteArray = key.copyOf()
 
-  /**
-   * The state the update import checks against. It offers the current update key only, as section 6
-   * names "the stored update key"; the earlier keys are kept on record.
-   */
-  fun installation(): ActivationInstallation = ActivationInstallation(customerRef, deviceClass, listOf(keys.first()), lastSequence)
+  /** The state the update import checks against: the current update key only. */
+  fun installation(): ActivationInstallation = ActivationInstallation(customerRef, deviceClass, listOf(key), lastSequence)
 
-  /** The record after an update that passed the import and was confirmed. */
+  /** The record after an update that passed the import and was confirmed; a new update key replaces the current one. */
   fun withUpdate(update: ActivationPayload): ActivationRecord {
     require(update.kind == ActivationFileKind.UPDATE && update.customerRef == customerRef && update.deviceClass == deviceClass && update.sequence > lastSequence)
     val newKey = update.updateKey()
-    val newKeys = if (newKey == null || newKey.contentEquals(keys.first())) keys else listOf(newKey) + keys.filter { !it.contentEquals(newKey) }
     return try {
       ActivationRecord(
-        customerRef, deviceClass, update.networkMode, update.sequence, newKeys, AppliedConfiguration.of(update),
+        customerRef, deviceClass, update.networkMode, update.sequence, newKey ?: key, AppliedConfiguration.of(update),
         imports + ImportedFile(update.fileId, update.kind, update.issuedAt)
       )
     } finally {
@@ -65,11 +62,11 @@ class ActivationRecord(
     }
   }
 
-  fun wipe() = keys.forEach { it.fill(0) }
+  fun wipe() = key.fill(0)
 
   override fun toString(): String =
     "ActivationRecord(customer_ref $customerRef, ${deviceClass.json}, ${networkMode.json}, sequence $lastSequence, " +
-      "${keys.size} update keys, ${imports.size} imported files)"
+      "${imports.size} imported files)"
 
   companion object {
     /** The record after an activation that passed the import. */
@@ -78,7 +75,7 @@ class ActivationRecord(
       val key = requireNotNull(activation.updateKey()) { "an activation carries an update key" }
       return try {
         ActivationRecord(
-          activation.customerRef, activation.deviceClass, activation.networkMode, activation.sequence, listOf(key),
+          activation.customerRef, activation.deviceClass, activation.networkMode, activation.sequence, key,
           AppliedConfiguration.of(activation), listOf(ImportedFile(activation.fileId, activation.kind, activation.issuedAt))
         )
       } finally {
@@ -151,7 +148,7 @@ class DesktopActivationStore(private val dir: File) {
     private val posix: Boolean get() = "posix" in FileSystems.getDefault().supportedFileAttributeViews()
     private val json = Json { prettyPrint = true; encodeDefaults = true }
 
-    /** The store in the app's data folder. Nothing opens it before Desktop 08. */
+    /** The store in the app's data folder. */
     fun inDataFolder(): DesktopActivationStore = DesktopActivationStore(dataDir)
   }
 }
@@ -163,7 +160,7 @@ private class StoredActivation(
   @SerialName("device_class") val deviceClass: String,
   @SerialName("network_mode") val networkMode: String,
   @SerialName("last_sequence") val lastSequence: Long,
-  @SerialName("update_keys") val updateKeys: List<StoredUpdateKey>,
+  @SerialName("update_key") val updateKey: StoredUpdateKey,
   val configuration: StoredConfiguration,
   val imports: List<StoredImport>,
 ) {
@@ -172,20 +169,16 @@ private class StoredActivation(
     if (format != FORMAT) bad("format")
     val device = DeviceClass.fromJson(deviceClass) ?: bad("device_class")
     val mode = NetworkMode.fromJson(networkMode) ?: bad("network_mode")
-    if (updateKeys.isEmpty()) bad("update_keys")
-    val keys = updateKeys.map { stored ->
-      val key = lowerHexToBytes(stored.key, 32) ?: bad("update key")
-      if (lowerHexToBytes(stored.id, 16) == null || updateKeyIdHex(key) != stored.id) bad("update key id")
-      key
-    }
-    val imported = imports.map { ImportedFile(it.fileId, ActivationFileKind.fromJson(it.kind) ?: bad("import kind"), it.issuedAt) }
-    return try {
-      ActivationRecord(
-        customerRef, device, mode, lastSequence, keys,
+    val key = lowerHexToBytes(updateKey.key, 32) ?: bad("update key")
+    try {
+      if (lowerHexToBytes(updateKey.id, 16) == null || updateKeyIdHex(key) != updateKey.id) bad("update key id")
+      val imported = imports.map { ImportedFile(it.fileId, ActivationFileKind.fromJson(it.kind) ?: bad("import kind"), it.issuedAt) }
+      return ActivationRecord(
+        customerRef, device, mode, lastSequence, key,
         AppliedConfiguration(mode, configuration.smp, configuration.xftp, configuration.supportAddress), imported
       )
     } finally {
-      keys.forEach { it.fill(0) }
+      key.fill(0)
     }
   }
 
@@ -194,22 +187,21 @@ private class StoredActivation(
     const val FORMAT_NAME = DesktopActivationStore.FILE_NAME
 
     fun of(r: ActivationRecord): StoredActivation {
-      val keys = r.updateKeys()
+      val key = r.updateKey()
       return try {
         StoredActivation(
           FORMAT, r.customerRef, r.deviceClass.json, r.networkMode.json, r.lastSequence,
-          keys.map { StoredUpdateKey(updateKeyIdHex(it), it.toHex()) },
+          StoredUpdateKey(updateKeyIdHex(key), key.toHex()),
           StoredConfiguration(r.configuration.smpServers, r.configuration.xftpServers, r.configuration.supportAddress),
           r.imports.map { StoredImport(it.fileId, it.kind.json, it.issuedAt) },
         )
       } finally {
-        keys.forEach { it.fill(0) }
+        key.fill(0)
       }
     }
   }
 }
 
-// The current key is the first in the list.
 @Serializable
 private class StoredUpdateKey(val id: String, val key: String)
 
