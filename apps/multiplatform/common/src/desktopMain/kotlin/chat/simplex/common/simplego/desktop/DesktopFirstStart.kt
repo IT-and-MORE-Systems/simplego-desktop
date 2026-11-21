@@ -1,19 +1,9 @@
 package chat.simplex.common.simplego.desktop
 
-import SectionItemViewSpaceBetween
-import SectionView
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.LaunchedEffect
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
-import chat.simplex.common.simplego.activation.NetworkMode
 import chat.simplex.common.simplego.activation.TrustedActivationKey
 import chat.simplex.common.simplexWindowState
 import chat.simplex.common.views.helpers.withLongRunningApi
@@ -22,7 +12,6 @@ import chat.simplex.common.views.onboarding.SimpleGoFirstStart
 import chat.simplex.common.views.onboarding.setLastVersionDefault
 import chat.simplex.common.views.usersettings.networkAndServers.SimpleGoNetworkLock
 import chat.simplex.res.*
-import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
 import kotlinx.datetime.Clock
@@ -38,25 +27,25 @@ import javax.swing.filechooser.FileFilter
  *
  * - [install], before the window opens: reads the record, shows the activation instead of
  *   upstream's first-start steps while needed (SimpleGoFirstStart), sets the start hook
- *   (SentinelChatStart) and, while activated, the read-only connection section of the settings
+ *   (SentinelChatStart) and, while activated, the connection page in place of Network & servers
  *   (SimpleGoNetworkLock).
  * - [initChatController]: without a record the chat is never started for a user, so the core
  *   makes no network connection before the activation; with a record, upstream's start.
- * - The start hook applies the record at every start of the chat for the active user; when that
- *   fails, the chat is stopped and the flow shows section 2.9. After an apply the support request
- *   runs in the background until it was sent once.
+ * - The start hook applies the record at every start of the chat for the active user, with the
+ *   user's `tor_optional` choice; when that fails, the chat is stopped and the flow shows the failed
+ *   apply. After an apply the support request runs in the background until it was sent once.
  */
 object DesktopFirstStart {
   private val store: DesktopActivationStore get() = DesktopActivationStore.inDataFolder()
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-  private val summary = mutableStateOf<ActivationSummary?>(null)
   lateinit var flow: ActivationFlow
     private set
+  private val connection by lazy { DesktopConnection(store, scope) { applied -> flow.onApplyResult(applied) } }
 
   fun install() {
     val record = readRecord()
     val activated = record != null
-    record?.let { summary.value = ActivationSummary.of(it.configuration); it.wipe() }
+    record?.wipe()
     flow = ActivationFlow(Env, scope, activated)
     if (!activated) germanByDefault()
     SimpleGoFirstStart.isShown = { flow.isShown(chatModel.currentUser.value != null) }
@@ -107,7 +96,6 @@ object DesktopFirstStart {
         Log.e(TAG, "Activation: not applied, ${result ?: "no user"}; the chat is stopped")
         return false
       }
-      summary.value = ActivationSummary.of(record.configuration)
       lockNetworkSettings()
       val prefs = ChatController.appPrefs
       if (prefs.onboardingStage.get() != OnboardingStage.OnboardingComplete) prefs.onboardingStage.set(OnboardingStage.OnboardingComplete)
@@ -138,12 +126,22 @@ object DesktopFirstStart {
   }
 
   private fun lockNetworkSettings() {
-    SimpleGoNetworkLock.connectionSection = { ConnectionSection() }
+    SimpleGoNetworkLock.settingsTitle = { stringResource(MRdesktopMain.strings.sg_conn_title) }
+    SimpleGoNetworkLock.page = { _ -> ConnectionPage() }
+  }
+
+  private fun language(): String = ChatController.appPrefs.appLanguage.state.value ?: Locale.getDefault().language
+
+  @Composable
+  private fun ConnectionPage() {
+    // the record may have changed since (support request, choice), so it is read whenever the page opens
+    LaunchedEffect(Unit) { connection.reload() }
+    connection.Page(language(), ReducedMotion.enabled)
   }
 
   @Composable
   private fun FlowView() {
-    val language = ChatController.appPrefs.appLanguage.state.value ?: Locale.getDefault().language
+    val language = language()
     ActivationFlowView(
       flow = flow,
       language = language,
@@ -188,36 +186,6 @@ object DesktopFirstStart {
     null
   }
 
-  @Composable
-  private fun ConnectionSection() {
-    val s = summary.value ?: return
-    SectionView(stringResource(MRdesktopMain.strings.sg_act_rNet)) {
-      SectionItemViewSpaceBetween {
-        Text(stringResource(MRdesktopMain.strings.sg_act_rNet), color = MaterialTheme.colors.onBackground)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-          Text(
-            stringResource(
-              when (s.networkMode) {
-                NetworkMode.TOR_REQUIRED -> MRdesktopMain.strings.sg_act_mReq
-                NetworkMode.TOR_OPTIONAL -> MRdesktopMain.strings.sg_act_mOpt
-                NetworkMode.DIRECT -> MRdesktopMain.strings.sg_act_mDir
-              }
-            ),
-            color = MaterialTheme.colors.secondary
-          )
-          if (s.networkMode == NetworkMode.TOR_REQUIRED) {
-            Spacer(Modifier.width(8.dp))
-            Icon(painterResource(MR.images.ic_lock), stringResource(MRdesktopMain.strings.sg_act_lock), Modifier.size(16.dp), tint = MaterialTheme.colors.secondary)
-          }
-        }
-      }
-      SectionItemViewSpaceBetween {
-        Text(stringResource(MRdesktopMain.strings.sg_act_rSrv), color = MaterialTheme.colors.onBackground)
-        Text(String.format(stringResource(MRdesktopMain.strings.sg_act_srv), s.serverCount), color = MaterialTheme.colors.secondary)
-      }
-    }
-  }
-
   private object Env : ActivationFlowEnv {
     override fun trustedKeys(): List<TrustedActivationKey> = DesktopActivationKeys.trusted()
 
@@ -225,7 +193,6 @@ object DesktopFirstStart {
 
     override fun writeRecord(record: ActivationRecord) {
       store.write(record)
-      summary.value = ActivationSummary.of(record.configuration)
       lockNetworkSettings()
     }
 

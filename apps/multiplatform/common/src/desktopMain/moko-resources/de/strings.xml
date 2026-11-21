@@ -56,4 +56,37 @@
     <string name="sg_act_apply_failed_body">SimpleGo stellt keine Verbindung her, bis das gelingt.\nBitte versuchen Sie es erneut oder wenden Sie sich an Ihren Administrator.</string>
     <string name="sg_act_try_again">Erneut versuchen</string>
 
+    <!-- SimpleGo: the connection page in the settings; the texts of settings-connection-desktop.dc.html (Briefing Desktop 09, section 5) -->
+    <string name="sg_conn_title">Verbindung</string>
+    <string name="sg_conn_section_net">NETZ</string>
+    <string name="sg_conn_section_servers">IHRE SERVER</string>
+    <string name="sg_conn_section_support">SUPPORT</string>
+    <string name="sg_conn_section_activation">AKTIVIERUNG</string>
+    <string name="sg_conn_net_mode">Netzmodus</string>
+    <string name="sg_conn_tor_switch">Über Tor verbinden</string>
+    <string name="sg_conn_tor_switch_note">Ihr Administrator erlaubt auch eine direkte Verbindung.</string>
+    <string name="sg_conn_tor_row">Tor auf diesem Laptop</string>
+    <string name="sg_conn_tor_row_note">Systemdienst, 127.0.0.1:9050</string>
+    <string name="sg_conn_not_checked">Nicht geprüft</string>
+    <string name="sg_conn_checking">Wird geprüft</string>
+    <string name="sg_conn_reachable">Erreichbar</string>
+    <string name="sg_conn_unreachable">Nicht erreichbar</string>
+    <string name="sg_conn_tor">Tor</string>
+    <string name="sg_conn_tor_unreachable">Tor nicht erreichbar</string>
+    <string name="sg_conn_hint_tor_down">Tor ist auf diesem Laptop nicht erreichbar.\nSimpleGo stellt keine Verbindung her, bis Tor wieder läuft.</string>
+    <string name="sg_conn_hint_server_down">Ihr Server ist nicht erreichbar.\nSimpleGo verbindet sich, sobald er wieder erreichbar ist.</string>
+    <string name="sg_conn_server_messages">Nachrichten</string>
+    <string name="sg_conn_server_files">Dateien</string>
+    <string name="sg_conn_support_name">IT &amp; MORE Systems</string>
+    <string name="sg_conn_support_connected">Verbunden</string>
+    <string name="sg_conn_support_not_sent">Anfrage folgt</string>
+    <string name="sg_conn_support_pending">Wartet auf Bestätigung</string>
+    <string name="sg_conn_customer_number">Kundennummer</string>
+    <string name="sg_conn_activated_on">Aktiviert am</string>
+    <string name="sg_conn_test">Verbindung testen</string>
+    <string name="sg_conn_test_again">Erneut testen</string>
+    <string name="sg_conn_dialog_title">Ohne Tor verbinden?</string>
+    <string name="sg_conn_dialog_body">Ihre Server und Ihr Internetanbieter sehen dann die echte Adresse dieses Laptops.\nIhre Nachrichten bleiben Ende-zu-Ende-verschlüsselt.</string>
+    <string name="sg_conn_dialog_leave">Ohne Tor</string>
+    <string name="sg_conn_dialog_keep">Über Tor bleiben</string>
 </resources>

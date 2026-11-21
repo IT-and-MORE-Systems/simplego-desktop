@@ -56,4 +56,37 @@
     <string name="sg_act_apply_failed_body">SimpleGo makes no connection until this succeeds.\nPlease try again or contact your administrator.</string>
     <string name="sg_act_try_again">Try again</string>
 
+    <!-- SimpleGo: the connection page in the settings. The design file has German texts only; these English texts were written for it (Briefing Desktop 09, section 5) -->
+    <string name="sg_conn_title">Connection</string>
+    <string name="sg_conn_section_net">NETWORK</string>
+    <string name="sg_conn_section_servers">YOUR SERVERS</string>
+    <string name="sg_conn_section_support">SUPPORT</string>
+    <string name="sg_conn_section_activation">ACTIVATION</string>
+    <string name="sg_conn_net_mode">Network mode</string>
+    <string name="sg_conn_tor_switch">Connect through Tor</string>
+    <string name="sg_conn_tor_switch_note">Your administrator also allows a direct connection.</string>
+    <string name="sg_conn_tor_row">Tor on this laptop</string>
+    <string name="sg_conn_tor_row_note">System service, 127.0.0.1:9050</string>
+    <string name="sg_conn_not_checked">Not checked</string>
+    <string name="sg_conn_checking">Checking</string>
+    <string name="sg_conn_reachable">Reachable</string>
+    <string name="sg_conn_unreachable">Not reachable</string>
+    <string name="sg_conn_tor">Tor</string>
+    <string name="sg_conn_tor_unreachable">Tor not reachable</string>
+    <string name="sg_conn_hint_tor_down">Tor cannot be reached on this laptop.\nSimpleGo makes no connection until Tor runs again.</string>
+    <string name="sg_conn_hint_server_down">Your server cannot be reached.\nSimpleGo connects as soon as it can be reached again.</string>
+    <string name="sg_conn_server_messages">Messages</string>
+    <string name="sg_conn_server_files">Files</string>
+    <string name="sg_conn_support_name">IT &amp; MORE Systems</string>
+    <string name="sg_conn_support_connected">Connected</string>
+    <string name="sg_conn_support_not_sent">Request follows</string>
+    <string name="sg_conn_support_pending">Waits for confirmation</string>
+    <string name="sg_conn_customer_number">Customer number</string>
+    <string name="sg_conn_activated_on">Activated on</string>
+    <string name="sg_conn_test">Test connection</string>
+    <string name="sg_conn_test_again">Test again</string>
+    <string name="sg_conn_dialog_title">Connect without Tor?</string>
+    <string name="sg_conn_dialog_body">Your servers and your internet provider then see the real address of this laptop.\nYour messages stay end-to-end encrypted.</string>
+    <string name="sg_conn_dialog_leave">Without Tor</string>
+    <string name="sg_conn_dialog_keep">Stay with Tor</string>
 </resources>
