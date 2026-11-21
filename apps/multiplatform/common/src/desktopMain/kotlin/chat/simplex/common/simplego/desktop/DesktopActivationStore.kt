@@ -35,8 +35,14 @@ class ActivationRecord(
   updateKey: ByteArray,
   val configuration: AppliedConfiguration,
   val imports: List<ImportedFile>,
+  /** When the contact request to the support address was sent, once; null until then. */
+  val supportRequestedAt: String? = null,
 ) {
   private val key: ByteArray = updateKey.copyOf()
+
+  /** The record after the support request was sent. */
+  fun withSupportRequested(at: String): ActivationRecord =
+    ActivationRecord(customerRef, deviceClass, networkMode, lastSequence, key, configuration, imports, at)
 
   init {
     require(key.size == 32) { "a 32-byte update key" }
@@ -55,7 +61,7 @@ class ActivationRecord(
     return try {
       ActivationRecord(
         customerRef, deviceClass, update.networkMode, update.sequence, newKey ?: key, AppliedConfiguration.of(update),
-        imports + ImportedFile(update.fileId, update.kind, update.issuedAt)
+        imports + ImportedFile(update.fileId, update.kind, update.issuedAt), supportRequestedAt
       )
     } finally {
       newKey?.fill(0)
@@ -163,6 +169,7 @@ private class StoredActivation(
   @SerialName("update_key") val updateKey: StoredUpdateKey,
   val configuration: StoredConfiguration,
   val imports: List<StoredImport>,
+  @SerialName("support_requested_at") val supportRequestedAt: String? = null,
 ) {
   fun toRecord(): ActivationRecord {
     fun bad(what: String): Nothing = throw ActivationStoreException("$FORMAT_NAME: invalid $what")
@@ -175,7 +182,8 @@ private class StoredActivation(
       val imported = imports.map { ImportedFile(it.fileId, ActivationFileKind.fromJson(it.kind) ?: bad("import kind"), it.issuedAt) }
       return ActivationRecord(
         customerRef, device, mode, lastSequence, key,
-        AppliedConfiguration(mode, configuration.smp, configuration.xftp, configuration.supportAddress), imported
+        AppliedConfiguration(mode, configuration.smp, configuration.xftp, configuration.supportAddress), imported,
+        supportRequestedAt
       )
     } finally {
       key.fill(0)
@@ -194,6 +202,7 @@ private class StoredActivation(
           StoredUpdateKey(updateKeyIdHex(key), key.toHex()),
           StoredConfiguration(r.configuration.smpServers, r.configuration.xftpServers, r.configuration.supportAddress),
           r.imports.map { StoredImport(it.fileId, it.kind.json, it.issuedAt) },
+          r.supportRequestedAt,
         )
       } finally {
         key.fill(0)
