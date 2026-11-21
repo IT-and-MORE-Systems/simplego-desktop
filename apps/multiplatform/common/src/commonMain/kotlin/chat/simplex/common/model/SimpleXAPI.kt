@@ -589,6 +589,14 @@ object ChatController {
         Log.d(TAG, "startChat: running")
       }
       apiStartChat()
+      // SENTINEL X: the configured servers and network before anything else can use a connection;
+      // without them the chat stops again
+      if (!SentinelChatStart.serversInUse()) {
+        apiStopChat()
+        chatModel.chatRunning.value = false
+        Log.e(TAG, "startChat: stopped, the configured servers are not in use")
+        return
+      }
       turnOffGroupInvitationAutoAccept(chatModel, users)
       appPrefs.chatStopped.set(false)
       if (appPrefs.shouldDeleteDatabaseBackups.get()) {
