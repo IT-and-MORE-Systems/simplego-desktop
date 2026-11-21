@@ -12,22 +12,24 @@ class ActivationFlowTest {
   private fun vector(name: String) = SxactVectors.all.single { it.name == name }
   private val desktop = vector("activation-desktop")
 
-  private class FakeEnv(private val keys: List<TrustedActivationKey>) : ActivationFlowEnv {
+  private class FakeEnv(private val keys: List<TrustedActivationKey>, override val work: CoroutineDispatcher = Dispatchers.Unconfined) : ActivationFlowEnv {
     lateinit var flow: ActivationFlow
     var preinstalled: ByteArray? = null
     val written = mutableListOf<AppliedConfiguration>()
+    val activatedAt = mutableListOf<Long?>()
     var profile: String? = null
     var applies = true
     var starts = 0
     val delays = mutableListOf<Long>()
     val coolingDuringDelay = mutableListOf<Boolean>()
     val logs = mutableListOf<String>()
-    var clock = 0L
+    var clock = 1_763_712_000_123L
 
     override fun trustedKeys() = keys
     override fun readPreinstalled() = preinstalled?.copyOf()
     override fun writeRecord(record: ActivationRecord) {
       written += record.configuration
+      activatedAt += record.activatedAt
     }
     override fun hasProfile() = profile != null
     override suspend fun createProfileAndStartChat(name: String): Boolean {
@@ -49,7 +51,6 @@ class ActivationFlowTest {
       coolingDuringDelay += flow.coolingDown && !flow.canActivate()
       clock += millis
     }
-    override val work: CoroutineDispatcher = Dispatchers.Unconfined
   }
 
   private fun CoroutineScope.flow(activated: Boolean, env: FakeEnv = FakeEnv(desktop.trustedKeys)): Pair<ActivationFlow, FakeEnv> {
@@ -59,6 +60,7 @@ class ActivationFlowTest {
   }
 
   private suspend fun ActivationFlow.atCode(bytes: ByteArray = desktop.bytes) {
+    if (step == ActivationStep.WELCOME) assertNull(begin())
     assertNotNull(chooseFile("simplego-aktivierung.sxact", bytes)).join()
     assertEquals(ActivationStep.CODE, step)
   }
@@ -66,7 +68,7 @@ class ActivationFlowTest {
   @Test
   fun theGate() = runBlocking {
     val (none, _) = flow(activated = false)
-    assertEquals(ActivationStep.FILE, none.step)
+    assertEquals(ActivationStep.WELCOME, none.step, "the activation starts with the welcome")
     assertTrue(none.isShown(hasProfile = false))
     assertTrue(none.isShown(hasProfile = true), "a profile without a record is not activated")
 
@@ -76,16 +78,27 @@ class ActivationFlowTest {
 
     val (activated, _) = flow(activated = true)
     assertFalse(activated.isShown(hasProfile = true), "activated with a profile: the chat list")
-    assertNull(activated.start(), "nothing is read once activated")
+    assertNull(activated.begin(), "nothing is read once activated")
   }
 
   @Test
-  fun thePreinstalledFileIsCheckedAtOnce() = runBlocking {
-    val (f, env) = flow(activated = false)
+  fun theWelcomeThenThePreinstalledFileIsChecked() = runBlocking {
+    val (f, env) = flow(activated = false, env = FakeEnv(desktop.trustedKeys, Dispatchers.Default))
     env.preinstalled = desktop.bytes
-    assertNotNull(f.start()).join()
+    assertEquals(ActivationStep.WELCOME, f.step, "the preinstalled file waits for the welcome")
+    assertEquals(ActivationPlate(PlateLabel.LETS_START, true, true), f.plate())
+    assertTrue(env.delays.isEmpty())
+    val job = assertNotNull(f.begin())
+    // what step 1 shows while the check runs
+    assertEquals(ActivationStep.CHECKING, f.step)
+    assertEquals(1, f.step.scene)
+    assertTrue(f.ringDrawing())
+    assertTrue(f.dropAreaPreinstalled(), "the drop area says Placed on this laptop")
+    assertEquals(ActivationPlate(PlateLabel.CHECKING, false, false), f.plate())
+    job.join()
     assertEquals(ActivationStep.CODE, f.step)
     assertTrue(f.file!!.preinstalled)
+    assertTrue(f.fileCardPreinstalled(), "step 2 names it Placed on this laptop")
     assertEquals(listOf(ActivationFlow.MIN_CHECKING_MS), env.delays, "the check is shown at least 700 ms")
   }
 
@@ -93,8 +106,10 @@ class ActivationFlowTest {
   fun aMissingPreinstalledFileIsStepOne() = runBlocking {
     val (f, env) = flow(activated = false)
     env.preinstalled = null
-    assertNull(f.start())
+    assertNull(f.begin())
     assertEquals(ActivationStep.FILE, f.step)
+    assertEquals(ActivationPlate(PlateLabel.CHOOSE_FILE, true, true), f.plate())
+    assertFalse(f.dropAreaPreinstalled())
   }
 
   @Test
@@ -120,11 +135,12 @@ class ActivationFlowTest {
   fun aRefusedPreinstalledFileIsStepOneC() = runBlocking {
     val (f, env) = flow(activated = false)
     env.preinstalled = vector("refused-altered-signature").bytes
-    assertNotNull(f.start()).join()
+    assertNotNull(f.begin()).join()
     assertEquals(ActivationStep.REFUSED, f.step)
     assertNull(f.file)
     assertEquals(listOf("Activation: file refused, bad_signature"), env.logs, "only the reason name is logged")
     assertTrue(f.canChooseFile(), "another file can be chosen from here")
+    assertEquals(ActivationPlate(PlateLabel.CHOOSE_OTHER_FILE, true, true), f.plate())
     f.chooseFile("other.sxact", desktop.bytes)!!.join()
     assertEquals(ActivationStep.CODE, f.step)
   }
@@ -133,12 +149,14 @@ class ActivationFlowTest {
   fun everyRefusalBeforeTheCodeIsStepOneC() = runBlocking {
     for (name in listOf("refused-unknown-key", "refused-truncated", "refused-too-large", "refused-bad-magic", "update-desktop")) {
       val (f, env) = flow(activated = false)
+      f.begin()
       f.chooseFile("$name.sxact", vector(name).bytes)!!.join()
       assertEquals(ActivationStep.REFUSED, f.step, name)
       assertEquals(1, env.logs.size, name)
       assertEquals(1, f.shakes, name)
     }
     val (f, env) = flow(activated = false)
+    f.begin()
     f.chooseFile("update.sxact", vector("update-desktop").bytes)!!.join()
     assertEquals(listOf("Activation: file refused, not_an_activation_file"), env.logs, "an update file is refused here")
   }
@@ -154,12 +172,14 @@ class ActivationFlowTest {
       assertTrue(f.canActivate())
       assertNotNull(f.activate()).join()
       assertTrue(f.wrongCode)
+      assertEquals(CodeFieldState.WRONG, f.codeFieldState())
       assertEquals(i + 1, f.shakes)
       assertFalse(f.coolingDown, "the button is back after the delay")
       assertEquals(ActivationStep.CODE, f.step)
     }
     assertEquals(List(3) { ActivationFlow.WRONG_CODE_DELAY_MS }, env.delays, "always 2 s, never growing")
     assertEquals(listOf(true, true, true), env.coolingDuringDelay, "the button waits during the delay")
+    assertEquals(ActivationPlate(PlateLabel.ACTIVATE, true, true), f.plate(), "Activate again after the delay")
     assertTrue(env.written.isEmpty(), "nothing is stored")
     assertTrue(env.logs.isEmpty(), "a wrong code is not logged")
     f.onCodeChange("929072+63021")
@@ -174,6 +194,10 @@ class ActivationFlowTest {
     assertEquals("929072 + 63021", f.code)
     assertFalse(f.canActivate())
     assertNull(f.activate())
+    assertEquals(CodeFieldState.EMPTY, f.codeFieldState())
+    assertEquals(ActivationPlate(PlateLabel.ACTIVATE, false, true), f.plate(), "disabled until the code is complete")
+    f.onCodeChange("929072+630215")
+    assertEquals(CodeFieldState.COMPLETE, f.codeFieldState())
   }
 
   @Test
@@ -190,18 +214,76 @@ class ActivationFlowTest {
     assertEquals(NetworkMode.TOR_REQUIRED, f.summary!!.networkMode)
     assertEquals(2, f.summary!!.serverCount, "one SMP and one XFTP server")
     assertTrue(f.isShown(hasProfile = true), "the flow stays until Go to chats")
+    assertEquals(listOf<Long?>(1_763_712_000L), env.activatedAt, "the record keeps when it was activated, UTC seconds")
+    assertEquals(ActivatedRow(NetworkMode.TOR_REQUIRED, locked = true), f.activatedRow())
+    assertFalse(f.backVisible(), "no way back after the activation")
   }
 
   @Test
-  fun aPhoneFileIsRefusedAfterTheCode() = runBlocking {
+  fun aPhoneFileShowsTheOtherDeviceCardAfterTheCode() = runBlocking {
     val phone = vector("activation-phone")
     val (f, env) = flow(activated = false)
     f.atCode(phone.bytes)
     f.onCodeChange(phone.code!!)
     f.activate()!!.join()
-    assertEquals(ActivationStep.REFUSED, f.step)
+    assertEquals(ActivationStep.CODE, f.step)
+    assertTrue(f.otherDevice)
+    assertEquals("", f.code, "the code is cleared")
+    assertEquals(1, f.shakes, "one shake")
     assertEquals(listOf("Activation: file refused, device_class_mismatch"), env.logs)
-    assertTrue(env.written.isEmpty())
+    assertTrue(env.written.isEmpty(), "nothing is written")
+    assertEquals(ActivationPlate(PlateLabel.CHOOSE_OTHER_FILE, true, true), f.plate())
+    f.onCodeChange("1")
+    assertEquals("", f.code, "no code can be typed on the card")
+    f.pressPlate(chooseFile = { fail("the plate goes back to step 1, it does not open the chooser") })
+    assertEquals(ActivationStep.FILE, f.step)
+    assertNull(f.file)
+    assertFalse(f.otherDevice)
+  }
+
+  @Test
+  fun theBackChevronOnStepsOneAndTwo() = runBlocking {
+    val (f, _) = flow(activated = false)
+    assertFalse(f.backVisible(), "not on the welcome")
+    f.begin()
+    assertTrue(f.backVisible())
+    f.back()
+    assertEquals(ActivationStep.WELCOME, f.step)
+    f.atCode()
+    f.onCodeChange("929072+63")
+    assertTrue(f.backVisible())
+    f.back()
+    assertEquals(ActivationStep.FILE, f.step)
+    assertNull(f.file, "the file is forgotten")
+    assertEquals("", f.code)
+  }
+
+  @Test
+  fun thePlatesOfTheSteps() = runBlocking {
+    val (f, env) = flow(activated = false)
+    assertEquals(PlateLabel.LETS_START, f.plate().label)
+    var chooserOpened = 0
+    f.pressPlate { chooserOpened++ }
+    assertEquals(ActivationStep.FILE, f.step)
+    f.pressPlate { chooserOpened++ }
+    assertEquals(1, chooserOpened, "step 1's plate opens the file chooser")
+    f.atCode()
+    f.onCodeChange("929072+630215")
+    f.activate()!!.join()
+    assertEquals(ActivationPlate(PlateLabel.CONTINUE, true, true), f.plate())
+    f.pressPlate {}
+    assertEquals(ActivationStep.NAME, f.step)
+    assertEquals(ActivationPlate(PlateLabel.START_SIMPLEGO, false, true), f.plate(), "disabled until a name is typed")
+    assertEquals("?", f.initial())
+    f.onNameChange(" ada")
+    assertEquals("A", f.initial())
+    assertEquals(ActivationPlate(PlateLabel.START_SIMPLEGO, true, true), f.plate())
+    f.pressPlate {}
+    // the start runs in the flow's scope
+    while (f.step != ActivationStep.READY) yield()
+    assertEquals(ActivationPlate(PlateLabel.GO_TO_CHATS, true, true), f.plate())
+    assertTrue(f.readyViaTor())
+    assertEquals("ada", env.profile)
   }
 
   @Test
@@ -244,6 +326,8 @@ class ActivationFlowTest {
     f.onNameChange("Ada")
     f.startSimpleGo()!!.join()
     assertEquals(ActivationStep.APPLY_FAILED, f.step)
+    assertEquals(6, f.step.scene, "its own scene")
+    assertEquals(ActivationPlate(PlateLabel.TRY_AGAIN, true, true), f.plate())
     assertTrue(f.isShown(hasProfile = true))
     f.retryApply()!!.join()
     assertEquals(ActivationStep.APPLY_FAILED, f.step)

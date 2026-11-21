@@ -7,11 +7,12 @@ import chat.simplex.common.simplego.activation.*
 import kotlinx.coroutines.*
 
 /**
- * The steps of the activation at first start (design section 2). [dot] is the step dot that is
- * current, or null where no dots are shown.
+ * The steps of the activation at first start. [scene] is the scene of the design file
+ * (`activation-desktop-v2.dc.html`) the step is drawn on: the file's checking and refused states
+ * are states of scene 1, and the failed apply has a scene of its own built like the refused file.
  */
-enum class ActivationStep(val dot: Int?) {
-  FILE(0), CHECKING(0), REFUSED(0), CODE(1), ACTIVATED(2), NAME(3), READY(null), APPLY_FAILED(null)
+enum class ActivationStep(val scene: Int) {
+  WELCOME(0), FILE(1), CHECKING(1), REFUSED(1), CODE(2), ACTIVATED(3), NAME(4), READY(5), APPLY_FAILED(6)
 }
 
 /** What step 3 shows: the network mode and the number of own servers (SMP plus XFTP). */
@@ -29,6 +30,18 @@ class ChosenActivationFile(val name: String, bytes: ByteArray, val preinstalled:
   override fun toString(): String = "ChosenActivationFile(${if (preinstalled) "preinstalled" else "chosen"})"
 }
 
+/** The labels of the continue plate (`p0` to `p5`, `pc`, `px`, `pw` of the design file, and the retry). */
+enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, GO_TO_CHATS, TRY_AGAIN }
+
+/** The continue plate of a step: its label, whether it can be pressed and whether it shows the arrow. */
+data class ActivationPlate(val label: PlateLabel, val enabled: Boolean, val arrow: Boolean)
+
+/** The border of the code field: `#3A321C`, gold for a complete code, `#FB923C` after a wrong code. */
+enum class CodeFieldState { EMPTY, COMPLETE, WRONG }
+
+/** What the network row of step 3 says, and whether it shows the lock. */
+data class ActivatedRow(val mode: NetworkMode, val locked: Boolean)
+
 /** What the flow needs from the app; the tests use a fake. */
 interface ActivationFlowEnv {
   fun trustedKeys(): List<TrustedActivationKey>
@@ -44,6 +57,7 @@ interface ActivationFlowEnv {
   fun profileName(): String
   /** Logs one line; never a code, a key, an address or file content. */
   fun log(message: String)
+  /** Milliseconds since the epoch (UTC). */
   fun now(): Long
   suspend fun delay(millis: Long)
   /** Where the signature check and the key derivation run, off the UI thread. */
@@ -51,25 +65,28 @@ interface ActivationFlowEnv {
 }
 
 /**
- * SimpleGo: the activation at first start (Briefing Desktop 08, sections 2 and 3). It decides what
- * is shown and does the work behind each step; [ActivationFlowView] draws it.
+ * SimpleGo: the activation at first start (Briefing Desktop 08, sections 2 and 3, and Desktop 09,
+ * section 4). It decides what is shown and does the work behind each step; [ActivationFlowView]
+ * only draws it.
  *
- * - No record: step 1, or step 1b with the preinstalled file. A refused file, for any reason, is
- *   step 1c; the reason is only logged by name. An update file is refused here too.
+ * - No record: the welcome (step 0). Its plate goes to step 1, or with the preinstalled file
+ *   straight to its check. A refused file, for any reason, is step 1's refused state; the reason is
+ *   only logged by name. An update file is refused here too.
  * - Step 2: the code in its display form ([ActivationCodeInput]); the import runs off the UI
- *   thread. A wrong code shows its message, and the button waits [WRONG_CODE_DELAY_MS]; nothing
- *   counts or stores wrong codes. A successful import writes the record, clears the code and
- *   shows step 3.
+ *   thread. A wrong code shows its hint, and the plate waits [WRONG_CODE_DELAY_MS]; nothing counts
+ *   or stores wrong codes. A file for another device class after a correct code shows the
+ *   other-device card; nothing is written. A successful import writes the record with its
+ *   activation time, clears the code and shows step 3.
  * - With the record, a missing profile is step 4, also after a restart; an existing profile skips
  *   it. The chat is started for the profile, which applies the activation (start hook); a failed
- *   apply is the screen of section 2.9 until a retry succeeds.
+ *   apply is its own scene until a retry succeeds.
  */
 class ActivationFlow(private val env: ActivationFlowEnv, private val scope: CoroutineScope, activated: Boolean) {
   var activated by mutableStateOf(activated)
     private set
-  var step by mutableStateOf(if (activated) ActivationStep.NAME else ActivationStep.FILE)
+  var step by mutableStateOf(if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
     private set
-  /** The ring around the mark runs and the button waits. */
+  /** A check runs (the ring draws itself) or the chat starts; the plate waits. */
   var busy by mutableStateOf(false)
     private set
   var file by mutableStateOf<ChosenActivationFile?>(null)
@@ -80,7 +97,10 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     private set
   var coolingDown by mutableStateOf(false)
     private set
-  /** Counts the shakes asked for, so each new one starts the animation again. */
+  /** The code was right, but the file is for another device class. */
+  var otherDevice by mutableStateOf(false)
+    private set
+  /** Counts the shakes asked for, so each new one plays again. */
   var shakes by mutableStateOf(0)
     private set
   var name by mutableStateOf("")
@@ -98,11 +118,16 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
   /** Whether the flow is in front of everything else. */
   fun isShown(hasProfile: Boolean): Boolean = !activated || !hasProfile || applyFailed || finishing
 
-  /** Called once before the window shows: the preinstalled file, if there is one, is checked at once. */
-  fun start(): Job? {
-    if (activated) return null
-    val bytes = env.readPreinstalled() ?: return null
+  /** The welcome's plate: the preinstalled file, if there is one, is checked at once; else step 1. */
+  fun begin(): Job? {
+    if (step != ActivationStep.WELCOME || activated) return null
+    val bytes = env.readPreinstalled()
+    if (bytes == null) {
+      step = ActivationStep.FILE
+      return null
+    }
     return try {
+      step = ActivationStep.FILE
       chooseFile(PREINSTALLED_NAME, bytes, preinstalled = true)
     } finally {
       bytes.fill(0)
@@ -111,13 +136,14 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
 
   fun canChooseFile(): Boolean = !busy && (step == ActivationStep.FILE || step == ActivationStep.REFUSED)
 
-  /** Step 1b: shown at least [MIN_CHECKING_MS], until the signature check answered. */
+  /** Step 1 while checking: shown at least [MIN_CHECKING_MS], until the signature check answered. */
   fun chooseFile(name: String, bytes: ByteArray, preinstalled: Boolean = false): Job? {
     if (!canChooseFile() || activated) return null
     file?.wipe()
     val chosen = ChosenActivationFile(name, bytes.copyOf(MAX_READ_BYTES.coerceAtMost(bytes.size)), preinstalled)
     file = chosen
     wrongCode = false
+    otherDevice = false
     busy = true
     step = ActivationStep.CHECKING
     val started = env.now()
@@ -136,20 +162,35 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
 
   private fun refuse(reason: RefusalReason) {
     env.log("Activation: file refused, ${reason.code}")
-    file?.wipe()
-    file = null
-    code = ""
+    forgetFile()
     step = ActivationStep.REFUSED
     shakes++
   }
 
+  private fun forgetFile() {
+    file?.wipe()
+    file = null
+    code = ""
+    wrongCode = false
+    otherDevice = false
+  }
+
+  /** The back chevron of steps 1 and 2: step 2 to step 1, step 1 to the welcome. Not while a check runs. */
+  fun canGoBack(): Boolean = !busy && step in BACK_STEPS
+
+  fun back() {
+    if (!canGoBack()) return
+    forgetFile()
+    step = if (step == ActivationStep.CODE) ActivationStep.FILE else ActivationStep.WELCOME
+  }
+
   fun onCodeChange(raw: String) {
-    if (step != ActivationStep.CODE || busy) return
+    if (step != ActivationStep.CODE || busy || otherDevice) return
     code = ActivationCodeInput.format(raw)
     wrongCode = false
   }
 
-  fun canActivate(): Boolean = step == ActivationStep.CODE && !busy && !coolingDown && ActivationCodeInput.isComplete(code)
+  fun canActivate(): Boolean = step == ActivationStep.CODE && !busy && !coolingDown && !otherDevice && ActivationCodeInput.isComplete(code)
 
   fun activate(): Job? {
     if (!canActivate()) return null
@@ -165,7 +206,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
         is ActivationResult.Success -> {
           val payload = result.value
           try {
-            val record = ActivationRecord.fromActivation(payload)
+            val record = ActivationRecord.fromActivation(payload, activatedAt = env.now() / 1000)
             try {
               env.writeRecord(record)
               summary = ActivationSummary.of(record.configuration)
@@ -188,19 +229,36 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
           busy = false
           step = ActivationStep.ACTIVATED
         }
-        is ActivationResult.Refused -> if (result.reason == RefusalReason.WRONG_CODE || result.reason == RefusalReason.BAD_CODE) {
-          busy = false
-          wrongCode = true
-          shakes++
-          coolingDown = true
-          env.delay(WRONG_CODE_DELAY_MS)
-          coolingDown = false
-        } else {
-          busy = false
-          refuse(result.reason)
+        is ActivationResult.Refused -> when (result.reason) {
+          RefusalReason.WRONG_CODE, RefusalReason.BAD_CODE -> {
+            busy = false
+            wrongCode = true
+            shakes++
+            coolingDown = true
+            env.delay(WRONG_CODE_DELAY_MS)
+            coolingDown = false
+          }
+          RefusalReason.DEVICE_CLASS_MISMATCH -> {
+            env.log("Activation: file refused, ${result.reason.code}")
+            busy = false
+            code = ""
+            otherDevice = true
+            shakes++
+          }
+          else -> {
+            busy = false
+            refuse(result.reason)
+          }
         }
       }
     }
+  }
+
+  /** The other-device card's plate: back to step 1 for another file. */
+  fun chooseOtherFileAfterCode() {
+    if (step != ActivationStep.CODE || !otherDevice) return
+    forgetFile()
+    step = ActivationStep.FILE
   }
 
   /** Step 3 to step 4, or with an existing profile straight to the chat start. */
@@ -272,6 +330,68 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     finishing = false
   }
 
+  // What the view draws; every decision is here
+
+  /** The continue plate of the current step (design file: `plateText`, `plateOff`, `showArrow`). */
+  fun plate(): ActivationPlate = when (step) {
+    ActivationStep.WELCOME -> ActivationPlate(PlateLabel.LETS_START, true, true)
+    ActivationStep.FILE -> ActivationPlate(PlateLabel.CHOOSE_FILE, canChooseFile(), true)
+    ActivationStep.CHECKING -> ActivationPlate(PlateLabel.CHECKING, false, false)
+    ActivationStep.REFUSED -> ActivationPlate(PlateLabel.CHOOSE_OTHER_FILE, canChooseFile(), true)
+    ActivationStep.CODE -> when {
+      otherDevice -> ActivationPlate(PlateLabel.CHOOSE_OTHER_FILE, true, true)
+      busy -> ActivationPlate(PlateLabel.CHECKING, false, false)
+      coolingDown -> ActivationPlate(PlateLabel.ONE_MOMENT, false, false)
+      else -> ActivationPlate(PlateLabel.ACTIVATE, canActivate(), true)
+    }
+    ActivationStep.ACTIVATED -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
+    ActivationStep.NAME -> ActivationPlate(PlateLabel.START_SIMPLEGO, canStart(), true)
+    ActivationStep.READY -> ActivationPlate(PlateLabel.GO_TO_CHATS, true, true)
+    ActivationStep.APPLY_FAILED -> ActivationPlate(PlateLabel.TRY_AGAIN, !busy, true)
+  }
+
+  /** The plate was pressed (or Enter): what it does in the current step. */
+  fun pressPlate(chooseFile: () -> Unit) {
+    if (!plate().enabled) return
+    when (step) {
+      ActivationStep.WELCOME -> begin()
+      ActivationStep.FILE, ActivationStep.REFUSED -> chooseFile()
+      ActivationStep.CHECKING -> {}
+      ActivationStep.CODE -> if (otherDevice) chooseOtherFileAfterCode() else activate()
+      ActivationStep.ACTIVATED -> continueAfterActivated()
+      ActivationStep.NAME -> startSimpleGo()
+      ActivationStep.READY -> goToChats()
+      ActivationStep.APPLY_FAILED -> retryApply()
+    }
+  }
+
+  /** The back chevron is shown on steps 1 and 2 only. */
+  fun backVisible(): Boolean = step in BACK_STEPS
+
+  /** Step 1's ring draws itself while the file is checked; step 2's while the code is derived. */
+  fun ringDrawing(): Boolean = (step == ActivationStep.CHECKING) || (step == ActivationStep.CODE && busy)
+
+  /** Step 1's drop area says "Placed on this laptop" while the preinstalled file is checked. */
+  fun dropAreaPreinstalled(): Boolean = step == ActivationStep.CHECKING && file?.preinstalled == true
+
+  /** Step 2's file card names the preinstalled file as "Placed on this laptop". */
+  fun fileCardPreinstalled(): Boolean = file?.preinstalled == true
+
+  fun codeFieldState(): CodeFieldState = when {
+    wrongCode -> CodeFieldState.WRONG
+    ActivationCodeInput.isComplete(code) -> CodeFieldState.COMPLETE
+    else -> CodeFieldState.EMPTY
+  }
+
+  /** Step 3's network row: the lock wherever the mode is fixed (all but `tor_optional`). */
+  fun activatedRow(): ActivatedRow? = summary?.let { ActivatedRow(it.networkMode, it.networkMode != NetworkMode.TOR_OPTIONAL) }
+
+  /** Step 4's initial: the first letter of the name, upper case, or a question mark. */
+  fun initial(): String = name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+
+  /** Step 5's network line: connections through Tor unless the mode is `direct`. */
+  fun readyViaTor(): Boolean = summary?.networkMode != NetworkMode.DIRECT
+
   companion object {
     const val MIN_CHECKING_MS = 700L
     const val WRONG_CODE_DELAY_MS = 2_000L
@@ -279,5 +399,6 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     // One byte more than the format allows, so a larger file is refused as too large
     const val MAX_READ_BYTES = 65_536 + 1
     const val PREINSTALLED_NAME = "messenger.sxact"
+    private val BACK_STEPS = setOf(ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED, ActivationStep.CODE)
   }
 }

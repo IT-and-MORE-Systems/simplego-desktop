@@ -63,7 +63,6 @@ object DesktopFirstStart {
     SimpleGoFirstStart.view = { FlowView() }
     SentinelChatStart.serversInUse = ::applyAtChatStart
     if (activated) lockNetworkSettings()
-    flow.start()
   }
 
   fun initChatController() {
@@ -192,29 +191,29 @@ object DesktopFirstStart {
   @Composable
   private fun ConnectionSection() {
     val s = summary.value ?: return
-    SectionView(stringResource(MRdesktopMain.strings.sg_act_row_connection)) {
+    SectionView(stringResource(MRdesktopMain.strings.sg_act_rNet)) {
       SectionItemViewSpaceBetween {
-        Text(stringResource(MRdesktopMain.strings.sg_act_row_connection), color = MaterialTheme.colors.onBackground)
+        Text(stringResource(MRdesktopMain.strings.sg_act_rNet), color = MaterialTheme.colors.onBackground)
         Row(verticalAlignment = Alignment.CenterVertically) {
           Text(
             stringResource(
               when (s.networkMode) {
-                NetworkMode.TOR_REQUIRED -> MRdesktopMain.strings.sg_act_mode_tor_required
-                NetworkMode.TOR_OPTIONAL -> MRdesktopMain.strings.sg_act_mode_tor_optional
-                NetworkMode.DIRECT -> MRdesktopMain.strings.sg_act_mode_direct
+                NetworkMode.TOR_REQUIRED -> MRdesktopMain.strings.sg_act_mReq
+                NetworkMode.TOR_OPTIONAL -> MRdesktopMain.strings.sg_act_mOpt
+                NetworkMode.DIRECT -> MRdesktopMain.strings.sg_act_mDir
               }
             ),
             color = MaterialTheme.colors.secondary
           )
           if (s.networkMode == NetworkMode.TOR_REQUIRED) {
             Spacer(Modifier.width(8.dp))
-            Icon(painterResource(MR.images.ic_lock), stringResource(MRdesktopMain.strings.sg_act_fixed_setting), Modifier.size(16.dp), tint = MaterialTheme.colors.secondary)
+            Icon(painterResource(MR.images.ic_lock), stringResource(MRdesktopMain.strings.sg_act_lock), Modifier.size(16.dp), tint = MaterialTheme.colors.secondary)
           }
         }
       }
       SectionItemViewSpaceBetween {
-        Text(stringResource(MRdesktopMain.strings.sg_act_row_servers), color = MaterialTheme.colors.onBackground)
-        Text(String.format(stringResource(MRdesktopMain.strings.sg_act_own_servers), s.serverCount), color = MaterialTheme.colors.secondary)
+        Text(stringResource(MRdesktopMain.strings.sg_act_rSrv), color = MaterialTheme.colors.onBackground)
+        Text(String.format(stringResource(MRdesktopMain.strings.sg_act_srv), s.serverCount), color = MaterialTheme.colors.secondary)
       }
     }
   }
