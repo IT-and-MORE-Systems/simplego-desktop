@@ -214,15 +214,8 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
     val showCustomModal = { it: @Composable (close: () -> Unit) -> Unit -> ModalManager.start.showCustomModal { close -> it(close) } }
 
     AppBarTitle(stringResource(MR.strings.network_and_servers))
-    // SimpleGo: while activated, the activation's servers and network mode are shown read only
-    // instead of the operators, "Your servers", the SOCKS proxy and saving servers
-    val lockedSection = SimpleGoNetworkLock.connectionSection
-    if (lockedSection != null) {
-      lockedSection()
-      SectionDividerSpaced()
-    }
     // TODO: Review this and socks.
-    if (lockedSection == null && !chatModel.desktopNoUserNoRemote) {
+    if (!chatModel.desktopNoUserNoRemote) {
       SectionView(generalGetString(MR.strings.network_preset_servers_title)) {
         userServers.value.forEachIndexed { index, srv ->
           srv.operator?.let { ServerOperatorRow(index, it, currUserServers, userServers, serverErrors, serverWarnings, currentRemoteHost?.remoteHostId) }
@@ -244,7 +237,7 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
     SectionView(generalGetString(MR.strings.settings_section_title_messages)) {
       val nullOperatorIndex = userServers.value.indexOfFirst { it.operator == null }
 
-      if (lockedSection == null && nullOperatorIndex != -1) {
+      if (nullOperatorIndex != -1) {
         SectionItemView({
           ModalManager.start.showModal {
             YourServersView(
@@ -272,18 +265,15 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       }
 
       if (currentRemoteHost == null) {
-        if (lockedSection == null) {
-          UseSocksProxySwitch(networkUseSocksProxy, toggleSocksProxy)
-          SettingsActionItem(painterResource(MR.images.ic_settings), stringResource(MR.strings.network_socks_proxy_settings), { showCustomModal { SocksProxySettings(networkUseSocksProxy.value, appPrefs.networkProxy, onionHosts, sessionMode = appPrefs.networkSessionMode.get(), false, it) } })
-        }
+        UseSocksProxySwitch(networkUseSocksProxy, toggleSocksProxy)
+        SettingsActionItem(painterResource(MR.images.ic_settings), stringResource(MR.strings.network_socks_proxy_settings), { showCustomModal { SocksProxySettings(networkUseSocksProxy.value, appPrefs.networkProxy, onionHosts, sessionMode = appPrefs.networkSessionMode.get(), false, it) } })
         SettingsActionItem(painterResource(MR.images.ic_cable), stringResource(MR.strings.network_settings), { ModalManager.start.showCustomModal { AdvancedNetworkSettingsView(showModal, it) } })
       }
     }
-    if (lockedSection == null && currentRemoteHost == null && networkUseSocksProxy.value) {
+    if (currentRemoteHost == null && networkUseSocksProxy.value) {
       SectionTextFooter(annotatedStringResource(MR.strings.socks_proxy_setting_limitations))
     }
 
-    if (lockedSection == null) {
     SectionDividerSpaced()
     SectionView {
       val saveDisabled = !serversCanBeSaved(currUserServers.value, userServers.value, serverErrors.value)
@@ -310,7 +300,6 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       SectionCustomFooter {
         ServersWarningFooter(warn)
       }
-    }
     }
 
     if (appPlatform.isAndroid) {
