@@ -2811,10 +2811,4 @@
     <string name="sx_link_copy">Kopieren</string>
     <string name="sx_link_share">Teilen</string>
     <string name="sx_link_copied">Link kopiert</string>
-    <string name="sx_chats_filter_notes">Notizen</string>
-    <string name="sx_notes_local_only">Nur auf diesem Gerät</string>
-    <string name="sx_start_description">Start: Tippen öffnet und schließt das Menü, doppelt Tippen sperrt, Halten öffnet die Sicherheitszentrale</string>
-    <string name="sx_start_close">Schließen</string>
-    <string name="sx_start_scan_or_paste">Scannen\noder einfügen</string>
-    <string name="sx_start_my_address">Meine\nAdresse</string>
 </resources>

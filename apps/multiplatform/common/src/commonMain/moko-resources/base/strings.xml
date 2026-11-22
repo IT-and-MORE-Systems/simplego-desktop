@@ -3040,10 +3040,4 @@
   <string name="sx_link_copy">Copy</string>
   <string name="sx_link_share">Share</string>
   <string name="sx_link_copied">Link copied</string>
-  <string name="sx_chats_filter_notes">Notes</string>
-  <string name="sx_notes_local_only">Only on this device</string>
-  <string name="sx_start_description">Start: tap opens and closes the menu, double tap locks, hold opens the security centre</string>
-  <string name="sx_start_close">Close</string>
-  <string name="sx_start_scan_or_paste">Scan\nor paste</string>
-  <string name="sx_start_my_address">My\naddress</string>
 </resources>
