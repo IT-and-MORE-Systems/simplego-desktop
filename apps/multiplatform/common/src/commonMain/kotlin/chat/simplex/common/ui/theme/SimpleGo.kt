@@ -122,3 +122,11 @@ fun GlowingLineIcon(icon: SentinelIcon, size: Dp, color: Color, modifier: Modifi
 fun SimpleGoMark(size: Dp, modifier: Modifier = Modifier) {
   Image(painterResource(MR.images.simplego_mark_gold), contentDescription = null, modifier = modifier.size(size))
 }
+
+/** The SimpleGo wordmark: simplego-wordmark.svg, imported unchanged, [height] high at its own aspect ratio. */
+@Composable
+fun SimpleGoWordmark(height: Dp, modifier: Modifier = Modifier) {
+  val painter = painterResource(MR.images.simplego_wordmark)
+  val ratio = painter.intrinsicSize.width / painter.intrinsicSize.height
+  Image(painter, contentDescription = "SimpleGo", modifier = modifier.height(height).aspectRatio(ratio))
+}

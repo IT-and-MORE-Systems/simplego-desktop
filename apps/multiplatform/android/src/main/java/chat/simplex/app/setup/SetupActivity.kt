@@ -28,7 +28,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import chat.simplex.app.R
 import chat.simplex.app.TAG
 import chat.simplex.app.setup.SetupSession.CalculatorStep
@@ -36,6 +35,7 @@ import chat.simplex.app.setup.SetupSession.Page
 import chat.simplex.app.unlock.ScreenCapture
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.platform.Log
+import chat.simplex.common.ui.theme.SimpleGoWordmark
 import chat.simplex.common.views.mkValidName
 import kotlinx.coroutines.launch
 
@@ -271,7 +271,7 @@ private fun WelcomePage() {
   ) {
     SetupGlobe()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-      Text("SENTINEL X", style = setupTextStyle(15, SetupColors.Gold, FontWeight.SemiBold, family = SetupHeadingFont, letterSpacing = 4.sp))
+      SimpleGoWordmark(24.dp)
       Text(setupString(R.string.setup_welcome_title), style = setupTextStyle(34, SetupColors.Text, FontWeight.SemiBold, 1.15f, SetupHeadingFont))
       Text(
         setupString(R.string.setup_welcome_text),
