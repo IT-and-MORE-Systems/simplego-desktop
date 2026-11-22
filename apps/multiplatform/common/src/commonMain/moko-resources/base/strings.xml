@@ -3007,17 +3007,43 @@
   <string name="sx_chats_filter">Filter</string>
   <string name="sx_chats_filter_all">All</string>
   <string name="sx_chats_filter_contacts">Contacts</string>
-  <string name="sx_chats_filter_notes">Notes</string>
+  <string name="sx_chats_filter_data">Data</string>
   <string name="sx_chats_list_clear">Show all chats</string>
-  <string name="sx_notes_local_only">Only on this device</string>
-  <!-- SENTINEL X: Start button and its menu -->
-  <string name="sx_start_description">Start: tap opens and closes the menu, double tap locks, hold opens the security centre</string>
-  <string name="sx_start_close">Close</string>
+  <string name="sx_vault">Vault</string>
+  <string name="sx_vault_preview">Your files and notes, only on this device</string>
+  <!-- SimpleGo: GO button -->
+  <string name="sx_go_description">GO. Tap: menu. Swipe down: search. Right: scan a QR code. Left: create a one-time link. Double tap: lock. Hold: security centre.</string>
+  <string name="sx_go_scan">Scan QR</string>
+  <string name="sx_go_link">Create link</string>
+  <!-- SimpleGo: menu board -->
   <string name="sx_start_profile">Your profile</string>
   <string name="sx_start_one_time_link">One-time link</string>
-  <string name="sx_start_scan_or_paste">Scan\nor paste</string>
-  <string name="sx_start_my_address">My\naddress</string>
+  <string name="sx_start_scan">Scan</string>
+  <string name="sx_start_address">Address</string>
   <string name="sx_start_archive">Archive</string>
   <string name="sx_start_lists">Lists</string>
   <string name="sx_start_settings">Settings</string>
+  <string name="sx_menu_hint">Swipe down: search\nRight: scan QR · Left: create link\nDouble tap: calculator · Hold: security centre</string>
+  <string name="sx_security_title">Security centre</string>
+  <!-- SimpleGo: search, scanner, one-time link -->
+  <string name="sx_search_title">Search</string>
+  <string name="sx_search_placeholder">Search chats</string>
+  <string name="sx_search_all">ALL CHATS</string>
+  <string name="sx_search_hits">RESULTS</string>
+  <string name="sx_search_none">NO RESULTS</string>
+  <string name="sx_scan_title">Scan QR code</string>
+  <string name="sx_scan_hint">Hold your contact\'s code inside the frame.</string>
+  <string name="sx_scan_paste">Link from the clipboard</string>
+  <string name="sx_scan_paste_invalid">No valid link in the clipboard</string>
+  <string name="sx_link_title">One-time link</string>
+  <string name="sx_link_text">Valid for exactly one contact.\nShow the code or share the link.</string>
+  <string name="sx_link_copy">Copy</string>
+  <string name="sx_link_share">Share</string>
+  <string name="sx_link_copied">Link copied</string>
+  <string name="sx_chats_filter_notes">Notes</string>
+  <string name="sx_notes_local_only">Only on this device</string>
+  <string name="sx_start_description">Start: tap opens and closes the menu, double tap locks, hold opens the security centre</string>
+  <string name="sx_start_close">Close</string>
+  <string name="sx_start_scan_or_paste">Scan\nor paste</string>
+  <string name="sx_start_my_address">My\naddress</string>
 </resources>

@@ -2778,17 +2778,43 @@
     <string name="sx_chats_filter">Filter</string>
     <string name="sx_chats_filter_all">Alle</string>
     <string name="sx_chats_filter_contacts">Kontakte</string>
-    <string name="sx_chats_filter_notes">Notizen</string>
+    <string name="sx_chats_filter_data">Daten</string>
     <string name="sx_chats_list_clear">Alle Chats zeigen</string>
-    <string name="sx_notes_local_only">Nur auf diesem Gerät</string>
-    <!-- SENTINEL X: Start-Knopf und sein Menü -->
-    <string name="sx_start_description">Start: Tippen öffnet und schließt das Menü, doppelt Tippen sperrt, Halten öffnet die Sicherheitszentrale</string>
-    <string name="sx_start_close">Schließen</string>
+    <string name="sx_vault">Tresor</string>
+    <string name="sx_vault_preview">Ihre Dateien und Notizen, nur auf diesem Gerät</string>
+    <!-- SimpleGo: GO-Knopf -->
+    <string name="sx_go_description">GO. Tippen: Menü. Nach unten wischen: Suche. Nach rechts: QR scannen. Nach links: Einmal-Link erzeugen. Doppeltippen: sperren. Halten: Sicherheitszentrale.</string>
+    <string name="sx_go_scan">QR scannen</string>
+    <string name="sx_go_link">Link erzeugen</string>
+    <!-- SimpleGo: Menü -->
     <string name="sx_start_profile">Ihr Profil</string>
     <string name="sx_start_one_time_link">Einmal-Link</string>
-    <string name="sx_start_scan_or_paste">Scannen\noder einfügen</string>
-    <string name="sx_start_my_address">Meine\nAdresse</string>
+    <string name="sx_start_scan">Scannen</string>
+    <string name="sx_start_address">Adresse</string>
     <string name="sx_start_archive">Archiv</string>
     <string name="sx_start_lists">Listen</string>
     <string name="sx_start_settings">Einstellungen</string>
+    <string name="sx_menu_hint">Nach unten wischen: Suche\nRechts: QR scannen · Links: Link erzeugen\nDoppeltippen: Rechner · Halten: Sicherheitszentrale</string>
+    <string name="sx_security_title">Sicherheitszentrale</string>
+    <!-- SimpleGo: Suche, Scanner, Einmal-Link -->
+    <string name="sx_search_title">Suche</string>
+    <string name="sx_search_placeholder">Gespräche durchsuchen</string>
+    <string name="sx_search_all">ALLE GESPRÄCHE</string>
+    <string name="sx_search_hits">TREFFER</string>
+    <string name="sx_search_none">KEINE TREFFER</string>
+    <string name="sx_scan_title">QR-Code scannen</string>
+    <string name="sx_scan_hint">Halten Sie den Code Ihres Kontakts in den Rahmen.</string>
+    <string name="sx_scan_paste">Link aus der Zwischenablage</string>
+    <string name="sx_scan_paste_invalid">Kein gültiger Link in der Zwischenablage</string>
+    <string name="sx_link_title">Einmal-Link</string>
+    <string name="sx_link_text">Gilt für genau einen Kontakt.\nZeigen Sie den Code oder teilen Sie den Link.</string>
+    <string name="sx_link_copy">Kopieren</string>
+    <string name="sx_link_share">Teilen</string>
+    <string name="sx_link_copied">Link kopiert</string>
+    <string name="sx_chats_filter_notes">Notizen</string>
+    <string name="sx_notes_local_only">Nur auf diesem Gerät</string>
+    <string name="sx_start_description">Start: Tippen öffnet und schließt das Menü, doppelt Tippen sperrt, Halten öffnet die Sicherheitszentrale</string>
+    <string name="sx_start_close">Schließen</string>
+    <string name="sx_start_scan_or_paste">Scannen\noder einfügen</string>
+    <string name="sx_start_my_address">Meine\nAdresse</string>
 </resources>
