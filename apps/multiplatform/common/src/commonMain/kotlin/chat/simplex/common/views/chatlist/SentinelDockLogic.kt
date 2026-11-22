@@ -1,94 +1,136 @@
 package chat.simplex.common.views.chatlist
 
 import chat.simplex.common.model.SMPServerSubs
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 
-/** What a gesture on the Start segment of the dock does. */
-enum class SentinelStartAction { NONE, OPEN_MENU, LOCK, OPEN_SECURITY_CENTRE }
+/** What a gesture on the GO button does (Briefing B13b, 4.3). */
+enum class GoAction { NONE, TOGGLE_MENU, CLOSE_BOARD, LOCK, SECURITY_CENTRE, SEARCH, SCAN, LINK }
+
+/** The direction a drag on the GO button locked to after the first [GoGestures.slopDp]. */
+enum class GoAxis { NONE, X, Y }
 
 /**
- * SENTINEL X: the gesture decision of the Start segment, from the times of the touches alone.
+ * SimpleGo: the gesture decision of the GO button, from the times and the drag distances (dp)
+ * alone, as in the approved design (Main.dc.html):
  *
- * - Tap (released within [tapMaxMs]): opens the Start menu, but only once [doubleTapMs] passed
- *   without a second touch.
- * - Double tap (a second touch within [doubleTapMs] after a tap): locks at once, on the second
- *   touch.
- * - Hold ([holdMs]): opens the security centre when the time is reached, while the finger is
- *   still down.
- * - Early release (after [tapMaxMs], before [holdMs]): nothing; the hold is cancelled.
+ * - Tap: the menu board slides up, or a tap with another board open closes it. The first tap
+ *   acts at once.
+ * - Double tap (a second tap within [doubleTapMs]): back to the calculator (locks).
+ * - Hold ([holdMs], without a drag, no board open): the security centre.
+ * - Drag right or left: the button stretches up to [maxStretchDp]; released past [sideDp]: QR
+ *   scanner (right) or one-time link (left). Drag down past [downDp]: search. Below a threshold
+ *   nothing happens and the button springs back. Drags start only without an open board.
  *
- * The caller reports [down] and [up] with the event times and calls [tick] when a timer ends:
- * [holdMs] after the touch and just after [doubleTapMs] after a tap.
+ * The caller reports [down], [move] (distance from the touch), [up] with the event times and
+ * calls [holdDue] when [holdMs] has passed since the touch.
  */
-class SentinelStartGestures(
-  val tapMaxMs: Long = 400,
-  val doubleTapMs: Long = 300,
+class GoGestures(
+  val doubleTapMs: Long = 280,
   val holdMs: Long = 2000,
+  val slopDp: Float = 10f,
+  val sideDp: Float = 70f,
+  val downDp: Float = 32f,
+  val maxStretchDp: Float = 150f,
 ) {
   private var downAt: Long? = null
-  private var tapUpAt: Long? = null
   private var holdFired = false
+  private var dragAllowed = false
+  private var lastTapAt: Long? = null
 
-  /** A finger is down and the hold has not fired yet: the ring runs. */
-  val holding: Boolean get() = downAt != null && !holdFired
+  var axis: GoAxis = GoAxis.NONE
+    private set
+  /** The horizontal drag with the rubber band of the design (beyond 160 dp only 30 %), signed. */
+  var dragX: Float = 0f
+    private set
+  /** The downward drag, never negative. */
+  var dragDown: Float = 0f
+    private set
 
-  /** A tap waits for the end of the double tap time. */
-  val tapPending: Boolean get() = tapUpAt != null
+  val dragging: Boolean get() = axis != GoAxis.NONE
 
-  fun down(now: Long): SentinelStartAction {
-    val tap = tapUpAt
-    tapUpAt = null
-    if (tap != null && now - tap <= doubleTapMs) {
-      downAt = null
-      holdFired = false
-      return SentinelStartAction.LOCK
-    }
+  /** How far the button stretches sideways, 0 to [maxStretchDp]. */
+  val stretch: Float get() = if (axis == GoAxis.X) min(abs(dragX), maxStretchDp) else 0f
+
+  fun down(now: Long, boardOpen: Boolean) {
     downAt = now
     holdFired = false
-    // A tap whose timer has not run yet, followed by a later touch: the tap still opens the menu
-    return if (tap != null) SentinelStartAction.OPEN_MENU else SentinelStartAction.NONE
+    dragAllowed = !boardOpen
+    resetDrag()
   }
 
-  fun up(now: Long): SentinelStartAction {
-    val d = downAt ?: return SentinelStartAction.NONE
+  fun move(dx: Float, dy: Float) {
+    if (downAt == null || !dragAllowed || holdFired) return
+    if (axis == GoAxis.NONE) {
+      if (max(abs(dx), abs(dy)) < slopDp) return
+      axis = if (abs(dx) > abs(dy)) GoAxis.X else GoAxis.Y
+    }
+    if (axis == GoAxis.Y) {
+      dragDown = max(0f, dy)
+    } else {
+      val a = abs(dx)
+      val v = if (a < 160f) a else 160f + (a - 160f) * 0.3f
+      dragX = if (dx < 0) -v else v
+    }
+  }
+
+  fun holdDue(now: Long): GoAction {
+    val d = downAt ?: return GoAction.NONE
+    if (holdFired || dragging || !dragAllowed || now - d < holdMs) return GoAction.NONE
+    holdFired = true
+    lastTapAt = null
+    return GoAction.SECURITY_CENTRE
+  }
+
+  fun up(now: Long, boardOpen: Boolean): GoAction {
+    downAt ?: return GoAction.NONE
     downAt = null
-    if (holdFired) return SentinelStartAction.NONE
-    if (now - d >= holdMs) {
-      holdFired = true
-      return SentinelStartAction.OPEN_SECURITY_CENTRE
+    if (holdFired) {
+      resetDrag()
+      return GoAction.NONE
     }
-    if (now - d <= tapMaxMs) tapUpAt = now
-    return SentinelStartAction.NONE
+    if (dragging) {
+      val action = when {
+        axis == GoAxis.Y && dragDown > downDp -> GoAction.SEARCH
+        axis == GoAxis.X && dragX > sideDp -> GoAction.SCAN
+        axis == GoAxis.X && dragX < -sideDp -> GoAction.LINK
+        else -> GoAction.NONE
+      }
+      resetDrag()
+      lastTapAt = null
+      return action
+    }
+    val last = lastTapAt
+    if (last != null && now - last <= doubleTapMs) {
+      lastTapAt = null
+      return GoAction.LOCK
+    }
+    lastTapAt = now
+    return if (boardOpen) GoAction.CLOSE_BOARD else GoAction.TOGGLE_MENU
   }
 
-  fun tick(now: Long): SentinelStartAction {
-    val d = downAt
-    if (d != null && !holdFired && now - d >= holdMs) {
-      holdFired = true
-      return SentinelStartAction.OPEN_SECURITY_CENTRE
-    }
-    val tap = tapUpAt
-    if (d == null && tap != null && now - tap > doubleTapMs) {
-      tapUpAt = null
-      return SentinelStartAction.OPEN_MENU
-    }
-    return SentinelStartAction.NONE
-  }
-
-  /** The touch was taken over (for example by a scroll): nothing happens. */
+  /** The touch was taken over: nothing happens, the button springs back. */
   fun cancel() {
     downAt = null
-    tapUpAt = null
     holdFired = false
+    resetDrag()
+  }
+
+  private fun resetDrag() {
+    axis = GoAxis.NONE
+    dragX = 0f
+    dragDown = 0f
   }
 }
 
-/** The state of the "Sicher" segment and of the security centre. */
+/** The state of the security centre (B14). */
 enum class SentinelShieldState { CONNECTED, CONNECTING, NO_CONNECTION }
 
 /**
- * The shield from the same data as the upstream subscription indicator
+ * The connection state from the same data as the upstream subscription indicator
  * ([subscriptionStatusColorAndPercentage]) plus the state of the chat and of the server check
- * of Briefing 08.
+ * of Briefing 08. Used by the security centre (B14).
  *
  * - No connection: the chat is stopped, the server check failed, the phone is offline, or
  *   there are subscriptions but no session to a server.

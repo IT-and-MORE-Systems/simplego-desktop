@@ -250,8 +250,6 @@ fun ChatPreviewView(
     } else if (ci?.content?.hasMsgContent != true && previewText != null) {
       if (sentinelStyle != null) SentinelPreviewText(previewText.first, previewText.second)
       else Text(previewText.first, color = previewText.second)
-    } else if (sentinelStyle != null && ci == null && cInfo is ChatInfo.Local) {
-      SentinelPreviewText(stringResource(MR.strings.sx_notes_local_only))
     } else if (ci != null && showChatPreviews) {
       val (text: CharSequence, inlineTextContent) = when {
         ci.meta.itemDeleted != null -> markedDeletedText(ci, chat.chatInfo) to null
@@ -404,7 +402,11 @@ fun ChatPreviewView(
     }
   }
 
-  // SENTINEL X: the row of the chat list design
+  // SENTINEL X: the row of the chat list design; the private notes are the vault ("Tresor")
+  if (LocalSentinelChatRows.current && cInfo is ChatInfo.Local) {
+    SentinelVaultRow()
+    return
+  }
   if (LocalSentinelChatRows.current) {
     val n = chat.chatStats.unreadCount
     SentinelChatRowLayout(

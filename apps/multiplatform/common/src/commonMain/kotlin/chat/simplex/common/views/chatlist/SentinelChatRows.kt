@@ -30,37 +30,38 @@ import dev.icerock.moko.resources.compose.stringResource
  */
 val LocalSentinelChatRows = staticCompositionLocalOf { false }
 
-/** Padding of one row of the design: 14 dp above and below, the separators span the whole list width. */
-val SentinelChatRowPadding = PaddingValues(vertical = 14.dp)
+/** Padding of one row of the design: 72 dp high with the 48 dp disc; the separators span the whole list width. */
+val SentinelChatRowPadding = PaddingValues(vertical = 12.dp)
 
 /** The style of the one preview line: 14 sp, secondary text. */
 @Composable
 fun sentinelPreviewStyle(): TextStyle = sentinelTextStyle(14f, sentinelPalette().secondary, lineHeight = 1.3f)
 
 /**
- * One row of the chat list design: a 48 dp disc, the name and one line of preview, the time
- * and the unread badge on the right.
+ * One row of the chat list design (Main.dc.html): a 48 dp disc, the name and one line of preview,
+ * on the right the time and, if there are unread messages, the gold badge below it.
  */
 @Composable
 fun SentinelChatRowLayout(
   disc: @Composable () -> Unit,
   name: String,
-  time: String,
+  time: String?,
   unread: String?,
   unreadMuted: Boolean,
   preview: @Composable () -> Unit,
 ) {
   val palette = sentinelPalette()
-  Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+  Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
     disc()
     Spacer(Modifier.width(14.dp))
-    Column(Modifier.weight(1f)) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
       Text(name, style = sentinelTextStyle(16f, palette.text, FontWeight.SemiBold, lineHeight = 1.3f), maxLines = 1, overflow = TextOverflow.Ellipsis)
       Box(Modifier.fillMaxWidth()) { preview() }
     }
+    if (time == null && unread == null) return@Row
     Spacer(Modifier.width(14.dp))
     Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-      Text(time, style = sentinelTextStyle(12f, palette.secondary, lineHeight = 1.3f), maxLines = 1)
+      if (time != null) Text(time, style = sentinelTextStyle(12f, palette.secondary, lineHeight = 1.3f), maxLines = 1)
       if (unread != null) {
         Box(
           Modifier
@@ -73,10 +74,25 @@ fun SentinelChatRowLayout(
         ) {
           Text(unread, style = sentinelTextStyle(12f, palette.onGold, FontWeight.SemiBold, align = TextAlign.Center), maxLines = 1)
         }
-      } else {
-        Spacer(Modifier.height(20.dp))
       }
     }
+  }
+}
+
+/**
+ * The vault ("Tresor"): the private notes of upstream, renamed, with a 48 dp Leuchtring and no
+ * time (Main.dc.html; folders and the vault design come with B18).
+ */
+@Composable
+fun SentinelVaultRow() {
+  SentinelChatRowLayout(
+    disc = { Leuchtring(SentinelIcons.Vault, 48.dp, iconSize = 22.dp) },
+    name = stringResource(MR.strings.sx_vault),
+    time = null,
+    unread = null,
+    unreadMuted = false,
+  ) {
+    SentinelPreviewText(stringResource(MR.strings.sx_vault_preview))
   }
 }
 
@@ -87,24 +103,18 @@ fun SentinelPreviewText(text: String, color: Color = Color.Unspecified) {
   Text(text, style = if (color == Color.Unspecified) style else style.copy(color = color), maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
-/** The disc of a chat: its picture if it has one, else gold initials, or a gold icon for notes and the support. */
+/** The disc of a chat: its picture if it has one, else gold initials (avatars keep plain discs). */
 @Composable
 fun SentinelChatDisc(chatInfo: ChatInfo) {
-  val icon = when (chatInfo) {
-    is ChatInfo.Local -> SentinelIcons.Note
-    is ChatInfo.Direct -> if (chatInfo.contact.localAlias == SentinelSupport.LOCAL_NAME) SentinelIcons.Shield else null
-    is ChatInfo.ContactConnection -> sentinelConnectionIcon(chatInfo.contactConnection)
-    else -> null
-  }
   val image = when (chatInfo) {
     is ChatInfo.Direct, is ChatInfo.Group, is ChatInfo.ContactRequest -> chatInfo.image
     else -> null
   }
-  SentinelDisc(icon = icon, initials = if (icon == null) sentinelInitials(chatInfo.chatViewName) else null, image = image)
+  SentinelDisc(icon = null, initials = sentinelInitials(chatInfo.chatViewName), image = image)
 }
 
 @Composable
-fun SentinelDisc(icon: SentinelIcon?, initials: String?, image: String? = null, size: Float = 48f) {
+fun SentinelDisc(icon: SentinelIcon?, initials: String?, image: String? = null, size: Float = 48f, initialsSize: Float = 18f) {
   val palette = sentinelPalette()
   if (image != null) {
     ProfileImage(size = size.dp, image = image)
@@ -114,14 +124,20 @@ fun SentinelDisc(icon: SentinelIcon?, initials: String?, image: String? = null, 
     if (icon != null) {
       SentinelIconView(icon, 22.dp, palette.gold)
     } else if (initials != null) {
-      Text(initials, style = sentinelTextStyle(18f, palette.gold, FontWeight.SemiBold, SpaceGrotesk, align = TextAlign.Center))
+      Text(initials, style = sentinelTextStyle(initialsSize, palette.gold, FontWeight.SemiBold, SpaceGrotesk, align = TextAlign.Center))
     }
   }
 }
 
-private fun sentinelConnectionIcon(connection: PendingContactConnection): SentinelIcon =
-  if (connection.pccConnId == SentinelSupport.pendingConnectionId.value || connection.localAlias == SentinelSupport.LOCAL_NAME) SentinelIcons.Shield
-  else SentinelIcons.Link
+/** The support request shows its initial like a contact; any other pending connection the link symbol. */
+@Composable
+private fun SentinelConnectionDisc(connection: PendingContactConnection) {
+  if (connection.pccConnId == SentinelSupport.pendingConnectionId.value || connection.localAlias == SentinelSupport.LOCAL_NAME) {
+    SentinelDisc(icon = null, initials = sentinelInitials(connection.displayName))
+  } else {
+    SentinelDisc(icon = SentinelIcons.Link, initials = null)
+  }
+}
 
 /** The first letter of a name, upper case; empty for a name without letters or digits. */
 fun sentinelInitials(name: String): String {
@@ -146,7 +162,7 @@ fun SentinelContactRequestRow(contactRequest: ChatInfo.ContactRequest) {
 fun SentinelContactConnectionRow(contactConnection: PendingContactConnection) {
   val support = contactConnection.pccConnId == SentinelSupport.pendingConnectionId.value
   SentinelChatRowLayout(
-    disc = { SentinelDisc(icon = sentinelConnectionIcon(contactConnection), initials = null) },
+    disc = { SentinelConnectionDisc(contactConnection) },
     name = contactConnection.displayName,
     time = getTimestampText(contactConnection.updatedAt),
     unread = null,

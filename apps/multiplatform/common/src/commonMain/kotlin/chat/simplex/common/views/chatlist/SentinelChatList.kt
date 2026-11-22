@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -23,10 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
 import chat.simplex.common.model.*
+import chat.simplex.common.platform.BackHandler
 import chat.simplex.common.platform.chatModel
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
@@ -34,75 +38,144 @@ import chat.simplex.common.views.newchat.ConnectOnboardingView
 import chat.simplex.common.views.newchat.shouldShowOnboarding
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filter
+import kotlin.math.roundToInt
+
+/** The boards that open over the main screen; the menu board is separate, it can stay open below them. */
+enum class GoBoard { NONE, SEARCH, SCAN, LINK, SECURITY }
 
 /**
- * SENTINEL X: the chat list of the approved design (M1) on Android. The title "Gespräche" is
- * centred in a three-column header, below it one segmented control "Alle | Kontakte | Notizen"
- * that drives the upstream filters, and while a list of the user filters the chats, one gold
- * pill with its name that clears the filter. The rows are the upstream ones, drawn as in the
- * design ([LocalSentinelChatRows]). There is no search field (decision by Sascha); links are
- * pasted through "Scannen oder einfügen". At the bottom, the Start button with its menu
- * ([SentinelStartArea]).
+ * SimpleGo: the main screen of the approved design (Main.dc.html) on Android. The chat list with
+ * the title "Gespräche" and the segmented control "Alle | Kontakte | Daten", the solid dock with
+ * the round GO button, and the boards GO opens: the menu board (the whole screen moves up), the
+ * security centre (B14, for now its title), and search, QR scanner and one-time link, which open
+ * as a circle from the button. There is no search field and no filter bar in the list.
  */
 @Composable
 fun SentinelChatListScreen(listState: LazyListState) {
   val palette = sentinelPalette()
   val menuOpen = remember { mutableStateOf(false) }
-  val bottom = sentinelBottomPadding()
-  Box(Modifier.fillMaxSize().background(palette.background)) {
-    Column(Modifier.fillMaxSize().padding(top = sentinelTopPadding())) {
-      SentinelHeader(stringResource(MR.strings.sx_chats_title))
-      SentinelChatFilter()
-      SentinelUserListPill()
-      Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp)) {
-        SentinelChatListContent(listState)
-      }
-      // Room for the Start button: 12 dp above it, 72 dp high
-      Spacer(Modifier.height(12.dp + 72.dp + bottom))
+  val board = remember { mutableStateOf(GoBoard.NONE) }
+  val toast = remember { SimpleGoToastState() }
+  val bottomInset = simpleGoBottomInset()
+
+  if (board.value != GoBoard.NONE) BackHandler { board.value = GoBoard.NONE }
+  else if (menuOpen.value) BackHandler { menuOpen.value = false }
+  // A screen opened from the menu (upstream screens) covers everything: the menu closes below it
+  LaunchedEffect(Unit) {
+    snapshotFlow { ModalManager.start.modalCount.value }
+      .filter { it > 0 }
+      .collect { menuOpen.value = false }
+  }
+
+  BoxWithConstraints(Modifier.fillMaxSize().background(palette.background)) {
+    val height = maxHeight
+    val sec = board.value == GoBoard.SECURITY
+    val listY by animateDpAsState(if (menuOpen.value || sec) -height else 0.dp, SimpleGo.stage(), label = "listY")
+    val menuY by animateDpAsState(
+      when {
+        sec && menuOpen.value -> -height
+        menuOpen.value -> 0.dp
+        else -> height
+      },
+      SimpleGo.stage(), label = "menuY"
+    )
+    val secY by animateDpAsState(if (sec) 0.dp else height, SimpleGo.stage(), label = "secY")
+    val density = LocalDensity.current
+
+    // The chat list
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { listY.roundToPx() }) }) {
+      if (listY > -height) SimpleGoChatList(listState, bottomInset)
     }
-    SentinelStartArea(menuOpen, bottom)
+    // The menu board
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { menuY.roundToPx() }) }) {
+      if (menuY < height && menuY > -height) {
+        SimpleGoMenuBoard(
+          shown = menuOpen.value && !sec,
+          bottomInset = bottomInset,
+          openBoard = { board.value = it },
+          close = { menuOpen.value = false }
+        )
+      }
+    }
+    // The security centre (B14)
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { secY.roundToPx() }) }) {
+      if (secY < height) SimpleGoSecurityBoard(shown = sec, bottomInset = bottomInset)
+    }
+    // Search, scanner and one-time link open as a circle from the button
+    SimpleGoRevealBoard(board.value == GoBoard.SEARCH, GoReveal.CENTRE, bottomInset) {
+      SimpleGoSearchBoard(shown = it, bottomInset = bottomInset)
+    }
+    SimpleGoRevealBoard(board.value == GoBoard.SCAN, GoReveal.RIGHT, bottomInset) {
+      SimpleGoScanBoard(shown = it, bottomInset = bottomInset, toast = toast, close = { board.value = GoBoard.NONE })
+    }
+    SimpleGoRevealBoard(board.value == GoBoard.LINK, GoReveal.LEFT, bottomInset) {
+      SimpleGoLinkBoard(shown = it, bottomInset = bottomInset, toast = toast)
+    }
+    SimpleGoToast(toast)
+    // The solid dock with the GO button, always on top
+    SimpleGoDock(
+      boardOpen = board.value != GoBoard.NONE,
+      showChevrons = board.value == GoBoard.NONE,
+      bottomInset = bottomInset,
+    ) { action ->
+      when (action) {
+        GoAction.TOGGLE_MENU -> menuOpen.value = !menuOpen.value
+        GoAction.CLOSE_BOARD -> board.value = GoBoard.NONE
+        GoAction.LOCK -> {
+          menuOpen.value = false
+          board.value = GoBoard.NONE
+          SentinelLock.lockNow()
+        }
+        GoAction.SECURITY_CENTRE -> board.value = GoBoard.SECURITY
+        GoAction.SEARCH -> board.value = GoBoard.SEARCH
+        GoAction.SCAN -> board.value = GoBoard.SCAN
+        GoAction.LINK -> board.value = GoBoard.LINK
+        GoAction.NONE -> {}
+      }
+    }
   }
 }
 
-/** The design's 56 dp from the top edge, but always below the status bar. */
+/** The design's 52 dp from the top edge, but always below the status bar. */
 @Composable
-fun sentinelTopPadding(): Dp {
+fun sentinelTopPadding(top: Dp = 52.dp): Dp {
   val density = LocalDensity.current
   val statusBar = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
-  return max(56.dp, statusBar + 8.dp)
+  return max(top, statusBar + 8.dp)
 }
 
-/** The design's 14 dp from the bottom edge, but never inside the system gesture area or the navigation bar. */
+/**
+ * The height of Android's system gesture area or navigation bar at the bottom, the larger one
+ * (Sascha, 2026-11-22): the GO button sits 18 dp above it, the dock grows down to the edge.
+ */
 @Composable
-fun sentinelBottomPadding(): Dp {
+fun simpleGoBottomInset(): Dp {
   val density = LocalDensity.current
-  val gestures = with(density) { WindowInsets.mandatorySystemGestures.getBottom(density).toDp() }
+  val gestures = with(density) { WindowInsets.systemGestures.getBottom(density).toDp() }
   val bar = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
-  return max(14.dp, max(gestures, bar))
+  return max(gestures, bar)
 }
 
-/** The title centred in a grid of 44 dp, the rest, 44 dp; [left] in the left slot. */
+/** The title centred, 22 sp Space Grotesk. */
 @Composable
-fun SentinelHeader(title: String, titleSize: Float = 22f, left: (@Composable () -> Unit)? = null) {
+fun SentinelHeader(title: String, titleSize: Float = 22f) {
   val palette = sentinelPalette()
-  Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically) {
-    Box(Modifier.size(44.dp)) { left?.invoke() }
-    Text(
-      title,
-      Modifier.weight(1f),
-      style = sentinelTextStyle(titleSize, palette.text, FontWeight.SemiBold, SpaceGrotesk, letterSpacing = if (titleSize >= 22f) 0.2.sp else 0.sp, align = TextAlign.Center),
-      maxLines = 1,
-      overflow = TextOverflow.Ellipsis
-    )
-    Spacer(Modifier.size(44.dp))
-  }
+  Text(
+    title,
+    Modifier.fillMaxWidth(),
+    style = sentinelTextStyle(titleSize, palette.text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f, letterSpacing = 0.2.sp, align = TextAlign.Center),
+    maxLines = 2,
+    overflow = TextOverflow.Ellipsis
+  )
 }
 
 /** The three filters of the segmented control and the upstream filter each one sets. */
 enum class SentinelChatFilterKind(val filter: ActiveFilter?) {
   ALL(null),
   CONTACTS(ActiveFilter.PresetTag(PresetTagKind.CONTACTS)),
-  NOTES(ActiveFilter.PresetTag(PresetTagKind.NOTES));
+  DATA(ActiveFilter.PresetTag(PresetTagKind.NOTES));
 
   companion object {
     /** The segment shown as selected for [filter]; none for a list of the user or another upstream filter. */
@@ -111,47 +184,63 @@ enum class SentinelChatFilterKind(val filter: ActiveFilter?) {
 }
 
 @Composable
-private fun SentinelChatFilter() {
-  val activeFilter = remember { chatModel.activeChatTagFilter }
-  val selected = SentinelChatFilterKind.of(activeFilter.value)
-  val description = stringResource(MR.strings.sx_chats_filter)
-  Box(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), contentAlignment = Alignment.Center) {
-    SentinelSegmented(
-      options = listOf(
-        stringResource(MR.strings.sx_chats_filter_all),
-        stringResource(MR.strings.sx_chats_filter_contacts),
-        stringResource(MR.strings.sx_chats_filter_notes)
-      ),
-      selected = selected?.ordinal,
-      description = description
-    ) { i ->
-      chatModel.activeChatTagFilter.value = SentinelChatFilterKind.entries[i].filter
+private fun SimpleGoChatList(listState: LazyListState, bottomInset: Dp) {
+  Column(
+    Modifier
+      .fillMaxSize()
+      .padding(top = sentinelTopPadding(), start = 20.dp, end = 20.dp),
+    verticalArrangement = Arrangement.spacedBy(20.dp)
+  ) {
+    SentinelHeader(stringResource(MR.strings.sx_chats_title))
+    SentinelChatFilter()
+    SentinelUserListPill()
+    // The list ends above the dock
+    Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = SIMPLEGO_DOCK_HEIGHT + bottomInset)) {
+      SentinelChatListContent(listState)
     }
   }
 }
 
-/** A segmented control in the style of the setup's language switch. */
+@Composable
+private fun SentinelChatFilter() {
+  val activeFilter = remember { chatModel.activeChatTagFilter }
+  val selected = SentinelChatFilterKind.of(activeFilter.value)
+  SentinelSegmented(
+    options = listOf(
+      stringResource(MR.strings.sx_chats_filter_all),
+      stringResource(MR.strings.sx_chats_filter_contacts),
+      stringResource(MR.strings.sx_chats_filter_data)
+    ),
+    selected = selected?.ordinal,
+    description = stringResource(MR.strings.sx_chats_filter)
+  ) { i ->
+    chatModel.activeChatTagFilter.value = SentinelChatFilterKind.entries[i].filter
+  }
+}
+
+/** The segmented control of the design: full width, a pill with 4 dp padding and gap, segments of 36 dp. */
 @Composable
 fun SentinelSegmented(options: List<String>, selected: Int?, description: String, onSelect: (Int) -> Unit) {
   val palette = sentinelPalette()
+  val pill = RoundedCornerShape(50)
   Row(
     Modifier
+      .fillMaxWidth()
       .semantics { contentDescription = description }
       .selectableGroup()
-      .background(palette.surface, RoundedCornerShape(14.dp))
-      .padding(3.dp),
-    horizontalArrangement = Arrangement.spacedBy(2.dp)
+      .background(palette.surface, pill)
+      .padding(4.dp),
+    horizontalArrangement = Arrangement.spacedBy(4.dp)
   ) {
     options.forEachIndexed { i, label ->
       val isSelected = i == selected
       Box(
         Modifier
+          .weight(1f)
           .height(36.dp)
-          .defaultMinSize(minWidth = 96.dp)
-          .clip(RoundedCornerShape(11.dp))
+          .clip(pill)
           .background(if (isSelected) palette.goldFill else Color.Transparent)
-          .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(i) }
-          .padding(horizontal = 14.dp),
+          .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(i) },
         contentAlignment = Alignment.Center
       ) {
         Text(label, style = sentinelTextStyle(14f, if (isSelected) palette.onGold else palette.secondaryStrong, FontWeight.SemiBold, align = TextAlign.Center), maxLines = 1)
@@ -166,7 +255,7 @@ private fun SentinelUserListPill() {
   val filter = remember { chatModel.activeChatTagFilter }.value as? ActiveFilter.UserTag ?: return
   val palette = sentinelPalette()
   val clear = stringResource(MR.strings.sx_chats_list_clear)
-  Box(Modifier.fillMaxWidth().padding(bottom = 10.dp), contentAlignment = Alignment.Center) {
+  Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
     Row(
       Modifier
         .height(28.dp)
@@ -219,14 +308,39 @@ private fun BoxScope.SentinelChatListContent(listState: LazyListState) {
   }
 }
 
-/** The 44 x 4 dp handle bar, 9 dp above the bottom edge of its segment. */
+/**
+ * An element of a board that rises into place when the board is shown: from 16 dp lower and
+ * invisible, after [delayMs], with the spring "item"; it leaves in 140 ms.
+ */
 @Composable
-fun BoxScope.SentinelHandle(color: Color) {
-  Box(
-    Modifier
-      .align(Alignment.BottomCenter)
-      .padding(bottom = 9.dp)
-      .size(width = 44.dp, height = 4.dp)
-      .background(color, RoundedCornerShape(2.dp))
-  )
+fun Modifier.simpleGoRise(shown: Boolean, delayMs: Int): Modifier {
+  val p = remember { Animatable(0f) }
+  LaunchedEffect(shown) {
+    if (shown) {
+      delay(delayMs.toLong())
+      p.animateTo(1f, SimpleGo.item())
+    } else {
+      p.animateTo(0f, tween(140))
+    }
+  }
+  val density = LocalDensity.current
+  return graphicsLayer {
+    translationY = (1f - p.value) * with(density) { 16.dp.toPx() }
+    alpha = p.value.coerceIn(0f, 1f)
+  }
+}
+
+/** A board's content fades in once, [delayMs] after it is shown, in [ms]; it leaves in 120 ms. */
+@Composable
+fun Modifier.simpleGoFadeIn(shown: Boolean, delayMs: Int, ms: Int): Modifier {
+  val p = remember { Animatable(0f) }
+  LaunchedEffect(shown) {
+    if (shown) {
+      delay(delayMs.toLong())
+      p.animateTo(1f, tween(ms))
+    } else {
+      p.animateTo(0f, tween(120))
+    }
+  }
+  return graphicsLayer { alpha = p.value }
 }
