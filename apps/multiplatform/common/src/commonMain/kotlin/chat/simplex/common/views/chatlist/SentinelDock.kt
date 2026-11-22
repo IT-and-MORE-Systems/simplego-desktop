@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -44,7 +45,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /** The solid dock: 100 dp above the gesture area, down to the screen edge. */
 val SIMPLEGO_DOCK_HEIGHT = 100.dp
@@ -137,8 +140,10 @@ fun BoxScope.SimpleGoDock(boardOpen: Boolean, showChevrons: Boolean, bottomInset
     Row(
       Modifier
         .align(Alignment.BottomCenter)
-        .padding(bottom = bottomInset + GO_BOTTOM + (GO_SIZE - 18.dp) / 2)
-        .graphicsLayer { alpha = chevronAlpha },
+        .padding(bottom = bottomInset + GO_BOTTOM + (GO_SIZE - 18.dp) / 2 - CHEVRON_GLOW_ROOM)
+        .graphicsLayer { alpha = chevronAlpha }
+        // Room for the glow inside the layer of the fade
+        .padding(CHEVRON_GLOW_ROOM),
       verticalAlignment = Alignment.CenterVertically
     ) {
       GoChevrons(left = true)
@@ -250,17 +255,63 @@ private fun GoChevrons(left: Boolean) {
   val alphas = if (left) listOf(0.2f, 0.45f, 0.8f) else listOf(0.8f, 0.45f, 0.2f)
   Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
     for (a in alphas) {
-      Canvas(Modifier.size(10.dp, 18.dp).graphicsLayer { alpha = a }) {
-        val s = size.width / 10f
-        val path = Path().apply {
-          if (left) { moveTo(8 * s, 2 * s); lineTo(2 * s, 9 * s); lineTo(8 * s, 16 * s) }
-          else { moveTo(2 * s, 2 * s); lineTo(8 * s, 9 * s); lineTo(2 * s, 16 * s) }
+      // Each chevron keeps its 10 x 18 dp place; its layer (the opacity of the whole chevron with
+      // its glow, as in CSS) is CHEVRON_GLOW_ROOM larger on every side, so that the glow is not cut off
+      Box(Modifier.size(10.dp, 18.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.requiredSize(10.dp + CHEVRON_GLOW_ROOM * 2, 18.dp + CHEVRON_GLOW_ROOM * 2).graphicsLayer { alpha = a }) {
+          val s = 1.dp.toPx()
+          val o = CHEVRON_GLOW_ROOM.toPx()
+          val path = Path().apply {
+            if (left) { moveTo(o + 8 * s, o + 2 * s); lineTo(o + 2 * s, o + 9 * s); lineTo(o + 8 * s, o + 16 * s) }
+            else { moveTo(o + 2 * s, o + 2 * s); lineTo(o + 8 * s, o + 9 * s); lineTo(o + 2 * s, o + 16 * s) }
+          }
+          drawChevronGlow(path, s)
+          drawPath(path, SimpleGo.GoldLight, style = Stroke(CHEVRON_STROKE * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
-        drawPath(path, SimpleGo.Gold.copy(alpha = 0.35f), style = Stroke(6f * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        drawPath(path, SimpleGo.GoldLight, style = Stroke(2.2f * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
       }
     }
   }
+}
+
+private val CHEVRON_GLOW_ROOM = 14.dp
+
+private const val CHEVRON_STROKE = 2.2f
+private const val CHEVRON_GLOW_SIGMA = 4f
+private const val CHEVRON_GLOW_ALPHA = 0.7f
+private const val CHEVRON_GLOW_BANDS = 12
+
+/**
+ * The glow of the chevrons in the design, CSS "drop-shadow(0 0 4px gold 70 %)": the chevron's
+ * alpha blurred with a standard deviation of 4 (drop-shadow takes its length as the standard
+ * deviation, unlike box-shadow; checked against Chrome's rendering of the design) in gold at 70 %,
+ * under the chevron. Drawn as nested strokes, widest first, whose stacked alpha follows the blurred
+ * profile across the line, the same on every platform. [s] is px per design px.
+ */
+private fun DrawScope.drawChevronGlow(path: Path, s: Float) {
+  val reach = CHEVRON_STROKE / 2 + 3 * CHEVRON_GLOW_SIGMA
+  var below = 0f
+  for (j in 0 until CHEVRON_GLOW_BANDS) {
+    val half = reach * (CHEVRON_GLOW_BANDS - j) / CHEVRON_GLOW_BANDS
+    val mid = reach * (CHEVRON_GLOW_BANDS - j - 0.5f) / CHEVRON_GLOW_BANDS
+    val target = CHEVRON_GLOW_ALPHA * blurredLineAlpha(mid, CHEVRON_STROKE, CHEVRON_GLOW_SIGMA)
+    if (target <= below) continue
+    val a = 1f - (1f - target) / (1f - below)
+    drawPath(path, SimpleGo.Gold.copy(alpha = a), style = Stroke(2 * half * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    below = target
+  }
+}
+
+/** The alpha at [distance] from the centre of a line [width] wide, blurred with [sigma]. */
+internal fun blurredLineAlpha(distance: Float, width: Float, sigma: Float): Float =
+  (normalCdf((distance + width / 2) / sigma) - normalCdf((distance - width / 2) / sigma)).coerceIn(0f, 1f)
+
+private fun normalCdf(x: Float): Float = 0.5f * (1f + erf(x / sqrt(2f)))
+
+// Abramowitz and Stegun 7.1.26, error below 1.5e-7
+private fun erf(x: Float): Float {
+  val t = 1f / (1f + 0.3275911f * abs(x))
+  val y = 1f - (((((1.061405429f * t - 1.453152027f) * t) + 1.421413741f) * t - 0.284496736f) * t + 0.254829592f) * t * exp(-x * x)
+  return if (x >= 0) y else -y
 }
 
 /**
