@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
  * confirmation". The support address itself is never in the UI.
  */
 object SentinelSupport {
-  const val LOCAL_NAME = "SENTINEL X Support"
+  const val LOCAL_NAME = "SimpleGo Support"
 
   /** The connection id of the pending support request, if there is one. */
   val pendingConnectionId: MutableState<Long?> = mutableStateOf(null)
