@@ -2734,8 +2734,6 @@
     <string name="badges_investor_offer_legend">Investieren Sie ab $1000 und erhalten Sie einen kostenlosen Legenden-Badge.</string>
     <string name="badges_investor_offer_learn_more">Mehr erfahren auf Wefunder</string>
     <!-- SENTINEL X: chat list menu -->
-    <string name="sx_menu">Menü</string>
-    <string name="sx_menu_start">Start</string>
     <string name="sx_menu_edit_profile">Profil bearbeiten</string>
     <string name="sx_menu_new_contact">Neuer Kontakt</string>
     <string name="sx_menu_create_one_time_link">Einmal-Link erstellen</string>
@@ -2779,7 +2777,6 @@
     <string name="sx_chats_filter_all">Alle</string>
     <string name="sx_chats_filter_contacts">Kontakte</string>
     <string name="sx_chats_filter_data">Daten</string>
-    <string name="sx_chats_list_clear">Alle Chats zeigen</string>
     <string name="sx_vault">Tresor</string>
     <string name="sx_vault_preview">Ihre Dateien und Notizen, nur auf diesem Gerät</string>
     <!-- SimpleGo: GO-Knopf -->

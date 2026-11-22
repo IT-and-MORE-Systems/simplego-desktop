@@ -2958,8 +2958,6 @@
   <string name="badges_investor_offer_legend">Invest $1000+ and get a free legend badge.</string>
   <string name="badges_investor_offer_learn_more">Learn more on Wefunder</string>
   <!-- SENTINEL X: chat list menu -->
-  <string name="sx_menu">Menu</string>
-  <string name="sx_menu_start">Start</string>
   <string name="sx_menu_edit_profile">Edit profile</string>
   <string name="sx_menu_new_contact">New contact</string>
   <string name="sx_menu_create_one_time_link">Create one-time link</string>
@@ -3008,7 +3006,6 @@
   <string name="sx_chats_filter_all">All</string>
   <string name="sx_chats_filter_contacts">Contacts</string>
   <string name="sx_chats_filter_data">Data</string>
-  <string name="sx_chats_list_clear">Show all chats</string>
   <string name="sx_vault">Vault</string>
   <string name="sx_vault_preview">Your files and notes, only on this device</string>
   <!-- SimpleGo: GO button -->
