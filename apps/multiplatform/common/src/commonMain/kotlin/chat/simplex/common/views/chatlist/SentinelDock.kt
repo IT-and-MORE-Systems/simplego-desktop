@@ -1,23 +1,27 @@
 package chat.simplex.common.views.chatlist
 
+import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -25,142 +29,108 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
+import chat.simplex.common.AppLock
 import chat.simplex.common.model.*
-import chat.simplex.common.platform.Log
-import chat.simplex.common.platform.TAG
-import chat.simplex.common.platform.chatModel
+import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
-import chat.simplex.common.views.helpers.ModalManager
-import chat.simplex.common.platform.isAppVisibleAndFocused
+import chat.simplex.common.views.helpers.*
+import chat.simplex.common.views.newchat.NewChatOption
+import chat.simplex.common.views.usersettings.SettingsView
+import chat.simplex.common.views.usersettings.UserProfileView
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.seconds
 
-private val SideLeftShape = RoundedCornerShape(topStart = 18.dp, topEnd = 10.dp, bottomEnd = 10.dp, bottomStart = 36.dp)
-private val SideRightShape = RoundedCornerShape(topStart = 10.dp, topEnd = 18.dp, bottomEnd = 36.dp, bottomStart = 10.dp)
-private val CentreShape = RoundedCornerShape(10.dp)
+/** The shape of the Start button: rounded like the screen corners, 18 dp at the top, 36 dp at the bottom. */
+private val ButtonShape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 36.dp, bottomStart = 36.dp)
+private val MenuShape = RoundedCornerShape(24.dp)
+private val MenuEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
+private const val MENU_MS = 320
 
 /**
- * SENTINEL X: the three-part dock of the approved design (M2, variant B): "Kontakt", "Start"
- * and "Sicher" in one row, widths 1 : 1.6 : 1, 6 dp apart, 72 dp high. The outer corners follow
- * the phone (18 dp top, 36 dp bottom), the inner corners are 10 dp. Start has the gold gradient,
- * the slow glow and the handle bar, and three gestures ([SentinelStartGestures]).
+ * SENTINEL X: the bottom of the chat list on Android: one wide, round, gold Start button, and the
+ * one menu that rises out of it. The button stays where it is: a tap opens the menu and the next
+ * tap closes it again. A double tap locks at once, holding for 2 s opens the security centre
+ * ([SentinelStartGestures]). Back and a tap on the dimmed list close the menu too.
  */
 @Composable
-fun SentinelDock(
-  shield: SentinelShieldState,
-  onContact: () -> Unit,
-  onMenu: () -> Unit,
-  onLock: () -> Unit,
-  onSecurityCentre: () -> Unit,
-  onShield: () -> Unit,
-) {
-  Row(Modifier.fillMaxWidth().height(72.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-    SideSegment(
-      Modifier.weight(1f), SideLeftShape, SentinelIcons.Scan, sentinelPalette().gold,
-      stringResource(MR.strings.sx_dock_contact), stringResource(MR.strings.sx_dock_contact_description), onContact
-    )
-    StartSegment(Modifier.weight(1.6f), onMenu, onLock, onSecurityCentre)
-    ShieldSegment(Modifier.weight(1f), shield, onShield)
-  }
-}
-
-@Composable
-private fun SideSegment(
-  modifier: Modifier,
-  shape: RoundedCornerShape,
-  icon: SentinelIcon,
-  iconColor: Color,
-  label: String,
-  description: String,
-  onClick: () -> Unit,
-  labelColor: Color = sentinelPalette().sideText,
-  contentAlpha: Float = 1f,
-  iconBackground: (@Composable BoxScope.() -> Unit)? = null,
-) {
+fun BoxScope.SentinelStartArea(menuOpen: MutableState<Boolean>, bottomPadding: androidx.compose.ui.unit.Dp) {
   val palette = sentinelPalette()
-  Box(
-    modifier
-      .fillMaxHeight()
-      .clip(shape)
-      .background(palette.surface)
-      .clickable(role = Role.Button, onClickLabel = description, onClick = onClick)
-      .semantics(mergeDescendants = true) { contentDescription = description }
-      .padding(bottom = 8.dp),
-    contentAlignment = Alignment.Center
+  val open = menuOpen.value
+  val close = { menuOpen.value = false }
+  if (open) BackHandler(onBack = close)
+  // A screen opened from the menu covers the list: the menu goes back into the button
+  LaunchedEffect(Unit) {
+    snapshotFlow { ModalManager.start.modalCount.value }
+      .filter { it > 0 }
+      .collect { menuOpen.value = false }
+  }
+
+  val dimAlpha by animateFloatAsState(if (open) 1f else 0f, tween(MENU_MS, easing = MenuEasing), label = "dim")
+  if (dimAlpha > 0f) {
+    Box(
+      Modifier
+        .matchParentSize()
+        .graphicsLayer { alpha = dimAlpha }
+        .background(palette.dim)
+        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = close)
+    )
+  }
+
+  Column(
+    Modifier
+      .align(Alignment.BottomCenter)
+      .fillMaxWidth()
+      .padding(start = 20.dp, end = 20.dp, bottom = bottomPadding)
   ) {
-    Column(Modifier.alpha(contentAlpha), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-      Box(contentAlignment = Alignment.Center) {
-        iconBackground?.invoke(this)
-        SentinelIconView(icon, 22.dp, iconColor)
+    // The menu comes out of the button: it slides up from behind the button's top edge
+    Box(Modifier.fillMaxWidth().clipToBounds()) {
+      androidx.compose.animation.AnimatedVisibility(
+        visible = open,
+        enter = slideInVertically(tween(MENU_MS, easing = MenuEasing)) { it } + fadeIn(tween(MENU_MS / 2)),
+        exit = slideOutVertically(tween(MENU_MS, easing = MenuEasing)) { it } + fadeOut(tween(MENU_MS, delayMillis = MENU_MS / 2))
+      ) {
+        Box(Modifier.padding(bottom = 10.dp)) {
+          SentinelStartMenu(close)
+        }
       }
-      Text(label, style = sentinelTextStyle(12f, labelColor, FontWeight.Medium, align = TextAlign.Center), maxLines = 1)
     }
-  }
-}
-
-/**
- * "Sicher": gold and glowing while the chat runs and the servers are connected, dimmed while
- * connecting, and in the warning colour with an exclamation mark without a connection.
- */
-@Composable
-private fun ShieldSegment(modifier: Modifier, shield: SentinelShieldState, onClick: () -> Unit) {
-  val palette = sentinelPalette()
-  val stateText = stringResource(sentinelShieldTitle(shield))
-  when (shield) {
-    SentinelShieldState.CONNECTED -> SideSegment(
-      modifier, SideRightShape, SentinelIcons.ShieldCheck, palette.gold,
-      stringResource(MR.strings.sx_dock_shield), stringResource(MR.strings.sx_dock_shield_description, stateText), onClick,
-      iconBackground = { ShieldGlow(palette.gold) }
-    )
-    SentinelShieldState.CONNECTING -> SideSegment(
-      modifier, SideRightShape, SentinelIcons.Shield, palette.gold,
-      stringResource(MR.strings.sx_dock_shield_connecting), stringResource(MR.strings.sx_dock_shield_description, stateText), onClick,
-      contentAlpha = 0.45f
-    )
-    SentinelShieldState.NO_CONNECTION -> SideSegment(
-      modifier, SideRightShape, SentinelIcons.ShieldAlert, palette.warning,
-      stringResource(MR.strings.sx_dock_shield_offline), stringResource(MR.strings.sx_dock_shield_description, stateText), onClick,
-      labelColor = palette.warning
+    SentinelStartButton(
+      open = open,
+      onToggle = { menuOpen.value = !menuOpen.value },
+      onLock = { menuOpen.value = false; SentinelLock.lockNow() },
+      onSecurityCentre = { menuOpen.value = false; showSecurityCentre() },
     )
   }
 }
 
-/** A soft gold glow behind the shield that breathes like the live dot of the security centre (2.4 s). */
-@Composable
-private fun ShieldGlow(color: Color) {
-  val transition = rememberInfiniteTransition("shieldGlow")
-  val a by transition.animateFloat(0.55f, 1f, infiniteRepeatable(tween(1200, easing = FastOutSlowInEasing), RepeatMode.Reverse), "breathe")
-  Box(
-    Modifier.size(22.dp).drawBehind {
-      val r = size.minDimension / 2
-      drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.35f * a), Color.Transparent), center, r * 1.6f), r * 1.6f)
-    }
-  )
+/** The security centre; until it exists, the upstream server summary that the status indicator opened. */
+private fun showSecurityCentre() {
+  ModalManager.start.showModalCloseable {
+    ServersSummaryView(chatModel.currentRemoteHost.value, remember { mutableStateOf(null) })
+  }
 }
 
 @Composable
-private fun StartSegment(modifier: Modifier, onMenu: () -> Unit, onLock: () -> Unit, onSecurityCentre: () -> Unit) {
+private fun SentinelStartButton(open: Boolean, onToggle: () -> Unit, onLock: () -> Unit, onSecurityCentre: () -> Unit) {
   val palette = sentinelPalette()
   val scope = rememberCoroutineScope()
   val haptic = LocalHapticFeedback.current
   val gestures = remember { SentinelStartGestures() }
   val ring = remember { Animatable(0f) }
   var tapJob by remember { mutableStateOf<Job?>(null) }
-  val currentOnMenu by rememberUpdatedState(onMenu)
+  val currentOnToggle by rememberUpdatedState(onToggle)
   val currentOnLock by rememberUpdatedState(onLock)
   val currentOnSecurityCentre by rememberUpdatedState(onSecurityCentre)
 
   fun act(action: SentinelStartAction) {
     when (action) {
-      SentinelStartAction.OPEN_MENU -> currentOnMenu()
+      SentinelStartAction.OPEN_MENU -> currentOnToggle()
       SentinelStartAction.LOCK -> currentOnLock()
       SentinelStartAction.OPEN_SECURITY_CENTRE -> {
         haptic.performHapticFeedback(HapticFeedbackType.Confirm)
@@ -170,18 +140,17 @@ private fun StartSegment(modifier: Modifier, onMenu: () -> Unit, onLock: () -> U
     }
   }
 
-  val description = stringResource(MR.strings.sx_dock_start_description)
+  val description = stringResource(MR.strings.sx_start_description)
   Box(
-    modifier
-      // The glow lies under both side segments, so that it stays symmetric
-      .zIndex(-1f)
-      .fillMaxHeight()
-      .sentinelGlow(CentreShape)
-      .clip(CentreShape)
-      .sentinelGoldBackground()
+    Modifier
+      .fillMaxWidth()
+      .height(72.dp)
+      .sentinelGlow(ButtonShape, enabled = !open)
+      .clip(ButtonShape)
+      .background(palette.goldFill)
       .drawWithContent {
         drawContent()
-        if (ring.value > 0f) drawHoldRing(ring.value, palette.ringFilled, palette.ringEmpty, 10.dp.toPx(), 3.dp.toPx())
+        if (ring.value > 0f) drawHoldRing(ring.value, palette.ringFilled, palette.ringEmpty, 18.dp.toPx(), 36.dp.toPx(), 3.dp.toPx())
       }
       .semantics(mergeDescendants = true) {
         contentDescription = description
@@ -221,20 +190,25 @@ private fun StartSegment(modifier: Modifier, onMenu: () -> Unit, onLock: () -> U
       },
     contentAlignment = Alignment.Center
   ) {
-    Row(Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-      SentinelIconView(SentinelIcons.Menu, 20.dp, palette.onGold)
-      Text(stringResource(MR.strings.sx_menu_start), style = sentinelTextStyle(18f, palette.onGold, FontWeight.SemiBold), maxLines = 1)
+    Row(Modifier.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      Crossfade(open, animationSpec = tween(MENU_MS), label = "startIcon") { isOpen ->
+        SentinelIconView(if (isOpen) SentinelIcons.Close else SentinelIcons.Menu, 20.dp, palette.onGold)
+      }
+      Text(
+        stringResource(if (open) MR.strings.sx_start_close else MR.strings.sx_menu_start),
+        style = sentinelTextStyle(18f, palette.onGold, FontWeight.SemiBold),
+        maxLines = 1
+      )
     }
     SentinelHandle(palette.handleOnGold)
   }
 }
 
 /**
- * The hold ring of the design: a [width] frame along the edge of the segment, filled in
- * [filled] clockwise from the top centre over the share [progress] of the full turn, the rest in
- * [empty] (the CSS conic gradient "from 0deg" of the design).
+ * The hold ring: a [width] frame along the edge of the button, filled in [filled] clockwise
+ * from the top centre over the share [progress] of the full turn, the rest in [empty].
  */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHoldRing(progress: Float, filled: Color, empty: Color, radius: Float, width: Float) {
+private fun DrawScope.drawHoldRing(progress: Float, filled: Color, empty: Color, topRadius: Float, bottomRadius: Float, width: Float) {
   // A sweep gradient starts at 3 o'clock; the top centre is at 0.75 of the turn
   val start = 0.75f
   val end = start + progress.coerceIn(0f, 1f)
@@ -245,73 +219,91 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHoldRing(progre
     arrayOf(0f to filled, wrap to filled, wrap to empty, start to empty, start to filled, 1f to filled)
   }
   val inset = width / 2
-  drawRoundRect(
-    brush = Brush.sweepGradient(*stops, center = Offset(size.width / 2, size.height / 2)),
-    topLeft = Offset(inset, inset),
-    size = androidx.compose.ui.geometry.Size(size.width - width, size.height - width),
-    cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius - inset),
-    style = Stroke(width)
-  )
-}
-
-/**
- * The dock of the chat list: "Kontakt" opens the existing new contact screen with scanning and
- * pasting (and the tab for a one-time link), Start opens the menu ([menuState]), locks or opens
- * the security centre, and "Sicher" opens the security centre.
- */
-@Composable
-fun SentinelChatListDock(menuState: kotlinx.coroutines.flow.MutableStateFlow<chat.simplex.common.views.helpers.AnimatedViewState>) {
-  val shield = rememberSentinelShieldState()
-  SentinelDock(
-    shield = shield,
-    onContact = { showNewContactView(chat.simplex.common.views.newchat.NewChatOption.CONNECT) },
-    onMenu = { menuState.value = chat.simplex.common.views.helpers.AnimatedViewState.VISIBLE },
-    onLock = { SentinelLock.lockNow() },
-    onSecurityCentre = ::showServersStatus,
-    onShield = ::showServersStatus,
-  )
-}
-
-// The server status of the upstream indicator, until the security centre exists
-private fun showServersStatus() {
-  ModalManager.start.showModalCloseable {
-    ServersSummaryView(chatModel.currentRemoteHost.value, remember { mutableStateOf(null) })
+  val top = androidx.compose.ui.geometry.CornerRadius(topRadius - inset)
+  val bottom = androidx.compose.ui.geometry.CornerRadius(bottomRadius - inset)
+  val path = Path().apply {
+    addRoundRect(RoundRect(inset, inset, size.width - inset, size.height - inset, top, top, bottom, bottom))
   }
-}
-
-/** The headline of a shield state, as in the security centre. */
-fun sentinelShieldTitle(state: SentinelShieldState) = when (state) {
-  SentinelShieldState.CONNECTED -> MR.strings.sx_security_connected
-  SentinelShieldState.CONNECTING -> MR.strings.sx_security_connecting
-  SentinelShieldState.NO_CONNECTION -> MR.strings.sx_security_no_connection
+  drawPath(path, Brush.sweepGradient(*stops, center = Offset(size.width / 2, size.height / 2)), style = Stroke(width))
 }
 
 /**
- * The shield state from the same data as the upstream subscription indicator, read every
- * second while the chat list is in front, as upstream; no reads while a chat or another screen
- * covers it, or while the app is in the background.
+ * The one menu of the Start button: the profile, then six tiles in 3 x 2 (Einmal-Link, Scannen
+ * oder einfügen, Meine Adresse, Archiv, Listen, Einstellungen), with the existing actions.
  */
 @Composable
-fun rememberSentinelShieldState(): SentinelShieldState {
-  var subs by remember { mutableStateOf(SMPServerSubs.newSMPServerSubs) }
-  var hasSess by remember { mutableStateOf(false) }
-  LaunchedEffect(Unit) {
-    while (isActive) {
-      if (chatModel.currentUser.value != null && chatModel.controller.hasChatCtrl() && chatModel.chatRunning.value == true &&
-        chatModel.chatId.value == null && !ModalManager.start.hasModalsOpen() && !ModalManager.fullscreen.hasModalsOpen() && isAppVisibleAndFocused()
-      ) {
-        try {
-          val r = chatModel.controller.getAgentSubsTotal(chatModel.remoteHostId())
-          if (r != null) {
-            subs = r.first
-            hasSess = r.second
+private fun SentinelStartMenu(close: () -> Unit) {
+  val palette = sentinelPalette()
+  val user = remember { chatModel.currentUser }.value
+  val stopped = chatModel.chatRunning.value == false
+  Column(
+    Modifier
+      .fillMaxWidth()
+      .clip(MenuShape)
+      .background(palette.sheet)
+      .border(1.dp, palette.cardBorder, MenuShape)
+      .padding(start = 14.dp, end = 14.dp, top = 18.dp, bottom = 14.dp),
+    horizontalAlignment = Alignment.CenterHorizontally
+  ) {
+    if (user != null) {
+      Column(
+        Modifier
+          .clip(RoundedCornerShape(16.dp))
+          .clickable(enabled = !stopped, role = Role.Button) {
+            ModalManager.start.showCustomModal { closeModal -> UserProfileView(chatModel, closeModal) }
           }
-        } catch (e: Exception) {
-          Log.e(TAG, "rememberSentinelShieldState: ${e.javaClass.simpleName}")
+          .padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        Box(Modifier.border(2.dp, palette.goldFill, androidx.compose.foundation.shape.CircleShape)) {
+          SentinelDisc(icon = null, initials = sentinelInitials(user.displayName), image = user.image, size = 56f)
+        }
+        Text(user.displayName, style = sentinelTextStyle(17f, palette.text, FontWeight.SemiBold, align = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(MR.strings.sx_start_profile), style = sentinelTextStyle(13f, palette.secondary, align = TextAlign.Center))
+      }
+      Spacer(Modifier.height(16.dp))
+    }
+    val tiles = listOf(
+      Triple(SentinelIcons.Link, stringResource(MR.strings.sx_start_one_time_link)) { showNewContactView(NewChatOption.INVITE) },
+      Triple(SentinelIcons.Scan, stringResource(MR.strings.sx_start_scan_or_paste)) { showNewContactView(NewChatOption.CONNECT) },
+      Triple(SentinelIcons.Person, stringResource(MR.strings.sx_start_my_address)) { showAddressView(chatModel) },
+      Triple(SentinelIcons.Archive, stringResource(MR.strings.sx_start_archive)) { showArchivedContactsView(chatModel) },
+      Triple(SentinelIcons.Lists, stringResource(MR.strings.sx_start_lists)) { showListsView() },
+      Triple(SentinelIcons.Settings, stringResource(MR.strings.sx_start_settings)) {
+        ModalManager.start.showModalCloseable(cardScreen = true) { closeModal -> SettingsView(chatModel, AppLock::setPerformLA, closeModal) }
+      },
+    )
+    for (row in tiles.chunked(3)) {
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        for ((icon, label, action) in row) {
+          // Settings stay open while the chat is stopped, as upstream
+          val enabled = !stopped || icon == SentinelIcons.Settings
+          SentinelMenuTile(Modifier.weight(1f), icon, label, enabled, action)
         }
       }
-      delay(1.seconds)
+      if (row !== tiles.chunked(3).last()) Spacer(Modifier.height(10.dp))
     }
   }
-  return sentinelShieldState(chatModel.chatRunning.value, SentinelServerCheck.failed.value, chatModel.networkInfo.value.online, subs, hasSess)
+}
+
+@Composable
+private fun SentinelMenuTile(modifier: Modifier, icon: SentinelIcon, label: String, enabled: Boolean, onClick: () -> Unit) {
+  val palette = sentinelPalette()
+  val shape = RoundedCornerShape(20.dp)
+  Column(
+    modifier
+      .height(112.dp)
+      .clip(shape)
+      .background(palette.surface)
+      .border(1.dp, palette.tileBorder, shape)
+      .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+      .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
+      .padding(top = 16.dp, start = 4.dp, end = 4.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(9.dp)
+  ) {
+    SentinelDisc(icon = icon, initials = null, size = 44f)
+    Text(label, style = sentinelTextStyle(14f, palette.tileText, FontWeight.Medium, lineHeight = 1.3f, align = TextAlign.Center), maxLines = 2)
+  }
 }

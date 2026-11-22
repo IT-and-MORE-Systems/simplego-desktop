@@ -2781,15 +2781,14 @@
     <string name="sx_chats_filter_notes">Notizen</string>
     <string name="sx_chats_list_clear">Alle Chats zeigen</string>
     <string name="sx_notes_local_only">Nur auf diesem Gerät</string>
-    <!-- SENTINEL X: dock -->
-    <string name="sx_dock_contact">Kontakt</string>
-    <string name="sx_dock_contact_description">Neuer Kontakt: Link scannen oder einfügen</string>
-    <string name="sx_dock_start_description">Start: Tippen öffnet das Menü, doppelt Tippen sperrt, Halten öffnet die Sicherheitszentrale</string>
-    <string name="sx_dock_shield">Sicher</string>
-    <string name="sx_dock_shield_connecting">Verbinden</string>
-    <string name="sx_dock_shield_offline">Getrennt</string>
-    <string name="sx_dock_shield_description">Sicherheitszentrale: %s</string>
-    <string name="sx_security_connected">Geschützt verbunden</string>
-    <string name="sx_security_connecting">Verbindung wird aufgebaut</string>
-    <string name="sx_security_no_connection">Keine Verbindung</string>
+    <!-- SENTINEL X: Start-Knopf und sein Menü -->
+    <string name="sx_start_description">Start: Tippen öffnet und schließt das Menü, doppelt Tippen sperrt, Halten öffnet die Sicherheitszentrale</string>
+    <string name="sx_start_close">Schließen</string>
+    <string name="sx_start_profile">Ihr Profil</string>
+    <string name="sx_start_one_time_link">Einmal-Link</string>
+    <string name="sx_start_scan_or_paste">Scannen\noder einfügen</string>
+    <string name="sx_start_my_address">Meine\nAdresse</string>
+    <string name="sx_start_archive">Archiv</string>
+    <string name="sx_start_lists">Listen</string>
+    <string name="sx_start_settings">Einstellungen</string>
 </resources>

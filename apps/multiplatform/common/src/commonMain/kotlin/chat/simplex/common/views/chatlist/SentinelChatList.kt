@@ -41,26 +41,26 @@ import dev.icerock.moko.resources.compose.stringResource
  * that drives the upstream filters, and while a list of the user filters the chats, one gold
  * pill with its name that clears the filter. The rows are the upstream ones, drawn as in the
  * design ([LocalSentinelChatRows]). There is no search field (decision by Sascha); links are
- * pasted through "Scannen oder einfügen". [dock] is drawn at the bottom.
+ * pasted through "Scannen oder einfügen". At the bottom, the Start button with its menu
+ * ([SentinelStartArea]).
  */
 @Composable
-fun SentinelChatListScreen(listState: LazyListState, dock: @Composable () -> Unit) {
+fun SentinelChatListScreen(listState: LazyListState) {
   val palette = sentinelPalette()
-  Column(
-    Modifier
-      .fillMaxSize()
-      .background(palette.background)
-      .padding(top = sentinelTopPadding())
-  ) {
-    SentinelHeader(stringResource(MR.strings.sx_chats_title))
-    SentinelChatFilter()
-    SentinelUserListPill()
-    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp)) {
-      SentinelChatListContent(listState)
+  val menuOpen = remember { mutableStateOf(false) }
+  val bottom = sentinelBottomPadding()
+  Box(Modifier.fillMaxSize().background(palette.background)) {
+    Column(Modifier.fillMaxSize().padding(top = sentinelTopPadding())) {
+      SentinelHeader(stringResource(MR.strings.sx_chats_title))
+      SentinelChatFilter()
+      SentinelUserListPill()
+      Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp)) {
+        SentinelChatListContent(listState)
+      }
+      // Room for the Start button: 12 dp above it, 72 dp high
+      Spacer(Modifier.height(12.dp + 72.dp + bottom))
     }
-    Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = sentinelBottomPadding())) {
-      dock()
-    }
+    SentinelStartArea(menuOpen, bottom)
   }
 }
 

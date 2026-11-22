@@ -201,10 +201,8 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
   val listState = rememberLazyListState(lazyListState.first, lazyListState.second)
   Box(Modifier.fillMaxSize()) {
     if (appPlatform.isAndroid) {
-      // SENTINEL X: the chat list of the approved design, with the dock at the bottom
-      SentinelChatListScreen(listState) {
-        SentinelChatListDock(userPickerState)
-      }
+      // SENTINEL X: the chat list of the approved design, with the Start button and its menu
+      SentinelChatListScreen(listState)
     } else if (oneHandUI.value) {
       ChatListWithLoadingScreen(searchText, listState)
       Column(Modifier.align(Alignment.BottomCenter)) {
@@ -238,14 +236,7 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
       SetNotificationsModeAdditions()
       LaunchedEffect(Unit) { wasAllowedToSetupNotifications.value = true }
     }
-    tryOrShowError("UserPicker", error = {}) {
-      // SENTINEL X: one menu instead of the user picker and the new chat sheet
-      SentinelMenu(
-        chatModel = chatModel,
-        menuState = userPickerState,
-        setPerformLA = AppLock::setPerformLA
-      )
-    }
+    // SENTINEL X: no user picker; the menu of the Start button replaces it (SentinelStartArea)
   }
 }
 
