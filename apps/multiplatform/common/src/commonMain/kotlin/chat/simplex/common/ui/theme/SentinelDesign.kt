@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
@@ -167,6 +168,8 @@ fun sentinelTextStyle(
   lineHeight = if (lineHeight != null) (size * lineHeight).sp else TextUnit.Unspecified,
   letterSpacing = letterSpacing,
   textAlign = align,
-  lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+  lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+  // Balanced lines, never one word alone on a line (SimpleGo design rule)
+  lineBreak = LineBreak.Heading
 )
 

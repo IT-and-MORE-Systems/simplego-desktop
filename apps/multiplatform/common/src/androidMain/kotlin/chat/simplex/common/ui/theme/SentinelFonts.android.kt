@@ -7,5 +7,7 @@ import chat.simplex.common.R
 // instance of its weight axis
 actual val SpaceGrotesk: FontFamily = FontFamily(
   Font(R.font.space_grotesk, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-  Font(R.font.space_grotesk, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600)))
+  Font(R.font.space_grotesk, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+  // SimpleGo: the GO label
+  Font(R.font.space_grotesk, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))
 )
