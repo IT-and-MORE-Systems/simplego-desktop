@@ -2,7 +2,6 @@ package chat.simplex.common.views.chatlist
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -193,7 +192,6 @@ private fun SimpleGoChatList(listState: LazyListState, bottomInset: Dp) {
   ) {
     SentinelHeader(stringResource(MR.strings.sx_chats_title))
     SentinelChatFilter()
-    SentinelUserListPill()
     // The list ends above the dock
     Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = SIMPLEGO_DOCK_HEIGHT + bottomInset)) {
       SentinelChatListContent(listState)
@@ -245,30 +243,6 @@ fun SentinelSegmented(options: List<String>, selected: Int?, description: String
       ) {
         Text(label, style = sentinelTextStyle(14f, if (isSelected) palette.onGold else palette.secondaryStrong, FontWeight.SemiBold, align = TextAlign.Center), maxLines = 1)
       }
-    }
-  }
-}
-
-/** While a list of the user filters the chat list: one gold pill with its name; a tap clears the filter. */
-@Composable
-private fun SentinelUserListPill() {
-  val filter = remember { chatModel.activeChatTagFilter }.value as? ActiveFilter.UserTag ?: return
-  val palette = sentinelPalette()
-  val clear = stringResource(MR.strings.sx_chats_list_clear)
-  Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-    Row(
-      Modifier
-        .height(28.dp)
-        .clip(RoundedCornerShape(14.dp))
-        .background(palette.goldFill)
-        .clickable(role = Role.Button, onClickLabel = clear) { chatModel.activeChatTagFilter.value = null }
-        .padding(start = 12.dp, end = 8.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-      val name = listOfNotNull(filter.tag.chatTagEmoji, filter.tag.chatTagText).joinToString(" ")
-      Text(name, Modifier.widthIn(max = 240.dp), style = sentinelTextStyle(13f, palette.onGold, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-      SentinelIconView(SentinelIcons.Close, 14.dp, palette.onGold, Modifier.semantics { contentDescription = clear })
     }
   }
 }

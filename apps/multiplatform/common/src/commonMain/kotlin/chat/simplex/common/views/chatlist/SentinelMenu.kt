@@ -41,38 +41,6 @@ import kotlinx.coroutines.flow.filter
 // user picker (profile picture) and the new chat sheet (pencil); both stay in the code for the
 // desktop app.
 
-@Composable
-fun SentinelMenuButton(onClick: () -> Unit) {
-  // The start button, centred in the chat list toolbar: a gold pill with the menu icon and
-  // "Start". The start padding balances the end padding of the centred title slot.
-  Row(
-    Modifier
-      .padding(start = DEFAULT_PADDING_HALF)
-      .height(48.dp)
-      .widthIn(min = 140.dp)
-      .clip(RoundedCornerShape(24.dp))
-      .background(SentinelGold)
-      .clickable(role = Role.Button, onClick = onClick)
-      .padding(horizontal = 20.dp),
-    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    Icon(
-      painterResource(MR.images.ic_menu),
-      stringResource(MR.strings.sx_menu),
-      Modifier.size(20.dp * fontSizeSqrtMultiplier),
-      tint = SentinelOnGold
-    )
-    Text(
-      stringResource(MR.strings.sx_menu_start),
-      color = SentinelOnGold,
-      fontSize = 16.sp,
-      fontWeight = FontWeight.SemiBold,
-      maxLines = 1
-    )
-  }
-}
-
 // Same screens and arguments as the rows of the new chat sheet.
 internal fun showNewContactView(option: NewChatOption) {
   connectProgressManager.cancelConnectProgress()

@@ -570,12 +570,8 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
       }
     ) { ServersSummaryView(chatModel.currentRemoteHost.value, serversSummary) }
   }
-  // SENTINEL X: on Android the start button is the centred title, the server status moves to the end
-  if (appPlatform.isAndroid && !shouldShowOnboarding()) {
-    barButtons.add { SubscriptionStatusIndicator(click = showServersSummary) }
-  }
   DefaultAppBar(
-    navigationButton = if (appPlatform.isAndroid) null else { {
+    navigationButton = {
       if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
         NavigationButtonMenu {
           ModalManager.start.showModalCloseable(cardScreen = true) { close ->
@@ -591,13 +587,9 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
             userPickerState.value = AnimatedViewState.VISIBLE
         }
       }
-    } },
+    },
     title = {
-      if (appPlatform.isAndroid) {
-        SentinelMenuButton {
-          userPickerState.value = AnimatedViewState.VISIBLE
-        }
-      } else if (!shouldShowOnboarding()) {
+      if (!shouldShowOnboarding()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DEFAULT_SPACE_AFTER_ICON)) {
           Text(
             stringResource(MR.strings.your_chats),
