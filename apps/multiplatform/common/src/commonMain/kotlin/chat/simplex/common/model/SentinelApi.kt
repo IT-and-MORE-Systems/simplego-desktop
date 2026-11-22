@@ -60,6 +60,13 @@ object SentinelApi {
     return null
   }
 
+  suspend fun setContactAlias(contactId: Long, localAlias: String): Contact? {
+    val r = send(CC.ApiSetContactAlias(contactId, localAlias))
+    if (r is API.Result && r.res is CR.ContactAliasUpdated) return r.res.toContact
+    logBad("setContactAlias", r)
+    return null
+  }
+
   /** The existing server test: null if it passed; throws if the core sent no test result. */
   suspend fun testServer(userId: Long, server: String): ProtocolTestFailure? {
     val r = send(CC.APITestProtoServer(userId, server))

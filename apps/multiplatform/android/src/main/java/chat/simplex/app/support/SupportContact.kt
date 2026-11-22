@@ -36,6 +36,7 @@ object SupportContact {
   fun ensureRequested() {
     val p = prefs()
     if (p.contains(PREF_CONN_ID)) SentinelSupport.pendingConnectionId.value = p.getLong(PREF_CONN_ID, 0)
+    renameOldName(if (p.contains(PREF_CONN_ID)) p.getLong(PREF_CONN_ID, 0) else null)
     if (p.getBoolean(PREF_SENT, false) && p.getBoolean(PREF_ALIAS_SET, false)) return
     if (!running.compareAndSet(false, true)) return
     CoroutineScope(Dispatchers.Default).launch {
@@ -48,6 +49,27 @@ object SupportContact {
       } finally {
         running.set(false)
       }
+    }
+  }
+
+  // Earlier installs stored the old local name for the support: renamed once, without any UI, and
+  // the log names neither the contact nor its address
+  private fun renameOldName(supportConnId: Long?) {
+    CoroutineScope(Dispatchers.Default).launch {
+      if (chatModel.chatRunning.value != true) return@launch
+      val chats = withContext(Dispatchers.Main) { chatModel.chats.value.map { it.chatInfo } }
+      val renamed = when (val target = SentinelSupport.oldNameTarget(chats, supportConnId)) {
+        is SentinelSupport.OldNameTarget.Connection ->
+          SentinelApi.setConnectionAlias(target.connId, SentinelSupport.LOCAL_NAME)?.also {
+            withContext(Dispatchers.Main) { chatModel.chatsContext.updateContactConnection(null, it) }
+          } != null
+        is SentinelSupport.OldNameTarget.Contact ->
+          SentinelApi.setContactAlias(target.contactId, SentinelSupport.LOCAL_NAME)?.also {
+            withContext(Dispatchers.Main) { chatModel.chatsContext.updateContact(null, it) }
+          } != null
+        null -> false
+      }
+      Log.i(TAG, "SupportContact: renamed: ${if (renamed) 1 else 0}")
     }
   }
 
