@@ -112,18 +112,25 @@ object SentinelServerCheck {
     }
   }
 
-  /** The chat start of the app, as after the chat was turned off; a failed check shows the message again. */
   private fun retry() {
-    withLongRunningApi {
-      val user = chatModel.currentUser.value ?: return@withLongRunningApi
-      try {
-        chatModel.controller.startChat(user)
-        if (chatModel.chatRunning.value == true) platform.androidChatStartedAfterBeingOff()
-      } catch (e: Throwable) {
-        Log.e(TAG, "SentinelServerCheck: chat start failed: ${e.javaClass.simpleName}")
-        chatModel.chatRunning.value = false
-        AlertManager.shared.showAlertMsg(generalGetString(MR.strings.error_starting_chat), e.toString())
-      }
+    withLongRunningApi { restartChat() }
+  }
+
+  /**
+   * The chat start of the app, as after the chat was turned off, with the built-in servers, the
+   * network mode and the server check; a failed check shows the message again. Also the way
+   * back for every stopped chat from the security centre. True if the chat runs afterwards.
+   */
+  suspend fun restartChat(): Boolean {
+    val user = chatModel.currentUser.value ?: return false
+    try {
+      chatModel.controller.startChat(user)
+      if (chatModel.chatRunning.value == true) platform.androidChatStartedAfterBeingOff()
+    } catch (e: Throwable) {
+      Log.e(TAG, "SentinelServerCheck: chat start failed: ${e.javaClass.simpleName}")
+      chatModel.chatRunning.value = false
+      AlertManager.shared.showAlertMsg(generalGetString(MR.strings.error_starting_chat), e.toString())
     }
+    return chatModel.chatRunning.value == true
   }
 }

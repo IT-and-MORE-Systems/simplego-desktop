@@ -48,7 +48,7 @@ enum class GoBoard { NONE, SEARCH, SCAN, LINK, SECURITY }
  * SimpleGo: the main screen of the approved design (Main.dc.html) on Android. The chat list with
  * the title "Gespräche" and the segmented control "Alle | Kontakte | Daten", the solid dock with
  * the round GO button, and the boards GO opens: the menu board (the whole screen moves up), the
- * security centre (B14, for now its title), and search, QR scanner and one-time link, which open
+ * security centre with its six checks, and search, QR scanner and one-time link, which open
  * as a circle from the button. There is no search field and no filter bar in the list.
  */
 @Composable

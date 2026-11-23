@@ -180,22 +180,6 @@ private fun MenuTile(modifier: Modifier, icon: SentinelIcon, label: String, enab
   }
 }
 
-// The security centre (B14)
-
-/** For now only its title; B14 builds the content (Sascha, 2026-11-22). */
-@Composable
-fun SimpleGoSecurityBoard(shown: Boolean, bottomInset: Dp) {
-  Box(
-    Modifier
-      .fillMaxSize()
-      .background(SimpleGo.Background)
-      .padding(top = 56.dp, start = 20.dp, end = 20.dp, bottom = boardBottom(bottomInset)),
-    contentAlignment = Alignment.Center
-  ) {
-    Text(stringResource(MR.strings.sx_security_title), Modifier.simpleGoRise(shown, 80), style = TitleStyle)
-  }
-}
-
 // The circle reveal
 
 /**

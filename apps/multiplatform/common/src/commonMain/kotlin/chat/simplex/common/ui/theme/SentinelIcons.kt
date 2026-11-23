@@ -56,11 +56,11 @@ object SentinelIcons {
   val ScanBold = SentinelIcon(2f, Scan.paths)
   val LinkBold = SentinelIcon(2f, Link.paths)
 
-  private fun rect(x: Float, y: Float, w: Float, h: Float, r: Float): String =
+  internal fun rect(x: Float, y: Float, w: Float, h: Float, r: Float): String =
     "M${x + r} ${y}H${x + w - r}A$r $r 0 0 1 ${x + w} ${y + r}V${y + h - r}" +
         "A$r $r 0 0 1 ${x + w - r} ${y + h}H${x + r}A$r $r 0 0 1 $x ${y + h - r}V${y + r}A$r $r 0 0 1 ${x + r} ${y}Z"
 
-  private fun circle(cx: Float, cy: Float, r: Float): String =
+  internal fun circle(cx: Float, cy: Float, r: Float): String =
     "M${cx - r} ${cy}A$r $r 0 1 0 ${cx + r} ${cy}A$r $r 0 1 0 ${cx - r} ${cy}Z"
 }
 
