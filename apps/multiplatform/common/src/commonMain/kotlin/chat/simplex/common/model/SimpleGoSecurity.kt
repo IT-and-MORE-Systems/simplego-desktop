@@ -153,7 +153,10 @@ object SimpleGoSecurityCentre {
     var reachable = 0
     for (address in list) {
       val ok = try {
-        SentinelApi.testServer(userId, address) == null
+        val failure = SentinelApi.testServer(userId, address)
+        // Only the protocol, the test step and the kind of error: an error can carry the address
+        if (failure != null) Log.e(TAG, "SimpleGoSecurityCentre: ${address.substringBefore("://")} server test failed at ${failure.testStep.name}: ${failure.testError.javaClass.simpleName}")
+        failure == null
       } catch (e: Exception) {
         Log.e(TAG, "SimpleGoSecurityCentre: server test without a result")
         false
