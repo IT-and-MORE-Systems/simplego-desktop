@@ -67,6 +67,22 @@ object SentinelApi {
     return null
   }
 
+  /** The network configuration as the core uses it; null on any error. */
+  suspend fun getNetworkConfig(): NetCfg? {
+    val r = send(CC.APIGetNetworkConfig())
+    if (r is API.Result && r.res is CR.NetworkConfig) return r.res.networkConfig
+    logBad("getNetworkConfig", r)
+    return null
+  }
+
+  /** Sets the network configuration of the core, without the alert of the upstream wrapper. */
+  suspend fun setNetworkConfig(cfg: NetCfg): Boolean {
+    val r = send(CC.APISetNetworkConfig(cfg))
+    if (r.result is CR.CmdOk) return true
+    logBad("setNetworkConfig", r)
+    return false
+  }
+
   /** The existing server test: null if it passed; throws if the core sent no test result. */
   suspend fun testServer(userId: Long, server: String): ProtocolTestFailure? {
     val r = send(CC.APITestProtoServer(userId, server))
