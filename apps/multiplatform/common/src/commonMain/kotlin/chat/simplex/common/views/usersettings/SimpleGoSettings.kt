@@ -542,7 +542,7 @@ private fun SheetLayer(bottomInset: Dp) {
 }
 
 /**
- * A sheet of the design: it slides up 40 dp and fades in with the stage spring above the dock,
+ * A sheet of the design: it slides up 40 dp and fades in with the stage spring just above the dock,
  * a title and the options with a round mark; a choice closes it after 280 ms.
  */
 @Composable
@@ -560,7 +560,8 @@ private fun <T> ChoiceSheet(open: Boolean, bottomInset: Dp, title: String, optio
   Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
     Column(
       Modifier
-        .padding(start = 12.dp, end = 12.dp, bottom = SIMPLEGO_DOCK_HEIGHT + bottomInset - 12.dp)
+        // Above the dock, which is drawn over every board (in the design it overlaps the dock's edge by 12 px)
+        .padding(start = 12.dp, end = 12.dp, bottom = SIMPLEGO_DOCK_HEIGHT + bottomInset + 12.dp)
         .fillMaxWidth()
         .graphicsLayer {
           translationY = (1f - p) * with(density) { 40.dp.toPx() }
