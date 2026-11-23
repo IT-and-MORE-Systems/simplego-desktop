@@ -84,7 +84,8 @@ object Unlock {
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-        if (!isCalculator(activity)) messengerActivities.add(activity) else CodeChange.calculatorCreated(activity)
+        if (activity is CodeChangeCalculator) CodeChange.calculatorCreated(activity)
+        else if (!isCalculator(activity)) messengerActivities.add(activity)
       }
 
       override fun onActivityResumed(activity: Activity) {
@@ -157,7 +158,7 @@ object Unlock {
   }
 
   private fun isCalculator(activity: Activity): Boolean =
-    activity.javaClass.name.startsWith("com.android.calculator2.")
+    activity.javaClass.name.startsWith("com.android.calculator2.") || activity is CodeChangeCalculator
 
   /** The activation code and "=" were typed in the calculator: the setup assistant starts. */
   private fun startSetup(activity: Activity) {
@@ -191,7 +192,7 @@ object Unlock {
   }
 
   /**
-   * The code change of the settings: a calculator of its own on top of the messenger in front,
+   * The code change of the settings: a calculator of its own ([CodeChangeCalculator]) on top of the messenger in front,
    * in the code change mode, without a transition (the settings drew the circle). The calculator
    * root of the task stays where it is.
    */
@@ -203,7 +204,7 @@ object Unlock {
     }
     CodeChange.begin(store, Activation.store(messenger.applicationContext))
     val options = ActivityOptions.makeCustomAnimation(messenger, 0, 0).toBundle()
-    messenger.startActivity(Intent(messenger, Calculator::class.java), options)
+    messenger.startActivity(Intent(messenger, CodeChangeCalculator::class.java), options)
   }
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */

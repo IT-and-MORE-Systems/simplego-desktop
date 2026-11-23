@@ -50,6 +50,12 @@
          Declared here so that it precedes the alias in the merged manifest. -->
     <activity android:name="com.android.calculator2.Calculator" />
 
+    <!-- The calculator of the code change of the settings, on top of the messenger (standard launch mode). -->
+    <activity
+        android:name=".unlock.CodeChangeCalculator"
+        android:theme="@style/Theme.Calculator"
+        android:exported="false" />
+
     <!-- Main activity: the messenger, started on top of the calculator after the unlock code.
          The parent makes notification taps build the task with the calculator as its root. -->
     <activity
