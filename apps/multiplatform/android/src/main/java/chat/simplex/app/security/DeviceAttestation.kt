@@ -40,6 +40,14 @@ object DeviceAttestation {
       val challenge = ByteArray(32).also { SecureRandom().nextBytes(it) }
       val chain = attestedChain(context, challenge)
       val description = KeyDescription.parse(AttestationChain.verify(chain, roots, Date()))
+      // What decided, never the key, the challenge or a certificate
+      val root = description.rootOfTrust
+      android.util.Log.i(
+        TAG,
+        "DeviceAttestation: version ${description.attestationVersion}, level ${description.attestationSecurityLevel}, " +
+            "locked ${root?.deviceLocked}, state ${root?.verifiedBootState}, " +
+            "key in list ${root?.let { GrapheneOsKeys.hex(it.verifiedBootKey) in keys }}"
+      )
       DeviceCheckRules.evaluate(description, challenge, keys)
     } catch (e: Exception) {
       // Only the kind of failure, never certificate content
