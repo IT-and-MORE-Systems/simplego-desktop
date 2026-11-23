@@ -36,13 +36,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import chat.simplex.common.AppLock
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.*
-import chat.simplex.common.views.usersettings.SettingsView
+import chat.simplex.common.views.usersettings.SimpleGoSettingsNav
 import chat.simplex.common.views.usersettings.UserProfileView
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
@@ -109,9 +108,11 @@ fun SimpleGoMenuBoard(shown: Boolean, bottomInset: Dp, openBoard: (GoBoard) -> U
       Triple(SentinelIcons.Person, stringResource(MR.strings.sx_start_address)) { close(); showAddressView(chatModel) },
       Triple(SentinelIcons.Archive, stringResource(MR.strings.sx_start_archive)) { close(); showArchivedContactsView(chatModel) },
       Triple(SentinelIcons.Lists, stringResource(MR.strings.sx_start_lists)) { close(); showListsView() },
+      // The SimpleGo settings replace the upstream settings page on Android (B14)
       Triple(SentinelIcons.Settings, stringResource(MR.strings.sx_start_settings)) {
         close()
-        ModalManager.start.showModalCloseable(cardScreen = true) { closeModal -> SettingsView(chatModel, AppLock::setPerformLA, closeModal) }
+        SimpleGoSettingsNav.reset()
+        openBoard(GoBoard.SETTINGS)
       },
     )
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

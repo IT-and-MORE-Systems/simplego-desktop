@@ -11,6 +11,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +36,8 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.ConnectOnboardingView
 import chat.simplex.common.views.newchat.shouldShowOnboarding
+import chat.simplex.common.views.usersettings.SimpleGoSettingsBoard
+import chat.simplex.common.views.usersettings.SimpleGoSettingsNav
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.delay
@@ -42,7 +45,7 @@ import kotlinx.coroutines.flow.filter
 import kotlin.math.roundToInt
 
 /** The boards that open over the main screen; the menu board is separate, it can stay open below them. */
-enum class GoBoard { NONE, SEARCH, SCAN, LINK, SECURITY }
+enum class GoBoard { NONE, SEARCH, SCAN, LINK, SECURITY, SETTINGS }
 
 /**
  * SimpleGo: the main screen of the approved design (Main.dc.html) on Android. The chat list with
@@ -55,11 +58,13 @@ enum class GoBoard { NONE, SEARCH, SCAN, LINK, SECURITY }
 fun SentinelChatListScreen(listState: LazyListState) {
   val palette = sentinelPalette()
   val menuOpen = remember { mutableStateOf(false) }
-  val board = remember { mutableStateOf(GoBoard.NONE) }
+  // Saveable: a change of the app language in the settings recreates the activity
+  val board = rememberSaveable { mutableStateOf(GoBoard.NONE) }
   val toast = remember { SimpleGoToastState() }
   val bottomInset = simpleGoBottomInset()
 
-  if (board.value != GoBoard.NONE) BackHandler { board.value = GoBoard.NONE }
+  if (board.value == GoBoard.SETTINGS) BackHandler { if (!SimpleGoSettingsNav.back()) board.value = GoBoard.NONE }
+  else if (board.value != GoBoard.NONE) BackHandler { board.value = GoBoard.NONE }
   else if (menuOpen.value) BackHandler { menuOpen.value = false }
   // A screen opened from the menu (upstream screens) covers everything: the menu closes below it
   LaunchedEffect(Unit) {
@@ -71,16 +76,18 @@ fun SentinelChatListScreen(listState: LazyListState) {
   BoxWithConstraints(Modifier.fillMaxSize().background(palette.background)) {
     val height = maxHeight
     val sec = board.value == GoBoard.SECURITY
-    val listY by animateDpAsState(if (menuOpen.value || sec) -height else 0.dp, SimpleGo.stage(), label = "listY")
+    val settings = board.value == GoBoard.SETTINGS
+    val listY by animateDpAsState(if (menuOpen.value || sec || settings) -height else 0.dp, SimpleGo.stage(), label = "listY")
     val menuY by animateDpAsState(
       when {
-        sec && menuOpen.value -> -height
+        (sec || settings) && menuOpen.value -> -height
         menuOpen.value -> 0.dp
         else -> height
       },
       SimpleGo.stage(), label = "menuY"
     )
     val secY by animateDpAsState(if (sec) 0.dp else height, SimpleGo.stage(), label = "secY")
+    val settingsY by animateDpAsState(if (settings) 0.dp else height, SimpleGo.stage(), label = "settingsY")
     val density = LocalDensity.current
 
     // The chat list
@@ -102,6 +109,10 @@ fun SentinelChatListScreen(listState: LazyListState) {
     Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { secY.roundToPx() }) }) {
       if (secY < height) SimpleGoSecurityBoard(shown = sec, bottomInset = bottomInset)
     }
+    // The SimpleGo settings
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { settingsY.roundToPx() }) }) {
+      if (settingsY < height) SimpleGoSettingsBoard(shown = settings, bottomInset = bottomInset)
+    }
     // Search, scanner and one-time link open as a circle from the button
     SimpleGoRevealBoard(board.value == GoBoard.SEARCH, GoReveal.CENTRE, bottomInset) {
       SimpleGoSearchBoard(shown = it, bottomInset = bottomInset)
@@ -121,7 +132,7 @@ fun SentinelChatListScreen(listState: LazyListState) {
     ) { action ->
       when (action) {
         GoAction.TOGGLE_MENU -> menuOpen.value = !menuOpen.value
-        GoAction.CLOSE_BOARD -> board.value = GoBoard.NONE
+        GoAction.CLOSE_BOARD -> if (!(board.value == GoBoard.SETTINGS && SimpleGoSettingsNav.back())) board.value = GoBoard.NONE
         GoAction.LOCK -> {
           menuOpen.value = false
           board.value = GoBoard.NONE
