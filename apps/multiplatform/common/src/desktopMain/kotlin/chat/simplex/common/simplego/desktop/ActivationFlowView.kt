@@ -70,11 +70,60 @@ object ActivationPanel {
 }
 
 /**
- * `makeStars()` of the design file: 26 mirrored pairs in its 1280 x 800 frame, each at 0.6 of the
- * shared star field's opacity (0.18 to 0.36), without glow and without movement.
+ * The quiet star field over the whole window. The window is cut into tiles of 1280 x 800 around its
+ * centre: a column of two mirrored 640 wide halves and a row per 800. Each tile holds `makeStars()`
+ * of the design file, 26 mirrored pairs at 0.6 of the shared star field's opacity (0.18 to 0.36),
+ * with its own seed; the centre tile is the design frame itself (seed 20261121). The innermost
+ * column keeps the file's 620 for the half, so the quiet strip on the middle line runs from top to
+ * bottom; the outer columns use the full 640. A star keeps its place relative to the window centre,
+ * so a resize only shows or hides tiles at the edges and nothing reshuffles.
  */
-private val STARS = SgStars.make(pairs = 26, height = 800.0).map {
-  SgStar(it.left, it.top, it.size, (round(it.opacity * 0.6 * 100) / 100).toFloat())
+object ActivationStars {
+  const val TILE_WIDTH = 1280f
+  const val TILE_HEIGHT = 800f
+  const val HALF = 640f
+  const val PAIRS = 26
+  const val DESIGN_SEED = 20261121L
+
+  /** The seed of the tile in [column] (0 at the middle line, growing outwards) and [row] (0 in the middle). */
+  fun seed(column: Int, row: Int): Long {
+    if (column == 0 && row == 0) return DESIGN_SEED
+    var h = DESIGN_SEED + column * 73856093L + row * 19349663L
+    h = (h xor (h ushr 13)) * 1274126177L
+    h = h xor (h ushr 16)
+    return Math.floorMod(h, 2147483648L)
+  }
+
+  /**
+   * The stars of one tile, their left and top in dp from the window centre: the left star of each
+   * pair [column] halves to the left of the middle line, its mirror as far to the right.
+   */
+  fun tile(column: Int, row: Int): List<SgStar> {
+    val half = if (column == 0) 620.0 else HALF.toDouble()
+    val stars = SgStars.make(seed = seed(column, row), pairs = PAIRS, halfWidth = half, height = TILE_HEIGHT.toDouble(), frameWidth = TILE_WIDTH.toDouble())
+    val dy = -TILE_HEIGHT / 2 + row * TILE_HEIGHT
+    return stars.mapIndexed { i, it ->
+      val dx = -TILE_WIDTH / 2 + (if (i % 2 == 0) -column else column) * HALF
+      SgStar(it.left + dx, it.top + dy, it.size, (round(it.opacity * 0.6 * 100) / 100).toFloat())
+    }
+  }
+
+  /** The columns (0 until the first value) and rows (the range) that cover a window of [width] x [height] dp. */
+  fun cover(width: Float, height: Float): Pair<Int, IntRange> {
+    val columns = kotlin.math.ceil(width / 2 / HALF).toInt().coerceAtLeast(1)
+    val rows = kotlin.math.ceil((height / 2 - TILE_HEIGHT / 2) / TILE_HEIGHT).toInt().coerceAtLeast(0)
+    return columns to -rows..rows
+  }
+
+  /** Every star of a window of [width] x [height] dp, left and top in dp from the window's top left corner. */
+  fun window(width: Float, height: Float, tiles: (Int, Int) -> List<SgStar> = ::tile): List<SgStar> {
+    val (columns, rows) = cover(width, height)
+    val out = ArrayList<SgStar>()
+    for (row in rows) for (column in 0 until columns) {
+      for (st in tiles(column, row)) out += SgStar(st.left + width / 2, st.top + height / 2, st.size, st.opacity)
+    }
+    return out
+  }
 }
 
 private val LocalLanguage = staticCompositionLocalOf { "de" }
@@ -178,15 +227,17 @@ fun ActivationFlowView(
   }
 }
 
-/** `.stars`: the design frame of 1280 x 800 centred in the window, each star a plain `#F7E7A6` disc. */
+/** `.stars` over the whole window ([ActivationStars]), each star a plain `#F7E7A6` disc. */
 @Composable
 private fun StarField() {
+  val tiles = remember { HashMap<Pair<Int, Int>, List<SgStar>>() }
   Canvas(Modifier.fillMaxSize()) {
     val k = density
-    val ox = (size.width - 1280f * k) / 2f
-    val oy = (size.height - 800f * k) / 2f
-    for (st in STARS) {
-      val c = Offset(ox + (st.left + st.size / 2f) * k, oy + (st.top + st.size / 2f) * k)
+    val stars = ActivationStars.window(size.width / k, size.height / k) { column, row ->
+      tiles.getOrPut(column to row) { ActivationStars.tile(column, row) }
+    }
+    for (st in stars) {
+      val c = Offset((st.left + st.size / 2f) * k, (st.top + st.size / 2f) * k)
       drawCircle(C.goldPale, radius = st.size / 2f * k, center = c, alpha = st.opacity)
     }
   }
