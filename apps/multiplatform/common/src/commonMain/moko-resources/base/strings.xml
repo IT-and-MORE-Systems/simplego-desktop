@@ -974,7 +974,7 @@
   <string name="create_chat_profile">Create chat profile</string>
   <string name="database_passphrase_and_export">Database passphrase &amp; export</string>
   <string name="about_simplex_chat">About SimpleGo</string>
-  <string name="about_app_license_notice">SimpleGo is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0). The complete source code of this app is available from your SimpleGo administrator.</string>
+  <string name="about_app_license_notice">SimpleGo is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0).\nThe complete source code of this app is available from your SimpleGo administrator.</string>
   <string name="about_app_third_party_notice">Calculator icon and name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
   <string name="how_to_use_simplex_chat">How to use it</string>
   <string name="markdown_help">Markdown help</string>
@@ -3068,4 +3068,45 @@
   <string name="sx_security_device_unlocked">Bootloader unlocked</string>
   <string name="sx_security_device_not_grapheneos">Not official GrapheneOS</string>
   <string name="sx_security_device_not_checkable">Cannot be checked</string>
+  <string name="sx_settings_edit_profile">Edit profile</string>
+  <string name="sx_settings_section_connection">CONNECTION</string>
+  <string name="sx_settings_section_security">SECURITY</string>
+  <string name="sx_settings_section_notifications">NOTIFICATIONS</string>
+  <string name="sx_settings_section_display">APPEARANCE</string>
+  <string name="sx_settings_section_about">ABOUT</string>
+  <string name="sx_settings_tor">Tor</string>
+  <string name="sx_settings_tor_connected">Connected</string>
+  <string name="sx_settings_tor_no_connection">No connection</string>
+  <string name="sx_settings_tor_only">Tor only</string>
+  <string name="sx_settings_lock_immediately">Immediately</string>
+  <string name="sx_settings_change_code">Change calculator code</string>
+  <string name="sx_settings_display">Display</string>
+  <string name="sx_settings_display_calculator_only">Calculator only</string>
+  <string name="sx_settings_theme">Theme</string>
+  <string name="sx_settings_theme_system">Like the phone</string>
+  <string name="sx_settings_theme_light">Light</string>
+  <string name="sx_settings_theme_dark">Dark</string>
+  <string name="sx_settings_language">Language</string>
+  <string name="sx_settings_about">About SimpleGo</string>
+  <string name="sx_settings_tor_status">Status</string>
+  <string name="sx_settings_tor_service">Tor service</string>
+  <string name="sx_settings_tor_hint">Bridges and new connections\nare set up in Orbot.</string>
+  <string name="sx_settings_tor_check">Check connection</string>
+  <string name="sx_settings_about_version">Version</string>
+  <string name="sx_settings_about_base">Based on</string>
+  <string name="sx_settings_about_license">License</string>
+  <string name="sx_settings_back">Back</string>
+  <string name="sx_settings_close_sheet">Close selection</string>
+  <string name="sx_code_change_title">Change calculator code</string>
+  <string name="sx_code_change_text">First confirm your current code.\nThen choose a new one.</string>
+  <string name="sx_code_change_step1">Enter your current code</string>
+  <string name="sx_code_change_step1_text">In the calculator, then press =.</string>
+  <string name="sx_code_change_step2">Choose a new calculation</string>
+  <string name="sx_code_change_step2_text">Safest: 6 digits per number.</string>
+  <string name="sx_code_change_step3">Confirm it once more</string>
+  <string name="sx_code_change_step3_text">The same calculation, then = again.</string>
+  <string name="sx_code_change_open">Open calculator</string>
+  <string name="sx_code_change_done_title">New code set</string>
+  <string name="sx_code_change_done_text">The old code no longer works.\nYour new calculation opens the messenger.</string>
+  <string name="sx_code_change_done">Done</string>
 </resources>

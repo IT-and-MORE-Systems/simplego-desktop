@@ -314,7 +314,7 @@
     <string name="your_simplex_contact_address">Ihre SimpleGo Adresse</string>
     <string name="database_passphrase_and_export">Datenbank-Passwort und -Export</string>
     <string name="about_simplex_chat">Über SimpleGo</string>
-    <string name="about_app_license_notice">SimpleGo basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0). Den vollständigen Quellcode dieser App erhalten Sie von Ihrem SimpleGo Administrator.</string>
+    <string name="about_app_license_notice">SimpleGo basiert auf SimpleX Chat und steht unter der GNU Affero General Public License Version 3 (AGPL-3.0).\nDen vollständigen Quellcode dieser App erhalten Sie von Ihrem SimpleGo Administrator.</string>
     <string name="about_app_third_party_notice">Rechner-Symbol und -Name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
     <string name="how_to_use_simplex_chat">Wie man SimpleGo nutzt</string>
     <string name="markdown_help">Markdown-Hilfe</string>
@@ -2839,4 +2839,45 @@
     <string name="sx_security_device_unlocked">Bootloader offen</string>
     <string name="sx_security_device_not_grapheneos">Kein offizielles GrapheneOS</string>
     <string name="sx_security_device_not_checkable">Nicht prüfbar</string>
+    <string name="sx_settings_edit_profile">Profil bearbeiten</string>
+    <string name="sx_settings_section_connection">VERBINDUNG</string>
+    <string name="sx_settings_section_security">SICHERHEIT</string>
+    <string name="sx_settings_section_notifications">MITTEILUNGEN</string>
+    <string name="sx_settings_section_display">DARSTELLUNG</string>
+    <string name="sx_settings_section_about">ÜBER</string>
+    <string name="sx_settings_tor">Tor</string>
+    <string name="sx_settings_tor_connected">Verbunden</string>
+    <string name="sx_settings_tor_no_connection">Keine Verbindung</string>
+    <string name="sx_settings_tor_only">Nur Tor</string>
+    <string name="sx_settings_lock_immediately">Sofort</string>
+    <string name="sx_settings_change_code">Rechnercode ändern</string>
+    <string name="sx_settings_display">Anzeige</string>
+    <string name="sx_settings_display_calculator_only">Nur Rechner</string>
+    <string name="sx_settings_theme">Design</string>
+    <string name="sx_settings_theme_system">Wie das Telefon</string>
+    <string name="sx_settings_theme_light">Hell</string>
+    <string name="sx_settings_theme_dark">Dunkel</string>
+    <string name="sx_settings_language">Sprache</string>
+    <string name="sx_settings_about">Über SimpleGo</string>
+    <string name="sx_settings_tor_status">Status</string>
+    <string name="sx_settings_tor_service">Tor-Dienst</string>
+    <string name="sx_settings_tor_hint">Brücken und neue Verbindungen\nrichten Sie in Orbot ein.</string>
+    <string name="sx_settings_tor_check">Verbindung prüfen</string>
+    <string name="sx_settings_about_version">Version</string>
+    <string name="sx_settings_about_base">Grundlage</string>
+    <string name="sx_settings_about_license">Lizenz</string>
+    <string name="sx_settings_back">Zurück</string>
+    <string name="sx_settings_close_sheet">Auswahl schließen</string>
+    <string name="sx_code_change_title">Rechnercode ändern</string>
+    <string name="sx_code_change_text">Zuerst bestätigen Sie Ihren jetzigen Code.\nDann legen Sie einen neuen fest.</string>
+    <string name="sx_code_change_step1">Jetzigen Code eingeben</string>
+    <string name="sx_code_change_step1_text">Im Rechner, dann = drücken.</string>
+    <string name="sx_code_change_step2">Neue Rechnung festlegen</string>
+    <string name="sx_code_change_step2_text">Am sichersten 6 Ziffern pro Zahl.</string>
+    <string name="sx_code_change_step3">Noch einmal bestätigen</string>
+    <string name="sx_code_change_step3_text">Dieselbe Rechnung, dann wieder =.</string>
+    <string name="sx_code_change_open">Rechner öffnen</string>
+    <string name="sx_code_change_done_title">Neuer Code festgelegt</string>
+    <string name="sx_code_change_done_text">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
+    <string name="sx_code_change_done">Fertig</string>
 </resources>
