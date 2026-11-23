@@ -36,7 +36,7 @@ object BuiltInServers {
   // XFTP servers keep its default there
   private val XFTP_ROLES = ServerRolesOverride(storage = true)
 
-  private const val PREFS = "sentinelx"
+  internal const val PREFS = "sentinelx"
   private const val PREF_HASH = "builtInServersHash"
 
   private val mutex = Mutex()

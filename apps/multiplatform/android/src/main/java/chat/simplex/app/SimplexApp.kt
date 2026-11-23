@@ -21,6 +21,7 @@ import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
 import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.app.servers.FailServerCheck
+import chat.simplex.app.servers.NetworkModeApply
 import chat.simplex.app.support.SupportContact
 import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.unlock.Unlock
@@ -202,8 +203,9 @@ class SimplexApp: Application(), LifecycleEventObserver {
       override fun showMessage(title: String, text: String) = NtfManager.showMessage(title, text)
     }
     // SENTINEL X: on every start of the chat, exactly the built-in servers before anything else
-    // (the test switch of debug and staging builds fails the check without touching any server)
-    SentinelChatStart.serversInUse = { !FailServerCheck.on && BuiltInServers.ensureApplied() }
+    // (the test switch of debug and staging builds fails the check without touching any server),
+    // then the stored network mode
+    SentinelChatStart.serversInUse = { !FailServerCheck.on && BuiltInServers.ensureApplied() && NetworkModeApply.ensureApplied() }
     // SENTINEL X: the double tap on Start locks as leaving the app does
     SentinelLock.lockNow = { Unlock.lock() }
     platform = object : PlatformInterface {
