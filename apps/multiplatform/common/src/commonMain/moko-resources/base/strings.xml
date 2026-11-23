@@ -2784,10 +2784,10 @@
   <string name="close_behavior_dialog_text">If you choose Close, messages won\'t be received.\nYou can change it later in Appearance settings.</string>
   <string name="close_behavior_dialog_close">Close the app</string>
   <string name="close_behavior_dialog_minimize">Minimize to tray</string>
-  <string name="tray_show">Show SimpleX</string>
-  <string name="tray_quit">Quit SimpleX</string>
-  <string name="tray_tooltip">SimpleX</string>
-  <string name="tray_tooltip_unread">SimpleX: %d unread</string>
+  <string name="tray_show">Show SimpleGo</string>
+  <string name="tray_quit">Quit SimpleGo</string>
+  <string name="tray_tooltip">SimpleGo</string>
+  <string name="tray_tooltip_unread">SimpleGo: %d unread</string>
   <string name="appearance_minimize_to_tray">Close to tray</string>
   <string name="appearance_minimize_to_tray_desc">Runs in background to receive messages</string>
   <string name="badges_level_supporter_file_size">Files up to 2 GB</string>
