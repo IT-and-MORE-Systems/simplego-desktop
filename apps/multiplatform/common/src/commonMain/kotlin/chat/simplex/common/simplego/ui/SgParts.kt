@@ -128,7 +128,8 @@ fun SgDrawnRing(modifier: Modifier = Modifier, durationMs: Int = 1400) {
  * rgba(212,175,55,.22)` and the inner top highlight `rgba(255,243,196,.6)`. Disabled: `#161618`,
  * label `#5C5C62`, no shadow. Pressed: scale [pressScale] in 200 ms with the overshooting curve
  * (the activation: 0.97, also when disabled; the settings page: 0.96, not when disabled).
- * [labelModifier] is the plate label's motion ([sgPlateLabel]).
+ * [labelModifier] is the plate label's motion ([sgPlateLabel]). [height], [labelSize] and [glow]
+ * (the outer gold shadow) are for the desktop activation's smaller plate without glow.
  */
 @Composable
 fun ContinuePlate(
@@ -141,6 +142,9 @@ fun ContinuePlate(
   leading: (@Composable () -> Unit)? = null,
   pressScale: Float = 0.97f,
   pressWhenDisabled: Boolean = true,
+  height: Dp = 58.dp,
+  labelSize: Int = 17,
+  glow: Boolean = true,
 ) {
   val interaction = remember { MutableInteractionSource() }
   val pressed by interaction.collectIsPressedAsState()
@@ -150,10 +154,10 @@ fun ContinuePlate(
   val shape = RoundedCornerShape(50)
   Box(
     modifier
-      .height(58.dp)
+      .height(height)
       .graphicsLayer { scaleX = scale; scaleY = scale }
   ) {
-    SgBoxShadow(shape, SgColors.rgba(212, 175, 55, .22f), offsetY = 8.dp, blur = 24.dp, alpha = { shadow })
+    if (glow) SgBoxShadow(shape, SgColors.rgba(212, 175, 55, .22f), offsetY = 8.dp, blur = 24.dp, alpha = { shadow })
     Row(
       Modifier
         .matchParentSize()
@@ -180,17 +184,17 @@ fun ContinuePlate(
     ) {
       leading?.invoke()
       Box(Modifier.height(24.dp).clip(RectangleShape), contentAlignment = Alignment.Center) {
-        Text(label, style = SgType.inter(17, 22, FontWeight.SemiBold, fg, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false, modifier = labelModifier)
+        Text(label, style = SgType.inter(labelSize, 22, FontWeight.SemiBold, fg, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false, modifier = labelModifier)
       }
       if (arrow) SgIconView(SgIcons.arrow, 18.dp, fg, 2.4f, labelModifier)
     }
   }
 }
 
-/** The DE/EN pill of the header: `#161618`, 3 px padding, buttons 30 px high, Inter 12 weight 700. */
+/** The DE/EN pill of the header: [background] (`#161618`), 3 px padding, buttons 30 px high, Inter 12 weight 700. */
 @Composable
-fun LanguagePill(language: String, setLanguage: (String) -> Unit, modifier: Modifier = Modifier) {
-  Row(modifier.clip(CircleShape).background(SgColors.surface).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+fun LanguagePill(language: String, setLanguage: (String) -> Unit, modifier: Modifier = Modifier, background: Color = SgColors.surface) {
+  Row(modifier.clip(CircleShape).background(background).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
     for ((code, text) in listOf("de" to "DE", "en" to "EN")) {
       val selected = language == code
       Box(
@@ -230,7 +234,7 @@ fun BackChevron(visible: Boolean, label: String, onClick: () -> Unit, modifier: 
 }
 
 /**
- * The pill field: `#161618`, 2 px border in [borderColor] (changing in 200 ms), padding 0 18 px,
+ * The pill field: [background] (`#161618`), 2 px border in [borderColor] (changing in 200 ms), padding 0 18 px,
  * the text centred, the caret gold. The text keeps its cursor at the end, so formatting while
  * typing cannot move it.
  */
@@ -245,6 +249,7 @@ fun PillField(
   label: String,
   modifier: Modifier = Modifier,
   focus: FocusRequester = remember { FocusRequester() },
+  background: Color = SgColors.surface,
 ) {
   val border by animateColorAsState(borderColor, tween(200, easing = SgEasing.Ease))
   val shape = RoundedCornerShape(50)
@@ -261,7 +266,7 @@ fun PillField(
       .focusRequester(focus)
       .semantics { contentDescription = label }
       .clip(shape)
-      .background(SgColors.surface)
+      .background(background)
       .drawBehind {
         val w = 2.dp.toPx()
         drawRoundRect(border, topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = androidx.compose.ui.geometry.CornerRadius((size.height - w) / 2), style = Stroke(w))
@@ -275,14 +280,14 @@ fun PillField(
   )
 }
 
-/** A card: radius [radius], `#161618`, no frame (or a 2 px [frame] that carries meaning). */
+/** A card: radius [radius], [background] (`#161618`), no frame (or a 2 px [frame] that carries meaning). */
 @Composable
-fun SgCard(modifier: Modifier = Modifier, radius: Dp = 18.dp, frame: Color? = null, content: @Composable ColumnScope.() -> Unit) {
+fun SgCard(modifier: Modifier = Modifier, radius: Dp = 18.dp, frame: Color? = null, background: Color = SgColors.surface, content: @Composable ColumnScope.() -> Unit) {
   val shape = RoundedCornerShape(radius)
   Column(
     modifier
       .clip(shape)
-      .background(SgColors.surface)
+      .background(background)
       .then(
         if (frame == null) Modifier else Modifier.drawBehind {
           val w = 2.dp.toPx()
