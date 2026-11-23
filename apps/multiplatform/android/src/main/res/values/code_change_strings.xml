@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The calculator in the code change mode of the SimpleGo settings (Rechnercode.dc.html). -->
+<resources>
+    <string name="code_change_back">Back</string>
+    <string name="code_change_step">STEP %1$d OF 3</string>
+    <string name="code_change_title_current">Current code</string>
+    <string name="code_change_title_new">New code</string>
+    <string name="code_change_title_confirm">Confirm code</string>
+    <string name="code_change_hint_current">Type your current code, then =</string>
+    <string name="code_change_hint_new">Type your new calculation, then =</string>
+    <string name="code_change_hint_confirm">The same calculation again, then =</string>
+    <string name="code_change_hint_hidden">Your new code is not shown.</string>
+    <string name="code_change_wrong">That is not your current code.\nPlease try again.</string>
+    <string name="code_change_same">That is your current code.\nPlease choose a new one.</string>
+    <string name="code_change_mismatch">The codes do not match.\nPlease try again.</string>
+    <string name="code_change_invalid">Please enter a calculation: number, sign, number.</string>
+    <string name="code_change_activation">That is the activation code.\nPlease choose your own calculation.</string>
+    <string name="code_change_flash_set">Set</string>
+    <string name="code_change_flash_confirmed">Confirmed</string>
+    <string name="code_change_weak_title">Your code is short</string>
+    <string name="code_change_weak_text">Short codes are easier to guess.\nSafest are 6 digits per number.</string>
+    <string name="code_change_weak_longer">Choose a longer code</string>
+    <string name="code_change_weak_keep">Use this code anyway</string>
+</resources>
