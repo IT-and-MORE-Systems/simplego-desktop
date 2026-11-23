@@ -82,6 +82,38 @@ object CalculatorNotification {
       .setGroupSummary(true)
       .build()
 
+  /**
+   * The notifications check of the security centre: builds a message notification and the
+   * summary of its group as the app shows them, without showing them, and checks that both show
+   * only the calculator, on the lock screen too.
+   */
+  fun probe(context: Context): Boolean {
+    val title = title(context)
+    val intent = openApp(context)
+    return listOf(message(context, intent).build(), messageSummary(context, intent)).all { showsOnlyCalculator(it, title) }
+  }
+
+  /** [n] and its public version show [title] and nothing else: no text, picture, person, count or action. */
+  fun showsOnlyCalculator(n: Notification, title: String): Boolean {
+    val public = n.publicVersion ?: return false
+    return n.visibility == Notification.VISIBILITY_PUBLIC && onlyTitle(n, title) && onlyTitle(public, title)
+  }
+
+  private val CONTENT_EXTRAS = listOf(
+    Notification.EXTRA_TEXT, Notification.EXTRA_SUB_TEXT, Notification.EXTRA_BIG_TEXT, Notification.EXTRA_INFO_TEXT,
+    Notification.EXTRA_SUMMARY_TEXT, Notification.EXTRA_TEXT_LINES, Notification.EXTRA_MESSAGES, Notification.EXTRA_TITLE_BIG,
+    Notification.EXTRA_PEOPLE_LIST, Notification.EXTRA_PICTURE, Notification.EXTRA_LARGE_ICON, Notification.EXTRA_LARGE_ICON_BIG,
+    Notification.EXTRA_CONVERSATION_TITLE, Notification.EXTRA_TEMPLATE
+  )
+
+  private fun onlyTitle(n: Notification, title: String): Boolean {
+    val extras = n.extras
+    @Suppress("DEPRECATION")
+    val content = CONTENT_EXTRAS.any { extras.get(it) != null }
+    return extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() == title && !content &&
+        n.actions.isNullOrEmpty() && n.getLargeIcon() == null && n.tickerText == null && n.number == 0
+  }
+
   /** A database problem found by the background service: title and icon, silent, without time. */
   fun databaseProblem(context: Context, contentIntent: PendingIntent): Notification =
     builder(context, SimplexService.NOTIFICATION_CHANNEL_ID, contentIntent)

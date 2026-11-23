@@ -23,6 +23,7 @@ import chat.simplex.app.setup.SetupSession
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.common.model.ChatModel
 import chat.simplex.common.model.SentinelServerCheck
+import chat.simplex.common.model.SimpleGoSecurityCentre
 import chat.simplex.common.platform.ForResultLaunch
 import chat.simplex.common.views.helpers.AlertManager
 import chat.simplex.common.views.helpers.ModalManager
@@ -63,6 +64,15 @@ object Unlock {
   // The calculator while it is in front, for the cancel action of the setup banner
   private var resumedCalculator: WeakReference<Activity>? = null
 
+  // The lock on leaving the app (activity callbacks and the process lifecycle) and on screen off
+  @Volatile
+  private var onLeaveInstalled = false
+  @Volatile
+  private var onScreenOffInstalled = false
+
+  /** Both parts of the lock are registered; read by the security centre. */
+  val installed: Boolean get() = onLeaveInstalled && onScreenOffInstalled
+
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, UNLOCK_CODE_FILE), KeystoreRecordCipher(app))
     hook = UnlockHook(app, store, Activation.store(app), ::openMessenger, ::startSetup, ::setupCodeEntered, ::returnToSetup)
@@ -97,12 +107,14 @@ object Unlock {
         else -> {}
       }
     })
+    onLeaveInstalled = true
     // Screen off locks without exception
     ContextCompat.registerReceiver(app, object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_SCREEN_OFF) lock()
       }
     }, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
+    onScreenOffInstalled = true
   }
 
   /**
@@ -115,6 +127,8 @@ object Unlock {
     if (::hook.isInitialized) hook.clear()
     // A setup in progress is dropped; it starts again from the activation code
     SetupSession.clear()
+    // The results of the security centre are for this unlock only
+    SimpleGoSecurityCentre.clear()
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }

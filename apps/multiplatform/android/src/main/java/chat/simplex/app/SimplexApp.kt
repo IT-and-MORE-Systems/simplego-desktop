@@ -19,6 +19,8 @@ import androidx.lifecycle.*
 import androidx.work.*
 import chat.simplex.app.MainActivity.Companion.OLD_ANDROID_UI_FLAGS
 import chat.simplex.app.model.NtfManager
+import chat.simplex.app.notifications.CalculatorNotification
+import chat.simplex.app.security.DeviceAttestation
 import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.app.servers.FailServerCheck
 import chat.simplex.app.servers.NetworkModeApply
@@ -33,6 +35,7 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.database.deleteOldChatArchive
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.OnboardingStage
+import chat.simplex.common.views.usersettings.SimpleGoNotificationsSetting
 import com.jakewharton.processphoenix.ProcessPhoenix
 import kotlinx.coroutines.*
 import java.io.*
@@ -206,6 +209,17 @@ class SimplexApp: Application(), LifecycleEventObserver {
     // (the test switch of debug and staging builds fails the check without touching any server),
     // then the stored network mode
     SentinelChatStart.serversInUse = { !FailServerCheck.on && BuiltInServers.ensureApplied() && NetworkModeApply.ensureApplied() }
+    // SimpleGo: what the security centre reads from the phone
+    SimpleGoSecurityHooks.networkModeApplied = { NetworkModeApply.isApplied() }
+    SimpleGoSecurityHooks.lockInstalled = { Unlock.installed }
+    SimpleGoSecurityHooks.notifications = {
+      when {
+        !SimpleGoNotificationsSetting.isOn(context) -> NotificationsCheck.OFF
+        CalculatorNotification.probe(context) -> NotificationsCheck.CALCULATOR_ONLY
+        else -> NotificationsCheck.FAILED
+      }
+    }
+    SimpleGoSecurityHooks.device = { DeviceAttestation.check(context) }
     // SENTINEL X: the double tap on Start locks as leaving the app does
     SentinelLock.lockNow = { Unlock.lock() }
     platform = object : PlatformInterface {

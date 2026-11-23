@@ -12,8 +12,10 @@ import chat.simplex.app.R
 import chat.simplex.app.SimplexService
 import chat.simplex.app.model.NtfManager
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -104,5 +106,33 @@ class CalculatorNotificationTest {
     assertEquals("Hintergrund", CalculatorNotification.serviceChannel(app).name)
     assertEquals("Mitteilungen", CalculatorNotification.messageChannel(app).name)
     assertEquals(android.app.NotificationManager.IMPORTANCE_LOW, CalculatorNotification.serviceChannel(app).importance)
+  }
+
+  @Test
+  @Config(qualifiers = "de")
+  fun probeOfTheSecurityCentrePasses() {
+    assertTrue(CalculatorNotification.probe(context))
+    assertTrue(CalculatorNotification.probe(withAppLanguage("en")))
+  }
+
+  @Test
+  @Config(qualifiers = "de")
+  fun probeFindsContent() {
+    val title = CalculatorNotification.title(context)
+    val withText = CalculatorNotification.message(context, tap).setContentText("Hallo").build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(withText, title))
+    val withSender = CalculatorNotification.message(context, tap).setContentTitle("Anna").build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(withSender, title))
+    val withCount = CalculatorNotification.message(context, tap).setNumber(3).build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(withCount, title))
+    val withAction = CalculatorNotification.message(context, tap).addAction(0, "OK", tap).build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(withAction, title))
+    val noPublic = NotificationCompat.Builder(context, NtfManager.MessageChannel).setContentTitle(title)
+      .setSmallIcon(R.drawable.calc_notification_icon).setVisibility(NotificationCompat.VISIBILITY_PUBLIC).build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(noPublic, title))
+    val publicWithText = CalculatorNotification.message(context, tap)
+      .setPublicVersion(NotificationCompat.Builder(context, NtfManager.MessageChannel).setContentTitle(title).setContentText("Hallo").build()).build()
+    assertFalse(CalculatorNotification.showsOnlyCalculator(publicWithText, title))
+    assertTrue(CalculatorNotification.showsOnlyCalculator(CalculatorNotification.message(context, tap).build(), title))
   }
 }
