@@ -11,6 +11,7 @@ import chat.simplex.app.notifications.CalculatorNotification
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
+import chat.simplex.common.views.usersettings.SimpleGoNotificationsSetting
 import kotlinx.datetime.Clock
 import chat.simplex.res.*
 
@@ -69,6 +70,8 @@ object NtfManager {
 
   fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String? = null, actions: List<NotificationAction> = emptyList()) {
     if (!user.showNotifications) return
+    // SimpleGo: the notifications switch of the settings is off
+    if (!SimpleGoNotificationsSetting.isOn(context)) return
     Log.d(TAG, "notifyMessageReceived $chatId")
     val now = Clock.System.now().toEpochMilliseconds()
     val recentNotification = (now - prevNtfTime.getOrDefault(user.userId to chatId, 0) < msgNtfTimeoutMs)
@@ -90,6 +93,8 @@ object NtfManager {
   }
 
   fun showMessage(title: String, text: String) {
+    // SimpleGo: the notifications switch of the settings is off; the error is shown in the app
+    if (!SimpleGoNotificationsSetting.isOn(context)) return
     // SENTINEL X: only the calculator's name; the error itself is shown in the app
     val builder = CalculatorNotification.message(context, chatPendingIntent(ShowChatsAction, null, null))
       .setVibrate(null)
