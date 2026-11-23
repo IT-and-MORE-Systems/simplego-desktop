@@ -295,12 +295,16 @@ private val beamScale = listOf(
   SgKey(0.72f, 1f), SgKey(1f, 1f)
 )
 
-/** `.beam`: 2 high across the right half on its middle line (320 from the top), no glow, no bright points, no bloom. */
+/**
+ * `.beam`: 2 high on the right half's middle line (320 from the top), 352 wide with the content's
+ * 64 margin on each side, no glow, no bright points, no bloom.
+ */
 @Composable
 private fun BoxScope.Beam(cut: SgSceneCut<*>) {
   Box(
     Modifier
       .align(Alignment.CenterStart)
+      .padding(horizontal = 64.dp)
       .fillMaxWidth()
       .height(2.dp)
       .graphicsLayer {
