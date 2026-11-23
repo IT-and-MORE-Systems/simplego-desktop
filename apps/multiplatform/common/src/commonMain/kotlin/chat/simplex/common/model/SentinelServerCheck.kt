@@ -72,6 +72,14 @@ object SentinelServerCheck {
     }
   }
 
+  /**
+   * The alerts were removed without their dismiss action (AlertManager.hideAllAlerts, on lock):
+   * the message is no longer shown, so that a later [showMessage] shows it again.
+   */
+  fun messageCleared() {
+    messageQueued = false
+  }
+
   @Composable
   private fun RetryButton() {
     // A later start that passed the check (for example in the setup) makes a waiting message obsolete
