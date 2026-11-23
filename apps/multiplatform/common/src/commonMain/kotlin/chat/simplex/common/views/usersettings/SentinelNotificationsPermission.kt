@@ -8,3 +8,10 @@ import androidx.compose.runtime.Composable
  */
 @Composable
 expect fun NotificationsPermissionHint()
+
+/** SimpleGo: the notifications switch of the settings: whether it is on, and switching it. */
+class SimpleGoNotificationsSwitch(val on: Boolean, val set: (Boolean) -> Unit)
+
+/** The switch of the Android settings; the desktop has no such switch and stores nothing. */
+@Composable
+expect fun rememberSimpleGoNotificationsSwitch(): SimpleGoNotificationsSwitch

@@ -33,6 +33,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import chat.simplex.common.platform.Log
+import chat.simplex.common.platform.ntfManager
 import chat.simplex.common.platform.TAG
 import chat.simplex.common.platform.rememberLauncherForResult
 import chat.simplex.common.ui.theme.DEFAULT_PADDING
@@ -67,16 +68,7 @@ actual fun NotificationsPermissionHint() {
     lifecycleOwner.lifecycle.addObserver(observer)
     onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
   }
-  val settings = rememberLauncherForResult(ActivityResultContracts.StartActivityForResult()) {
-    allowed = notificationsAllowed(context)
-  }
-  val requestedAt = remember { longArrayOf(0) }
-  val request = rememberLauncherForResult(ActivityResultContracts.RequestPermission()) {
-    allowed = notificationsAllowed(context)
-    if (!allowed && SystemClock.elapsedRealtime() - requestedAt[0] < NO_DIALOG_MS) {
-      openNotificationSettings(context) { settings.launch(it) }
-    }
-  }
+  val allow = rememberAllowNotifications { allowed = notificationsAllowed(context) }
   if (allowed) return
 
   Column(
@@ -96,15 +88,7 @@ actual fun NotificationsPermissionHint() {
         .height(56.dp)
         .clip(RoundedCornerShape(16.dp))
         .background(SentinelGold)
-        .clickable(role = Role.Button) {
-          if (canAsk(context)) {
-            prefs(context).edit().putBoolean(PREF_ASKED, true).apply()
-            requestedAt[0] = SystemClock.elapsedRealtime()
-            request.launch(Manifest.permission.POST_NOTIFICATIONS)
-          } else {
-            openNotificationSettings(context) { settings.launch(it) }
-          }
-        },
+        .clickable(role = Role.Button) { allow() },
       contentAlignment = Alignment.Center
     ) {
       Text(
@@ -114,6 +98,67 @@ actual fun NotificationsPermissionHint() {
         fontWeight = FontWeight.SemiBold
       )
     }
+  }
+}
+
+/**
+ * The way of "Allow notifications": asks for the permission while Android still allows asking,
+ * otherwise opens the app's notification settings in Android, both launched for a result.
+ * [onResult] runs when the user comes back.
+ */
+@Composable
+private fun rememberAllowNotifications(onResult: () -> Unit): () -> Unit {
+  val context = LocalContext.current
+  val settings = rememberLauncherForResult(ActivityResultContracts.StartActivityForResult()) { onResult() }
+  val requestedAt = remember { longArrayOf(0) }
+  val request = rememberLauncherForResult(ActivityResultContracts.RequestPermission()) {
+    onResult()
+    if (!notificationsAllowed(context) && SystemClock.elapsedRealtime() - requestedAt[0] < NO_DIALOG_MS) {
+      openNotificationSettings(context) { settings.launch(it) }
+    }
+  }
+  return {
+    if (canAsk(context)) {
+      prefs(context).edit().putBoolean(PREF_ASKED, true).apply()
+      requestedAt[0] = SystemClock.elapsedRealtime()
+      request.launch(Manifest.permission.POST_NOTIFICATIONS)
+    } else {
+      openNotificationSettings(context) { settings.launch(it) }
+    }
+  }
+}
+
+/**
+ * SimpleGo: the notifications switch of the settings, stored with the other preferences of the
+ * app ("notificationsShown", default on). Off: the app shows no message notifications at all
+ * ([isOn] is read by the notification manager); the background delivery and the notification of
+ * the background service stay, Android needs it for the service. Muting per chat is unchanged.
+ */
+object SimpleGoNotificationsSetting {
+  private const val PREF_SHOWN = "notificationsShown"
+
+  fun isOn(context: Context): Boolean = prefs(context).getBoolean(PREF_SHOWN, true)
+
+  fun set(context: Context, on: Boolean) {
+    prefs(context).edit().putBoolean(PREF_SHOWN, on).apply()
+  }
+}
+
+/**
+ * Switched off, the notifications shown now are removed (Android keeps the one of the
+ * background service). Switched on while the app may not show notifications, the way of
+ * "Allow notifications" follows.
+ */
+@Composable
+actual fun rememberSimpleGoNotificationsSwitch(): SimpleGoNotificationsSwitch {
+  val context = LocalContext.current
+  var on by remember { mutableStateOf(SimpleGoNotificationsSetting.isOn(context)) }
+  val allow = rememberAllowNotifications {}
+  return SimpleGoNotificationsSwitch(on) { value ->
+    SimpleGoNotificationsSetting.set(context, value)
+    on = value
+    if (!value) ntfManager.cancelAllNotifications()
+    else if (!notificationsAllowed(context)) allow()
   }
 }
 
