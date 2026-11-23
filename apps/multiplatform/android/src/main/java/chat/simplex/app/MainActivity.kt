@@ -1,6 +1,7 @@
 package chat.simplex.app
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.*
 import android.view.View
@@ -92,6 +93,16 @@ class MainActivity: FragmentActivity() {
     if (!UnlockState.isUnlocked) {
       Unlock.showCalculator(this, null)
     }
+  }
+
+  // SENTINEL X: the activity is not recreated on a change of the system theme (configChanges
+  // "uiMode"), and Android hands it the configuration with the language of the phone. The app
+  // language of onCreate is applied again, to the activity and to androidAppContext; the theme
+  // changes without a recreate.
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    if (!UnlockState.isUnlocked) return
+    applyAppLocale(ChatModel.controller.appPrefs.appLanguage)
   }
 
   override fun onDestroy() {
