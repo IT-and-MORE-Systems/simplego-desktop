@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SimpleGo: the activation at first start; the T object of activation-desktop-v2.dc.html, named sg_act_ and its key (Briefing Desktop 09, section 4.9) -->
+    <!-- SimpleGo: the activation at first start; the T object of activation-desktop-v2.dc.html and v3, named sg_act_ and its key (Briefing Desktop 09, section 4.9) -->
     <string name="sg_act_back">Zurück</string>
     <string name="sg_act_lock">Von Ihrem Administrator festgelegt</string>
     <string name="sg_act_wb">Willkommen bei</string>
-    <string name="sg_act_w2">Mit Ihrer Aktivierungsdatei und dem Code von Ihrer Karte ist SimpleGo gleich bereit.</string>
+    <string name="sg_act_w2">Halten Sie Ihre Datei\nund Ihre Karte bereit.</string>
+    <string name="sg_act_w0">In drei Schritten bereit</string>
+    <string name="sg_act_wa">Ihre Aktivierungsdatei</string>
+    <string name="sg_act_wc">Der Code von Ihrer Karte</string>
+    <string name="sg_act_wn">Ihr Name für Ihre Kontakte</string>
+    <string name="sg_act_st">Schritt %d von 4</string>
     <string name="sg_act_f1">Ihre Aktivierungsdatei</string>
     <string name="sg_act_f2">Ziehen Sie die Datei hierher oder wählen Sie sie aus.</string>
     <string name="sg_act_f3">Datei hierher ziehen</string>

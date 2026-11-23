@@ -369,8 +369,21 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     }
   }
 
-  /** The back chevron is shown on steps 1 and 2 only. */
+  /** The back button is shown on steps 1 and 2 only. */
   fun backVisible(): Boolean = step in BACK_STEPS
+
+  /**
+   * The progress of the left half (`PROG` of `activation-desktop-v3.dc.html`): 0 on the welcome,
+   * which hides it, then the reached bar of 4. The activated step still counts as 2. The failed
+   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name.
+   */
+  fun progress(): Int = when (step) {
+    ActivationStep.WELCOME -> 0
+    ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED -> 1
+    ActivationStep.CODE, ActivationStep.ACTIVATED -> 2
+    ActivationStep.NAME, ActivationStep.APPLY_FAILED -> 3
+    ActivationStep.READY -> 4
+  }
 
   /** Step 1's ring draws itself while the file is checked; step 2's while the code is derived. */
   fun ringDrawing(): Boolean = (step == ActivationStep.CHECKING) || (step == ActivationStep.CODE && busy)

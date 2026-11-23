@@ -358,4 +358,45 @@ class ActivationFlowTest {
     f.retryApply()!!.join()
     assertFalse(f.isShown(hasProfile = true))
   }
+
+  @Test
+  fun theProgressAndTheBackButtonPerStep() = runBlocking {
+    val (f, env) = flow(activated = false)
+    fun check(step: ActivationStep, progress: Int, back: Boolean) {
+      assertEquals(step, f.step)
+      assertEquals(progress, f.progress(), "progress on $step")
+      assertEquals(back, f.backVisible(), "back on $step")
+    }
+    check(ActivationStep.WELCOME, 0, false)
+    f.begin()
+    check(ActivationStep.FILE, 1, true)
+    val checking = f.chooseFile("simplego-aktivierung.sxact", desktop.bytes)!!
+    check(ActivationStep.CHECKING, 1, true)
+    checking.join()
+    check(ActivationStep.CODE, 2, true)
+    f.onCodeChange(desktop.code!!)
+    f.activate()!!.join()
+    check(ActivationStep.ACTIVATED, 2, false)
+    f.continueAfterActivated()
+    check(ActivationStep.NAME, 3, false)
+    f.onNameChange("Ada")
+    f.startSimpleGo()!!.join()
+    check(ActivationStep.READY, 4, false)
+
+    val (r, _) = flow(activated = false)
+    r.begin()
+    r.chooseFile("forged.sxact", ByteArray(10))!!.join()
+    assertEquals(ActivationStep.REFUSED, r.step)
+    assertEquals(1, r.progress())
+    assertTrue(r.backVisible())
+
+    val (a, ae) = flow(activated = true)
+    ae.applies = false
+    a.onNameChange("Ada")
+    a.startSimpleGo()!!.join()
+    assertEquals(ActivationStep.APPLY_FAILED, a.step)
+    assertEquals(3, a.progress())
+    assertFalse(a.backVisible())
+    assertTrue(env.written.isNotEmpty())
+  }
 }

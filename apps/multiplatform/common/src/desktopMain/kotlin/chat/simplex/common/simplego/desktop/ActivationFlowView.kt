@@ -1,12 +1,16 @@
 package chat.simplex.common.simplego.desktop
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
@@ -38,21 +42,40 @@ import dev.icerock.moko.resources.StringResource
 import dev.icerock.moko.resources.compose.painterResource
 import java.io.File
 import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.min
+import kotlin.math.round
 
 private val C = SgColors
 private val S = MRdesktopMain.strings
 
-/** The design frame of `activation-desktop-v2.dc.html`: 1280 x 800, the core light 400 px. */
-private val FRAME = SgFrame(1280f, 800f, 400f)
+/** The colours of `activation-desktop-v3.dc.html` that the shared SimpleGo design does not have. */
+private val PANEL = Color(0xFF111113)
+private val CARD = Color(0xFF1A1A1D)
+private val BAR_OFF = Color(0xFF2A2A2E)
 
-/** `AU` of the design file: the light of each scene. The failed apply (scene 6) is built like step 1. */
-private val LIGHTS = listOf(
-  SgLight(0f, 150f, 520f, 0.9f, 210f, 1f), SgLight(190f, 190f, 420f, 0.8f, 250f, 0.5f), SgLight(150f, 170f, 440f, 0.8f, 200f, 0.7f),
-  SgLight(210f, 230f, 400f, 0.75f, 290f, 0.5f), SgLight(110f, 160f, 440f, 0.85f, 200f, 0.8f), SgLight(230f, 180f, 420f, 0.85f, 220f, 0.6f)
-)
-private val STARS = SgStars.make()
+/**
+ * The panel of `activation-desktop-v3.dc.html`: 960 x 640, centred, never larger. A window smaller
+ * than the panel plus [MARGIN] on each side scales the whole panel down uniformly.
+ */
+object ActivationPanel {
+  const val WIDTH = 960f
+  const val HEIGHT = 640f
+  const val HALF = 480f
+  const val MARGIN = 40f
 
-private fun stageScene(scene: Int) = if (scene == 6) 1 else scene
+  /** The scale of the panel in a window of [width] x [height] dp: 1, or less in a small window. */
+  fun scale(width: Float, height: Float): Float =
+    min(1f, min((width - 2 * MARGIN) / WIDTH, (height - 2 * MARGIN) / HEIGHT)).coerceAtLeast(0.1f)
+}
+
+/**
+ * `makeStars()` of the design file: 26 mirrored pairs in its 1280 x 800 frame, each at 0.6 of the
+ * shared star field's opacity (0.18 to 0.36), without glow and without movement.
+ */
+private val STARS = SgStars.make(pairs = 26, height = 800.0).map {
+  SgStar(it.left, it.top, it.size, (round(it.opacity * 0.6 * 100) / 100).toFloat())
+}
 
 private val LocalLanguage = staticCompositionLocalOf { "de" }
 
@@ -65,9 +88,11 @@ private fun t(res: StringResource): String {
 private fun body(color: Color = C.textSecondary) = SgType.inter(15, 22, color = color)
 
 /**
- * SimpleGo: the activation at first start as drawn in `activation-desktop-v2.dc.html` (Briefing
- * Desktop 09, section 4): the stage, the scene cut between the steps, the header with the language
- * pill and the back chevron, and the continue plate. It draws [flow]'s state and nothing else.
+ * SimpleGo: the activation at first start as drawn in `activation-desktop-v3.dc.html` (Briefing
+ * Desktop 10): the quiet star field, one centred panel of two halves, the left half with the mark,
+ * the wordmark, the progress and the language, the right half with the step, which changes by the
+ * scene cut inside that half only, the continue plate and the back button. It draws [flow]'s state
+ * and nothing else.
  */
 @Composable
 fun ActivationFlowView(
@@ -96,39 +121,56 @@ fun ActivationFlowView(
           } else false
         }
     ) {
-      val columnLeft = (maxWidth - COLUMN) / 2
-      SimpleGoStage(FRAME, LIGHTS[stageScene(cut.current)], -16f * stageScene(cut.current), STARS, cut)
-      SgScenePanes(cut) { s ->
-        Box(Modifier.fillMaxSize().padding(top = 112.dp, bottom = 168.dp), contentAlignment = Alignment.Center) {
-          Column(Modifier.width(COLUMN), horizontalAlignment = Alignment.CenterHorizontally) {
-            when (s) {
-              0 -> Welcome()
-              1 -> FileScene(flow, chooseFile, takeFile)
-              2 -> CodeScene(flow)
-              3 -> ActivatedScene(flow)
-              4 -> NameScene(flow)
-              5 -> ReadyScene(flow)
-              else -> ApplyFailedScene()
+      StarField()
+      val scale = ActivationPanel.scale(maxWidth.value, maxHeight.value)
+      Box(
+        Modifier
+          .align(Alignment.Center)
+          .requiredSize(ActivationPanel.WIDTH.dp, ActivationPanel.HEIGHT.dp)
+          .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+          }
+      ) {
+        val shape = RoundedCornerShape(28.dp)
+        SgBoxShadow(shape, SgColors.rgba(0, 0, 0, .55f), offsetY = 30.dp, blur = 80.dp)
+        Box(Modifier.matchParentSize().clip(shape).background(PANEL)) {
+          LeftHalf(flow, language, setLanguage, reducedMotion)
+          GoldDivider(reducedMotion)
+          Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
+            SgScenePanes(cut) { s ->
+              Column(
+                Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
+              ) {
+                when (s) {
+                  0 -> Welcome()
+                  1 -> FileScene(flow, chooseFile, takeFile)
+                  2 -> CodeScene(flow)
+                  3 -> ActivatedScene(flow)
+                  4 -> NameScene(flow)
+                  5 -> ReadyScene(flow)
+                  else -> ApplyFailedScene()
+                }
+              }
             }
+            if (!reducedMotion) Beam(cut)
+            ContinuePlate(
+              label = plateText(plate.label),
+              enabled = plate.enabled,
+              arrow = plate.arrow,
+              onClick = { flow.pressPlate(chooseFile) },
+              modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp).width(352.dp),
+              labelModifier = Modifier.sgPlateLabel(cut),
+              height = 52.dp,
+              labelSize = 16,
+              glow = false,
+            )
+            BackButton(flow.backVisible(), t(S.sg_act_back), { flow.back() }, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
           }
         }
       }
-      // the header: back chevron on the content column's left edge, the language pill centred
-      Box(Modifier.fillMaxWidth().height(96.dp).padding(top = 48.dp)) {
-        BackChevron(
-          flow.backVisible(), t(S.sg_act_back), { flow.back() },
-          Modifier.offset(x = columnLeft - 12.dp)
-        )
-        LanguagePill(language, setLanguage, Modifier.align(Alignment.Center))
-      }
-      ContinuePlate(
-        label = plateText(plate.label),
-        enabled = plate.enabled,
-        arrow = plate.arrow,
-        onClick = { flow.pressPlate(chooseFile) },
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 40.dp).width(COLUMN),
-        labelModifier = Modifier.sgPlateLabel(cut),
-      )
     }
     LaunchedEffect(flow.step) {
       if (flow.step != ActivationStep.CODE && flow.step != ActivationStep.NAME) rootFocus.requestFocus()
@@ -136,7 +178,167 @@ fun ActivationFlowView(
   }
 }
 
-private val COLUMN = 440.dp
+/** `.stars`: the design frame of 1280 x 800 centred in the window, each star a plain `#F7E7A6` disc. */
+@Composable
+private fun StarField() {
+  Canvas(Modifier.fillMaxSize()) {
+    val k = density
+    val ox = (size.width - 1280f * k) / 2f
+    val oy = (size.height - 800f * k) / 2f
+    for (st in STARS) {
+      val c = Offset(ox + (st.left + st.size / 2f) * k, oy + (st.top + st.size / 2f) * k)
+      drawCircle(C.goldPale, radius = st.size / 2f * k, center = c, alpha = st.opacity)
+    }
+  }
+}
+
+/**
+ * The left half: the mark (104), 28, "Welcome to", 6, the wordmark (40 high), 40, the progress
+ * caption, 10, the four bars, 44, the language pill. It never moves while the steps change.
+ */
+@Composable
+private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (String) -> Unit, reducedMotion: Boolean) {
+  val progress = flow.progress()
+  val progressAlpha by animateFloatAsState(if (progress == 0) 0f else 1f, tween(400, easing = SgEasing.Ease))
+  Column(
+    Modifier.width(ActivationPanel.HALF.dp).fillMaxHeight().padding(horizontal = 64.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center
+  ) {
+    Mark(reducedMotion)
+    Spacer(Modifier.height(28.dp))
+    Text(t(S.sg_act_wb), style = SgType.grotesk(18, 24, FontWeight.SemiBold))
+    Spacer(Modifier.height(6.dp))
+    Wordmark(Modifier.size(171.2.dp, 40.dp))
+    Spacer(Modifier.height(40.dp))
+    // the welcome hides the progress but keeps its space, so nothing jumps
+    val caption = String.format(t(S.sg_act_st), progress.coerceAtLeast(1))
+    Box(Modifier.height(18.dp).graphicsLayer { alpha = progressAlpha }.then(if (progress == 0) Modifier.clearAndSetSemantics {} else Modifier)) {
+      Text(caption, style = SgType.inter(13, 18, color = C.textSecondary))
+    }
+    Spacer(Modifier.height(10.dp))
+    Row(Modifier.graphicsLayer { alpha = progressAlpha }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      for (k in 1..4) {
+        val color by animateColorAsState(if (k <= progress) C.gold else BAR_OFF, tween(600, easing = SgEasing.Ease))
+        Box(Modifier.size(40.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(color))
+      }
+    }
+    Spacer(Modifier.height(44.dp))
+    LanguagePill(language, setLanguage, background = CARD)
+  }
+}
+
+/**
+ * The mark, 104, and once on open its sheen (`.mark .sheen`): a 2.5 `#FFF3C4` stroke of radius 50
+ * that draws around the ring from the top in 1600 ms after 500 ms and fades out at the end. Its dash
+ * of 640 is longer than the circle (2 pi 50), so the circle is complete well before 80 %.
+ */
+@Composable
+private fun Mark(reducedMotion: Boolean) {
+  val sheen = remember { Animatable(if (reducedMotion) 1f else 0f) }
+  LaunchedEffect(Unit) {
+    if (reducedMotion) return@LaunchedEffect
+    kotlinx.coroutines.delay(500)
+    sheen.animateTo(1f, tween(1600, easing = LinearEasing))
+  }
+  Box(Modifier.size(104.dp)) {
+    Image(painterResource(MRdesktopMain.images.simplego_mark), "SimpleGo", Modifier.fillMaxSize())
+    if (!reducedMotion) {
+      Canvas(Modifier.fillMaxSize()) {
+        val p = sheen.value
+        if (p <= 0f || p >= 1f) return@Canvas
+        // the keyframes 0 % to 80 % (dash offset 640 to 0) and 80 % to 100 % (opacity 1 to 0), each with the animation's curve
+        val drawn = if (p < 0.8f) SgEasing.Glide.transform(p / 0.8f) else 1f
+        val alpha = if (p < 0.8f) 1f else 1f - SgEasing.Glide.transform((p - 0.8f) / 0.2f)
+        val k = size.width / 104f
+        val circumference = 2f * PI.toFloat() * 50f
+        val sweep = (360f * 640f * drawn / circumference).coerceAtMost(360f)
+        if (sweep <= 0f) return@Canvas
+        val r = 50f * k
+        drawArc(
+          C.goldLight, -90f, sweep, false, topLeft = Offset(center.x - r, center.y - r), size = Size(2 * r, 2 * r),
+          alpha = alpha, style = Stroke(2.5f * k, cap = StrokeCap.Round)
+        )
+      }
+    }
+  }
+}
+
+/** The divider: 2 x 496 at the panel's middle line, 72 from its top, drawn once from its centre (1200 ms after 300 ms). */
+@Composable
+private fun GoldDivider(reducedMotion: Boolean) {
+  val drawn = remember { Animatable(if (reducedMotion) 1f else 0f) }
+  LaunchedEffect(Unit) {
+    if (reducedMotion) return@LaunchedEffect
+    kotlinx.coroutines.delay(300)
+    drawn.animateTo(1f, tween(1200, easing = SgEasing.Open))
+  }
+  Box(
+    Modifier
+      .offset(x = (ActivationPanel.HALF - 1f).dp, y = 72.dp)
+      .size(2.dp, 496.dp)
+      .graphicsLayer {
+        scaleY = drawn.value
+        transformOrigin = TransformOrigin.Center
+      }
+      .background(Brush.verticalGradient(0f to SgColors.rgba(212, 175, 55, 0f), 0.5f to SgColors.rgba(212, 175, 55, .5f), 1f to SgColors.rgba(212, 175, 55, 0f)))
+  )
+}
+
+/** `bm0` of the design file: the line draws out from the centre, holds and fades. */
+private val beamOpacity = listOf(
+  SgKey(0f, 0f, SgEasing.BeamStart), SgKey(0.05f, 1f, SgEasing.Glide), SgKey(0.38f, 1f), SgKey(0.46f, 1f, SgEasing.BeamFade),
+  SgKey(0.72f, 0f), SgKey(1f, 0f)
+)
+private val beamScale = listOf(
+  SgKey(0f, 0f, SgEasing.BeamStart), SgKey(0.05f, 0.02f, SgEasing.Glide), SgKey(0.38f, 1f), SgKey(0.46f, 1f, SgEasing.BeamFade),
+  SgKey(0.72f, 1f), SgKey(1f, 1f)
+)
+
+/** `.beam`: 2 high across the right half on its middle line (320 from the top), no glow, no bright points, no bloom. */
+@Composable
+private fun BoxScope.Beam(cut: SgSceneCut<*>) {
+  Box(
+    Modifier
+      .align(Alignment.CenterStart)
+      .fillMaxWidth()
+      .height(2.dp)
+      .graphicsLayer {
+        if (cut.tick == 0) {
+          alpha = 0f
+          return@graphicsLayer
+        }
+        val p = (cut.elapsed / SgSceneCut.EFFECT_MS).coerceIn(0f, 1f)
+        alpha = sgKeyframes(p, beamOpacity)
+        scaleX = sgKeyframes(p, beamScale)
+        transformOrigin = TransformOrigin.Center
+      }
+      .background(
+        Brush.horizontalGradient(
+          0f to SgColors.rgba(212, 175, 55, 0f), 0.18f to C.gold, 0.5f to C.goldLight, 0.82f to C.gold, 1f to SgColors.rgba(212, 175, 55, 0f)
+        )
+      )
+  )
+}
+
+/** "Zurück": Inter 14 weight 500 `#B4B4BA`, 36 high, 100 wide; it fades in 200 ms. */
+@Composable
+private fun BackButton(visible: Boolean, label: String, onClick: () -> Unit, modifier: Modifier) {
+  val alpha by animateFloatAsState(if (visible) 1f else 0f, tween(200, easing = SgEasing.Ease))
+  Box(
+    modifier
+      .size(100.dp, 36.dp)
+      .graphicsLayer { this.alpha = alpha }
+      .clip(RoundedCornerShape(18.dp))
+      .then(
+        if (visible) Modifier.pointerHoverIcon(PointerIcon.Hand).clickable(role = Role.Button, onClick = onClick)
+        else Modifier.clearAndSetSemantics {}
+      ),
+    contentAlignment = Alignment.Center
+  ) {
+    Text(label, style = SgType.inter(14, 18, FontWeight.Medium, C.textMuted), maxLines = 1, softWrap = false)
+  }
+}
 
 @Composable
 private fun plateText(label: PlateLabel): String = t(
@@ -156,7 +358,7 @@ private fun plateText(label: PlateLabel): String = t(
 
 @Composable
 private fun Title(text: String, index: Int) {
-  BalancedText(text, SgType.title(), Modifier.fillMaxWidth().sgItem(index).semantics { heading() })
+  BalancedText(text, SgType.title(24, 30), Modifier.fillMaxWidth().sgItem(index).semantics { heading() })
 }
 
 @Composable
@@ -164,34 +366,59 @@ private fun Body(text: String, index: Int, color: Color = C.textSecondary) {
   BalancedText(text, body(color), Modifier.fillMaxWidth().sgItem(index))
 }
 
-/** Scene 0: the mark with its glow, "Welcome to", the wordmark and the text; 14 px between the elements. */
+/** `.lr` of the design file: the gold ring on its radial ground, without glow. */
 @Composable
-private fun ColumnScope.Welcome() {
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    Box(Modifier.size(168.dp).sgItem(0), contentAlignment = Alignment.Center) {
-      // inset -36 px: radial-gradient(circle, ...) over 240 px, sized to its farthest corner
-      Canvas(Modifier.requiredSize(240.dp)) {
-        val r = size.width / 2f
-        drawCircle(
-          Brush.radialGradient(
-            0f to SgColors.rgba(212, 175, 55, .28f), 0.45f to SgColors.rgba(212, 175, 55, .08f), 0.7f to SgColors.rgba(212, 175, 55, 0f),
-            center = center, radius = r * kotlin.math.sqrt(2f)
-          ),
-          radius = r
-        )
+private fun Ring(size: Dp, modifier: Modifier = Modifier, warn: Boolean = false, ringWidth: Dp = 2.dp, content: @Composable BoxScope.() -> Unit = {}) {
+  LeuchtRing(size, modifier, warn = warn, ringWidth = ringWidth, glowBlur = 0.dp, glowColor = Color.Transparent, content = content)
+}
+
+/** The icon in a ring: stroke `#D4AF37` (`#FB923C` for a warning), without glow. */
+@Composable
+private fun RingIcon(icon: SgIcon, size: Dp, strokeWidth: Float, warn: Boolean = false) {
+  SgIconView(icon, size, if (warn) C.warning else C.gold, strokeWidth)
+}
+
+/** The icons of the welcome's card, copied from the design file. */
+private object WelcomeIcons {
+  val file = SgIcon("M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z", "M14 3v5h5")
+  val keypad = SgIcon(
+    "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+    "M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"
+  )
+  val person = SgIcon("M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0z", "M4 21a8 8 0 0 1 16 0")
+}
+
+/** A card row: a 36 ring with its 17 icon, 12 apart from the text. */
+@Composable
+private fun IconRow(icon: SgIcon, row: Int, vertical: Dp, iconStroke: Float = 1.8f, content: @Composable RowScope.() -> Unit) {
+  Row(
+    Modifier.fillMaxWidth().sgRow(row).padding(horizontal = 14.dp, vertical = vertical),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Ring(36.dp) { RingIcon(icon, 17.dp, iconStroke) }
+    content()
+  }
+}
+
+/** Scene 0: what the setup needs, the title, the text and a card with the three things. */
+@Composable
+private fun Welcome() {
+  Title(t(S.sg_act_w0), 0)
+  Body(t(S.sg_act_w2), 1)
+  SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
+    val rows = listOf(WelcomeIcons.file to t(S.sg_act_wa), WelcomeIcons.keypad to t(S.sg_act_wc), WelcomeIcons.person to t(S.sg_act_wn))
+    rows.forEachIndexed { i, (icon, text) ->
+      if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp).fillMaxWidth().height(2.dp).background(C.divider))
+      IconRow(icon, 2 * i, 10.dp) {
+        Text(text, style = SgType.inter(15, 20, align = TextAlign.Start))
       }
-      Image(painterResource(MRdesktopMain.images.simplego_mark), "SimpleGo", Modifier.size(168.dp))
     }
-    Spacer(Modifier.height(24.dp).sgItem(1))
-    Title(t(S.sg_act_wb), 2)
-    Wordmark(Modifier.size(205.4.dp, 48.dp).sgItem(3))
-    Spacer(Modifier.height(10.dp).sgItem(4))
-    Body(t(S.sg_act_w2), 5)
   }
 }
 
 /**
- * The wordmark, 205.4 x 48, drawn from the path data of `simplego_wordmark.svg` (the byte copy of
+ * The wordmark, 171.2 x 40, drawn from the path data of `simplego_wordmark.svg` (the byte copy of
  * `media/simplego-wordmark.svg`): its view box `25 -780 4249 993`, `scale(1 -1)` and each glyph's
  * translate, in its two fills.
  */
@@ -214,30 +441,28 @@ private fun Wordmark(modifier: Modifier) {
   }
 }
 
-/** A 72 px Leuchtring with its icon (32 px, stroke 1.8) and, while [drawing], the ring that draws itself once. */
+/** A 64 step ring (2.5 ring) with its 28 icon (stroke 1.8) and, while [drawing], the ring that draws itself once. */
 @Composable
-private fun BigRing(icon: SgIcon, index: Int, drawing: Boolean = false, warn: Boolean = false) {
-  Box(Modifier.size(72.dp).sgItem(index), contentAlignment = Alignment.Center) {
-    LeuchtRing(72.dp, warn = warn, ringWidth = 2.5.dp) { LeuchtIcon(icon, 32.dp, 1.8f, warn) }
+private fun StepRing(icon: SgIcon, index: Int, drawing: Boolean = false, warn: Boolean = false) {
+  Box(Modifier.size(64.dp).sgItem(index), contentAlignment = Alignment.Center) {
+    Ring(64.dp, warn = warn, ringWidth = 2.5.dp) { RingIcon(icon, 28.dp, 1.8f, warn) }
     if (drawing) SgDrawnRing(Modifier.requiredSize(92.dp))
   }
 }
 
 @Composable
-private fun ColumnScope.FileScene(flow: ActivationFlow, chooseFile: () -> Unit, takeFile: (File) -> Unit) {
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    BigRing(SgIcons.file, 0, drawing = flow.step == ActivationStep.CHECKING)
-    Title(t(S.sg_act_f1), 1)
-    Body(t(if (flow.step == ActivationStep.CHECKING) S.sg_act_fc else S.sg_act_f2), 2)
-    if (flow.step == ActivationStep.REFUSED) {
-      WarningCard(SgIcons.warning, t(S.sg_act_x1), t(S.sg_act_x2), flow.shakes, Modifier.sgItem(3))
-    } else {
-      DropArea(flow, chooseFile, takeFile, Modifier.sgItem(3))
-    }
+private fun FileScene(flow: ActivationFlow, chooseFile: () -> Unit, takeFile: (File) -> Unit) {
+  StepRing(SgIcons.file, 0, drawing = flow.step == ActivationStep.CHECKING)
+  Title(t(S.sg_act_f1), 1)
+  Body(t(if (flow.step == ActivationStep.CHECKING) S.sg_act_fc else S.sg_act_f2), 2)
+  if (flow.step == ActivationStep.REFUSED) {
+    WarningCard(SgIcons.warning, t(S.sg_act_x1), t(S.sg_act_x2), flow.shakes, Modifier.sgItem(3))
+  } else {
+    DropArea(flow, chooseFile, takeFile, Modifier.sgItem(3))
   }
 }
 
-/** The drop area: `#161618`, radius 18, a 2 px dashed `#3A321C` frame, its title and "Ending .sxact". */
+/** The drop area: `#1A1A1D`, radius 18, a 2 dashed `#3A321C` frame, its title and "Ending .sxact". */
 @Composable
 private fun DropArea(flow: ActivationFlow, chooseFile: () -> Unit, takeFile: (File) -> Unit, modifier: Modifier) {
   val enabled = flow.canChooseFile()
@@ -246,7 +471,7 @@ private fun DropArea(flow: ActivationFlow, chooseFile: () -> Unit, takeFile: (Fi
     modifier
       .fillMaxWidth()
       .clip(RoundedCornerShape(18.dp))
-      .background(C.surface)
+      .background(CARD)
       .drawBehind {
         // border: 2px dashed; the dashes three times the border width, as the browser draws them
         val w = 2.dp.toPx()
@@ -268,12 +493,12 @@ private fun DropArea(flow: ActivationFlow, chooseFile: () -> Unit, takeFile: (Fi
   }
 }
 
-/** The warning card: 2 px `#FB923C` frame, a 42 px warning Leuchtring and two lines; it shakes once. */
+/** The warning card: 2 `#FB923C` frame, a 42 warning ring and two lines; it shakes once. */
 @Composable
 private fun WarningCard(icon: SgIcon, title: String, text: String, shakes: Int, modifier: Modifier) {
-  SgCard(modifier.fillMaxWidth().sgShake(shakes, onAppear = true).semantics { liveRegion = LiveRegionMode.Assertive }, frame = C.warning) {
+  SgCard(modifier.fillMaxWidth().sgShake(shakes, onAppear = true).semantics { liveRegion = LiveRegionMode.Assertive }, frame = C.warning, background = CARD) {
     Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-      LeuchtRing(42.dp, warn = true) { LeuchtIcon(icon, 20.dp, 1.8f, warn = true) }
+      Ring(42.dp, warn = true) { RingIcon(icon, 20.dp, 1.8f, warn = true) }
       Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         BalancedText(title, SgType.inter(16, 21, FontWeight.SemiBold, align = TextAlign.Start), Modifier.fillMaxWidth())
         BalancedText(text, SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start), Modifier.fillMaxWidth())
@@ -283,78 +508,74 @@ private fun WarningCard(icon: SgIcon, title: String, text: String, shakes: Int, 
 }
 
 @Composable
-private fun ColumnScope.CodeScene(flow: ActivationFlow) {
+private fun CodeScene(flow: ActivationFlow) {
   val focus = remember { FocusRequester() }
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    BigRing(SgIcons.calculator, 0, drawing = flow.ringDrawing())
-    Title(t(S.sg_act_k1), 1)
-    Body(t(S.sg_act_k2), 2)
-    SgCard(Modifier.fillMaxWidth().sgItem(3)) {
-      Row(Modifier.fillMaxWidth().sgRow(0).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LeuchtRing(36.dp) { LeuchtIcon(SgIcons.check, 17.dp, 2.2f) }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-          Text(if (flow.fileCardPreinstalled()) t(S.sg_act_fp) else flow.file?.name ?: "", style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start), maxLines = 1)
-          Text(t(S.sg_act_k3), style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
-        }
+  StepRing(SgIcons.calculator, 0, drawing = flow.ringDrawing())
+  Title(t(S.sg_act_k1), 1)
+  Body(t(S.sg_act_k2), 2)
+  SgCard(Modifier.fillMaxWidth().sgItem(3), background = CARD) {
+    IconRow(SgIcons.check, 0, 9.dp, iconStroke = 2.2f) {
+      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Text(if (flow.fileCardPreinstalled()) t(S.sg_act_fp) else flow.file?.name ?: "", style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start), maxLines = 1)
+        Text(t(S.sg_act_k3), style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
       }
     }
-    if (flow.otherDevice) {
-      WarningCard(SgIcons.phone, t(S.sg_act_o1), t(S.sg_act_o2), flow.shakes, Modifier.sgItem(4))
-    } else {
-      val state = flow.codeFieldState()
-      PillField(
-        value = flow.code,
-        onChange = flow::onCodeChange,
-        height = 64.dp,
-        textStyle = TextStyle(
-          fontFamily = SpaceGrotesk, fontSize = 26.sp, fontWeight = FontWeight.Medium, letterSpacing = 2.sp,
-          textAlign = TextAlign.Center, fontFeatureSettings = "tnum", color = C.text
-        ),
-        placeholder = "482917 × 305186",
-        borderColor = when (state) {
-          CodeFieldState.WRONG -> C.warning
-          CodeFieldState.COMPLETE -> C.gold
-          CodeFieldState.EMPTY -> C.fieldBorder
-        },
-        label = t(S.sg_act_k4),
-        focus = focus,
-        modifier = Modifier.sgItem(4).sgShake(flow.shakes, onAppear = false),
-      )
-      val wrong = state == CodeFieldState.WRONG
-      BalancedText(
-        t(if (wrong) S.sg_act_kw else S.sg_act_kh), SgType.inter(13, 18, color = if (wrong) C.warning else C.textSecondary),
-        Modifier.fillMaxWidth().sgItem(5).semantics { if (wrong) liveRegion = LiveRegionMode.Assertive }
-      )
-      LaunchedEffect(Unit) { focus.requestFocus() }
-    }
+  }
+  if (flow.otherDevice) {
+    WarningCard(SgIcons.phone, t(S.sg_act_o1), t(S.sg_act_o2), flow.shakes, Modifier.sgItem(4))
+  } else {
+    val state = flow.codeFieldState()
+    PillField(
+      value = flow.code,
+      onChange = flow::onCodeChange,
+      height = 56.dp,
+      textStyle = TextStyle(
+        fontFamily = SpaceGrotesk, fontSize = 22.sp, fontWeight = FontWeight.Medium, letterSpacing = 2.sp,
+        textAlign = TextAlign.Center, fontFeatureSettings = "tnum", color = C.text
+      ),
+      placeholder = "482917 × 305186",
+      borderColor = when (state) {
+        CodeFieldState.WRONG -> C.warning
+        CodeFieldState.COMPLETE -> C.gold
+        CodeFieldState.EMPTY -> C.fieldBorder
+      },
+      label = t(S.sg_act_k4),
+      focus = focus,
+      modifier = Modifier.sgItem(4).sgShake(flow.shakes, onAppear = false),
+      background = CARD,
+    )
+    val wrong = state == CodeFieldState.WRONG
+    BalancedText(
+      t(if (wrong) S.sg_act_kw else S.sg_act_kh), SgType.inter(13, 18, color = if (wrong) C.warning else C.textSecondary),
+      Modifier.fillMaxWidth().sgItem(5).semantics { if (wrong) liveRegion = LiveRegionMode.Assertive }
+    )
+    LaunchedEffect(Unit) { focus.requestFocus() }
   }
 }
 
 @Composable
-private fun ColumnScope.ActivatedScene(flow: ActivationFlow) {
+private fun ActivatedScene(flow: ActivationFlow) {
   val row = flow.activatedRow()
   val summary = flow.summary
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    BigRing(SgIcons.tor, 0)
-    Title(t(S.sg_act_v1), 1)
-    Body(t(S.sg_act_v2), 2)
-    SgCard(Modifier.fillMaxWidth().sgItem(3)) {
-      ActivationRoute(viaTor = row?.mode != NetworkMode.DIRECT, Modifier.sgRow(0))
-      val rows = listOf(
-        Triple(t(S.sg_act_rNet), t(modeText(row?.mode)), row?.locked == true),
-        Triple(t(S.sg_act_rSrv), String.format(t(S.sg_act_srv), summary?.serverCount ?: 0), false),
-        Triple(t(S.sg_act_rSup), t(S.sg_act_sup), false),
-      )
-      rows.forEachIndexed { i, (label, value, locked) ->
-        Box(Modifier.sgRow(1 + 2 * i).padding(horizontal = 14.dp)) { SgDivider() }
-        Row(Modifier.fillMaxWidth().sgRow(2 + 2 * i).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-          Text(label, style = SgType.inter(15, 20, color = C.textSecondary, align = TextAlign.Start), modifier = Modifier.weight(1f))
-          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(value, style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.End))
-            if (locked) {
-              val lock = t(S.sg_act_lock)
-              Box(Modifier.semantics { contentDescription = lock; role = Role.Image }) { SgIconView(SgIcons.lock, 16.dp, C.gold, 1.8f) }
-            }
+  StepRing(SgIcons.tor, 0)
+  Title(t(S.sg_act_v1), 1)
+  Body(t(S.sg_act_v2), 2)
+  SgCard(Modifier.fillMaxWidth().sgItem(3), background = CARD) {
+    ActivationRoute(viaTor = row?.mode != NetworkMode.DIRECT, Modifier.sgRow(0))
+    val rows = listOf(
+      Triple(t(S.sg_act_rNet), t(modeText(row?.mode)), row?.locked == true),
+      Triple(t(S.sg_act_rSrv), String.format(t(S.sg_act_srv), summary?.serverCount ?: 0), false),
+      Triple(t(S.sg_act_rSup), t(S.sg_act_sup), false),
+    )
+    rows.forEachIndexed { i, (label, value, locked) ->
+      Box(Modifier.sgRow(1 + 2 * i).padding(horizontal = 14.dp)) { SgDivider() }
+      Row(Modifier.fillMaxWidth().sgRow(2 + 2 * i).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label, style = SgType.inter(15, 20, color = C.textSecondary, align = TextAlign.Start), modifier = Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(value, style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.End))
+          if (locked) {
+            val lock = t(S.sg_act_lock)
+            Box(Modifier.semantics { contentDescription = lock; role = Role.Image }) { SgIconView(SgIcons.lock, 16.dp, C.gold, 1.8f) }
           }
         }
       }
@@ -369,14 +590,15 @@ private fun modeText(mode: NetworkMode?): StringResource = when (mode) {
 }
 
 /**
- * Step 3's route: 96 px high, 22 px inside the card; the stations 42 px wide on a 2 px `#3A321C` line
- * between their centres, which draws out once from its centre (1200 ms, from 1400 ms after the cut).
+ * Step 3's route: 96 high, 36 inside the card on each side, so "This laptop" and "Your server" stay
+ * inside it; the 42 stations on a 2 `#3A321C` line between their centres, which draws out once from
+ * its centre (1200 ms, from 1400 ms after the cut). No glow on the line or the Tor points.
  */
 @Composable
 private fun ActivationRoute(viaTor: Boolean, modifier: Modifier) {
   val time = sgSceneTime()
   val reduced = sgReducedMotion()
-  Box(modifier.fillMaxWidth().padding(horizontal = 22.dp).height(96.dp)) {
+  Box(modifier.fillMaxWidth().padding(horizontal = 36.dp).height(96.dp)) {
     Box(
       Modifier.fillMaxWidth().padding(horizontal = 21.dp).offset(y = 35.dp).height(2.dp).background(C.fieldBorder)
     ) {
@@ -387,20 +609,17 @@ private fun ActivationRoute(viaTor: Boolean, modifier: Modifier) {
             scaleX = if (reduced) 1f else sgTransition(time(), 1400f, 1200f, SgEasing.Open, 0f, 1f)
             transformOrigin = TransformOrigin.Center
           }
-      ) {
-        SgBoxShadow(RectangleShape, SgColors.rgba(212, 175, 55, .55f), blur = 10.dp)
-        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to C.gold, 0.5f to C.goldLight, 1f to C.gold)))
-      }
+          .background(Brush.horizontalGradient(0f to C.gold, 0.5f to C.goldLight, 1f to C.gold))
+      )
     }
     Row(Modifier.fillMaxWidth().offset(y = 14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
       val stations = if (viaTor) listOf(0, 1, 2, 3, 4) else listOf(0, 4)
       for (i in stations) {
         Column(Modifier.width(42.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
           if (i == 0 || i == 4) {
-            LeuchtRing(42.dp) { LeuchtIcon(if (i == 0) SgIcons.laptop else SgIcons.server, 20.dp, 1.8f) }
+            Ring(42.dp) { RingIcon(if (i == 0) SgIcons.laptop else SgIcons.server, 20.dp, 1.8f) }
           } else {
             Canvas(Modifier.padding(vertical = 13.dp).size(16.dp)) {
-              with(SgDiscGlow) { drawDiscGlow(center, size.width / 2f, 10.dp.toPx(), 0f, SgColors.rgba(212, 175, 55, .6f)) }
               drawCircle(
                 Brush.radialGradient(listOf(C.goldPale, C.goldShade), center = Offset(size.width * 0.35f, size.height * 0.35f), radius = size.width * 0.65f * kotlin.math.sqrt(2f)),
                 radius = size.width / 2f
@@ -423,68 +642,58 @@ private fun ActivationRoute(viaTor: Boolean, modifier: Modifier) {
 @Composable
 private fun ColumnScope.NameScene(flow: ActivationFlow) {
   val focus = remember { FocusRequester() }
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    InitialDisc(flow.initial(), Modifier.align(Alignment.CenterHorizontally).sgItem(0))
-    Title(t(S.sg_act_n1), 1)
-    Body(t(S.sg_act_n2), 2)
-    PillField(
-      value = flow.name,
-      onChange = flow::onNameChange,
-      height = 56.dp,
-      textStyle = SgType.inter(18, 22),
-      placeholder = t(S.sg_act_n3),
-      borderColor = if (flow.name.isNotBlank()) C.gold else C.fieldBorder,
-      label = t(S.sg_act_n3),
-      focus = focus,
-      modifier = Modifier.sgItem(3),
-    )
-  }
+  InitialDisc(flow.initial(), Modifier.align(Alignment.CenterHorizontally).sgItem(0))
+  Title(t(S.sg_act_n1), 1)
+  Body(t(S.sg_act_n2), 2)
+  PillField(
+    value = flow.name,
+    onChange = flow::onNameChange,
+    height = 56.dp,
+    textStyle = SgType.inter(18, 22),
+    placeholder = t(S.sg_act_n3),
+    borderColor = if (flow.name.isNotBlank()) C.gold else C.fieldBorder,
+    label = t(S.sg_act_n3),
+    focus = focus,
+    modifier = Modifier.sgItem(3),
+    background = CARD,
+  )
   LaunchedEffect(Unit) { focus.requestFocus() }
 }
 
-/** Step 4's initial: 96 px, 2.5 px gold ring, the radial ground, glow 0 0 26px rgba(212,175,55,.3). */
+/** Step 4's initial: 80, 2.5 gold ring on the radial ground, the letter in Space Grotesk 34, no glow. */
 @Composable
 private fun InitialDisc(initial: String, modifier: Modifier) {
-  LeuchtRing(96.dp, modifier, ringWidth = 2.5.dp, glowBlur = 26.dp, glowColor = SgColors.rgba(212, 175, 55, .3f)) {
+  Ring(80.dp, modifier, ringWidth = 2.5.dp) {
     Text(
       initial,
-      style = TextStyle(
-        fontFamily = SpaceGrotesk, fontSize = 40.sp, fontWeight = FontWeight.SemiBold, color = C.goldPale, textAlign = TextAlign.Center,
-        // text-shadow 0 0 12px: the paragraph's shadow takes the standard deviation, half the blur
-        shadow = Shadow(SgColors.rgba(212, 175, 55, .7f), Offset.Zero, 6f * androidx.compose.ui.platform.LocalDensity.current.density)
-      )
+      style = TextStyle(fontFamily = SpaceGrotesk, fontSize = 34.sp, fontWeight = FontWeight.SemiBold, color = C.goldPale, textAlign = TextAlign.Center)
     )
   }
 }
 
 @Composable
-private fun ColumnScope.ReadyScene(flow: ActivationFlow) {
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    Title(String.format("%s, %s", t(S.sg_act_d1), flow.readyName), 0)
-    Body(t(S.sg_act_d2), 1)
-    SgCard(Modifier.fillMaxWidth().sgItem(2)) {
-      val rows = listOf(
-        SgIcons.server to t(S.sg_act_g1),
-        SgIcons.tor to t(if (flow.readyViaTor()) S.sg_act_gTor else S.sg_act_gDir),
-        SgIcons.chat to t(S.sg_act_g3),
-      )
-      rows.forEachIndexed { i, (icon, text) ->
-        if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp)) { SgDivider() }
-        Row(Modifier.fillMaxWidth().sgRow(2 * i).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-          LeuchtRing(36.dp) { LeuchtIcon(icon, 17.dp, 1.8f) }
-          Text(text, style = SgType.inter(14, 19, align = TextAlign.Start))
-        }
+private fun ReadyScene(flow: ActivationFlow) {
+  Title(String.format("%s, %s", t(S.sg_act_d1), flow.readyName), 0)
+  Body(t(S.sg_act_d2), 1)
+  SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
+    val rows = listOf(
+      SgIcons.server to t(S.sg_act_g1),
+      SgIcons.tor to t(if (flow.readyViaTor()) S.sg_act_gTor else S.sg_act_gDir),
+      SgIcons.chat to t(S.sg_act_g3),
+    )
+    rows.forEachIndexed { i, (icon, text) ->
+      if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp)) { SgDivider() }
+      IconRow(icon, 2 * i, 9.dp) {
+        Text(text, style = SgType.inter(14, 19, align = TextAlign.Start))
       }
     }
   }
 }
 
-/** The failed apply (section 4.8): built like step 1's refused state, without a card. */
+/** The failed apply: built like step 1's refused state, without a card. */
 @Composable
-private fun ColumnScope.ApplyFailedScene() {
-  Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-    BigRing(SgIcons.warning, 0, warn = true)
-    Title(t(S.sg_act_apply_failed_title), 1)
-    Body(t(S.sg_act_apply_failed_body), 2)
-  }
+private fun ApplyFailedScene() {
+  StepRing(SgIcons.warning, 0, warn = true)
+  Title(t(S.sg_act_apply_failed_title), 1)
+  Body(t(S.sg_act_apply_failed_body), 2)
 }
