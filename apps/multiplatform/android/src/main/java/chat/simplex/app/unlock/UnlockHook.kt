@@ -29,6 +29,8 @@ import java.util.concurrent.Future
  * - Neither: the calculator only calculates.
  * - Setup mode (the assistant asks for the personal code): "=" with a formula in the unlock
  *   code format hands it to the assistant without evaluating it; no check runs then.
+ * - Code change mode (the calculator of the code change of the settings, [CodeChange]): every
+ *   "=" goes to the code change and never shows a result; no unlock check runs then.
  *
  * Argon2id takes a noticeable time, so the check starts on one worker thread as soon as the
  * formula has the form of a code. Nothing waits on the main thread: "=" uses the result if it
@@ -60,7 +62,7 @@ class UnlockHook(
 
   private class Pending(val activity: WeakReference<Activity>, val callback: FormulaHook.EqualsCallback)
 
-  private val setupMode: Boolean get() = SetupSession.calculatorStep != CalculatorStep.NONE
+  private val setupMode: Boolean get() = SetupSession.calculatorStep != CalculatorStep.NONE || CodeChange.active
 
   /** The store [code] is checked against, or null if it is not checked at all. */
   private fun target(code: String): UnlockCodeStore? = when {
@@ -71,6 +73,7 @@ class UnlockHook(
   }
 
   override fun onFormulaChanged(formula: String, groupingSeparator: Char, decimalSeparator: Char) {
+    if (CodeChange.active) CodeChange.formulaChanged()
     val code = UnlockCode.normalize(formula, groupingSeparator, decimalSeparator)
     val target = target(code)
     if (target == null) {
@@ -88,6 +91,10 @@ class UnlockHook(
     callback: FormulaHook.EqualsCallback
   ): Int {
     val code = UnlockCode.normalize(formula, groupingSeparator, decimalSeparator)
+    if (CodeChange.active) {
+      clear()
+      return CodeChange.onEquals(code, callback)
+    }
     if (setupMode) {
       if (!UnlockCode.isValid(code)) return FormulaHook.EVALUATE
       clear()
@@ -123,7 +130,9 @@ class UnlockHook(
     decimalSeparator: Char
   ) {
     val code = UnlockCode.normalize(formula, groupingSeparator, decimalSeparator)
-    setupDisplay.update(activity, header, footer, display, SetupSession.calculatorStep, SetupCode.strength(code))
+    val changeMode = CodeChange.active && CodeChange.isFlowCalculator(activity)
+    if (changeMode) CodeChange.displayShown(display)
+    setupDisplay.update(activity, header, footer, display, SetupSession.calculatorStep, SetupCode.strength(code), changeMode)
     RecentsPreview.update(activity)
   }
 

@@ -68,18 +68,25 @@ import com.android.calculator2.R as CalcR
 class SetupCalculatorDisplay(private val onClose: () -> Unit) {
   private val step = mutableStateOf(CalculatorStep.NONE)
   private val strength = mutableStateOf(CodeStrength.NONE)
+  private val change = mutableStateOf(false)
 
-  /** Called on the main thread by the hook, for the calculator [activity] in front. */
-  fun update(activity: Activity, header: ViewGroup, footer: ViewGroup, display: View, step: CalculatorStep, strength: CodeStrength) {
+  /**
+   * Called on the main thread by the hook, for the calculator [activity] in front. [changeMode]:
+   * the calculator of the code change of the settings (CodeChangeDisplay.kt), in the same setup
+   * mode of the calculator's views, with its own header, footer and weak-code sheet.
+   */
+  fun update(activity: Activity, header: ViewGroup, footer: ViewGroup, display: View, step: CalculatorStep, strength: CodeStrength, changeMode: Boolean = false) {
     this.step.value = step
     this.strength.value = strength
-    val setupMode = step != CalculatorStep.NONE
+    this.change.value = changeMode
+    val setupMode = step != CalculatorStep.NONE || changeMode
     if (setupMode && header.childCount == 0) {
       installOwners(activity)
       header.addView(composeView(activity) { Header() })
       footer.addView(composeView(activity) { Footer() })
       (header.parent as? ViewGroup)?.let { installInsets(activity, header, it, display) }
     }
+    if (changeMode) installWeakSheet(activity)
     val state = header.tag as? ModeState ?: return
     if (state.setupMode == setupMode) return
     state.setupMode = setupMode
@@ -208,8 +215,19 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
     }
   }
 
+  // The weak-code sheet of the code change, over the whole calculator; empty unless it asks
+  private fun installWeakSheet(activity: Activity) {
+    val content = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
+    if (content.findViewWithTag<View>(WEAK_SHEET_TAG) != null) return
+    content.addView(composeView(activity) { if (change.value) CodeChangeWeakSheet() }.apply { tag = WEAK_SHEET_TAG })
+  }
+
   @Composable
   private fun Header() {
+    if (change.value) {
+      CodeChangeHeader()
+      return
+    }
     val step = step.value
     Column(
       Modifier
@@ -246,6 +264,10 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
 
   @Composable
   private fun Footer() {
+    if (change.value) {
+      CodeChangeFooter(strength.value) { Strength(it) }
+      return
+    }
     Box(
       Modifier
         .fillMaxWidth()
@@ -298,6 +320,8 @@ class SetupCalculatorDisplay(private val onClose: () -> Unit) {
     }
   }
 }
+
+private const val WEAK_SHEET_TAG = "simplego_code_change_weak_sheet"
 
 private fun composeView(activity: Activity, content: @Composable () -> Unit): ComposeView =
   ComposeView(activity).apply {

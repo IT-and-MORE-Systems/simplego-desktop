@@ -1,6 +1,7 @@
 package chat.simplex.app.unlock
 
 import android.app.Activity
+import android.app.ActivityOptions
 import android.app.Application
 import android.content.BroadcastReceiver
 import android.content.ClipData
@@ -23,6 +24,7 @@ import chat.simplex.app.setup.SetupSession
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.common.model.ChatModel
 import chat.simplex.common.model.SentinelServerCheck
+import chat.simplex.common.model.SimpleGoCodeChange
 import chat.simplex.common.model.SimpleGoSecurityCentre
 import chat.simplex.common.platform.ForResultLaunch
 import chat.simplex.common.views.helpers.AlertManager
@@ -64,6 +66,9 @@ object Unlock {
   // The calculator while it is in front, for the cancel action of the setup banner
   private var resumedCalculator: WeakReference<Activity>? = null
 
+  // The messenger activity while it is in front, for the code change of the settings
+  private var resumedMessenger: WeakReference<Activity>? = null
+
   // The lock on leaving the app (activity callbacks and the process lifecycle) and on screen off
   @Volatile
   private var onLeaveInstalled = false
@@ -79,19 +84,21 @@ object Unlock {
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-        if (!isCalculator(activity)) messengerActivities.add(activity)
+        if (!isCalculator(activity)) messengerActivities.add(activity) else CodeChange.calculatorCreated(activity)
       }
 
       override fun onActivityResumed(activity: Activity) {
-        if (isCalculator(activity)) resumedCalculator = WeakReference(activity)
+        if (isCalculator(activity)) resumedCalculator = WeakReference(activity) else resumedMessenger = WeakReference(activity)
       }
 
       override fun onActivityPaused(activity: Activity) {
         if (resumedCalculator?.get() === activity) resumedCalculator = null
+        if (resumedMessenger?.get() === activity) resumedMessenger = null
       }
 
       override fun onActivityDestroyed(activity: Activity) {
         messengerActivities.remove(activity)
+        CodeChange.calculatorDestroyed(activity)
       }
     })
     // The app went to the background: dispatched by ProcessLifecycleOwner when its last activity stopped.
@@ -129,6 +136,8 @@ object Unlock {
     SetupSession.clear()
     // The results of the security centre are for this unlock only
     SimpleGoSecurityCentre.clear()
+    // A code change in progress ends with nothing changed
+    CodeChange.clear()
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
@@ -179,6 +188,22 @@ object Unlock {
   private fun showSetup() {
     val calculator = resumedCalculator?.get() ?: return
     if (SetupSession.active) calculator.startActivity(Intent(calculator, SetupActivity::class.java))
+  }
+
+  /**
+   * The code change of the settings: a calculator of its own on top of the messenger in front,
+   * in the code change mode, without a transition (the settings drew the circle). The calculator
+   * root of the task stays where it is.
+   */
+  fun startCodeChange() {
+    val messenger = resumedMessenger?.get()
+    if (messenger == null || !UnlockState.isUnlocked) {
+      SimpleGoCodeChange.returned(false)
+      return
+    }
+    CodeChange.begin(store, Activation.store(messenger.applicationContext))
+    val options = ActivityOptions.makeCustomAnimation(messenger, 0, 0).toBundle()
+    messenger.startActivity(Intent(messenger, Calculator::class.java), options)
   }
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */

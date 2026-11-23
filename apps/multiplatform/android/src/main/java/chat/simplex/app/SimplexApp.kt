@@ -23,7 +23,9 @@ import chat.simplex.app.notifications.CalculatorNotification
 import chat.simplex.app.security.DeviceAttestation
 import chat.simplex.app.servers.BuiltInServers
 import chat.simplex.app.servers.FailServerCheck
+import chat.simplex.app.servers.NetworkMode
 import chat.simplex.app.servers.NetworkModeApply
+import chat.simplex.app.servers.NetworkModeStore
 import chat.simplex.app.support.SupportContact
 import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.unlock.Unlock
@@ -220,6 +222,9 @@ class SimplexApp: Application(), LifecycleEventObserver {
       }
     }
     SimpleGoSecurityHooks.device = { DeviceAttestation.check(context) }
+    // SimpleGo: what the settings read, and the calculator of the code change
+    SimpleGoSettingsHooks.torOnly = { NetworkModeStore.get() == NetworkMode.TOR_REQUIRED }
+    SimpleGoCodeChange.openCalculator = { Unlock.startCodeChange() }
     // SENTINEL X: the double tap on Start locks as leaving the app does
     SentinelLock.lockNow = { Unlock.lock() }
     platform = object : PlatformInterface {
