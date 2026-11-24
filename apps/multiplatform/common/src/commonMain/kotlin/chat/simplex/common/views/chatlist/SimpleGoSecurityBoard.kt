@@ -162,7 +162,13 @@ private fun Ring(modifier: Modifier, shown: Boolean, running: Boolean, done: Int
       }
     }
     Column(
-      Modifier.size(124.dp).simpleGoDisc().border(2.dp, RingDiscBorder, CircleShape),
+      // Not clipped to the circle, and the edge drawn behind the content: as in the design, a longer
+      // label ("Prüfungen bestanden") may reach over the disc's edge and stays readable
+      Modifier.size(124.dp).drawBehind {
+        drawCircle(SimpleGo.discBrush(size.width, size.height))
+        val w = 2.dp.toPx()
+        drawCircle(RingDiscBorder, radius = size.minDimension / 2 - w / 2, style = Stroke(w))
+      },
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
     ) {
