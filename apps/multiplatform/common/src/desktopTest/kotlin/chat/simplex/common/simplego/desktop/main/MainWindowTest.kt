@@ -6,6 +6,10 @@ import chat.simplex.common.views.chatlist.GoGestures
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import chat.simplex.common.model.Chat
+import chat.simplex.common.model.ChatInfo
+import chat.simplex.common.model.Connection
+import chat.simplex.common.model.Contact
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -220,5 +224,18 @@ class MainWindowTest {
     assertFalse(DayLabels.hasDate(banner))
     assertTrue(DayLabels.hasDate(a))
     assertEquals(listOf<LocalDate?>(null), DayLabels.labels(listOf(banner), zone))
+  }
+
+  // The open chat across a change of state: the contact that took over a pending connection
+
+  @Test
+  fun aPendingConnectionIsReplacedByItsContact() {
+    val contact = Contact.sampleData.copy(contactId = 4, activeConn = Connection.sampleData.copy(connId = 7))
+    val other = Contact.sampleData.copy(contactId = 5, activeConn = Connection.sampleData.copy(connId = 8))
+    val chats = listOf(Chat(null, ChatInfo.Direct(other), emptyList()), Chat(null, ChatInfo.Direct(contact), emptyList()))
+    assertEquals("@4", OpenChat.replacement(":7", chats)?.id)
+    assertNull(OpenChat.replacement(":9", chats))
+    // an open contact or note folder is never replaced
+    assertNull(OpenChat.replacement("@4", chats))
   }
 }

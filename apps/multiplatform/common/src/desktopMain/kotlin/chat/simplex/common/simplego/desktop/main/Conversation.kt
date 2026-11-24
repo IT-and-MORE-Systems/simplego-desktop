@@ -55,6 +55,8 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.datetime.*
 import java.io.File
 import java.nio.file.Files
@@ -75,7 +77,15 @@ internal fun ConversationPane(state: MainState, sidebarWidth: Float) {
   LaunchedEffect(Unit) { DesktopSecurity.loadRecord() }
   val chatId = chatModel.chatId.value
   val chat = chatId?.let { chatModel.getChat(it) }
-  if (chat == null) return
+  if (chat == null) {
+    // A pending connection that became a contact: the contact's chat opens in its place
+    if (chatId != null) LaunchedEffect(chatId) {
+      val next = snapshotFlow { OpenChat.replacement(chatId, chatModel.chatsContext.chats.value) }.filterNotNull().first()
+      val contact = (next.chatInfo as ChatInfo.Direct).contact
+      if (chatModel.chatId.value == chatId) directChatAction(next.remoteHostId, contact, chatModel)
+    }
+    return
+  }
   BoxWithConstraints(Modifier.fillMaxSize()) {
     val pw = maxWidth.value
     val ph = maxHeight.value

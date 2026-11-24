@@ -1,5 +1,7 @@
 package chat.simplex.common.simplego.desktop.main
 
+import chat.simplex.common.model.Chat
+import chat.simplex.common.model.ChatInfo
 import chat.simplex.common.views.chatlist.GoAction
 import chat.simplex.common.views.chatlist.GoAxis
 import kotlinx.datetime.Instant
@@ -105,6 +107,17 @@ object DayLabels {
       if (d == day) null else d.also { day = it }
     }
   }
+}
+
+/**
+ * The open chat across a change of state: a pending connection (chat id `:<connection id>`) is
+ * removed from the chat list when it becomes a contact, for example when the support accepts. The
+ * contact that now has that connection takes its place, so the pane stays open on it.
+ */
+object OpenChat {
+  fun replacement(openId: String, chats: List<Chat>): Chat? =
+    if (!openId.startsWith(":")) null
+    else chats.firstOrNull { (it.chatInfo as? ChatInfo.Direct)?.contact?.activeConn?.id == openId }
 }
 
 /** The segments of the sidebar. */
