@@ -2,6 +2,10 @@ package chat.simplex.common.simplego.desktop.main
 
 import chat.simplex.common.views.chatlist.GoAction
 import chat.simplex.common.views.chatlist.GoAxis
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -81,6 +85,25 @@ object MainEsc {
     menu -> EscTarget.MENU
     tray -> EscTarget.TRAY
     else -> EscTarget.NOTHING
+  }
+}
+
+/**
+ * The day labels of a conversation: one before the first item of each day. An item without a valid
+ * date (upstream's chat banner carries the epoch) gets none, so the first label comes with the first
+ * dated item.
+ */
+object DayLabels {
+  fun hasDate(ts: Instant): Boolean = ts.epochSeconds > 0
+
+  /** For each item's timestamp, the label to show before it, or null. */
+  fun labels(timestamps: List<Instant>, zone: TimeZone): List<LocalDate?> {
+    var day: LocalDate? = null
+    return timestamps.map { t ->
+      if (!hasDate(t)) return@map null
+      val d = t.toLocalDateTime(zone).date
+      if (d == day) null else d.also { day = it }
+    }
   }
 }
 

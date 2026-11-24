@@ -200,15 +200,10 @@ private sealed class MsgRow(val key: String) {
 
 private fun messageRows(items: List<ChatItem>, pending: Boolean): List<MsgRow> {
   if (pending) return listOf(MsgRow.Pending)
-  val zone = TimeZone.currentSystemDefault()
+  val labels = DayLabels.labels(items.map { it.meta.itemTs }, TimeZone.currentSystemDefault())
   val rows = ArrayList<MsgRow>()
-  var day: LocalDate? = null
-  for (ci in items) {
-    val d = ci.meta.itemTs.toLocalDateTime(zone).date
-    if (d != day) {
-      rows.add(MsgRow.Day(d))
-      day = d
-    }
+  for ((i, ci) in items.withIndex()) {
+    labels[i]?.let { rows.add(MsgRow.Day(it)) }
     rows.add(if (ci.content.msgContent == null) MsgRow.Event(ci) else MsgRow.Msg(ci))
   }
   return rows

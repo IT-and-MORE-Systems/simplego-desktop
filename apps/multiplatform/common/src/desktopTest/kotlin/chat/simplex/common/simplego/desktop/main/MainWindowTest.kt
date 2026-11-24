@@ -3,6 +3,9 @@ package chat.simplex.common.simplego.desktop.main
 import chat.simplex.common.views.chatlist.GoAction
 import chat.simplex.common.views.chatlist.GoAxis
 import chat.simplex.common.views.chatlist.GoGestures
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -199,5 +202,23 @@ class MainWindowTest {
     assertEquals(0f, ParticleMotion.ease(Ease.DEFAULT, 0f))
     assertEquals(1f, ParticleMotion.ease(Ease.DEFAULT, 1f))
     assertTrue(ParticleMotion.ease(Ease.DEFAULT, 0.3f) > 0.6f)
+  }
+
+  // The day labels: none for an item without a valid date (upstream's chat banner at the epoch)
+
+  @Test
+  fun dayLabelsSkipItemsWithoutADate() {
+    val zone = TimeZone.UTC
+    val banner = Instant.fromEpochSeconds(0)
+    val a = Instant.parse("2026-11-24T09:00:00Z")
+    val b = Instant.parse("2026-11-24T18:30:00Z")
+    val c = Instant.parse("2026-11-25T08:00:00Z")
+    assertEquals(
+      listOf(null, LocalDate(2026, 11, 24), null, LocalDate(2026, 11, 25)),
+      DayLabels.labels(listOf(banner, a, b, c), zone)
+    )
+    assertFalse(DayLabels.hasDate(banner))
+    assertTrue(DayLabels.hasDate(a))
+    assertEquals(listOf<LocalDate?>(null), DayLabels.labels(listOf(banner), zone))
   }
 }
