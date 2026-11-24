@@ -93,12 +93,16 @@ object SimpleGoSecurityCentre {
 
   /** "Verbindung testen": all six again, one after the other. */
   fun runAll() {
-    if (job?.isActive == true) return
-    results.value = emptyMap()
+    if (runningAll.value) return
+    // A run of checks 1 and 2 for the settings may be in progress, possibly starting a stopped
+    // chat: it is not cancelled, the full run starts when it has ended
+    val previous = job?.takeIf { it.isActive }
     runningAll.value = true
-    runningTor.value = true
     job = scope.launch {
       try {
+        previous?.join()
+        results.value = emptyMap()
+        runningTor.value = true
         runTorAndServers()
         runningTor.value = false
         step(SecurityCheck.NETWORK_MODE) { if (SimpleGoSecurityHooks.networkModeApplied()) SecurityResult.ModeLocked else SecurityResult.ModeWrong }
