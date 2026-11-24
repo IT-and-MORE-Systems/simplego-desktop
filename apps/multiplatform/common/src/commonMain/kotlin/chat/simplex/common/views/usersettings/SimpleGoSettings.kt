@@ -552,9 +552,10 @@ private fun <T> ChoiceSheet(open: Boolean, bottomInset: Dp, title: String, optio
   var picked by remember(open) { mutableStateOf<T?>(null) }
   LaunchedEffect(picked) {
     val value = picked ?: return@LaunchedEffect
-    onPick(value)
     delay(280)
     SimpleGoSettingsNav.sheet.value = SimpleGoSettingsSheet.NONE
+    // After the sheet is closed: a new language recreates the activity, which would end this effect
+    onPick(value)
   }
   val density = LocalDensity.current
   Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
