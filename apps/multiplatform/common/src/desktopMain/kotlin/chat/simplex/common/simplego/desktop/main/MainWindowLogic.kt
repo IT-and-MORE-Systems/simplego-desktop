@@ -1,0 +1,125 @@
+package chat.simplex.common.simplego.desktop.main
+
+import chat.simplex.common.views.chatlist.GoAction
+import chat.simplex.common.views.chatlist.GoAxis
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+/**
+ * SimpleGo: the sizes of the desktop main window (main-window-desktop-v1.dc.html), in dp. The
+ * window is drawn for 1280 x 800 and larger; the pane takes the rest of the width.
+ */
+object MainLayout {
+  const val SIDEBAR_EXPANDED = 360f
+  const val SIDEBAR_COLLAPSED = 88f
+  const val DOCK_HEIGHT = 100f
+  const val HEADER_HEIGHT = 72f
+  const val ROW_HEIGHT = 72f
+  const val COLUMN_MAX = 760f
+  const val COLUMN_MARGIN = 96f
+
+  fun sidebarWidth(collapsed: Boolean): Float = if (collapsed) SIDEBAR_COLLAPSED else SIDEBAR_EXPANDED
+
+  /** Where the list starts: below the segments, or under the toggle when collapsed. */
+  fun listTop(collapsed: Boolean): Float = if (collapsed) 72f else 128f
+
+  /** The message column: `min(760, pane - 96)`. */
+  fun columnWidth(paneWidth: Float): Float = min(COLUMN_MAX, paneWidth - COLUMN_MARGIN)
+
+  /** Bubbles take at most 70 % of the column. */
+  fun bubbleMax(columnWidth: Float): Float = (columnWidth * 0.7f).roundToInt().toFloat()
+}
+
+/** Where the GO button sits in the dock and how big it is; all in dp from the window's left and bottom. */
+data class GoGeometry(val left: Float, val width: Float, val size: Float, val bottom: Float, val border: Float, val font: Float)
+
+object GoLayout {
+  fun size(collapsed: Boolean): Float = if (collapsed) 52f else 64f
+
+  /**
+   * The button in a sidebar [sidebarWidth] wide: centred in the dock; it stretches by [stretch] to
+   * the side it is dragged to. A left drag stops 12 dp from the window edge and grows to the right
+   * from there, so that the collapsed button stays in the window.
+   */
+  fun geometry(sidebarWidth: Float, collapsed: Boolean, axis: GoAxis, dragX: Float, stretch: Float): GoGeometry {
+    val size = size(collapsed)
+    val centre = sidebarWidth / 2
+    val left = if (axis == GoAxis.X && dragX < 0) max(12f, centre - size / 2 - stretch) else centre - size / 2
+    return GoGeometry(
+      left = left,
+      width = size + stretch,
+      size = size,
+      bottom = (MainLayout.DOCK_HEIGHT - size) / 2,
+      border = if (collapsed) 2f else 2.5f,
+      font = if (collapsed) 17f else 22f,
+    )
+  }
+
+  /** The centre of the gold wave: the button's centre, or 70 dp to the side for the side drags. */
+  fun waveX(collapsed: Boolean, action: GoAction): Float {
+    val c = MainLayout.sidebarWidth(collapsed) / 2
+    return when (action) {
+      GoAction.SCAN -> c + 70f
+      GoAction.LINK -> max(44f, c - 70f)
+      else -> c
+    }
+  }
+}
+
+/** The boards over the conversation pane; the menu is separate and can stay open below them. */
+enum class MainBoard { NONE, SECURITY, SEARCH, PASTE, LINK }
+
+/** What Esc closes, in this order: the reaction picker, a board, the menu, the attachment tray. */
+enum class EscTarget { PICKER, BOARD, MENU, TRAY, NOTHING }
+
+object MainEsc {
+  fun target(picker: Boolean, calculator: Boolean, board: MainBoard, menu: Boolean, tray: Boolean): EscTarget = when {
+    picker -> EscTarget.PICKER
+    calculator -> EscTarget.NOTHING
+    board != MainBoard.NONE -> EscTarget.BOARD
+    menu -> EscTarget.MENU
+    tray -> EscTarget.TRAY
+    else -> EscTarget.NOTHING
+  }
+}
+
+/** The segments of the sidebar. */
+enum class SidebarFilter { ALL, CONTACTS, VAULT }
+
+object SidebarRows {
+  /**
+   * The rows for [filter]: "Alle" every chat with the Tresor row last, "Kontakte" the contacts
+   * without it, "Tresor" only the Tresor row. The order of the chats is kept.
+   */
+  fun <T> rows(chats: List<T>, filter: SidebarFilter, isVault: (T) -> Boolean, isContact: (T) -> Boolean): List<T> {
+    val vault = chats.filter(isVault)
+    val others = chats.filterNot(isVault)
+    return when (filter) {
+      SidebarFilter.ALL -> others + vault
+      SidebarFilter.CONTACTS -> others.filter(isContact)
+      SidebarFilter.VAULT -> vault
+    }
+  }
+
+  fun selected(rowId: String, openChatId: String?): Boolean = openChatId != null && rowId == openChatId
+}
+
+/**
+ * The settings of the main window in the app's settings file (not the database): whether the
+ * sidebar is collapsed, and whether reactions play their effect.
+ */
+class MainWindowSettings(private val read: (String, Boolean) -> Boolean, private val write: (String, Boolean) -> Unit) {
+  var sidebarCollapsed: Boolean
+    get() = read(SIDEBAR_COLLAPSED, false)
+    set(value) = write(SIDEBAR_COLLAPSED, value)
+
+  var reactionEffects: Boolean
+    get() = read(REACTION_EFFECTS, true)
+    set(value) = write(REACTION_EFFECTS, value)
+
+  companion object {
+    const val SIDEBAR_COLLAPSED = "SimpleGoSidebarCollapsed"
+    const val REACTION_EFFECTS = "SimpleGoReactionEffects"
+  }
+}
