@@ -124,6 +124,7 @@
     <string name="sg_main_invitation_title_unnamed">Invitation</string>
     <string name="sg_main_invitation_text">With Connect, SimpleGo sets up the connection.</string>
     <string name="sg_main_invitation_connect">Connect</string>
+    <string name="sg_main_new_messages">%1$d new messages</string>
     <string name="sg_main_composer_placeholder">Message</string>
     <string name="sg_main_composer_pending">You can write after the confirmation</string>
     <string name="sg_main_attach_open">Add attachment</string>

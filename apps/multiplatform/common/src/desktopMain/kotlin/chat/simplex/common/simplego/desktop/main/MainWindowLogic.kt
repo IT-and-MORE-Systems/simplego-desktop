@@ -143,6 +143,20 @@ object MainWaiting {
   }
 }
 
+/**
+ * Following the newest message: while the view is at the bottom, it stays there when messages
+ * arrive; scrolled up, it keeps its place and the new messages are counted for the button above the
+ * composer. A message the user sends always brings the view down.
+ */
+object MainFollow {
+  /** At the newest message: the first item of the reversed list, scrolled by at most [slackPx]. */
+  fun atBottom(index: Int, offsetPx: Int, slackPx: Int): Boolean = index == 0 && offsetPx <= slackPx
+
+  /** [received] and [sent] items arrived: whether the view moves to the newest, and the new count of unseen messages. */
+  fun arrived(pinned: Boolean, unseen: Int, received: Int, sent: Int): Pair<Boolean, Int> =
+    if (pinned || sent > 0) true to 0 else false to unseen + received
+}
+
 /** The segments of the sidebar. */
 enum class SidebarFilter { ALL, CONTACTS, VAULT }
 

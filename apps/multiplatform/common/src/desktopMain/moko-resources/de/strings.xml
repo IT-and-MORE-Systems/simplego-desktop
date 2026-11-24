@@ -124,6 +124,7 @@
     <string name="sg_main_invitation_title_unnamed">Einladung</string>
     <string name="sg_main_invitation_text">Mit Verbinden baut SimpleGo die Verbindung auf.</string>
     <string name="sg_main_invitation_connect">Verbinden</string>
+    <string name="sg_main_new_messages">%1$d neue Nachrichten</string>
     <string name="sg_main_composer_placeholder">Nachricht</string>
     <string name="sg_main_composer_pending">Schreiben geht nach der Bestätigung</string>
     <string name="sg_main_attach_open">Anhang hinzufügen</string>

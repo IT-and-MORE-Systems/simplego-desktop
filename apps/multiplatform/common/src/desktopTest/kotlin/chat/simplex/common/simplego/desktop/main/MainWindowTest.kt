@@ -253,4 +253,21 @@ class MainWindowTest {
     assertEquals(WaitingCard.INVITATION, MainWaiting.card(true, true, null, 3))
     assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, false, 9, 3))
   }
+
+  // Following the newest message
+
+  @Test
+  fun newMessagesAreFollowedOnlyAtTheBottom() {
+    assertTrue(MainFollow.atBottom(0, 0, 24))
+    assertTrue(MainFollow.atBottom(0, 20, 24))
+    assertFalse(MainFollow.atBottom(0, 40, 24))
+    assertFalse(MainFollow.atBottom(3, 0, 24))
+    // at the bottom: the view follows, nothing is counted
+    assertEquals(true to 0, MainFollow.arrived(pinned = true, unseen = 0, received = 2, sent = 0))
+    // scrolled up: the place stays, the new messages are counted
+    assertEquals(false to 2, MainFollow.arrived(pinned = false, unseen = 0, received = 2, sent = 0))
+    assertEquals(false to 5, MainFollow.arrived(pinned = false, unseen = 2, received = 3, sent = 0))
+    // the user's own message brings the view down
+    assertEquals(true to 0, MainFollow.arrived(pinned = false, unseen = 4, received = 0, sent = 1))
+  }
 }

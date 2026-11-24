@@ -5,6 +5,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -167,6 +168,33 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
       }
   }
 
+  // The newest message is followed while the view is at the bottom; scrolled up, new ones are counted
+  var pinned by remember { mutableStateOf(true) }
+  var unseen by remember { mutableStateOf(0) }
+  val slack = with(LocalDensity.current) { 24.dp.roundToPx() }
+  LaunchedEffect(listState) {
+    snapshotFlow { Triple(listState.isScrollInProgress, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) }
+      .collect { (scrolling, index, offset) ->
+        if (scrolling) {
+          pinned = MainFollow.atBottom(index, offset, slack)
+          if (pinned) unseen = 0
+        }
+      }
+  }
+  val newest = items.lastOrNull()?.id
+  val lastNewest = remember { mutableStateOf<Long?>(null) }
+  LaunchedEffect(newest) {
+    val before = lastNewest.value
+    lastNewest.value = newest
+    if (before == null || newest == null) return@LaunchedEffect
+    val from = items.indexOfFirst { it.id == before }
+    if (from < 0) return@LaunchedEffect
+    val added = items.subList(from + 1, items.size)
+    val (scroll, count) = MainFollow.arrived(pinned, unseen, received = added.count { !it.chatDir.sent }, sent = added.count { it.chatDir.sent })
+    unseen = count
+    if (scroll) listState.animateScrollToItem(0)
+  }
+
   // The messages: newest at the bottom
   Box(Modifier.fillMaxSize().graphicsLayer { translationY = lift.dp.toPx() }) {
     Box(Modifier.padding(top = MainLayout.HEADER_HEIGHT.dp, bottom = MainLayout.DOCK_HEIGHT.dp).fillMaxSize()) {
@@ -200,6 +228,11 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
   )
   AttachmentTray(state, chat, col)
   Composer(state, chat, col, pending)
+  NewMessagesButton(unseen, col, lift) {
+    unseen = 0
+    pinned = true
+    scope.launch { listState.animateScrollToItem(0) }
+  }
 
   ReactionPicker(state, chat)
 
@@ -404,6 +437,57 @@ private suspend fun connectPrepared(chat: Chat) {
   val incognito = if (cInfo.profileChangeProhibited) cInfo.incognito else chatModel.controller.appPrefs.incognito.get()
   val contact = chatModel.controller.apiConnectPreparedContact(chat.remoteHostId, cInfo.apiId, incognito, null) ?: return
   withContext(Dispatchers.Main) { chatModel.chatsContext.updateContact(chat.remoteHostId, contact) }
+}
+
+/** The round button above the composer while new messages arrived below the view: the arrow down and their number. */
+@Composable
+private fun BoxScope.NewMessagesButton(count: Int, col: Float, lift: Float, onClick: () -> Unit) {
+  val shown by animateFloatAsState(if (count > 0) 1f else 0f, SimpleGo.item(), label = "newMessages")
+  // the number stays while the button goes
+  val last = remember { IntArray(1) }
+  if (count > 0) last[0] = count
+  if (shown <= 0.01f) return
+  val n = last[0]
+  val label = stringResource(MRdesktopMain.strings.sg_main_new_messages, n)
+  Box(
+    Modifier
+      .align(Alignment.BottomCenter)
+      .offset(x = (col / 2 - 22).dp, y = -(MainLayout.DOCK_HEIGHT + 12).dp)
+      .graphicsLayer {
+        translationY = lift.dp.toPx()
+        alpha = shown.coerceIn(0f, 1f)
+        val s = 0.6f + 0.4f * shown
+        scaleX = s
+        scaleY = s
+      }
+      .size(44.dp)
+  ) {
+    Box(
+      Modifier
+        .matchParentSize()
+        .clip(CircleShape)
+        .background(MainColors.Incoming)
+        .border(1.dp, SimpleGo.Hairline, CircleShape)
+        .clickable(role = Role.Button, onClick = onClick)
+        .semantics { contentDescription = label },
+      contentAlignment = Alignment.Center
+    ) {
+      MainIcon(MainIcons.Send, 18.dp, SimpleGo.Gold, Modifier.graphicsLayer { rotationZ = 180f })
+    }
+    Box(
+      Modifier
+        .align(Alignment.TopEnd)
+        .offset(x = 6.dp, y = (-6).dp)
+        .height(20.dp)
+        .defaultMinSize(minWidth = 20.dp)
+        .clip(RoundedCornerShape(10.dp))
+        .background(SimpleGo.Gold)
+        .padding(horizontal = 5.dp),
+      contentAlignment = Alignment.Center
+    ) {
+      Text(if (n > 99) "99+" else "$n", style = sentinelTextStyle(11f, Color(0xFF0A0A0B), FontWeight.Bold, lineHeight = 14f / 11f, align = TextAlign.Center), maxLines = 1)
+    }
+  }
 }
 
 /** The typing dots: they come in once, one after the other, and stay. */
