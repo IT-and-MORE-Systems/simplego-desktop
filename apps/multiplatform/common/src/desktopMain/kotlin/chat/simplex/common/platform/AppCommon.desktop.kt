@@ -38,6 +38,8 @@ fun initApp() {
   deleteOldChatArchive()
   // SimpleGo: the activation decides the first start and is applied at every start of the chat
   DesktopFirstStart.install()
+  // SimpleGo: the main window after the activation (Briefing Desktop 11)
+  chat.simplex.common.simplego.desktop.main.DesktopMainWindow.install()
   if (DatabaseUtils.ksSelfDestructPassword.get() == null) {
     DesktopFirstStart.initChatController()
   }

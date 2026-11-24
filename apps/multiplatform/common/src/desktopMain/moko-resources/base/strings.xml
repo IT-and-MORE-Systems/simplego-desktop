@@ -94,4 +94,58 @@
     <string name="sg_conn_dialog_body">Your servers and your internet provider then see the real address of this laptop.\nYour messages stay end-to-end encrypted.</string>
     <string name="sg_conn_dialog_leave">Without Tor</string>
     <string name="sg_conn_dialog_keep">Stay with Tor</string>
+    <!-- SimpleGo: the desktop main window (Briefing Desktop 11) -->
+    <string name="sg_main_sidebar_collapse">Collapse sidebar</string>
+    <string name="sg_main_sidebar_expand">Expand sidebar</string>
+    <string name="sg_main_go_description">GO. Click: menu. Drag down: search. Right: paste a link. Left: create a one-time link. Double click: calculator. Hold: security centre.</string>
+    <string name="sg_main_go_paste">Paste link</string>
+    <string name="sg_main_menu_hint">Drag GO down: search
+Right: paste link · Left: one-time link
+Double click: calculator · Hold 2 seconds: security centre</string>
+    <string name="sg_main_route_laptop">Laptop</string>
+    <string name="sg_main_sec_server">Server</string>
+    <string name="sg_main_sec_support">Support</string>
+    <string name="sg_main_sec_tor_unused">Not used</string>
+    <string name="sg_main_paste_text">Paste the one-time link or the address
+you got from your contact.</string>
+    <string name="sg_main_paste_clipboard">From the clipboard</string>
+    <string name="sg_main_paste_connect">Connect</string>
+    <string name="sg_main_toast_pasted">Link pasted</string>
+    <string name="sg_main_toast_connecting">Connecting</string>
+    <string name="sg_main_link_text">Valid for exactly one contact.
+Show the code or send the link.</string>
+    <string name="sg_main_link_copy">Copy link</string>
+    <string name="sg_main_status_tor">Encrypted · via Tor</string>
+    <string name="sg_main_status_direct">Encrypted · direct</string>
+    <string name="sg_main_status_typing">typing …</string>
+    <string name="sg_main_typing_label">%1$s is typing</string>
+    <string name="sg_main_contact_info">Contact info</string>
+    <string name="sg_main_pending_text">Your request to the support is on its way.
+As soon as it is accepted, you can write here.</string>
+    <string name="sg_main_composer_placeholder">Message</string>
+    <string name="sg_main_composer_pending">You can write after the confirmation</string>
+    <string name="sg_main_attach_open">Add attachment</string>
+    <string name="sg_main_attach_close">Close attachments</string>
+    <string name="sg_main_send">Send (Enter)</string>
+    <string name="sg_main_attach_image">Image</string>
+    <string name="sg_main_attach_file">File</string>
+    <string name="sg_main_attach_voice">Voice</string>
+    <string name="sg_main_voice_recording">Recording voice message</string>
+    <string name="sg_main_voice_cancel">Discard recording</string>
+    <string name="sg_main_day_today">Today</string>
+    <string name="sg_main_day_yesterday">Yesterday</string>
+    <string name="sg_main_you">You</string>
+    <string name="sg_main_reaction_pick">Choose a reaction</string>
+    <string name="sg_main_reaction_cancel">Cancel reaction</string>
+    <string name="sg_main_r_up">Thumbs up</string>
+    <string name="sg_main_r_down">Thumbs down</string>
+    <string name="sg_main_r_smile">Smile</string>
+    <string name="sg_main_r_laugh">Laugh</string>
+    <string name="sg_main_r_sad">Sad</string>
+    <string name="sg_main_r_heart">Heart</string>
+    <string name="sg_main_r_launch">Rocket</string>
+    <string name="sg_main_r_check">Done</string>
+    <string name="sg_main_reaction_effects">Reaction animations</string>
+    <string name="sg_main_calc_back">Back to the messenger</string>
+    <string name="sg_main_image">Image</string>
 </resources>
