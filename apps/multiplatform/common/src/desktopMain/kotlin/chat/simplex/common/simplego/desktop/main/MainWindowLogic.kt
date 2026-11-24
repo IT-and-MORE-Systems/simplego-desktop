@@ -120,6 +120,23 @@ object OpenChat {
     else chats.firstOrNull { (it.chatInfo as? ChatInfo.Direct)?.contact?.activeConn?.id == openId }
 }
 
+/** The waiting card of a chat whose contact is not connected yet. */
+enum class WaitingCard {
+  /** The support before it accepted, as in the design. */
+  SUPPORT,
+  /** Any other contact that has not accepted the invitation yet. */
+  CONTACT,
+}
+
+object MainWaiting {
+  /** [connectionId] is the chat's connection, [supportConnectionId] the one the support request recorded. */
+  fun card(pending: Boolean, connectionId: Long?, supportConnectionId: Long?): WaitingCard? = when {
+    !pending -> null
+    connectionId != null && connectionId == supportConnectionId -> WaitingCard.SUPPORT
+    else -> WaitingCard.CONTACT
+  }
+}
+
 /** The segments of the sidebar. */
 enum class SidebarFilter { ALL, CONTACTS, VAULT }
 

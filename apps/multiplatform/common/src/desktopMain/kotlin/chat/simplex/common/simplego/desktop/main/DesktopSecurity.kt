@@ -124,6 +124,14 @@ internal object DesktopSecurity {
     if (mode == null) readRecord()
   }
 
+  /** The connection of the support contact, as the support request recorded it; null before. */
+  val supportConnection: Long? get() = supportConnectionId
+
+  /** A chat that waits: the support's connection is read again while it is not known yet. */
+  fun loadSupport() {
+    if (supportConnectionId == null) readRecord()
+  }
+
   private class Env(private val userId: Long) : ConnectionTestEnv {
     override suspend fun torReachable(): Boolean = withContext(Dispatchers.IO) { TorSocksCheck.check() }
 

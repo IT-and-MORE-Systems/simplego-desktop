@@ -102,6 +102,14 @@ private class EffectRun(val reaction: Reaction, val seq: Int, val out: Boolean)
 private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: Float, col: Float) {
   val cInfo = chat.chatInfo
   val pending = cInfo is ChatInfo.ContactConnection || (cInfo is ChatInfo.Direct && !cInfo.contact.sndReady)
+  val connectionId = when (cInfo) {
+    is ChatInfo.ContactConnection -> cInfo.contactConnection.pccConnId
+    is ChatInfo.Direct -> cInfo.contact.activeConn?.connId
+    else -> null
+  }
+  LaunchedEffect(pending) { if (pending) DesktopSecurity.loadSupport() }
+  val waiting = MainWaiting.card(pending, connectionId, DesktopSecurity.supportConnection) ?: WaitingCard.CONTACT
+  val waitingName = (cInfo as? ChatInfo.Direct)?.contact?.displayName?.takeIf { it.isNotBlank() }
   val items = remember { chatModel.chatsContext.chatItems }.value.toList()
   val lastLive = items.lastOrNull()?.takeIf { !it.chatDir.sent && it.meta.isLive && it.text.isBlank() }
   val typing = lastLive != null
@@ -167,7 +175,7 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
           Box(Modifier.width(col.dp)) {
             when (row) {
               is MsgRow.Day -> DayPill(row.date)
-              is MsgRow.Pending -> PendingCard()
+              is MsgRow.Pending -> PendingCard(waiting, waitingName)
               is MsgRow.Event -> EventLine(row.item)
               is MsgRow.Msg -> MessageRow(state, chat, row.item, col, fresh = baseline.value?.let { row.item.id !in it } == true, freshPills = freshPills)
             }
@@ -331,8 +339,15 @@ private fun EventLine(item: ChatItem) {
   }
 }
 
+/** The waiting card: the support's text from the design, or the text for any other contact ([name] if it has one). */
 @Composable
-private fun PendingCard() {
+private fun PendingCard(card: WaitingCard, name: String?) {
+  val title = when {
+    card == WaitingCard.SUPPORT -> stringResource(MR.strings.sx_support_waiting)
+    name != null -> stringResource(MRdesktopMain.strings.sg_main_pending_contact_title, name)
+    else -> stringResource(MRdesktopMain.strings.sg_main_pending_contact_title_unnamed)
+  }
+  val text = stringResource(if (card == WaitingCard.SUPPORT) MRdesktopMain.strings.sg_main_pending_text else MRdesktopMain.strings.sg_main_pending_contact_text)
   Box(Modifier.fillMaxWidth().padding(vertical = 120.dp), contentAlignment = Alignment.Center) {
     Column(
       Modifier.width(420.dp).clip(RoundedCornerShape(22.dp)).background(SimpleGo.Surface).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -340,8 +355,8 @@ private fun PendingCard() {
       verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
       Leuchtring(MainIcons.Clock, 56.dp, iconSize = 26.dp)
-      Text(stringResource(MR.strings.sx_support_waiting), style = sentinelTextStyle(20f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 26f / 20f, align = TextAlign.Center))
-      Text(stringResource(MRdesktopMain.strings.sg_main_pending_text), style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f, align = TextAlign.Center))
+      Text(title, style = sentinelTextStyle(20f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 26f / 20f, align = TextAlign.Center))
+      Text(text, style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f, align = TextAlign.Center))
     }
   }
 }

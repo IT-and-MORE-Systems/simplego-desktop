@@ -238,4 +238,16 @@ class MainWindowTest {
     // an open contact or note folder is never replaced
     assertNull(OpenChat.replacement("@4", chats))
   }
+
+  // The waiting card by the kind of contact
+
+  @Test
+  fun theWaitingCardDependsOnTheContact() {
+    assertNull(MainWaiting.card(false, 3, 3))
+    assertEquals(WaitingCard.SUPPORT, MainWaiting.card(true, 3, 3))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, 4, 3))
+    // before the support request recorded its connection, and for a chat without one
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, 4, null))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, null, null))
+  }
 }
