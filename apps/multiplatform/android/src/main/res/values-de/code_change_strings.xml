@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Der Rechner beim Ändern des Rechnercodes in den SimpleGo Einstellungen (Rechnercode.dc.html). -->
+<resources>
+    <string name="code_change_back">Zurück</string>
+    <string name="code_change_step">SCHRITT %1$d VON 3</string>
+    <string name="code_change_title_current">Jetziger Code</string>
+    <string name="code_change_title_new">Neuer Code</string>
+    <string name="code_change_title_confirm">Code bestätigen</string>
+    <string name="code_change_hint_current">Tippen Sie Ihren jetzigen Code und dann =</string>
+    <string name="code_change_hint_new">Tippen Sie Ihre neue Rechnung und dann =</string>
+    <string name="code_change_hint_confirm">Dieselbe Rechnung noch einmal und dann =</string>
+    <string name="code_change_hint_hidden">Ihr neuer Code wird nicht angezeigt.</string>
+    <string name="code_change_wrong">Das ist nicht Ihr jetziger Code.\nBitte noch einmal.</string>
+    <string name="code_change_same">Das ist Ihr jetziger Code.\nBitte wählen Sie einen neuen.</string>
+    <string name="code_change_mismatch">Die Codes stimmen nicht überein.\nBitte noch einmal.</string>
+    <string name="code_change_invalid">Bitte eine Rechnung: Zahl, Zeichen, Zahl.</string>
+    <string name="code_change_activation">Das ist der Aktivierungscode.\nBitte wählen Sie eine eigene Rechnung.</string>
+    <string name="code_change_flash_set">Festgelegt</string>
+    <string name="code_change_flash_confirmed">Bestätigt</string>
+    <string name="code_change_weak_title">Ihr Code ist kurz</string>
+    <string name="code_change_weak_text">Kurze Codes sind leichter zu erraten.\nAm sichersten sind 6 Ziffern pro Zahl.</string>
+    <string name="code_change_weak_longer">Längeren Code wählen</string>
+    <string name="code_change_weak_keep">Trotzdem diesen Code verwenden</string>
+</resources>

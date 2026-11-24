@@ -16,7 +16,11 @@
  * Modified for SENTINEL X: switch statements on resource ids replaced by if/else, since
  * resource ids are not constant in a library module; formula hook (FormulaHook) called
  * in redisplayFormula() and onEquals(); areas of the formula hook above and below the
- * display, updated in redisplayFormula() and onResume().
+ * display, updated in redisplayFormula(), onResume() and setState(); the label of the decimal
+ * point button taken from KeyMaps and updated in onResume(); outside setup mode the display below the
+ * status bar, the main layout above the navigation bar and the history between both bars where
+ * Android draws edge to edge; the base context and the default locale in the system language
+ * (SystemLocale).
  */
 
 // TODO: Copy & more general paste in formula?  Note that this requires
@@ -42,6 +46,7 @@ import android.app.Fragment;
 import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.content.ClipData;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -52,6 +57,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;
@@ -87,7 +95,6 @@ import java.io.ObjectInput;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutput;
 import java.io.ObjectOutputStream;
-import java.text.DecimalFormatSymbols;
 
 import static com.android.calculator2.CalculatorFormula.OnFormulaContextMenuClickListener;
 
@@ -286,6 +293,11 @@ public class Calculator extends Activity
     // Whether the display is one line.
     private boolean mIsOneLine;
 
+    // Insets of the system bars where the calculator is drawn edge to edge, see applySystemBarInsets()
+    private int mStatusBarTop;
+    private int mNavigationBarBottom;
+    private int mDisplayPaddingTop;
+
     /**
      * Map the old saved state to a new state reflecting requested result reevaluation.
      */
@@ -359,6 +371,11 @@ public class Calculator extends Activity
     }
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(SystemLocale.attach(this, newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -424,6 +441,13 @@ public class Calculator extends Activity
         mDragLayout.removeDragCallback(this);
         mDragLayout.addDragCallback(this);
         mDragLayout.setCloseCallback(this);
+        mDisplayPaddingTop = mDisplayView.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(mDragLayout, (v, insets) -> {
+            mStatusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            mNavigationBarBottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+            applySystemBarInsets();
+            return insets;
+        });
 
         mFormulaText.setOnContextMenuClickListener(mOnFormulaContextMenuClickListener);
         mFormulaText.setOnDisplayMemoryOperationsListener(mOnDisplayMemoryOperationsListener);
@@ -457,7 +481,10 @@ public class Calculator extends Activity
         mMainCalculator.setImportantForAccessibility(
                 mDragLayout.isOpen() ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                         : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
-        updateFormulaHookViews(mainFormula());
+        // The default locale may have changed since onCreate()
+        ((TextView) findViewById(R.id.pad_numeric).findViewById(R.id.dec_point))
+                .setText(getDecimalSeparator());
+        updateFormulaHookViews(displayedFormula());
     }
 
     @Override
@@ -538,6 +565,8 @@ public class Calculator extends Activity
             }
 
             invalidateOptionsMenu();
+            // In the result state the result takes the place of the formula
+            updateFormulaHookViews(displayedFormula());
         }
     }
 
@@ -913,6 +942,38 @@ public class Calculator extends Activity
         }
         hook.updateViews(this, (ViewGroup) header, (ViewGroup) footer, mDisplayView, formula,
                 formulaGroupingSeparator(), formulaDecimalSeparator());
+        applySystemBarInsets();
+    }
+
+    /**
+     * Where Android draws the calculator edge to edge (target SDK 36 on Android 16 and later,
+     * which ignores the theme's opt-out), keeps it clear of the system bars as the setup display
+     * of the formula hook does in setup mode: the display starts below the status bar, with dark
+     * status bar icons on its white background, and the main layout ends above the navigation
+     * bar, with the keypad colour behind it; the history between both bars. In setup mode the
+     * hook's header starts below the status bar instead and the hook sets the rest. Elsewhere
+     * the insets are 0.
+     */
+    private void applySystemBarInsets() {
+        findViewById(R.id.history_frame).setPadding(0, mStatusBarTop, 0, mNavigationBarBottom);
+        final View header = findViewById(R.id.formula_hook_header);
+        final boolean setupMode = header != null && header.getVisibility() == View.VISIBLE;
+        mDisplayView.setPadding(mDisplayView.getPaddingLeft(),
+                setupMode ? mDisplayPaddingTop : mDisplayPaddingTop + mStatusBarTop,
+                mDisplayView.getPaddingRight(), mDisplayView.getPaddingBottom());
+        if (setupMode) {
+            return;
+        }
+        mMainCalculator.setPadding(mMainCalculator.getPaddingLeft(), mMainCalculator.getPaddingTop(),
+                mMainCalculator.getPaddingRight(), mNavigationBarBottom);
+        if (mNavigationBarBottom > 0) {
+            mMainCalculator.setBackgroundColor(
+                    ContextCompat.getColor(this, R.color.pad_numeric_background_color));
+        }
+        if (mStatusBarTop > 0) {
+            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                    .setAppearanceLightStatusBars(true);
+        }
     }
 
     private static char formulaGroupingSeparator() {
@@ -925,6 +986,11 @@ public class Calculator extends Activity
 
     private String mainFormula() {
         return mEvaluator.getExpr(Evaluator.MAIN_INDEX).toSpannableStringBuilder(this).toString();
+    }
+
+    /** The formula the display shows: none in the result state, where the result replaced it. */
+    private String displayedFormula() {
+        return mCurrentState == CalculatorState.RESULT ? "" : mainFormula();
     }
 
     /**
@@ -1598,12 +1664,11 @@ public class Calculator extends Activity
     }
 
     /**
-     * Since we only support LTR format, using the RTL comma does not make sense.
+     * The decimal point as KeyMaps writes it in the formula and the result, in the current
+     * locale. Since we only support LTR format, KeyMaps replaces the RTL comma with ",".
      */
     private String getDecimalSeparator() {
-        final char defaultSeparator = DecimalFormatSymbols.getInstance().getDecimalSeparator();
-        final char rtlComma = '\u066b';
-        return defaultSeparator == rtlComma ? "," : String.valueOf(defaultSeparator);
+        return KeyMaps.translateResult(".");
     }
 
     /**

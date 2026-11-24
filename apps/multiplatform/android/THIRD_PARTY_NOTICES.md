@@ -13,6 +13,7 @@ ExactCalculator app, which is licensed under the Apache License, Version 2.0.
 | File in this repository (under `src/main/res/`) | Original file | Changes |
 |---|---|---|
 | `drawable/calc_launcher_foreground.xml` | `res/drawable/ic_launcher_foreground.xml` | file renamed, content unchanged |
+| `drawable/calc_notification_icon.xml` | `res/drawable/ic_launcher_foreground.xml` | notification icon: the same path at 24 dp without the launcher scaling, filled white |
 | `mipmap-anydpi-v26/calc_launcher.xml` | `res/mipmap-anydpi/ic_launcher.xml` | renamed, resource references adapted |
 | `mipmap-anydpi-v26/calc_launcher_round.xml` | `res/mipmap-anydpi/ic_launcher_round.xml` | renamed, resource references adapted |
 | `values/calc_launcher_colors.xml` | `res/values/ic_launcher_background.xml` | color renamed |
@@ -44,9 +45,12 @@ with the `crcalc` library it uses. The Java package names are unchanged
 | `res/**` | `res/**` | copied; the files below are modified |
 | `assets/licenses.html` | `assets/licenses.html` | copied, unchanged |
 | `AndroidManifest.xml` | `AndroidManifest.xml` | library manifest: no application attributes, no launcher intent filter, no activity label, activities not exported |
-| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()`; the areas of the formula hook passed to it in `redisplayFormula()` and `onResume()` |
-| `java/com/android/calculator2/KeyMaps.java`, `CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
+| `java/com/android/calculator2/Calculator.java` | same | switch statements on resource ids replaced by if/else (resource ids are not constant in a library module); calls of the formula hook in `redisplayFormula()` and `onEquals()`; the areas of the formula hook passed to it in `redisplayFormula()` and `onResume()`; the label of the decimal point button taken from `KeyMaps` and updated in `onResume()`; outside setup mode the display below the status bar, the main layout above the navigation bar and the history between both bars where Android draws edge to edge (`applySystemBarInsets()`); the base context in the system language (`attachBaseContext()`, `SystemLocale`); the formula hook's areas also updated in `setState()`, with the formula the display shows (`displayedFormula()`) |
+| `java/com/android/calculator2/KeyMaps.java` | same | switch statements on resource ids replaced by if/else; the decimal point of the output taken from the same locale as the digit grouping instead of the label of the decimal point button |
+| `java/com/android/calculator2/CalculatorExpr.java`, `CalculatorFormula.java`, `CalculatorResult.java` | same | switch statements on resource ids replaced by if/else |
 | `java/com/android/calculator2/DragLayout.java` | same | `setSystemGestureExclusionRects()` called through `ViewCompat` (API 29 and later only) |
+| `java/com/android/calculator2/Licenses.java` | same | the base context in the system language (`attachBaseContext()`, `SystemLocale`) |
+| `java/com/android/calculator2/SystemLocale.java` | none | added for SENTINEL X: the calculator activities in the language of the phone, base context and default locale, never the app language of the messenger |
 | `java/com/android/calculator2/FormulaHook.java` | none | added for SENTINEL X: hook interface through which the app receives the formula on "=" and fills the areas above and below the display |
 | `res/layout/activity_calculator_port.xml`, `activity_calculator_land.xml`, `activity_calculator_tablet_port.xml` | same | the two areas of the formula hook above and below the display |
 | `res/layout/formula_hook_area.xml` | none | added for SENTINEL X: an empty, hidden area of the formula hook |

@@ -20,6 +20,11 @@ import chat.simplex.res.*
 
 @Composable
 fun ContactRequestView(contactRequest: ChatInfo.ContactRequest) {
+  // SENTINEL X: the row of the chat list design
+  if (LocalSentinelChatRows.current) {
+    SentinelContactRequestRow(contactRequest)
+    return
+  }
   Row {
     ChatInfoImage(contactRequest, size = 72.dp * fontSizeSqrtMultiplier)
     Column(

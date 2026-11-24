@@ -1,6 +1,7 @@
 package chat.simplex.app.unlock
 
 import android.app.Activity
+import android.app.ActivityOptions
 import android.app.Application
 import android.content.BroadcastReceiver
 import android.content.ClipData
@@ -22,6 +23,9 @@ import chat.simplex.app.setup.SetupCommit
 import chat.simplex.app.setup.SetupSession
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.common.model.ChatModel
+import chat.simplex.common.model.SentinelServerCheck
+import chat.simplex.common.model.SimpleGoCodeChange
+import chat.simplex.common.model.SimpleGoSecurityCentre
 import chat.simplex.common.platform.ForResultLaunch
 import chat.simplex.common.views.helpers.AlertManager
 import chat.simplex.common.views.helpers.ModalManager
@@ -62,25 +66,40 @@ object Unlock {
   // The calculator while it is in front, for the cancel action of the setup banner
   private var resumedCalculator: WeakReference<Activity>? = null
 
+  // The messenger activity while it is in front, for the code change of the settings
+  private var resumedMessenger: WeakReference<Activity>? = null
+
+  // The lock on leaving the app (activity callbacks and the process lifecycle) and on screen off
+  @Volatile
+  private var onLeaveInstalled = false
+  @Volatile
+  private var onScreenOffInstalled = false
+
+  /** Both parts of the lock are registered; read by the security centre. */
+  val installed: Boolean get() = onLeaveInstalled && onScreenOffInstalled
+
   fun install(app: Application) {
     store = UnlockCodeStore(File(app.noBackupFilesDir, UNLOCK_CODE_FILE), KeystoreRecordCipher(app))
     hook = UnlockHook(app, store, Activation.store(app), ::openMessenger, ::startSetup, ::setupCodeEntered, ::returnToSetup)
     FormulaHook.Registry.set(hook)
     app.registerActivityLifecycleCallbacks(object : ActivityCallbacks() {
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-        if (!isCalculator(activity)) messengerActivities.add(activity)
+        if (activity is CodeChangeCalculator) CodeChange.calculatorCreated(activity)
+        else if (!isCalculator(activity)) messengerActivities.add(activity)
       }
 
       override fun onActivityResumed(activity: Activity) {
-        if (isCalculator(activity)) resumedCalculator = WeakReference(activity)
+        if (isCalculator(activity)) resumedCalculator = WeakReference(activity) else resumedMessenger = WeakReference(activity)
       }
 
       override fun onActivityPaused(activity: Activity) {
         if (resumedCalculator?.get() === activity) resumedCalculator = null
+        if (resumedMessenger?.get() === activity) resumedMessenger = null
       }
 
       override fun onActivityDestroyed(activity: Activity) {
         messengerActivities.remove(activity)
+        CodeChange.calculatorDestroyed(activity)
       }
     })
     // The app went to the background: dispatched by ProcessLifecycleOwner when its last activity stopped.
@@ -96,12 +115,14 @@ object Unlock {
         else -> {}
       }
     })
+    onLeaveInstalled = true
     // Screen off locks without exception
     ContextCompat.registerReceiver(app, object : BroadcastReceiver() {
       override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_SCREEN_OFF) lock()
       }
     }, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
+    onScreenOffInstalled = true
   }
 
   /**
@@ -114,6 +135,10 @@ object Unlock {
     if (::hook.isInitialized) hook.clear()
     // A setup in progress is dropped; it starts again from the activation code
     SetupSession.clear()
+    // The results of the security centre are for this unlock only
+    SimpleGoSecurityCentre.clear()
+    // A code change in progress ends with nothing changed
+    CodeChange.clear()
     val wasUnlocked = UnlockState.isUnlocked
     UnlockState.lock()
     messengerActivities.toList().forEach { if (!it.isFinishing) it.finish() }
@@ -125,13 +150,15 @@ object Unlock {
   private fun clearMessengerUi() {
     ModalManager.closeAllModalsEverywhere()
     AlertManager.shared.hideAllAlerts()
+    // The failed server check message was among them: the next tap must show it again
+    SentinelServerCheck.messageCleared()
     AlertManager.privacySensitive.hideAllAlerts()
     ChatModel.fullscreenGalleryVisible.value = false
     ChatModel.sharedContent.value = null
   }
 
   private fun isCalculator(activity: Activity): Boolean =
-    activity.javaClass.name.startsWith("com.android.calculator2.")
+    activity.javaClass.name.startsWith("com.android.calculator2.") || activity is CodeChangeCalculator
 
   /** The activation code and "=" were typed in the calculator: the setup assistant starts. */
   private fun startSetup(activity: Activity) {
@@ -162,6 +189,22 @@ object Unlock {
   private fun showSetup() {
     val calculator = resumedCalculator?.get() ?: return
     if (SetupSession.active) calculator.startActivity(Intent(calculator, SetupActivity::class.java))
+  }
+
+  /**
+   * The code change of the settings: a calculator of its own ([CodeChangeCalculator]) on top of the messenger in front,
+   * in the code change mode, without a transition (the settings drew the circle). The calculator
+   * root of the task stays where it is.
+   */
+  fun startCodeChange() {
+    val messenger = resumedMessenger?.get()
+    if (messenger == null || !UnlockState.isUnlocked) {
+      SimpleGoCodeChange.returned(false)
+      return
+    }
+    CodeChange.begin(store, Activation.store(messenger.applicationContext))
+    val options = ActivityOptions.makeCustomAnimation(messenger, 0, 0).toBundle()
+    messenger.startActivity(Intent(messenger, CodeChangeCalculator::class.java), options)
   }
 
   /** Unlocks and starts the messenger on top of [activity], with the intent that was held back while locked. */

@@ -43,7 +43,9 @@ public interface FormulaHook {
      * Fills or hides the two areas that the calculator reserves for the hook in its main layout,
      * both empty FrameLayouts and hidden by default: {@code header} above the display and
      * {@code footer} between the display and the keypad. {@code display} is the calculator's
-     * display. Called when the calculator resumes and whenever the formula changed.
+     * display. Called when the calculator resumes, whenever the formula changed and whenever the
+     * calculator changes its state; {@code formula} is the formula the display shows, empty in
+     * the result state, where the result has taken its place.
      */
     default void updateViews(Activity activity, ViewGroup header, ViewGroup footer, View display,
             String formula, char groupingSeparator, char decimalSeparator) {

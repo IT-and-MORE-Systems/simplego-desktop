@@ -7,6 +7,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
 class UnlockCodeTest {
   @get:Rule
@@ -43,6 +45,81 @@ class UnlockCodeTest {
     assertEquals("12345.6+654321", UnlockCode.normalize("12345.6+654321", ',', '.'))
     assertEquals("12345,6+654321", UnlockCode.normalize("12345,6+654321", '.', ','))
     assertFalse(UnlockCode.isValid(UnlockCode.normalize("12345.6+654321", ',', '.')))
+  }
+
+  /**
+   * Formulas as the calculator passed them to the hook on the phone (Briefing 07c), with the
+   * separators it passed along: English (system language, app language English) and German
+   * (app language German after the messenger was opened).
+   */
+  @Test
+  fun recognisesCodesInTheFormulasOfTheCalculator() {
+    val en = ',' to '.'
+    val de = '.' to ','
+    fun code(formula: String, separators: Pair<Char, Char>) =
+      UnlockCode.normalize(formula, separators.first, separators.second)
+
+    // Activation code, with digit grouping
+    assertEquals("482917*305186", code("482,917×305,186", en))
+    assertEquals("482917*305186", code("482.917×305.186", de))
+    assertTrue(UnlockCode.isActivationCode(code("482,917×305,186", en)))
+    assertTrue(UnlockCode.isActivationCode(code("482.917×305.186", de)))
+    // Unlock code, with digit grouping
+    assertEquals("735184+962371", code("735,184+962,371", en))
+    assertEquals("735184+962371", code("735.184+962.371", de))
+    assertTrue(UnlockCode.isValid(code("735,184+962,371", en)))
+    assertTrue(UnlockCode.isValid(code("735.184+962.371", de)))
+    assertTrue(UnlockCode.isValid(code("4,829+3,051", en)))
+    assertTrue(UnlockCode.isValid(code("4.829+3.051", de)))
+    // Without digit grouping: numbers up to 3 digits, and formulas shown without it
+    assertTrue(UnlockCode.isValid(code("482+305", en)))
+    assertTrue(UnlockCode.isValid(code("482+305", de)))
+    assertTrue(UnlockCode.isActivationCode(code("482917×305186", en)))
+    assertTrue(UnlockCode.isActivationCode(code("482917×305186", de)))
+    assertTrue(UnlockCode.isValid(code("735184+962371", de)))
+
+    // A decimal number never matches
+    assertFalse(UnlockCode.isValid(code("735,184.5+962,371", en)))
+    assertFalse(UnlockCode.isValid(code("735.184,5+962.371", de)))
+    assertFalse(UnlockCode.isActivationCode(code("482,917×305,186.5", en)))
+    assertFalse(UnlockCode.isActivationCode(code("482.917×305.186,5", de)))
+    assertFalse(UnlockCode.isValid(code("482.5+305", en)))
+    assertFalse(UnlockCode.isValid(code("482,5+305", de)))
+    // Before the fix the calculator could write "." both for the grouping and the decimal
+    // point; such a formula stays a decimal number for the hook and never matches
+    assertFalse(UnlockCode.isValid(code("735.184+962.371", '.' to '.')))
+    assertFalse(UnlockCode.isActivationCode(code("482,917×305,186", ',' to ',')))
+  }
+
+  @Test
+  fun recognisesCodesInTheNumberFormatOfEverySystemLanguage() {
+    // The calculator follows the language of the phone, whatever the app language is
+    val tags = listOf(
+      "en-US", "en-GB", "de-DE", "de-AT", "de-CH", "fr-FR", "fr-CH", "it-IT", "es-ES", "pt-BR", "nl-NL",
+      "sv-SE", "nb-NO", "fi-FI", "pl-PL", "cs-CZ", "ru-RU", "uk-UA", "tr-TR", "el-GR", "ar-EG", "fa-IR",
+      "hi-IN", "bn-BD", "th-TH", "ja-JP", "zh-CN", "ko-KR"
+    )
+    for (tag in tags) {
+      val s = DecimalFormatSymbols.getInstance(Locale.forLanguageTag(tag))
+      // As KeyMaps writes the decimal point: the Arabic decimal separator is shown as ","
+      val decimal = if (s.decimalSeparator == '٫') ',' else s.decimalSeparator
+      fun number(digits: String, fraction: String = ""): String {
+        val grouped = StringBuilder()
+        digits.forEachIndexed { i, c ->
+          if (i > 0 && (digits.length - i) % 3 == 0) grouped.append(s.groupingSeparator)
+          grouped.append(s.zeroDigit + (c - '0'))
+        }
+        if (fraction.isNotEmpty()) grouped.append(decimal).append(fraction.map { s.zeroDigit + (it - '0') }.joinToString(""))
+        return grouped.toString()
+      }
+      fun code(formula: String) = UnlockCode.normalize(formula, s.groupingSeparator, decimal)
+
+      assertEquals(tag, "735184+962371", code(number("735184") + "+" + number("962371")))
+      assertTrue(tag, UnlockCode.isValid(code(number("4829") + "+" + number("3051"))))
+      assertTrue(tag, UnlockCode.isActivationCode(code(number("482917") + "×" + number("305186"))))
+      assertFalse(tag, UnlockCode.isValid(code(number("735184", "5") + "+" + number("962371"))))
+      assertFalse(tag, UnlockCode.isActivationCode(code(number("482917") + "×" + number("305186", "5"))))
+    }
   }
 
   @Test

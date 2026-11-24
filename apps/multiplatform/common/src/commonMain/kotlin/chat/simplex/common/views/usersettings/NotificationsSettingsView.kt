@@ -1,7 +1,6 @@
 package chat.simplex.common.views.usersettings
 
 import SectionBottomSpacer
-import SectionTextFooter
 import SectionView
 import SectionViewSelectable
 import androidx.compose.foundation.background
@@ -55,9 +54,8 @@ fun NotificationsSettingsLayout(
         }
       }
     }
-    if (platform.androidIsXiaomiDevice() && (notificationsMode.value == NotificationsMode.PERIODIC || notificationsMode.value == NotificationsMode.SERVICE)) {
-      SectionTextFooter(annotatedStringResource(MR.strings.xiaomi_ignore_battery_optimization))
-    }
+    // SENTINEL X: no hint that asks for the battery exception, it is granted at delivery
+    NotificationsPermissionHint()
     SectionBottomSpacer()
   }
 }
@@ -71,9 +69,6 @@ fun NotificationsModeView(
   ColumnWithScrollBar {
     AppBarTitle(stringResource(MR.strings.settings_notifications_mode_title).lowercase().capitalize(Locale.current))
     SectionViewSelectable(null, notificationsMode, modes, onNotificationsModeSelected)
-    if (platform.androidIsXiaomiDevice() && (notificationsMode.value == NotificationsMode.PERIODIC || notificationsMode.value == NotificationsMode.SERVICE)) {
-      SectionTextFooter(annotatedStringResource(MR.strings.xiaomi_ignore_battery_optimization))
-    }
   }
 }
 

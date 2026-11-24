@@ -176,7 +176,8 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
   val scope = rememberCoroutineScope()
 
   LaunchedEffect(Unit) {
-    if (currUserServers.value.isNotEmpty() || userServers.value.isNotEmpty()) {
+    // SENTINEL X: on Android the servers are read only and loaded by SentinelServersSection
+    if (appPlatform.isAndroid || currUserServers.value.isNotEmpty() || userServers.value.isNotEmpty()) {
       return@LaunchedEffect
     }
     try {
@@ -215,7 +216,12 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
 
     AppBarTitle(stringResource(MR.strings.network_and_servers))
     // TODO: Review this and socks.
-    if (!chatModel.desktopNoUserNoRemote) {
+    if (appPlatform.isAndroid) {
+      // SENTINEL X: one read-only list of the servers in use instead of the operators, the
+      // preset servers, adding, scanning, editing and deleting servers, and the chat relays
+      SentinelServersSection()
+      SectionDividerSpaced()
+    } else if (!chatModel.desktopNoUserNoRemote) {
       SectionView(generalGetString(MR.strings.network_preset_servers_title)) {
         userServers.value.forEachIndexed { index, srv ->
           srv.operator?.let { ServerOperatorRow(index, it, currUserServers, userServers, serverErrors, serverWarnings, currentRemoteHost?.remoteHostId) }
@@ -237,7 +243,7 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
     SectionView(generalGetString(MR.strings.settings_section_title_messages)) {
       val nullOperatorIndex = userServers.value.indexOfFirst { it.operator == null }
 
-      if (nullOperatorIndex != -1) {
+      if (nullOperatorIndex != -1 && !appPlatform.isAndroid) {
         SectionItemView({
           ModalManager.start.showModal {
             YourServersView(
@@ -271,9 +277,12 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       }
     }
     if (currentRemoteHost == null && networkUseSocksProxy.value) {
-      SectionTextFooter(annotatedStringResource(MR.strings.socks_proxy_setting_limitations))
+      // SENTINEL X: without the sentence about calls, which are removed
+      SectionTextFooter(annotatedStringResource(MR.strings.sx_socks_proxy_setting_limitations))
     }
 
+    // SENTINEL X: nothing to save on Android, the servers are read only
+    if (!appPlatform.isAndroid) {
     SectionDividerSpaced()
     SectionView {
       val saveDisabled = !serversCanBeSaved(currUserServers.value, userServers.value, serverErrors.value)
@@ -300,6 +309,7 @@ fun ModalData.NetworkAndServersView(closeNetworkAndServers: () -> Unit) {
       SectionCustomFooter {
         ServersWarningFooter(warn)
       }
+    }
     }
 
     if (appPlatform.isAndroid) {

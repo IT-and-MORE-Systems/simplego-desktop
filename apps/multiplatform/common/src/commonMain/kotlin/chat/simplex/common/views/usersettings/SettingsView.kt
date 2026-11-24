@@ -98,7 +98,14 @@ fun SettingsLayout(
       // SENTINEL X: chat preferences moved here from the user picker; About replaces Help & support
       ChatPreferencesItem(showCustomModal, stopped)
       SettingsActionItem(painterResource(MR.images.ic_info), stringResource(MR.strings.about_simplex_chat), showModal { SimpleXInfo(it, onboarding = false) })
-      DatabaseItem(encrypted, passphraseSaved, showSettingsModal { DatabaseView() }, stopped)
+      // SENTINEL X: after a failed server check the item shows its message, with "Erneut versuchen"
+      val serverCheckFailed = remember { SentinelServerCheck.failed }.value
+      DatabaseItem(
+        encrypted,
+        passphraseSaved,
+        if (SentinelServerCheck.showsMessage(stopped, serverCheckFailed)) SentinelServerCheck::showMessage else showSettingsModal { DatabaseView() },
+        stopped
+      )
     }
     SectionDividerSpaced()
 

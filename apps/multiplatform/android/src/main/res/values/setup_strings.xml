@@ -46,8 +46,13 @@
     <string name="setup_activation_text">Please choose your own calculation that only you know.</string>
     <string name="setup_activation_button">Choose your own code</string>
 
+    <string name="setup_notifications_title">Never miss a message</string>
+    <string name="setup_notifications_text">Allow notifications so you notice new messages right away. Android will ask you next.</string>
+    <string name="setup_notifications_later">Later in the settings</string>
+    <string name="setup_notifications_allow">Allow notifications</string>
+
     <string name="setup_finish_title">All set, %1$s</string>
-    <string name="setup_finish_text">How to use SENTINEL X from now on:</string>
+    <string name="setup_finish_text">How to use SimpleGo from now on:</string>
     <string name="setup_finish_open">Open: type your code in the calculator and press =</string>
     <string name="setup_finish_close">Close: just leave the app, it locks at once</string>
     <string name="setup_finish_remember">Remember your code. Nobody can restore it.</string>

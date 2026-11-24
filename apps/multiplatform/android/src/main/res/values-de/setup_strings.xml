@@ -46,8 +46,13 @@
     <string name="setup_activation_text">Bitte wählen Sie eine eigene Rechnung, die nur Sie kennen.</string>
     <string name="setup_activation_button">Eigenen Code wählen</string>
 
+    <string name="setup_notifications_title">Keine Nachricht verpassen</string>
+    <string name="setup_notifications_text">Erlauben Sie Mitteilungen, damit Sie neue Nachrichten sofort bemerken. Android fragt Sie gleich danach.</string>
+    <string name="setup_notifications_later">Später in den Einstellungen</string>
+    <string name="setup_notifications_allow">Mitteilungen erlauben</string>
+
     <string name="setup_finish_title">Alles bereit, %1$s</string>
-    <string name="setup_finish_text">So benutzen Sie SENTINEL X ab jetzt:</string>
+    <string name="setup_finish_text">So benutzen Sie SimpleGo ab jetzt:</string>
     <string name="setup_finish_open">Öffnen: im Rechner Ihren Code eingeben und = drücken</string>
     <string name="setup_finish_close">Schließen: einfach die App verlassen, sie sperrt sich sofort</string>
     <string name="setup_finish_remember">Merken Sie sich Ihren Code. Niemand kann ihn wiederherstellen.</string>

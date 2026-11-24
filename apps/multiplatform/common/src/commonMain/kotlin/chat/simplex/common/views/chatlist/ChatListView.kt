@@ -184,12 +184,8 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
     if (noticesShown) return@LaunchedEffect
     // SENTINEL X: no automatic What's New after updates; the call still records the current version
     shouldShowWhatsNew(chatModel)
-    val showUpdatedConditions = chatModel.conditions.value.conditionsAction?.shouldShowNotice ?: false
-    if (showUpdatedConditions) {
-      delay(1000L)
-      noticesShown = true
-      ModalManager.center.showCustomModal { close -> WhatsNewView(close = close, updatedConditions = showUpdatedConditions) }
-    }
+    // SENTINEL X: no "updated conditions" notice; the operators are off, the app uses only its
+    // built-in servers and accepts no operator conditions
   }
 
   if (appPlatform.isDesktop) {
@@ -204,7 +200,10 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
   val searchText = rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
   val listState = rememberLazyListState(lazyListState.first, lazyListState.second)
   Box(Modifier.fillMaxSize()) {
-    if (oneHandUI.value) {
+    if (appPlatform.isAndroid) {
+      // SENTINEL X: the chat list of the approved design, with the Start button and its menu
+      SentinelChatListScreen(listState)
+    } else if (oneHandUI.value) {
       ChatListWithLoadingScreen(searchText, listState)
       Column(Modifier.align(Alignment.BottomCenter)) {
         ChatListToolbar(
@@ -237,14 +236,7 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
       SetNotificationsModeAdditions()
       LaunchedEffect(Unit) { wasAllowedToSetupNotifications.value = true }
     }
-    tryOrShowError("UserPicker", error = {}) {
-      // SENTINEL X: one menu instead of the user picker and the new chat sheet
-      SentinelMenu(
-        chatModel = chatModel,
-        menuState = userPickerState,
-        setPerformLA = AppLock::setPerformLA
-      )
-    }
+    // SENTINEL X: no user picker; the menu of the Start button replaces it (SentinelStartArea)
   }
 }
 
@@ -503,10 +495,15 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
   if (stopped) {
     barButtons.add {
       IconButton(onClick = {
-        AlertManager.shared.showAlertMsg(
-          generalGetString(MR.strings.chat_is_stopped_indication),
-          generalGetString(MR.strings.you_can_start_chat_via_setting_or_by_restarting_the_app)
-        )
+        // SENTINEL X: after a failed server check its own message, with "Erneut versuchen"
+        if (SentinelServerCheck.showsMessage(chatStopped = true, SentinelServerCheck.failed.value)) {
+          SentinelServerCheck.showMessage()
+        } else {
+          AlertManager.shared.showAlertMsg(
+            generalGetString(MR.strings.chat_is_stopped_indication),
+            generalGetString(MR.strings.you_can_start_chat_via_setting_or_by_restarting_the_app)
+          )
+        }
       }) {
         Icon(
           painterResource(MR.images.ic_report_filled),
@@ -560,7 +557,8 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
     val summary = serversSummary.value
     ModalManager.start.showModalCloseable(
       endButtons = {
-        if (summary != null) {
+        // SENTINEL X: no share button on Android, it would export the server addresses
+        if (summary != null && !appPlatform.isAndroid) {
           ShareButton {
             val json = Json {
               prettyPrint = true
@@ -572,12 +570,8 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
       }
     ) { ServersSummaryView(chatModel.currentRemoteHost.value, serversSummary) }
   }
-  // SENTINEL X: on Android the start button is the centred title, the server status moves to the end
-  if (appPlatform.isAndroid && !shouldShowOnboarding()) {
-    barButtons.add { SubscriptionStatusIndicator(click = showServersSummary) }
-  }
   DefaultAppBar(
-    navigationButton = if (appPlatform.isAndroid) null else { {
+    navigationButton = {
       if (chatModel.users.isEmpty() && !chatModel.desktopNoUserNoRemote) {
         NavigationButtonMenu {
           ModalManager.start.showModalCloseable(cardScreen = true) { close ->
@@ -593,13 +587,9 @@ private fun ChatListToolbar(userPickerState: MutableStateFlow<AnimatedViewState>
             userPickerState.value = AnimatedViewState.VISIBLE
         }
       }
-    } },
+    },
     title = {
-      if (appPlatform.isAndroid) {
-        SentinelMenuButton {
-          userPickerState.value = AnimatedViewState.VISIBLE
-        }
-      } else if (!shouldShowOnboarding()) {
+      if (!shouldShowOnboarding()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DEFAULT_SPACE_AFTER_ICON)) {
           Text(
             stringResource(MR.strings.your_chats),
@@ -973,7 +963,9 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
         }
       }
     }
-    if (!oneHandUICardShown.value) {
+    // SENTINEL X: no upstream hint cards on Android: the toolbar position is not offered as a
+    // feature, and the one-time link is in the "Start" menu
+    if (!oneHandUICardShown.value && !appPlatform.isAndroid) {
       item {
         ToggleChatListCard()
       }
@@ -984,7 +976,7 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
       } }
       ChatListNavLinkView(chat, nextChatSelected)
     }
-    if (!addressCreationCardShown.value) {
+    if (!addressCreationCardShown.value && !appPlatform.isAndroid) {
       item {
         ChatListFeatureCards()
       }

@@ -974,7 +974,7 @@
   <string name="create_chat_profile">Create chat profile</string>
   <string name="database_passphrase_and_export">Database passphrase &amp; export</string>
   <string name="about_simplex_chat">About SimpleGo</string>
-  <string name="about_app_license_notice">SimpleGo is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0). The complete source code of this app is available from your SimpleGo administrator.</string>
+  <string name="about_app_license_notice">SimpleGo is based on SimpleX Chat, licensed under the GNU Affero General Public License version 3 (AGPL-3.0).\nThe complete source code of this app is available from your SimpleGo administrator.</string>
   <string name="about_app_third_party_notice">Calculator icon and name: GrapheneOS ExactCalculator, Apache License 2.0.</string>
   <string name="how_to_use_simplex_chat">How to use it</string>
   <string name="markdown_help">Markdown help</string>
@@ -2958,8 +2958,6 @@
   <string name="badges_investor_offer_legend">Invest $1000+ and get a free legend badge.</string>
   <string name="badges_investor_offer_learn_more">Learn more on Wefunder</string>
   <!-- SENTINEL X: chat list menu -->
-  <string name="sx_menu">Menu</string>
-  <string name="sx_menu_start">Start</string>
   <string name="sx_menu_edit_profile">Edit profile</string>
   <string name="sx_menu_new_contact">New contact</string>
   <string name="sx_menu_create_one_time_link">Create one-time link</string>
@@ -2987,4 +2985,130 @@
   <string name="sx_one_time_learn_text">A one-time link is for exactly one person. It is the safest way for a new contact.</string>
   <string name="sx_vlc_not_found_title">VLC not found</string>
   <string name="sx_vlc_not_found_text">Voice messages and videos use the VLC libraries of the system. Install the packages libvlc5, vlc-plugin-base and vlc-plugin-video-output, then restart the app.</string>
+  <!-- SENTINEL X: notifications allowed later from the settings -->
+  <string name="sx_notifications_permission_hint">Notifications are not allowed. You only notice new messages when you open the messenger.</string>
+  <string name="sx_notifications_permission_allow">Allow notifications</string>
+  <!-- SENTINEL X: read-only server list -->
+  <string name="sx_server_role_messages">Messages</string>
+  <string name="sx_server_role_files">Files</string>
+  <string name="sx_servers_none">No servers</string>
+  <string name="sx_servers_test">Test servers</string>
+  <string name="sx_server_test_passed">Test passed</string>
+  <!-- SENTINEL X: contact request to the support -->
+  <string name="sx_support_waiting">Waiting for confirmation</string>
+  <!-- SENTINEL X: the chat was stopped because the server check after its start failed -->
+  <string name="sx_server_check_failed_title">No connection to your servers</string>
+  <string name="sx_server_check_failed_text">The messenger could not set up its servers and was stopped for your safety. No connection was made. Please try again. If this message appears again, please contact your SimpleGo representative.</string>
+  <string name="sx_server_check_failed_retry">Try again</string>
+  <!-- SENTINEL X: socks_proxy_setting_limitations without the sentence about calls, which are removed -->
+  <string name="sx_socks_proxy_setting_limitations"><![CDATA[<b>Please note</b>: message and file relays are connected via SOCKS proxy.]]></string>
+  <!-- SENTINEL X: chat list -->
+  <string name="sx_chats_title">Chats</string>
+  <string name="sx_chats_filter">Filter</string>
+  <string name="sx_chats_filter_all">All</string>
+  <string name="sx_chats_filter_contacts">Contacts</string>
+  <string name="sx_chats_filter_data">Data</string>
+  <string name="sx_vault">Vault</string>
+  <string name="sx_vault_preview">Your files and notes, only on this device</string>
+  <!-- SimpleGo: GO button -->
+  <string name="sx_go_description">GO. Tap: menu. Swipe down: search. Right: scan a QR code. Left: create a one-time link. Double tap: lock. Hold: security centre.</string>
+  <string name="sx_go_scan">Scan QR</string>
+  <string name="sx_go_link">Create link</string>
+  <!-- SimpleGo: menu board -->
+  <string name="sx_start_profile">Your profile</string>
+  <string name="sx_start_one_time_link">One-time link</string>
+  <string name="sx_start_scan">Scan</string>
+  <string name="sx_start_address">Address</string>
+  <string name="sx_start_archive">Archive</string>
+  <string name="sx_start_lists">Lists</string>
+  <string name="sx_start_settings">Settings</string>
+  <string name="sx_menu_hint">Swipe down: search\nRight: scan QR · Left: create link\nDouble tap: calculator · Hold: security centre</string>
+  <string name="sx_security_title">Security centre</string>
+  <!-- SimpleGo: search, scanner, one-time link -->
+  <string name="sx_search_title">Search</string>
+  <string name="sx_search_placeholder">Search chats</string>
+  <string name="sx_search_all">ALL CHATS</string>
+  <string name="sx_search_hits">RESULTS</string>
+  <string name="sx_search_none">NO RESULTS</string>
+  <string name="sx_scan_title">Scan QR code</string>
+  <string name="sx_scan_hint">Hold your contact\'s code inside the frame.</string>
+  <string name="sx_scan_paste">Link from the clipboard</string>
+  <string name="sx_scan_paste_invalid">No valid link in the clipboard</string>
+  <string name="sx_link_title">One-time link</string>
+  <string name="sx_link_text">Valid for exactly one contact.\nShow the code or share the link.</string>
+  <string name="sx_link_copy">Copy</string>
+  <string name="sx_link_share">Share</string>
+  <string name="sx_link_copied">Link copied</string>
+  <string name="sx_security_status_ok">All good</string>
+  <string name="sx_security_status_check">Please check</string>
+  <string name="sx_security_status_running">Checking</string>
+  <string name="sx_security_score">%1$d / %2$d</string>
+  <string name="sx_security_passed_label">checks passed</string>
+  <string name="sx_security_route_phone">Phone</string>
+  <string name="sx_security_route_tor">3 Tor relays</string>
+  <string name="sx_security_route_server">Your server</string>
+  <string name="sx_security_test">Test connection</string>
+  <string name="sx_security_testing">Checking …</string>
+  <string name="sx_security_waiting">Waiting</string>
+  <string name="sx_security_checking">Checking …</string>
+  <string name="sx_security_not_as_intended">Not as intended</string>
+  <string name="sx_security_tor_title">Tor connection</string>
+  <string name="sx_security_tor_ok">Connected via 3 relays</string>
+  <string name="sx_security_tor_failed">No connection through Tor</string>
+  <string name="sx_security_servers_title">Your servers</string>
+  <string name="sx_security_servers_count">%1$d of %2$d reachable</string>
+  <string name="sx_security_servers_none">Not reachable</string>
+  <string name="sx_security_mode_title">Network mode</string>
+  <string name="sx_security_mode_ok">Tor only, locked</string>
+  <string name="sx_security_lock_title">Lock</string>
+  <string name="sx_security_lock_ok">Immediately on leaving</string>
+  <string name="sx_security_ntf_title">Notifications</string>
+  <string name="sx_security_ntf_ok">Only \"Calculator\", no content</string>
+  <string name="sx_security_ntf_off">Switched off</string>
+  <string name="sx_security_device_title">Device</string>
+  <string name="sx_security_device_ok">GrapheneOS, bootloader locked</string>
+  <string name="sx_security_device_unlocked">Bootloader unlocked</string>
+  <string name="sx_security_device_not_grapheneos">Not official GrapheneOS</string>
+  <string name="sx_security_device_not_checkable">Cannot be checked</string>
+  <string name="sx_settings_edit_profile">Edit profile</string>
+  <string name="sx_settings_section_connection">CONNECTION</string>
+  <string name="sx_settings_section_security">SECURITY</string>
+  <string name="sx_settings_section_notifications">NOTIFICATIONS</string>
+  <string name="sx_settings_section_display">APPEARANCE</string>
+  <string name="sx_settings_section_about">ABOUT</string>
+  <string name="sx_settings_tor">Tor</string>
+  <string name="sx_settings_tor_connected">Connected</string>
+  <string name="sx_settings_tor_no_connection">No connection</string>
+  <string name="sx_settings_tor_only">Tor only</string>
+  <string name="sx_settings_lock_immediately">Immediately</string>
+  <string name="sx_settings_change_code">Change calculator code</string>
+  <string name="sx_settings_display">Display</string>
+  <string name="sx_settings_display_calculator_only">Calculator only</string>
+  <string name="sx_settings_theme">Theme</string>
+  <string name="sx_settings_theme_system">Like the phone</string>
+  <string name="sx_settings_theme_light">Light</string>
+  <string name="sx_settings_theme_dark">Dark</string>
+  <string name="sx_settings_language">Language</string>
+  <string name="sx_settings_about">About SimpleGo</string>
+  <string name="sx_settings_tor_status">Status</string>
+  <string name="sx_settings_tor_service">Tor service</string>
+  <string name="sx_settings_tor_hint">Bridges and new connections\nare set up in Orbot.</string>
+  <string name="sx_settings_tor_check">Check connection</string>
+  <string name="sx_settings_about_version">Version</string>
+  <string name="sx_settings_about_base">Based on</string>
+  <string name="sx_settings_about_license">License</string>
+  <string name="sx_settings_back">Back</string>
+  <string name="sx_settings_close_sheet">Close selection</string>
+  <string name="sx_code_change_title">Change calculator code</string>
+  <string name="sx_code_change_text">First confirm your current code.\nThen choose a new one.</string>
+  <string name="sx_code_change_step1">Enter your current code</string>
+  <string name="sx_code_change_step1_text">In the calculator, then press =.</string>
+  <string name="sx_code_change_step2">Choose a new calculation</string>
+  <string name="sx_code_change_step2_text">Safest: 6 digits per number.</string>
+  <string name="sx_code_change_step3">Confirm it once more</string>
+  <string name="sx_code_change_step3_text">The same calculation, then = again.</string>
+  <string name="sx_code_change_open">Open calculator</string>
+  <string name="sx_code_change_done_title">New code set</string>
+  <string name="sx_code_change_done_text">The old code no longer works.\nYour new calculation opens the messenger.</string>
+  <string name="sx_code_change_done">Done</string>
 </resources>

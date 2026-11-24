@@ -1,5 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.compose")
@@ -7,6 +9,18 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// SENTINEL X keys of the git-ignored local.properties (buildSrc, package sentinelx.build)
+val sentinelxLocalProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.isFile) file.inputStream().use { load(it) }
+}
+val sentinelxAllowScreenCapture = sentinelx.build.ScreenCapture.parse(
+    sentinelxLocalProperties.getProperty(sentinelx.build.ScreenCapture.KEY)
+)
+val sentinelxFailServerCheck = sentinelx.build.FailServerCheck.parse(
+    sentinelxLocalProperties.getProperty(sentinelx.build.FailServerCheck.KEY)
+)
 
 android {
     compileSdk = 36
@@ -57,8 +71,13 @@ android {
             manifestPlaceholders["app_name"] = rootProject.extra["app.name"] as String
             // Provider can"t be the same for different apps on the same device
             manifestPlaceholders["provider_authorities"] = "app.numeris.calculator${rootProject.extra["application_id.suffix"]}.provider"
+            // Also staging, which starts from debug
+            buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "$sentinelxAllowScreenCapture")
+            buildConfigField("boolean", "SENTINELX_FAIL_SERVER_CHECK", "$sentinelxFailServerCheck")
         }
         release {
+            buildConfigField("boolean", "SENTINELX_ALLOW_SCREEN_CAPTURE", "false")
+            buildConfigField("boolean", "SENTINELX_FAIL_SERVER_CHECK", "false")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -96,6 +115,11 @@ android {
     }
     buildFeatures {
         buildConfig = true
+    }
+    // SENTINEL X: the unit tests of the notifications build real notifications with Robolectric,
+    // which needs the merged resources (the calculator label and the channel names)
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
     packaging {
         resources {
@@ -154,6 +178,18 @@ android {
     }
 }
 
+// SENTINEL X: the built-in servers and the support address, read from the secret files of
+// sentinelx.secretsDir into a generated source in the build directory, per variant
+androidComponents {
+    onVariants { variant ->
+        val name = "generate${variant.name.replaceFirstChar { it.uppercase() }}BuiltInSecrets"
+        val generate = tasks.register<sentinelx.build.GenerateBuiltInSecrets>(name) {
+            secretsDir.set(sentinelxLocalProperties.getProperty(sentinelx.build.GenerateBuiltInSecrets.KEY) ?: "")
+        }
+        variant.sources.java?.addGeneratedSourceDirectory(generate) { it.outputDir }
+    }
+}
+
 // The graph is checked rather than the requested task, because every aggregate task
 // (assemble, assembleRelease, build, bundle, ...) packages these variants too.
 val projectPath = project.path
@@ -167,6 +203,13 @@ gradle.taskGraph.whenReady {
     // `isBundle` above is derived from the whole invocation, so a bundle in it disables abi splits
     if (apkTaskPaths.any { hasTask(it) } && bundleTaskPaths.any { hasTask(it) }) {
         throw GradleException("Build the apks and the bundle in separate invocations, the bundle disables abi splits")
+    }
+    val buildsRelease = allTasks.any { it.project.path == projectPath && it.name.contains("Release") }
+    try {
+        sentinelx.build.ScreenCapture.checkRelease(sentinelxAllowScreenCapture, buildsRelease)
+        sentinelx.build.FailServerCheck.checkRelease(sentinelxFailServerCheck, buildsRelease)
+    } catch (e: IllegalStateException) {
+        throw GradleException(e.message ?: "", e)
     }
 }
 
@@ -199,6 +242,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // Argon2id on the JVM for the unit tests, which cannot load the Android native library
     testImplementation("org.bouncycastle:bcprov-jdk18on:1.86")
+    // Notifications built and read on the JVM (CalculatorNotificationTest)
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     //androidTestImplementation("androidx.compose.ui:ui-test-junit4:$compose_version")

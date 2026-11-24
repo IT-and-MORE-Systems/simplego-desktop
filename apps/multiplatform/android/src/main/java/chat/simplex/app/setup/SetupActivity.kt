@@ -3,7 +3,6 @@ package chat.simplex.app.setup
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -29,13 +28,14 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import chat.simplex.app.R
 import chat.simplex.app.TAG
 import chat.simplex.app.setup.SetupSession.CalculatorStep
 import chat.simplex.app.setup.SetupSession.Page
+import chat.simplex.app.unlock.ScreenCapture
 import chat.simplex.app.unlock.Unlock
 import chat.simplex.common.platform.Log
+import chat.simplex.common.ui.theme.SimpleGoWordmark
 import chat.simplex.common.views.mkValidName
 import kotlinx.coroutines.launch
 
@@ -54,7 +54,7 @@ class SetupActivity : ComponentActivity() {
       return
     }
     // The name and the setup state are not for screenshots or the recents screen
-    window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+    ScreenCapture.secure(window)
     enableEdgeToEdge(SystemBarStyle.dark(AndroidColor.TRANSPARENT), SystemBarStyle.dark(AndroidColor.TRANSPARENT))
     setContent {
       MaterialTheme(colors = darkColors(primary = SetupColors.Gold, background = SetupColors.Background, surface = SetupColors.Card)) {
@@ -147,7 +147,7 @@ private fun commitSetup(context: Context) {
     }
     if (ok) {
       SetupSession.committed = true
-      SetupSession.page.value = Page.FINISH
+      SetupSession.page.value = if (SetupNotifications.shouldAsk(context)) Page.NOTIFICATIONS else Page.FINISH
     } else {
       SetupSession.page.value = Page.ERROR
     }
@@ -170,6 +170,8 @@ private fun SetupView(
       Page.NAME -> Page.PROTECTION
       Page.CODE -> Page.NAME
       Page.WEAK_CODE, Page.MISMATCH, Page.ACTIVATION_CODE -> Page.CODE
+      // After the commit point: as "Später in den Einstellungen"
+      Page.NOTIFICATIONS -> Page.FINISH
       Page.FINISH -> return start()
       Page.WORKING, Page.ERROR -> return
     }
@@ -201,6 +203,7 @@ private fun SetupView(
     Page.WORKING -> SetupScreen(primary = null, onPrimary = {}, gap = 0.dp) {
       CircularProgressIndicator(Modifier.size(32.dp), color = SetupColors.Gold, strokeWidth = 3.dp)
     }
+    Page.NOTIFICATIONS -> NotificationsPage { SetupSession.page.value = Page.FINISH }
     Page.FINISH -> FinishPage(start)
     Page.ERROR -> MessagePage(
       SetupIcons.Shield,
@@ -268,7 +271,7 @@ private fun WelcomePage() {
   ) {
     SetupGlobe()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-      Text("SENTINEL X", style = setupTextStyle(15, SetupColors.Gold, FontWeight.SemiBold, family = SetupHeadingFont, letterSpacing = 4.sp))
+      SimpleGoWordmark(24.dp)
       Text(setupString(R.string.setup_welcome_title), style = setupTextStyle(34, SetupColors.Text, FontWeight.SemiBold, 1.15f, SetupHeadingFont))
       Text(
         setupString(R.string.setup_welcome_text),

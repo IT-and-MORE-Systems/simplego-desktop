@@ -18,7 +18,7 @@ internal object SimpleGoWordmark {
   private val pathTag = Regex("""<path transform="translate\(([-0-9.]+) 0\)" d="([^"]+)"/>""")
 
   fun glyphs(): List<Glyph> {
-    val svg = MRdesktopMain.images.simplego_wordmark.let { res ->
+    val svg = MR.images.simplego_wordmark.let { res ->
       res.resourcesClassLoader.getResourceAsStream(res.filePath)!!.use { it.readBytes().toString(Charsets.UTF_8) }
     }
     return group.findAll(svg).flatMap { g ->

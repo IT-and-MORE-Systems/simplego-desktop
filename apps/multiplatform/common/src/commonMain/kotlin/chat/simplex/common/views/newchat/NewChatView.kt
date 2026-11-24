@@ -76,23 +76,7 @@ fun ModalData.NewChatView(rh: RemoteHostInfo?, selection: NewChatOption, showQRC
       if (chatModel.showingInvitation.value != null && ModalManager.start.openModalCount() <= 1) {
         val conn = contactConnection.value
         if (chatModel.showingInvitation.value?.connChatUsed == false && conn != null) {
-          AlertManager.shared.showAlertDialog(
-            title = generalGetString(MR.strings.keep_unused_invitation_question),
-            text = generalGetString(MR.strings.you_can_view_invitation_link_again),
-            confirmText = generalGetString(MR.strings.delete_verb),
-            dismissText = generalGetString(MR.strings.keep_invitation_link),
-            destructive = true,
-            onConfirm = {
-              withBGApi {
-                val chatInfo = ChatInfo.ContactConnection(conn)
-                controller.deleteChat(Chat(remoteHostId = rh?.remoteHostId, chatInfo = chatInfo, chatItems = listOf()))
-                if (chatModel.chatId.value == chatInfo.id) {
-                  chatModel.chatId.value = null
-                  ModalManager.start.closeModals()
-                }
-              }
-            }
-          )
+          askKeepUnusedInvitation(rh?.remoteHostId, conn)
         }
         chatModel.showingInvitation.value = null
       }
@@ -192,6 +176,27 @@ private fun PrepareAndInviteView(rhId: Long?, contactConnection: MutableState<Pe
   } else {
     RetryButton { createInvitation(rhId, creatingConnReq, connLinkInvitation, contactConnection) }
   }
+}
+
+// SENTINEL X: shared with the one-time link of the GO button (SimpleGoLinkBoard)
+fun askKeepUnusedInvitation(rhId: Long?, conn: PendingContactConnection) {
+  AlertManager.shared.showAlertDialog(
+    title = generalGetString(MR.strings.keep_unused_invitation_question),
+    text = generalGetString(MR.strings.you_can_view_invitation_link_again),
+    confirmText = generalGetString(MR.strings.delete_verb),
+    dismissText = generalGetString(MR.strings.keep_invitation_link),
+    destructive = true,
+    onConfirm = {
+      withBGApi {
+        val chatInfo = ChatInfo.ContactConnection(conn)
+        controller.deleteChat(Chat(remoteHostId = rhId, chatInfo = chatInfo, chatItems = listOf()))
+        if (chatModel.chatId.value == chatInfo.id) {
+          chatModel.chatId.value = null
+          ModalManager.start.closeModals()
+        }
+      }
+    }
+  )
 }
 
 @Composable

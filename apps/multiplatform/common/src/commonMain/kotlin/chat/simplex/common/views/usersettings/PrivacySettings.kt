@@ -165,29 +165,32 @@ fun MorePrivacyView(chatModel: ChatModel) {
         stringResource(MR.strings.without_tor_or_vpn_ip_address_will_be_visible_to_file_servers)
       }
     )
-    SectionDividerSpaced()
+    // SENTINEL X: no preview choice on Android, every notification there shows only the calculator's name
+    if (!appPlatform.isAndroid) {
+      SectionDividerSpaced()
 
-    SectionView(stringResource(MR.strings.notifications)) {
-      val previewModes = remember { notificationPreviewModes() }
-      val notificationPreviewMode = remember { chatModel.notificationPreviewMode }
-      SettingsActionItemWithContent(
-        painterResource(MR.images.ic_visibility_off),
-        stringResource(MR.strings.settings_notification_preview_mode_title),
-        click = {
-          ModalManager.start.showModalCloseable(true) {
-            NotificationPreviewView(notificationPreviewMode) { mode ->
-              chatModel.controller.appPrefs.notificationPreviewMode.set(mode.name)
-              chatModel.notificationPreviewMode.value = mode
+      SectionView(stringResource(MR.strings.notifications)) {
+        val previewModes = remember { notificationPreviewModes() }
+        val notificationPreviewMode = remember { chatModel.notificationPreviewMode }
+        SettingsActionItemWithContent(
+          painterResource(MR.images.ic_visibility_off),
+          stringResource(MR.strings.settings_notification_preview_mode_title),
+          click = {
+            ModalManager.start.showModalCloseable(true) {
+              NotificationPreviewView(notificationPreviewMode) { mode ->
+                chatModel.controller.appPrefs.notificationPreviewMode.set(mode.name)
+                chatModel.notificationPreviewMode.value = mode
+              }
             }
           }
+        ) {
+          Text(
+            previewModes.firstOrNull { it.value == notificationPreviewMode.value }?.title ?: "",
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            color = MaterialTheme.colors.secondary
+          )
         }
-      ) {
-        Text(
-          previewModes.firstOrNull { it.value == notificationPreviewMode.value }?.title ?: "",
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          color = MaterialTheme.colors.secondary
-        )
       }
     }
 

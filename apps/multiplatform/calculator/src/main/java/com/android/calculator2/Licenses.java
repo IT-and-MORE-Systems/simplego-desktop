@@ -1,6 +1,12 @@
+/*
+ * Modified for SENTINEL X: the base context and the default locale in the system language
+ * (SystemLocale).
+ */
+
 package com.android.calculator2;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.webkit.WebView;
@@ -8,6 +14,11 @@ import android.webkit.WebView;
 public class Licenses extends Activity {
 
     private static final String LICENSE_URL = "file:///android_asset/licenses.html";
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(SystemLocale.attach(this, newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -590,8 +590,11 @@ object ChatController {
       }
       apiStartChat()
       // SENTINEL X: the configured servers and network before anything else can use a connection;
-      // without them the chat stops again
-      if (!SentinelChatStart.serversInUse()) {
+      // without them the chat stops again. The desktop's activation flow shows its own failed apply,
+      // so only the Android app shows the server check message.
+      val serversInUse = SentinelChatStart.serversInUse()
+      if (appPlatform.isAndroid) SentinelServerCheck.checked(serversInUse)
+      if (!serversInUse) {
         apiStopChat()
         chatModel.chatRunning.value = false
         Log.e(TAG, "startChat: stopped, the configured servers are not in use")
@@ -4670,7 +4673,7 @@ sealed class UserServersError {
         is ProxyMissing -> this.user?.let { "${userStr(it)} ${generalGetString(MR.strings.no_message_servers_configured_for_private_routing)}" }
           ?: generalGetString(MR.strings.no_message_servers_configured_for_private_routing)
 
-        is TooManyHosts -> String.format(generalGetString(MR.strings.server_has_too_many_hosts), ServerAddress.parseServerAddress(this.tooManyHostsServer)?.hostnames?.firstOrNull() ?: this.tooManyHostsServer)
+        is TooManyHosts -> String.format(generalGetString(MR.strings.server_has_too_many_hosts), serverHostname(this.tooManyHostsServer)) // SENTINEL X: masked on Android
 
         else -> null
       }
