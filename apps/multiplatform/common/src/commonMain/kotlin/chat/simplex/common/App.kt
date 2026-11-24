@@ -165,8 +165,11 @@ fun MainScreen() {
               userPickerState.value = AnimatedViewState.VISIBLE
             }
           }
+          val simpleGoMain = SimpleGoMainWindow.view
           if (appPlatform.isAndroid) {
             AndroidScreen(userPickerState)
+          } else if (simpleGoMain != null) {
+            simpleGoMain()
           } else {
             DesktopScreen(userPickerState)
           }
