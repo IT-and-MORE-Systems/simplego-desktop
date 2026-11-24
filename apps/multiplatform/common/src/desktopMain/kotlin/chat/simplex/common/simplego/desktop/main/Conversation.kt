@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
+import androidx.compose.ui.input.pointer.onPointerEvent
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -219,6 +221,8 @@ private fun BoxScope.ConversationHeader(chat: Chat, pending: Boolean, typing: Bo
   val cInfo = chat.chatInfo
   val status = when {
     pending -> stringResource(MR.strings.sx_support_waiting)
+    // the vault stays on this device: no route to name
+    cInfo is ChatInfo.Local -> stringResource(MR.strings.sx_vault_preview)
     typing -> stringResource(MRdesktopMain.strings.sg_main_status_typing)
     DesktopSecurity.viaTor == false -> stringResource(MRdesktopMain.strings.sg_main_status_direct)
     else -> stringResource(MRdesktopMain.strings.sg_main_status_tor)
@@ -370,7 +374,7 @@ private fun TypingDots(cInfo: ChatInfo) {
   }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, col: Float, fresh: Boolean, freshPills: List<Pair<Long, MREmojiChar>>) {
   val out = item.chatDir.sent
@@ -399,14 +403,11 @@ private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, col: Float,
         .widthIn(max = MainLayout.bubbleMax(col).dp)
         .clip(shape)
         .background(if (out) SimpleGo.DiscTop else MainColors.Incoming)
+        .onPointerEvent(PointerEventType.Press) { if (it.buttons.isSecondaryPressed) state.picker = item.id }
         .pointerInput(item.id) {
           awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
-            val secondary = currentEvent.buttons.isSecondaryPressed
-            if (secondary) {
-              state.picker = item.id
-              return@awaitEachGesture
-            }
+            if (currentEvent.buttons.isSecondaryPressed) return@awaitEachGesture
             val job = scope.launch {
               delay(420)
               state.picker = item.id

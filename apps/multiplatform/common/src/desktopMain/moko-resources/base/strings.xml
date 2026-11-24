@@ -99,29 +99,24 @@
     <string name="sg_main_sidebar_expand">Expand sidebar</string>
     <string name="sg_main_go_description">GO. Click: menu. Drag down: search. Right: paste a link. Left: create a one-time link. Double click: calculator. Hold: security centre.</string>
     <string name="sg_main_go_paste">Paste link</string>
-    <string name="sg_main_menu_hint">Drag GO down: search
-Right: paste link · Left: one-time link
-Double click: calculator · Hold 2 seconds: security centre</string>
+    <string name="sg_main_menu_hint">Drag GO down: search\nRight: paste link · Left: one-time link\nDouble click: calculator · Hold 2 seconds: security centre</string>
     <string name="sg_main_route_laptop">Laptop</string>
     <string name="sg_main_sec_server">Server</string>
     <string name="sg_main_sec_support">Support</string>
     <string name="sg_main_sec_tor_unused">Not used</string>
-    <string name="sg_main_paste_text">Paste the one-time link or the address
-you got from your contact.</string>
+    <string name="sg_main_paste_text">Paste the one-time link or the address\nyou got from your contact.</string>
     <string name="sg_main_paste_clipboard">From the clipboard</string>
     <string name="sg_main_paste_connect">Connect</string>
     <string name="sg_main_toast_pasted">Link pasted</string>
     <string name="sg_main_toast_connecting">Connecting</string>
-    <string name="sg_main_link_text">Valid for exactly one contact.
-Show the code or send the link.</string>
+    <string name="sg_main_link_text">Valid for exactly one contact.\nShow the code or send the link.</string>
     <string name="sg_main_link_copy">Copy link</string>
     <string name="sg_main_status_tor">Encrypted · via Tor</string>
     <string name="sg_main_status_direct">Encrypted · direct</string>
     <string name="sg_main_status_typing">typing …</string>
     <string name="sg_main_typing_label">%1$s is typing</string>
     <string name="sg_main_contact_info">Contact info</string>
-    <string name="sg_main_pending_text">Your request to the support is on its way.
-As soon as it is accepted, you can write here.</string>
+    <string name="sg_main_pending_text">Your request to the support is on its way.\nAs soon as it is accepted, you can write here.</string>
     <string name="sg_main_composer_placeholder">Message</string>
     <string name="sg_main_composer_pending">You can write after the confirmation</string>
     <string name="sg_main_attach_open">Add attachment</string>
