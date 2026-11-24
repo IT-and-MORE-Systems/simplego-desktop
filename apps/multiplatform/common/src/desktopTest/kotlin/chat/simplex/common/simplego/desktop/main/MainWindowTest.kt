@@ -243,11 +243,14 @@ class MainWindowTest {
 
   @Test
   fun theWaitingCardDependsOnTheContact() {
-    assertNull(MainWaiting.card(false, 3, 3))
-    assertEquals(WaitingCard.SUPPORT, MainWaiting.card(true, 3, 3))
-    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, 4, 3))
+    assertNull(MainWaiting.card(false, false, 3, 3))
+    assertEquals(WaitingCard.SUPPORT, MainWaiting.card(true, false, 3, 3))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, false, 4, 3))
     // before the support request recorded its connection, and for a chat without one
-    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, 4, null))
-    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, null, null))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, false, 4, null))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, false, null, null))
+    // a contact prepared from a short link waits for "Verbinden"; after it, the card for contacts
+    assertEquals(WaitingCard.INVITATION, MainWaiting.card(true, true, null, 3))
+    assertEquals(WaitingCard.CONTACT, MainWaiting.card(true, false, 9, 3))
   }
 }

@@ -120,6 +120,10 @@
     <string name="sg_main_pending_contact_title">Waiting for %1$s</string>
     <string name="sg_main_pending_contact_title_unnamed">Waiting for your contact</string>
     <string name="sg_main_pending_contact_text">Your invitation is on its way.\nAs soon as it is accepted, you can write here.</string>
+    <string name="sg_main_invitation_title">Invitation from %1$s</string>
+    <string name="sg_main_invitation_title_unnamed">Invitation</string>
+    <string name="sg_main_invitation_text">With Connect, SimpleGo sets up the connection.</string>
+    <string name="sg_main_invitation_connect">Connect</string>
     <string name="sg_main_composer_placeholder">Message</string>
     <string name="sg_main_composer_pending">You can write after the confirmation</string>
     <string name="sg_main_attach_open">Add attachment</string>

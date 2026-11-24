@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
+import chat.simplex.common.simplego.ui.ContinuePlate
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.chat.apiLoadMessages
 import chat.simplex.common.views.chat.ChatInfoView
@@ -108,7 +109,8 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
     else -> null
   }
   LaunchedEffect(pending) { if (pending) DesktopSecurity.loadSupport() }
-  val waiting = MainWaiting.card(pending, connectionId, DesktopSecurity.supportConnection) ?: WaitingCard.CONTACT
+  val prepared = cInfo is ChatInfo.Direct && cInfo.contact.nextConnectPrepared
+  val waiting = MainWaiting.card(pending, prepared, connectionId, DesktopSecurity.supportConnection) ?: WaitingCard.CONTACT
   val waitingName = (cInfo as? ChatInfo.Direct)?.contact?.displayName?.takeIf { it.isNotBlank() }
   val items = remember { chatModel.chatsContext.chatItems }.value.toList()
   val lastLive = items.lastOrNull()?.takeIf { !it.chatDir.sent && it.meta.isLive && it.text.isBlank() }
@@ -175,7 +177,7 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
           Box(Modifier.width(col.dp)) {
             when (row) {
               is MsgRow.Day -> DayPill(row.date)
-              is MsgRow.Pending -> PendingCard(waiting, waitingName)
+              is MsgRow.Pending -> PendingCard(chat, waiting, waitingName)
               is MsgRow.Event -> EventLine(row.item)
               is MsgRow.Msg -> MessageRow(state, chat, row.item, col, fresh = baseline.value?.let { row.item.id !in it } == true, freshPills = freshPills)
             }
@@ -339,15 +341,26 @@ private fun EventLine(item: ChatItem) {
   }
 }
 
-/** The waiting card: the support's text from the design, or the text for any other contact ([name] if it has one). */
+/**
+ * The waiting card: the support's text from the design, the text for any other contact ([name] if it
+ * has one), or the invitation of a prepared contact with the gold "Verbinden" plate.
+ */
 @Composable
-private fun PendingCard(card: WaitingCard, name: String?) {
+private fun PendingCard(chat: Chat, card: WaitingCard, name: String?) {
   val title = when {
     card == WaitingCard.SUPPORT -> stringResource(MR.strings.sx_support_waiting)
+    card == WaitingCard.INVITATION && name != null -> stringResource(MRdesktopMain.strings.sg_main_invitation_title, name)
+    card == WaitingCard.INVITATION -> stringResource(MRdesktopMain.strings.sg_main_invitation_title_unnamed)
     name != null -> stringResource(MRdesktopMain.strings.sg_main_pending_contact_title, name)
     else -> stringResource(MRdesktopMain.strings.sg_main_pending_contact_title_unnamed)
   }
-  val text = stringResource(if (card == WaitingCard.SUPPORT) MRdesktopMain.strings.sg_main_pending_text else MRdesktopMain.strings.sg_main_pending_contact_text)
+  val text = stringResource(
+    when (card) {
+      WaitingCard.SUPPORT -> MRdesktopMain.strings.sg_main_pending_text
+      WaitingCard.INVITATION -> MRdesktopMain.strings.sg_main_invitation_text
+      WaitingCard.CONTACT -> MRdesktopMain.strings.sg_main_pending_contact_text
+    }
+  )
   Box(Modifier.fillMaxWidth().padding(vertical = 120.dp), contentAlignment = Alignment.Center) {
     Column(
       Modifier.width(420.dp).clip(RoundedCornerShape(22.dp)).background(SimpleGo.Surface).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -357,8 +370,40 @@ private fun PendingCard(card: WaitingCard, name: String?) {
       Leuchtring(MainIcons.Clock, 56.dp, iconSize = 26.dp)
       Text(title, style = sentinelTextStyle(20f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 26f / 20f, align = TextAlign.Center))
       Text(text, style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f, align = TextAlign.Center))
+      if (card == WaitingCard.INVITATION) {
+        var connecting by remember { mutableStateOf(false) }
+        ContinuePlate(
+          label = stringResource(MRdesktopMain.strings.sg_main_invitation_connect),
+          enabled = !connecting,
+          arrow = false,
+          onClick = {
+            if (!connecting) {
+              connecting = true
+              withBGApi {
+                try {
+                  connectPrepared(chat)
+                } finally {
+                  connecting = false
+                }
+              }
+            }
+          },
+          modifier = Modifier.padding(top = 6.dp).width(352.dp),
+          height = 52.dp,
+          labelSize = 16,
+          glow = false,
+        )
+      }
     }
   }
+}
+
+/** Upstream's connection of a prepared contact (ComposeView.sendConnectPreparedContact), without a message. */
+private suspend fun connectPrepared(chat: Chat) {
+  val cInfo = chat.chatInfo as? ChatInfo.Direct ?: return
+  val incognito = if (cInfo.profileChangeProhibited) cInfo.incognito else chatModel.controller.appPrefs.incognito.get()
+  val contact = chatModel.controller.apiConnectPreparedContact(chat.remoteHostId, cInfo.apiId, incognito, null) ?: return
+  withContext(Dispatchers.Main) { chatModel.chatsContext.updateContact(chat.remoteHostId, contact) }
 }
 
 /** The typing dots: they come in once, one after the other, and stay. */
