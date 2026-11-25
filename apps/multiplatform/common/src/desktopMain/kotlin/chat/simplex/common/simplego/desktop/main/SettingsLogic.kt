@@ -43,6 +43,13 @@ object SettingsLayout {
   const val SLIDE = 24f
   const val SLIDE_MS = 420
 
+  /** The title keeps 12 from the "Chats" button and 20 from the sidebar's edge. */
+  const val TITLE_GAP = 12f
+  const val TITLE_EDGE = 20f
+
+  /** The title's left edge in a sidebar [width] wide: centred, or right of the button that ends at [backRight] (all in px). */
+  fun titleLeft(width: Int, titleWidth: Int, backRight: Int, gap: Int): Int = maxOf((width - titleWidth) / 2, backRight + gap)
+
   fun categoriesBottom(count: Int): Float = CATEGORIES_TOP + count * CATEGORY_HEIGHT + (count - 1) * CATEGORY_GAP
 
   /** The footer's top in a window [height] high. */

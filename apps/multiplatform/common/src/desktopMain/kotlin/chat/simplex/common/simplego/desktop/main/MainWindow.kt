@@ -220,6 +220,10 @@ fun MainWindow() {
   ) {
     val sidebarWidth by animateFloatAsState(MainLayout.sidebarWidth(state.collapsed), MainSprings.side(), label = "sidebar")
     val calc by animateFloatAsState(if (state.calculator) 1f else 0f, tween(220, easing = CubicBezierEasing(.4f, 0f, .2f, 1f)), label = "calc")
+    // A change of the language (DE / EN) draws the window anew: a part whose inputs did not change
+    // would otherwise be skipped and keep its texts in the old language
+    val language = remember { chat.simplex.common.model.ChatController.appPrefs.appLanguage.state }.value
+    key(language) {
     Box(
       Modifier.fillMaxSize().graphicsLayer {
         val s = 1f - 0.14f * calc
@@ -240,6 +244,7 @@ fun MainWindow() {
       }
       if (state.settings) SettingsSidebar(state, sidebarWidth) else Sidebar(state, sidebarWidth)
       GoDock(state, sidebarWidth)
+    }
     }
     if (calc > 0f) CalculatorScreen(calc) {
       state.calculator = false

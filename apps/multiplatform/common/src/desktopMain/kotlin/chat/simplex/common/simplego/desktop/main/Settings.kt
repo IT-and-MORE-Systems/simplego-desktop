@@ -20,6 +20,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -110,13 +116,10 @@ internal fun SettingsSidebar(state: MainState, width: Float) {
       .drawBehind { drawRect(SimpleGo.Hairline, Offset(size.width - 1.dp.toPx(), 0f), Size(1.dp.toPx(), size.height)) }
   ) {
     val h = maxHeight.value
-    SettingsBack(state, expanded)
-    Text(
-      stringResource(MRdesktopMain.strings.sg_set_title),
-      Modifier.offset(y = 22.dp).fixedWidth(360.dp).graphicsLayer { alpha = expanded }.semantics { heading() },
-      style = sentinelTextStyle(22f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f, align = TextAlign.Center),
-      maxLines = 1
-    )
+    // the right edge of the "Chats" button, so that a long title ("Einstellungen") does not run into it
+    var backRight by remember { mutableStateOf(0) }
+    SettingsBack(state, expanded) { backRight = it }
+    SettingsTitle(Modifier.offset(y = 22.dp).fixedWidth(360.dp).graphicsLayer { alpha = expanded }, backRight)
     Column(
       Modifier.offset(x = 12.dp, y = SettingsLayout.CATEGORIES_TOP.dp).width((width - 24f).coerceAtLeast(0f).dp),
       verticalArrangement = Arrangement.spacedBy(SettingsLayout.CATEGORY_GAP.dp)
@@ -133,9 +136,31 @@ internal fun SettingsSidebar(state: MainState, width: Float) {
   }
 }
 
+/** The title, centred in the sidebar; when that would run into the "Chats" button, right of it. */
+@Composable
+private fun SettingsTitle(modifier: Modifier, backRight: Int) {
+  val density = LocalDensity.current
+  Layout(
+    {
+      Text(
+        stringResource(MRdesktopMain.strings.sg_set_title),
+        style = sentinelTextStyle(22f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f),
+        maxLines = 1, overflow = TextOverflow.Ellipsis
+      )
+    },
+    modifier.semantics { heading() }
+  ) { measurables, constraints ->
+    val width = constraints.maxWidth
+    val gap = with(density) { SettingsLayout.TITLE_GAP.dp.roundToPx() }
+    val edge = with(density) { SettingsLayout.TITLE_EDGE.dp.roundToPx() }
+    val title = measurables[0].measure(Constraints(maxWidth = (width - edge - backRight - gap).coerceAtLeast(0)))
+    layout(width, title.height) { title.place(SettingsLayout.titleLeft(width, title.width, backRight, gap), 0) }
+  }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SettingsBack(state: MainState, expanded: Float) {
+private fun SettingsBack(state: MainState, expanded: Float, onRight: (Int) -> Unit) {
   val label = stringResource(MRdesktopMain.strings.sg_set_back)
   val hover = remember { MutableInteractionSource() }
   val hovered by hover.collectIsHoveredAsState()
@@ -146,6 +171,7 @@ private fun SettingsBack(state: MainState, expanded: Float) {
       Modifier
         .offset(x = 20.dp, y = SettingsLayout.BACK_TOP.dp)
         .height(SettingsLayout.BACK_HEIGHT.dp)
+        .onGloballyPositioned { onRight(it.boundsInParent().right.roundToInt()) }
         .graphicsLayer { alpha = expanded }
         .clip(RoundedCornerShape(20.dp))
         .background(bg)

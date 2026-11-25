@@ -334,6 +334,14 @@ class SettingsTest {
   }
 
   @Test
+  fun theTitleIsCentredUnlessItRunsIntoTheChatsButton() {
+    // "Settings" (about 88 wide) beside "Chats" (ending at 117): centred
+    assertEquals(136, SettingsLayout.titleLeft(360, 88, 117, 12))
+    // "Einstellungen" (about 150) beside "Gespräche" (ending at 147): right of the button
+    assertEquals(159, SettingsLayout.titleLeft(360, 150, 147, 12))
+  }
+
+  @Test
   fun theSidebarFitsWithoutScrolling() {
     // six categories: 80 + 6 x 56 + 5 x 4 = 436; the footer of 102 ends 36 above the dock
     assertEquals(436f, SettingsLayout.categoriesBottom(6))
