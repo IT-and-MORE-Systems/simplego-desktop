@@ -10,6 +10,7 @@ import chat.simplex.common.model.Chat
 import chat.simplex.common.model.ChatInfo
 import chat.simplex.common.model.Connection
 import chat.simplex.common.model.Contact
+import chat.simplex.common.model.PendingContactConnection
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -269,5 +270,13 @@ class MainWindowTest {
     assertEquals(false to 5, MainFollow.arrived(pinned = false, unseen = 2, received = 3, sent = 0))
     // the user's own message brings the view down
     assertEquals(true to 0, MainFollow.arrived(pinned = false, unseen = 4, received = 0, sent = 1))
+  }
+
+  // Loading older messages
+
+  @Test
+  fun aPendingLinkLoadsNoOlderMessages() {
+    assertFalse(MainOlder.loads(ChatInfo.ContactConnection(PendingContactConnection.getSampleData())))
+    assertTrue(MainOlder.loads(ChatInfo.Direct(Contact.sampleData)))
   }
 }

@@ -156,10 +156,10 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
   val listState = rememberLazyListState()
   // load older messages when the top is reached
   val scope = rememberCoroutineScope()
-  LaunchedEffect(listState) {
+  if (MainOlder.loads(cInfo)) LaunchedEffect(listState) {
     snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index to listState.layoutInfo.totalItemsCount }
       .collect { (last, total) ->
-        if (last != null && total > 0 && last >= total - 3) {
+        if (last != null && total > 0 && last >= total - 3 && chatModel.chatId.value == chat.id) {
           val first = chatModel.chatsContext.chatItems.value.firstOrNull() ?: return@collect
           withBGApi {
             apiLoadMessages(chatModel.chatsContext, chat.remoteHostId, cInfo.chatType, cInfo.apiId, ChatPagination.Before(first.id, ChatPagination.PRELOAD_COUNT))

@@ -120,6 +120,14 @@ object OpenChat {
     else chats.firstOrNull { (it.chatInfo as? ChatInfo.Direct)?.contact?.activeConn?.id == openId }
 }
 
+/**
+ * Loading older messages: only a chat with messages loads them. A pending link (or a chat upstream
+ * cannot read) has none, and the loaded messages are still the previous chat's while it is open.
+ */
+object MainOlder {
+  fun loads(cInfo: ChatInfo): Boolean = cInfo !is ChatInfo.ContactConnection && cInfo !is ChatInfo.InvalidJSON
+}
+
 /** The waiting card of a chat whose contact is not connected yet. */
 enum class WaitingCard {
   /** A contact prepared from a short link: nothing is sent until "Verbinden". */

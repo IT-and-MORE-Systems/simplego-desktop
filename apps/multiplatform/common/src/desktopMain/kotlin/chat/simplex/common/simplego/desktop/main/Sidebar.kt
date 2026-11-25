@@ -302,7 +302,12 @@ internal suspend fun openSidebarChat(state: MainState, chat: Chat) {
     is ChatInfo.Group -> groupChatAction(chat.remoteHostId, cInfo.groupInfo, chatModel)
     is ChatInfo.Local -> noteFolderChatAction(chat.remoteHostId, cInfo.noteFolder)
     is ChatInfo.ContactRequest -> contactRequestAlertDialog(chat.remoteHostId, cInfo, chatModel)
-    is ChatInfo.ContactConnection, is ChatInfo.InvalidJSON -> withContext(Dispatchers.Main) { chatModel.chatId.value = chat.id }
+    is ChatInfo.ContactConnection, is ChatInfo.InvalidJSON -> withContext(Dispatchers.Main) {
+      // the previous chat's messages and their loading state go, as upstream's openLoadedChat does
+      chatModel.chatsContext.chatItems.clearAndNotify()
+      chatModel.chatsContext.chatState.clear()
+      chatModel.chatId.value = chat.id
+    }
   }
 }
 
