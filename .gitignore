@@ -89,3 +89,26 @@ apps/android/app/release
 apps/multiplatform/.kotlin/sessions
 # anywhere in the tree: this file holds a real BTCPay api_key and webhook_secret
 badge_service.ini
+
+# SimpleGo: files that live only on our machines and must never be committed
+# (scripts/simplego/README.md). The activation test vectors are the only tracked .sxact files.
+*.sxact
+!apps/multiplatform/common/src/commonTest/resources/sxact/*.sxact
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*signing-key
+*signing-key-encrypted
+*private-key*
+_secrets/
+.sentinelx/
+CLAUDE.local.md
+.build-commit
+.env
+.env.*
