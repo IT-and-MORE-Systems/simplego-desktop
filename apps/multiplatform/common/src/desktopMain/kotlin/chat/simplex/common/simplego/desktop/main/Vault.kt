@@ -1008,7 +1008,8 @@ private fun BoxScope.VaultTray(state: MainState, chat: Chat, col: Float, actions
   val currentFolder by rememberUpdatedState(folder)
   val imageLauncher = rememberFileChooserLauncher(true, chat.id) { uri ->
     if (uri != null) {
-      actions.store(VaultKind.PHOTO, currentFolder) { sendImage(chat, uri) }
+      // upstream stores the image under a new name (IMG_<time>): the chosen file's name is kept as its caption
+      actions.store(VaultKind.PHOTO, currentFolder) { sendImage(chat, uri, File(uri).nameWithoutExtension) }
     }
   }
   val fileLauncher = rememberFileChooserLauncher(true, chat.id) { uri ->

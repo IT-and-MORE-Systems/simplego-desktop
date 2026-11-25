@@ -1099,12 +1099,12 @@ internal suspend fun sendComposed(chat: Chat, mc: MsgContent, file: CryptoFile?)
   return sent
 }
 
-/** An image as upstream sends one: a small preview in the message and the resized image as its file. */
-internal suspend fun sendImage(chat: Chat, uri: java.net.URI): List<AChatItem>? {
+/** An image as upstream sends one: a small preview in the message and the resized image as its file, with [caption] as its text. */
+internal suspend fun sendImage(chat: Chat, uri: java.net.URI, caption: String = ""): List<AChatItem>? {
   val bitmap = getBitmapFromUri(uri) ?: return null
   val preview = resizeImageToStrSize(bitmap, maxDataSize = 14000)
   val file = (if (chatModel.currentRemoteHost.value == null) saveImage(uri) else desktopSaveImageInTmp(uri)) ?: return null
-  return sendComposed(chat, MsgContent.MCImage("", preview), file)
+  return sendComposed(chat, MsgContent.MCImage(caption, preview), file)
 }
 
 internal suspend fun sendFile(chat: Chat, uri: java.net.URI): List<AChatItem>? {
