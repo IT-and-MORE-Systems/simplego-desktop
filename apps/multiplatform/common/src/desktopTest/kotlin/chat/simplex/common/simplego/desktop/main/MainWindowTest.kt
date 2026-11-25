@@ -147,7 +147,8 @@ class MainWindowTest {
     val chats = listOf("vault", "anna", "group", "ben")
     val isVault = { c: String -> c == "vault" }
     val isContact = { c: String -> c != "group" }
-    assertEquals(listOf("anna", "group", "ben", "vault"), SidebarRows.rows(chats, SidebarFilter.ALL, isVault, isContact))
+    // the vault is not a chat: never under All or Contacts
+    assertEquals(listOf("anna", "group", "ben"), SidebarRows.rows(chats, SidebarFilter.ALL, isVault, isContact))
     assertEquals(listOf("anna", "ben"), SidebarRows.rows(chats, SidebarFilter.CONTACTS, isVault, isContact))
     assertEquals(listOf("vault"), SidebarRows.rows(chats, SidebarFilter.VAULT, isVault, isContact))
     assertTrue(SidebarRows.selected("@1", "@1"))

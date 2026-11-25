@@ -201,16 +201,16 @@ enum class SidebarFilter { ALL, CONTACTS, VAULT }
 
 object SidebarRows {
   /**
-   * The rows for [filter]: "Alle" every chat with the Tresor row last, "Kontakte" the contacts
-   * without it, "Tresor" only the Tresor row. The order of the chats is kept.
+   * The rows for [filter]: "All" every chat, "Contacts" the contacts. The vault (the private notes)
+   * is not a chat and never a row (Briefing Desktop 13, section 4.1); "Vault" gives the private
+   * notes, which open the vault in the pane. The order of the chats is kept.
    */
   fun <T> rows(chats: List<T>, filter: SidebarFilter, isVault: (T) -> Boolean, isContact: (T) -> Boolean): List<T> {
-    val vault = chats.filter(isVault)
     val others = chats.filterNot(isVault)
     return when (filter) {
-      SidebarFilter.ALL -> others + vault
+      SidebarFilter.ALL -> others
       SidebarFilter.CONTACTS -> others.filter(isContact)
-      SidebarFilter.VAULT -> vault
+      SidebarFilter.VAULT -> chats.filter(isVault)
     }
   }
 
