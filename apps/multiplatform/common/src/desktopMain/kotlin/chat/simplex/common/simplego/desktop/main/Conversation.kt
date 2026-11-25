@@ -227,7 +227,7 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
       .background(SimpleGo.Background)
       .drawBehind { drawRect(SimpleGo.Hairline, size = Size(size.width, 1.dp.toPx())) }
   )
-  AttachmentTray(state, chat, col)
+  AttachmentTray(state, chat, col, scope)
   Composer(state, chat, col, pending)
   NewMessagesButton(unseen, col, lift) {
     unseen = 0
@@ -1024,12 +1024,12 @@ private fun VoiceRecordingRow() {
 }
 
 @Composable
-private fun BoxScope.AttachmentTray(state: MainState, chat: Chat, col: Float) {
+private fun BoxScope.AttachmentTray(state: MainState, chat: Chat, col: Float, scope: CoroutineScope) {
   val y by animateFloatAsState(if (state.tray) 0f else 1f, MainSprings.tray(), label = "trayY")
-  if (y >= 1f && !state.tray) return
   val imageLauncher = rememberFileChooserLauncher(true, chat.id) { uri -> if (uri != null) withBGApi { sendImage(chat, uri) } }
   val fileLauncher = rememberFileChooserLauncher(true, chat.id) { uri -> if (uri != null) withBGApi { sendFile(chat, uri) } }
-  val scope = rememberCoroutineScope()
+  if (y >= 1f && !state.tray) return
+  // the chooser waits for the user after the tray has closed: it runs in the conversation's scope, not the tray's
   val tiles = listOf<Triple<SentinelIcon, String, () -> Unit>>(
     Triple(MainIcons.Image, stringResource(MRdesktopMain.strings.sg_main_attach_image)) { state.tray = false; scope.launch { imageLauncher.launch("image/*") } },
     Triple(MainIcons.File, stringResource(MRdesktopMain.strings.sg_main_attach_file)) { state.tray = false; scope.launch { fileLauncher.launch("*/*") } },
