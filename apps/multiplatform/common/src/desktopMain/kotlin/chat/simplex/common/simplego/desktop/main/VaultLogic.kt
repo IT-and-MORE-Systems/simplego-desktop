@@ -9,10 +9,21 @@ import kotlinx.datetime.toLocalDateTime
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
-import kotlin.math.min
+import kotlin.math.floor
+import kotlin.math.max
 
-/** The tabs of the vault's header: Alle | Notizen | Fotos | Dateien | Ordner. */
-enum class VaultTab { ALL, NOTES, PHOTOS, FILES, FOLDERS }
+/**
+ * What the vault's pane shows (Briefing Desktop 13, vault-desktop-v1.dc.html): the sidebar's
+ * navigation Overview, Photos, Notes, Files, or a folder of the tree.
+ */
+enum class VaultNav { OVERVIEW, PHOTOS, NOTES, FILES, FOLDER }
+
+data class VaultView(val nav: VaultNav, val folder: String? = null) {
+  companion object {
+    val OVERVIEW = VaultView(VaultNav.OVERVIEW)
+    fun folder(id: String) = VaultView(VaultNav.FOLDER, id)
+  }
+}
 
 /** What an item of the private notes is in the vault: text a note, an image a photo, anything with a file a file. */
 enum class VaultKind { NOTE, PHOTO, FILE }
@@ -20,14 +31,34 @@ enum class VaultKind { NOTE, PHOTO, FILE }
 /** One item of the private notes as the vault shows it; [size] is the bytes its file takes, 0 for a note. */
 data class VaultEntry(val id: Long, val kind: VaultKind, val text: String, val fileName: String?, val size: Long, val ts: Instant)
 
-/** The sizes of the vault in the pane (main-window-desktop-v2.dc.html, `vaultVals()`), in dp and ms. */
+/** The sizes of the vault (vault-desktop-v1.dc.html; the opening and the open note from main-window-desktop-v2.dc.html), in dp and ms. */
 object VaultLayout {
-  const val HEADER_HEIGHT = 132f
-  const val TABS_WIDTH = 560f
-  const val COLUMN_MAX = 900f
-  const val WIDE = 800f
+  // the sidebar
+  const val NAV_TOP = 128f
+  const val NAV_ROW = 46f
+  const val NAV_GAP = 2f
+  const val FOLDERS_LABEL_TOP = 324f
+  const val TREE_TOP = 352f
+  const val TREE_ROW = 44f
+  const val TREE_INDENT = 24f
+  const val FOOTER_HEIGHT = 44f
+  /** The storage line ends 20 above the dock (800 high: from 636, as the file). */
+  const val FOOTER_GAP = 20f
+
+  // the pane
+  const val GRID_GAP = 12f
+  const val PHOTO_HEIGHT = 132f
+  const val PHOTO_HEIGHT_BIG = 196f
+  const val MIN_COLUMNS = 4
   const val NOTE_HEIGHT = 136f
-  const val FOLDER_HEIGHT = 128f
+  const val NOTE_HEIGHT_BIG = 200f
+  const val NOTE_LINES = 3
+  const val NOTE_LINES_BIG = 6
+  /** From this pane width the notes have 4 columns, below 3. */
+  const val NOTES_WIDE = 1200f
+  const val FOLDER_HEIGHT = 96f
+  const val FOLDER_COLUMNS = 4
+  const val FILE_ROW = 56f
   const val SHEET_WIDTH = 440f
   const val NOTE_BAR = 72f
 
@@ -40,12 +71,29 @@ object VaultLayout {
   const val RISE_STRIP = 50
   val RISE_SECTIONS = listOf(90, 170, 250)
 
-  /** The content column: `min(900, pane - 96)`. */
-  fun columnWidth(paneWidth: Float): Float = min(COLUMN_MAX, paneWidth - 96f)
+  /** The content: the pane's width with 32 on each side. */
+  fun contentWidth(paneWidth: Float): Float = MainLayout.columnWidth(paneWidth)
 
-  fun photoColumns(column: Float): Int = if (column >= WIDE) 5 else 4
-  fun noteColumns(column: Float): Int = if (column >= WIDE) 4 else 3
-  fun folderColumns(column: Float): Int = if (column >= WIDE) 4 else 3
+  /**
+   * Photo tiles at least as wide as they are high (132, or 196 in Photos and in a folder), with a
+   * gap of 12; the count grows with the width and is never below 4.
+   */
+  fun photoColumns(paneWidth: Float, big: Boolean): Int {
+    val tile = if (big) PHOTO_HEIGHT_BIG else PHOTO_HEIGHT
+    return max(MIN_COLUMNS, floor((contentWidth(paneWidth) + GRID_GAP) / (tile + GRID_GAP)).toInt())
+  }
+
+  fun photoHeight(big: Boolean): Float = if (big) PHOTO_HEIGHT_BIG else PHOTO_HEIGHT
+
+  /** Notes: 3 columns below a pane of 1200, 4 from 1200. */
+  fun noteColumns(paneWidth: Float): Int = if (paneWidth >= NOTES_WIDE) 4 else 3
+
+  fun noteHeight(big: Boolean): Float = if (big) NOTE_HEIGHT_BIG else NOTE_HEIGHT
+
+  fun noteLines(big: Boolean): Int = if (big) NOTE_LINES_BIG else NOTE_LINES
+
+  /** The storage line's top in a window [height] high; the tree scrolls above it. */
+  fun footerTop(height: Float): Float = height - MainLayout.DOCK_HEIGHT - FOOTER_GAP - FOOTER_HEIGHT
 
   /** The lock's flight: from the pane's centre to the title (about 26 dp from the top). */
   fun lockFlight(paneHeight: Float): Float = 26f - paneHeight / 2
@@ -60,21 +108,35 @@ object VaultContent {
     else -> if (hasFile) VaultKind.FILE else if (mc.text.isNotBlank()) VaultKind.NOTE else null
   }
 
-  /** The sections a tab shows, in the design's order: photos, notes, files. The folder tab shows none of them. */
-  fun sections(tab: VaultTab): List<VaultKind> = when (tab) {
-    VaultTab.ALL -> listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE)
-    VaultTab.NOTES -> listOf(VaultKind.NOTE)
-    VaultTab.PHOTOS -> listOf(VaultKind.PHOTO)
-    VaultTab.FILES -> listOf(VaultKind.FILE)
-    VaultTab.FOLDERS -> emptyList()
+  /** The sections a view shows, in the design's order: photos, notes, files. */
+  fun sections(nav: VaultNav): List<VaultKind> = when (nav) {
+    VaultNav.OVERVIEW, VaultNav.FOLDER -> listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE)
+    VaultNav.PHOTOS -> listOf(VaultKind.PHOTO)
+    VaultNav.NOTES -> listOf(VaultKind.NOTE)
+    VaultNav.FILES -> listOf(VaultKind.FILE)
   }
+
+  /** Photos are bigger in Photos and in a folder; notes only in Notes (the file's folder view keeps them small). */
+  fun bigPhotos(nav: VaultNav): Boolean = nav != VaultNav.OVERVIEW
+  fun bigNotes(nav: VaultNav): Boolean = nav == VaultNav.NOTES
 
   /** The entries of [kind], newest first. */
   fun of(entries: List<VaultEntry>, kind: VaultKind): List<VaultEntry> = entries.filter { it.kind == kind }.sortedByDescending { it.ts }
 
-  fun filter(entries: List<VaultEntry>, tab: VaultTab): List<VaultEntry> {
-    val kinds = sections(tab).toSet()
-    return entries.filter { it.kind in kinds }.sortedByDescending { it.ts }
+  /** What [view] shows of [entries], newest first: everything of its kinds; in a folder only the folder's own items. */
+  fun filter(entries: List<VaultEntry>, view: VaultView, tree: VaultFolderTree): List<VaultEntry> {
+    val kinds = sections(view.nav).toSet()
+    val inFolder = view.folder?.let { tree.itemsIn(it) }
+    return entries.filter { it.kind in kinds && (inFolder == null || it.id in inFolder) }.sortedByDescending { it.ts }
+  }
+
+  /** The counts beside Overview, Photos, Notes and Files. */
+  fun navCount(entries: List<VaultEntry>, nav: VaultNav): Int = when (nav) {
+    VaultNav.OVERVIEW -> entries.size
+    VaultNav.PHOTOS -> entries.count { it.kind == VaultKind.PHOTO }
+    VaultNav.NOTES -> entries.count { it.kind == VaultKind.NOTE }
+    VaultNav.FILES -> entries.count { it.kind == VaultKind.FILE }
+    VaultNav.FOLDER -> 0
   }
 
   fun counts(entries: List<VaultEntry>): Map<VaultKind, Int> = VaultKind.entries.associateWith { k -> entries.count { it.kind == k } }
@@ -135,6 +197,35 @@ object VaultContent {
     val pattern = if (i == 0) "0" else "0.0"
     return DecimalFormat(pattern, DecimalFormatSymbols.getInstance(locale)).format(v) + " " + units[i]
   }
+}
+
+/** One row of the folder tree: the folder, its depth, whether it has subfolders and whether they show. */
+data class VaultTreeRow(val folder: VaultFolder, val depth: Int, val hasChildren: Boolean, val open: Boolean)
+
+object VaultTree {
+  /** The tree's rows depth first; the subfolders of a folder show while it is in [expanded]. */
+  fun rows(tree: VaultFolderTree, noteFolderId: Long, expanded: Set<String>): List<VaultTreeRow> {
+    val out = ArrayList<VaultTreeRow>()
+    fun walk(parent: String?, depth: Int) {
+      for (f in tree.children(parent, noteFolderId)) {
+        val kids = tree.children(f.id, noteFolderId).isNotEmpty()
+        val open = kids && f.id in expanded
+        out.add(VaultTreeRow(f, depth, kids, open))
+        if (open) walk(f.id, depth + 1)
+      }
+    }
+    walk(null, 0)
+    return out
+  }
+
+  /** The chevron: the folder's branch opens or closes. */
+  fun toggle(expanded: Set<String>, id: String): Set<String> = if (id in expanded) expanded - id else expanded + id
+
+  /** A selected folder opens its branch: the folder and every folder above it. */
+  fun open(tree: VaultFolderTree, expanded: Set<String>, id: String): Set<String> = expanded + tree.path(id).map { it.id }
+
+  /** The left padding of a row: 14, and 24 more per level. */
+  fun indent(depth: Int): Float = 14f + depth * VaultLayout.TREE_INDENT
 }
 
 /** How a date of the vault reads: today with the time, yesterday, else the day. */

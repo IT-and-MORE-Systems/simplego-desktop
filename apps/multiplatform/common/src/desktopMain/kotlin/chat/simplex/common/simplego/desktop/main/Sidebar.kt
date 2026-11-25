@@ -65,7 +65,8 @@ internal fun expandedAlpha(collapsed: Boolean): Float {
 internal fun Sidebar(state: MainState, width: Float) {
   val expanded = expandedAlpha(state.collapsed)
   val listTop by animateFloatAsState(MainLayout.listTop(state.collapsed), MainSprings.side(), label = "listTop")
-  Box(
+  val vault = state.filter == SidebarFilter.VAULT
+  BoxWithConstraints(
     Modifier
       .width(width.dp)
       .fillMaxHeight()
@@ -74,7 +75,7 @@ internal fun Sidebar(state: MainState, width: Float) {
       .drawBehind { drawRect(SimpleGo.Hairline, Offset(size.width - 1.dp.toPx(), 0f), Size(1.dp.toPx(), size.height)) }
   ) {
     Text(
-      stringResource(MR.strings.sx_chats_title),
+      stringResource(if (vault) MR.strings.sx_vault else MR.strings.sx_chats_title),
       Modifier.offset(y = 22.dp).fixedWidth(360.dp).graphicsLayer { alpha = expanded },
       style = sentinelTextStyle(22f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f, letterSpacing = 0.2.sp, align = TextAlign.Center),
       maxLines = 1
@@ -82,7 +83,9 @@ internal fun Sidebar(state: MainState, width: Float) {
     Box(Modifier.offset(x = 20.dp, y = 72.dp).fixedWidth(320.dp).graphicsLayer { alpha = expanded }) {
       SidebarSegments(state, enabled = !state.collapsed)
     }
-    SidebarList(state, width, Modifier.padding(top = listTop.dp, bottom = MainLayout.DOCK_HEIGHT.dp).fixedWidth(360.dp))
+    // the vault is not a chat: its segment turns the sidebar into the vault's navigation
+    if (vault) VaultSidebar(state, width, maxHeight.value, listTop, expanded)
+    else SidebarList(state, width, Modifier.padding(top = listTop.dp, bottom = MainLayout.DOCK_HEIGHT.dp).fixedWidth(360.dp))
     SidebarToggle(state)
   }
 }
@@ -297,7 +300,11 @@ private fun sidebarTime(chat: Chat): String {
 
 /** Opens a chat as upstream's list does; a pending connection shows its card in the pane. */
 internal suspend fun openSidebarChat(state: MainState, chat: Chat) {
-  withContext(Dispatchers.Main) { state.chatOpened() }
+  withContext(Dispatchers.Main) {
+    state.chatOpened()
+    // a chat opened from the search or the settings leaves the vault's navigation
+    if (chat.chatInfo !is ChatInfo.Local && state.filter == SidebarFilter.VAULT) state.filter = SidebarFilter.ALL
+  }
   if (chat.id == chatModel.chatId.value) return
   when (val cInfo = chat.chatInfo) {
     is ChatInfo.Direct -> directChatAction(chat.remoteHostId, cInfo.contact, chatModel)

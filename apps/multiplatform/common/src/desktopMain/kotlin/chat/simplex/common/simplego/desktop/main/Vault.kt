@@ -5,9 +5,11 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -24,6 +26,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -31,9 +34,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
@@ -60,7 +61,6 @@ import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.chat.apiLoadMessages
-import chat.simplex.common.views.chatlist.SentinelSegmented
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
 import dev.icerock.moko.resources.StringResource
@@ -127,27 +127,42 @@ internal object VaultFolders {
   }
 }
 
-private object VaultIcons {
+internal object VaultIcons {
   private fun rect(x: Float, y: Float, w: Float, h: Float, r: Float) = SentinelIcons.rect(x, y, w, h, r)
   private fun circle(cx: Float, cy: Float, r: Float) = SentinelIcons.circle(cx, cy, r)
 
   val Lock = SentinelIcon(1.8f, listOf(rect(5f, 10f, 14f, 10f, 2f), "M8 10V7.5a4 4 0 0 1 8 0V10"))
   val Folder = SentinelIcon(1.8f, listOf("M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"))
   val Photo = SentinelIcon(1.8f, listOf(rect(3f, 5f, 18f, 14f, 2f), circle(12f, 11f, 2.5f), "M5 17.5l4-3.5 3 2.5 3-2.5 4 3.5"))
+
+  // The navigation of vault-desktop-v1.dc.html
+  val Overview = SentinelIcon(1.9f, listOf("M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"))
+  val Photos = SentinelIcon(1.9f, listOf("M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M5 17.5l4-3.5 3 2.5 3-2.5 4 3.5", "M14.5 11a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"))
+  val Notes = SentinelIcon(1.9f, listOf("M6 3.5h9l4 4v13H6z", "M15 3.5v4h4", "M9 12h7M9 16h5"))
+  val Files = SentinelIcon(1.9f, listOf("M7 3.5h7l4 4v13H7z", "M14 3.5v4h4"))
+  val Plus = SentinelIcon(2.2f, listOf("M12 5v14M5 12h14"))
+  val Up = SentinelIcon(2.4f, listOf("M12 19V5M6 11l6-6 6 6"))
+  val Chevron = SentinelIcon(1.8f, listOf("M3 1.5L7 5 3 8.5"), viewport = 10f)
+
+  fun of(nav: VaultNav): SentinelIcon = when (nav) {
+    VaultNav.OVERVIEW -> Overview
+    VaultNav.PHOTOS -> Photos
+    VaultNav.NOTES -> Notes
+    VaultNav.FILES, VaultNav.FOLDER -> Files
+  }
 }
 
-private object VaultColors {
-  val Card1 = Color(0xFF1A1A1D)
-  val Card2 = Color(0xFF141416)
-  val Row = Color(0xFF232326)
+internal object VaultColors {
+  val Card = Color(0xFF111113)
+  val Row = Color(0xFF161618)
   val Date = Color(0xFF5C5C62)
-  val HeroTop = Color(0xFF1D190E)
-  val HeroBottom = Color(0xFF111113)
-  val SheetDim = Color(0x99050506)
+  val Frame = Color(0xFF3A3118)
+  val SendTop = Color(0xFFE2C25A)
+  val SendBottom = Color(0xFFBE9A2C)
   val Tones = listOf(
-    Color(0xFF2A2416) to Color(0xFF111113),
-    Color(0xFF3A321C) to Color(0xFF141416),
-    Color(0xFF232326) to Color(0xFF0F0F11),
+    Color(0xFF2A2416) to Color(0xFF141416),
+    Color(0xFF23232A) to Color(0xFF121214),
+    Color(0xFF30260F) to Color(0xFF141210),
   )
 }
 
@@ -155,28 +170,29 @@ private object VaultColors {
 private fun <T> slideSpring(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 260f)
 
 /**
- * SimpleGo: the vault (Tresor, Briefing Desktop 12, main-window-desktop-v2.dc.html "Vault (Tresor)
- * in the pane"). It shows the private notes of upstream: text items as notes, images as photos,
- * items with a file as files; the folders are the desktop's own ([VaultFolders]). Header 132 with
- * the title, the lock line and the tabs; a content column of min(900, pane - 96); the composer
- * "Notiz schreiben" with the tray Bild / Datei; sheets, the open note and the opening animation.
+ * SimpleGo: the vault (Briefing Desktop 13, vault-desktop-v1.dc.html). It shows the private notes of
+ * upstream: text items as notes, images as photos, items with a file as files; the folders are the
+ * desktop's own ([VaultFolders]). The sidebar navigates ([VaultSidebar]); the pane shows the
+ * chosen view across its width with 32 on each side: no header, no tabs. The composer sits at the
+ * bottom, its top line level with the dock's; sheets, the open note and the opening animation.
  */
 @Composable
 internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Float) {
   val cInfo = chat.chatInfo as? ChatInfo.Local ?: return
   val noteFolderId = cInfo.apiId
-  val col = VaultLayout.columnWidth(pw)
-  val composerCol = MainLayout.columnWidth(pw)
   val scope = rememberCoroutineScope()
   val items = remember { chatModel.chatsContext.chatItems }.value.toList()
   val entries = remember(items) { items.mapNotNull { vaultEntry(it) } }
   val byId = remember(items) { items.associateBy { it.id } }
   val folders = VaultFolders.tree
   val foldersReady = VaultFolders.status == VaultFolders.Status.READY
+  // the sidebar's counts and size
+  SideEffect { if (state.vaultEntries != entries) state.vaultEntries = entries }
 
   // All items of the private notes, for the counts and the size; deleted notes leave their folders
   var baseline by remember { mutableStateOf<Set<Long>?>(null) }
   LaunchedEffect(chat.id) {
+    state.vaultNoteFolder = noteFolderId
     VaultFolders.load()
     withContext(Dispatchers.Default) {
       while (isActive) {
@@ -192,24 +208,18 @@ internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Flo
   }
   val folderBaseline = remember(foldersReady) { folders.folders.map { it.id }.toSet() }
 
-  var tab by remember { mutableStateOf(VaultTab.ALL) }
-  var cur by remember { mutableStateOf<String?>(null) }
-  var navDir by remember { mutableStateOf(1) }
-  fun goFolder(id: String?, dir: Int) {
-    tab = VaultTab.FOLDERS
-    cur = id
-    navDir = dir
-    state.tray = false
-  }
-  // a folder that was deleted leaves the view on the top level
-  LaunchedEffect(folders, cur) { if (cur != null && folders.folder(cur) == null && foldersReady) cur = null }
+  val view = state.vaultView
+  // a folder that was deleted leaves the view on the overview
+  LaunchedEffect(folders, view) { if (view.folder != null && folders.folder(view.folder) == null && foldersReady) state.vaultView = VaultView.OVERVIEW }
 
-  // The opening: every time the vault is opened from another chat, and on the lock line
+  // The opening: every time the vault is opened from another chat, and on the sidebar's storage line
   val animate = DesktopMainWindow.vaultAnimation.state.value
   var doorSeq by remember { mutableStateOf(if (animate) 1 else 0) }
   var revealed by remember { mutableStateOf(!animate) }
   var doorOn by remember { mutableStateOf(false) }
   val door = remember { Animatable(0f) }
+  val replay = state.vaultReplay
+  LaunchedEffect(replay) { if (replay > 0 && DesktopMainWindow.vaultAnimation.state.value) doorSeq++ }
   LaunchedEffect(doorSeq) {
     if (doorSeq == 0) return@LaunchedEffect
     revealed = false
@@ -234,64 +244,75 @@ internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Flo
     }
   }
 
-  val lift by animateFloatAsState(if (state.tray) -128f else 0f, MainSprings.tray(), label = "vaultLift")
   val error = stringResource(MRdesktopMain.strings.sg_vault_error)
-  // what was added shows: a tab without its kind changes to "Alle", as in the design
-  val actions = VaultActions(chat, state, scope, error) { kind -> if (tab != VaultTab.FOLDERS && kind !in VaultContent.sections(tab)) tab = VaultTab.ALL }
+  // what was added shows: a view without its kind changes to the overview, as in the design
+  val actions = VaultActions(chat, state, scope, error) { kind -> if (kind !in VaultContent.sections(state.vaultView.nav)) state.vaultView = VaultView.OVERVIEW }
 
-  // Content
-  Box(Modifier.fillMaxSize().background(SimpleGo.Background).graphicsLayer { translationY = lift.dp.toPx() }) {
-    Box(Modifier.padding(top = VaultLayout.HEADER_HEIGHT.dp, bottom = MainLayout.DOCK_HEIGHT.dp).fillMaxSize()) {
-      Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.width(col.dp).padding(top = 18.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
-          VaultHero(entries, doorSeq, Modifier.mainRise(revealed, VaultLayout.RISE_HERO))
-          if (tab != VaultTab.FOLDERS && foldersReady) {
-            FolderStrip(folders, noteFolderId, Modifier.mainRise(revealed, VaultLayout.RISE_STRIP), onNew = {
-              goFolder(null, 1)
-              state.vaultSheet = VaultSheet(VaultSheetKind.NEW_FOLDER, null)
-            }) { goFolder(it, 1) }
-          }
-          if (tab == VaultTab.FOLDERS) {
-            FolderView(
-              state, chat, folders, noteFolderId, cur, navDir, entries, byId, col, foldersReady, folderBaseline, baseline,
-              Modifier.mainRise(revealed, VaultLayout.RISE_STRIP), actions, ::goFolder
-            )
-          } else {
-            val sections = VaultContent.sections(tab)
-            val nonEmpty = sections.filter { k -> tab != VaultTab.ALL || entries.any { it.kind == k } }
-            if (nonEmpty.isEmpty()) {
-              EmptyText(stringResource(MRdesktopMain.strings.sg_vault_empty_all), Modifier.mainRise(revealed, VaultLayout.RISE_SECTIONS[0]))
-            }
-            for (kind in nonEmpty) {
-              val delay = VaultLayout.RISE_SECTIONS[when (kind) { VaultKind.PHOTO -> 0; VaultKind.NOTE -> 1; VaultKind.FILE -> 2 }]
-              VaultSection(kind, VaultContent.of(entries, kind), byId, chat, state, col, baseline, actions, Modifier.mainRise(revealed, delay))
-            }
-          }
-        }
+  // Content: a change of the view slides it in from 24 dp right with a fade, 420 ms
+  Box(Modifier.fillMaxSize().background(SimpleGo.Background).padding(bottom = MainLayout.DOCK_HEIGHT.dp)) {
+    key(view) {
+      val first = remember { state.vaultSlides == 0 }
+      val p = remember { Animatable(if (first) 1f else 0f) }
+      LaunchedEffect(Unit) { if (p.value < 1f) p.animateTo(1f, tween(SettingsLayout.SLIDE_MS, easing = CubicBezierEasing(.32f, .72f, 0f, 1f))) }
+      Column(
+        Modifier
+          .fillMaxSize()
+          .verticalScroll(rememberScrollState())
+          .padding(start = MainLayout.PANE_PADDING.dp, end = MainLayout.PANE_PADDING.dp, top = 16.dp, bottom = 28.dp)
+          .graphicsLayer {
+            translationX = (1f - p.value) * SettingsLayout.SLIDE.dp.toPx()
+            alpha = p.value.coerceIn(0f, 1f)
+          },
+        verticalArrangement = Arrangement.spacedBy(26.dp)
+      ) {
+        VaultContentView(state, chat, view, entries, byId, folders, noteFolderId, foldersReady, folderBaseline, baseline, pw, revealed, actions)
       }
     }
   }
 
-  VaultHeader(tab, onTab = { tab = it; state.vaultSheet = null }, onReplay = { if (DesktopMainWindow.vaultAnimation.state.value) doorSeq++ })
+  // The composer zone: its top line is level with the dock line
+  val target = view.folder
+  VaultComposer(state, actions, target, folders.folder(target)?.name)
+  VaultTray(state, chat, actions, target)
 
-  // The composer zone
-  Box(
-    Modifier
-      .align(Alignment.BottomStart)
-      .fillMaxWidth()
-      .height(MainLayout.DOCK_HEIGHT.dp)
-      .background(SimpleGo.Background)
-      .drawBehind { drawRect(SimpleGo.Hairline, size = Size(size.width, 1.dp.toPx())) }
-  )
-  val target = if (tab == VaultTab.FOLDERS) cur else null
-  VaultTray(state, chat, composerCol, actions, target)
-  VaultComposer(state, composerCol, actions, target)
-
-  VaultNoteView(state, chat, byId, composerCol, ph, noteEdit)
+  VaultNoteView(state, chat, byId, MainLayout.columnWidth(pw), ph, noteEdit)
   VaultSheetView(state, chat, folders, noteFolderId, byId, actions) { created, parent ->
-    if (parent == cur || tab != VaultTab.FOLDERS) goFolder(parent, 1)
+    state.vaultExpanded = VaultTree.open(VaultFolders.tree, state.vaultExpanded, parent ?: created)
   }
   if (doorOn) VaultDoorLayer(door.value, ph)
+}
+
+@Composable
+private fun ColumnScope.VaultContentView(
+  state: MainState, chat: Chat, view: VaultView, entries: List<VaultEntry>, byId: Map<Long, ChatItem>, tree: VaultFolderTree,
+  noteFolderId: Long, foldersReady: Boolean, folderBaseline: Set<String>, baseline: Set<Long>?, pw: Float, revealed: Boolean, actions: VaultActions,
+) {
+  val shown = VaultContent.filter(entries, view, tree)
+  val subs = if (view.folder != null) tree.children(view.folder, noteFolderId) else emptyList()
+  if (view.nav == VaultNav.FOLDER && !foldersReady) {
+    if (VaultFolders.status != VaultFolders.Status.UNLOADED) {
+      EmptyText(stringResource(if (VaultFolders.status == VaultFolders.Status.UNREADABLE) MRdesktopMain.strings.sg_vault_folders_unreadable else MRdesktopMain.strings.sg_vault_folders_locked))
+    }
+    return
+  }
+  if (subs.isNotEmpty()) {
+    SubfolderGrid(state, tree, subs, folderBaseline, Modifier.mainRise(revealed, VaultLayout.RISE_STRIP))
+  }
+  val sections = VaultContent.sections(view.nav)
+  // the overview and a folder show only what they have; a single view shows its header with 0
+  val single = view.nav == VaultNav.PHOTOS || view.nav == VaultNav.NOTES || view.nav == VaultNav.FILES
+  val nonEmpty = sections.filter { k -> single || shown.any { it.kind == k } }
+  if (nonEmpty.isEmpty() && subs.isEmpty()) {
+    val empty = when (view.nav) {
+      VaultNav.FOLDER -> MRdesktopMain.strings.sg_vault_folder_empty
+      else -> MRdesktopMain.strings.sg_vault_empty_all
+    }
+    EmptyText(stringResource(empty), Modifier.padding(top = 120.dp).mainRise(revealed, VaultLayout.RISE_SECTIONS[0]))
+  }
+  for (kind in nonEmpty) {
+    val delay = VaultLayout.RISE_SECTIONS[when (kind) { VaultKind.PHOTO -> 0; VaultKind.NOTE -> 1; VaultKind.FILE -> 2 }]
+    VaultSection(kind, VaultContent.of(shown, kind), byId, chat, state, view, tree, pw, baseline, actions, Modifier.mainRise(revealed, delay))
+  }
 }
 
 /** The item as a vault entry, or null for what the vault does not show. */
@@ -311,7 +332,7 @@ private fun realSize(file: CIFile): Long {
 }
 
 /** What the vault does with its items: save a note or an attachment, edit, delete, move. */
-private class VaultActions(val chat: Chat, val state: MainState, val scope: CoroutineScope, val error: String, val showKind: (VaultKind) -> Unit) {
+internal class VaultActions(val chat: Chat, val state: MainState, val scope: CoroutineScope, val error: String, val showKind: (VaultKind) -> Unit) {
   private val cInfo = chat.chatInfo
 
   /** Stores what [create] makes in the private notes and puts it into [folder]. */
@@ -383,335 +404,63 @@ private class NoteEdit {
   }
 }
 
-// The header
-
 @Composable
-private fun BoxScope.VaultHeader(tab: VaultTab, onTab: (VaultTab) -> Unit, onReplay: () -> Unit) {
-  val replay = stringResource(MRdesktopMain.strings.sg_vault_replay)
-  Column(
-    Modifier
-      .align(Alignment.TopStart)
-      .fillMaxWidth()
-      .height(VaultLayout.HEADER_HEIGHT.dp)
-      .background(SimpleGo.Background)
-      .drawBehind { drawRect(SimpleGo.Hairline, Offset(0f, size.height - 1.dp.toPx()), Size(size.width, 1.dp.toPx())) },
-    horizontalAlignment = Alignment.CenterHorizontally
-  ) {
-    Column(Modifier.height(72.dp), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-      Text(stringResource(MR.strings.sx_vault), style = sentinelTextStyle(20f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 26f / 20f, align = TextAlign.Center), maxLines = 1)
-      Row(
-        Modifier
-          .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onReplay)
-          .semantics { contentDescription = replay },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
-      ) {
-        MainIcon(VaultIcons.Lock, 12.dp, SimpleGo.Gold)
-        Text(stringResource(MRdesktopMain.strings.sg_vault_lock_line), style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f), maxLines = 1)
-      }
-    }
-    Box(Modifier.width(VaultLayout.TABS_WIDTH.dp)) {
-      SentinelSegmented(
-        options = listOf(
-          stringResource(MRdesktopMain.strings.sg_vault_tab_all),
-          stringResource(MRdesktopMain.strings.sg_vault_tab_notes),
-          stringResource(MRdesktopMain.strings.sg_vault_tab_photos),
-          stringResource(MRdesktopMain.strings.sg_vault_tab_files),
-          stringResource(MRdesktopMain.strings.sg_vault_tab_folders),
-        ),
-        selected = tab.ordinal,
-        description = stringResource(MRdesktopMain.strings.sg_vault_tabs)
-      ) { onTab(VaultTab.entries[it]) }
-    }
-  }
-}
-
-// The hero card
-
-@Composable
-private fun VaultHero(entries: List<VaultEntry>, doorSeq: Int, modifier: Modifier) {
-  val counts = VaultContent.counts(entries)
-  val total = entries.size
-  val sheen = remember { Animatable(0f) }
-  LaunchedEffect(doorSeq) {
-    sheen.snapTo(0f)
-    delay(1700)
-    sheen.animateTo(1f, tween(1400, easing = LinearEasing))
-  }
-  val shape = RoundedCornerShape(22.dp)
-  Row(
-    modifier
-      .fillMaxWidth()
-      .clip(shape)
-      .drawBehind { drawHeroGround() }
-      .drawBehind {
-        val w = 2.dp.toPx()
-        drawRoundRect(SimpleGo.DiscTop, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(22.dp.toPx() - w / 2), style = Stroke(w))
-      }
-      .drawBehind { drawSheen(sheen.value) }
-      .padding(horizontal = 22.dp, vertical = 20.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(16.dp)
-  ) {
-    Leuchtring(VaultIcons.Lock, 56.dp, iconSize = 26.dp)
-    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-      Text(plural(total, MRdesktopMain.strings.sg_vault_entries_one, MRdesktopMain.strings.sg_vault_entries), style = sentinelTextStyle(22f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f), maxLines = 1)
-      val line = listOf(
-        plural(counts.getValue(VaultKind.NOTE), MRdesktopMain.strings.sg_vault_notes_one, MRdesktopMain.strings.sg_vault_notes),
-        plural(counts.getValue(VaultKind.PHOTO), MRdesktopMain.strings.sg_vault_photos_one, MRdesktopMain.strings.sg_vault_photos),
-        plural(counts.getValue(VaultKind.FILE), MRdesktopMain.strings.sg_vault_files_one, MRdesktopMain.strings.sg_vault_files),
-      ).joinToString(" · ")
-      Text(line, style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 19f / 14f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-      Text(VaultContent.formatSize(VaultContent.sizeUsed(entries), Locale.getDefault()), style = sentinelTextStyle(19f, SimpleGo.Gold, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 24f / 19f), maxLines = 1)
-      Text(stringResource(MRdesktopMain.strings.sg_vault_used), style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 15f / 12f), maxLines = 1)
-    }
-  }
-}
-
-/** radial-gradient(120% 140% at 50% 0%, #1D190E 0%, #111113 70%) */
-private fun DrawScope.drawHeroGround() {
-  drawRect(VaultColors.HeroBottom)
-  val rx = size.width * 1.2f
-  val ry = size.height * 1.4f
-  val brush = Brush.radialGradient(0f to VaultColors.HeroTop, 0.7f to VaultColors.HeroBottom, 1f to VaultColors.HeroBottom, center = Offset(size.width / 2, 0f), radius = ry)
-  scale(rx / ry, 1f, Offset(size.width / 2, 0f)) {
-    drawRect(brush, Offset(size.width / 2 - ry, 0f), Size(2 * ry, size.height))
-  }
-}
-
-/** vg-sheen: a band of light 90 wide in the middle, widening to 8 times, in and out once. */
-private fun DrawScope.drawSheen(p: Float) {
-  if (p <= 0f || p >= 1f) return
-  val e = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
-  val sx = 0.2f + 7.8f * e.transform(p)
-  val a = if (p < 0.3f) e.transform(p / 0.3f) else 1f - e.transform((p - 0.3f) / 0.7f)
-  val w = 90.dp.toPx()
-  val glint = SimpleGo.Glint
-  scale(sx, 1f, Offset(size.width / 2, size.height / 2)) {
-    drawRect(
-      Brush.horizontalGradient(listOf(glint.copy(alpha = 0f), glint.copy(alpha = 0.10f * a), glint.copy(alpha = 0f)), startX = size.width / 2 - w / 2, endX = size.width / 2 + w / 2),
-      Offset(size.width / 2 - w / 2, 0f), Size(w, size.height)
-    )
-  }
-}
-
-@Composable
-private fun plural(n: Int, one: StringResource, many: StringResource): String =
+internal fun plural(n: Int, one: StringResource, many: StringResource): String =
   if (n == 1) stringResource(one, n) else stringResource(many, n)
 
-// The folder strip and the folder view
+// The subfolders of a folder: tiles of 96 in 4 columns with their count
 
 @Composable
-private fun FolderStrip(tree: VaultFolderTree, noteFolderId: Long, modifier: Modifier, onNew: () -> Unit, onOpen: (String) -> Unit) {
-  Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    Row(
-      Modifier
-        .height(40.dp)
-        .clip(RoundedCornerShape(12.dp))
-        .dashedBorder(SimpleGo.Gold, 12f)
-        .clickable(role = Role.Button, onClick = onNew)
-        .padding(horizontal = 14.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-      MainIcon(MainIcons.Plus, 14.dp, SimpleGo.Gold)
-      Text(stringResource(MRdesktopMain.strings.sg_vault_new_folder), style = sentinelTextStyle(14f, SimpleGo.Gold, FontWeight.Medium), maxLines = 1)
-    }
-    for (f in tree.children(null, noteFolderId)) {
-      Row(
-        Modifier
-          .height(40.dp)
-          .clip(RoundedCornerShape(12.dp))
-          .background(SimpleGo.Surface)
-          .clickable(role = Role.Button) { onOpen(f.id) }
-          .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        MainIcon(VaultIcons.Folder, 18.dp, SimpleGo.Gold)
-        Text(f.name, style = sentinelTextStyle(14f, MainColors.TileText, FontWeight.Medium), maxLines = 1)
-        Text(tree.count(f.id).toString(), style = sentinelTextStyle(12f, SimpleGo.Secondary), maxLines = 1)
+private fun SubfolderGrid(state: MainState, tree: VaultFolderTree, subs: List<VaultFolder>, folderBaseline: Set<String>, modifier: Modifier) {
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
+    for (row in subs.chunked(VaultLayout.FOLDER_COLUMNS)) {
+      Row(horizontalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
+        for (f in row) {
+          Box(Modifier.weight(1f)) { SubfolderTile(state, tree, f, fresh = f.id !in folderBaseline) }
+        }
+        repeat(VaultLayout.FOLDER_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
       }
     }
   }
 }
 
 @Composable
-private fun FolderView(
-  state: MainState, chat: Chat, tree: VaultFolderTree, noteFolderId: Long, cur: String?, navDir: Int,
-  entries: List<VaultEntry>, byId: Map<Long, ChatItem>, col: Float, ready: Boolean, folderBaseline: Set<String>, baseline: Set<Long>?,
-  modifier: Modifier, actions: VaultActions, goFolder: (String?, Int) -> Unit,
-) {
-  if (!ready) {
-    val text = stringResource(
-      if (VaultFolders.status == VaultFolders.Status.UNREADABLE) MRdesktopMain.strings.sg_vault_folders_unreadable else MRdesktopMain.strings.sg_vault_folders_locked
-    )
-    if (VaultFolders.status != VaultFolders.Status.UNLOADED) EmptyText(text, modifier)
-    return
-  }
-  key(cur) {
-    val p = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { p.animateTo(1f, slideSpring()) }
-    Column(
-      modifier.graphicsLayer {
-        translationX = navDir * 48.dp.toPx() * (1f - p.value)
-        alpha = p.value.coerceIn(0f, 1f)
-      },
-      verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-      // the path
-      val chain = listOf<VaultFolder?>(null) + tree.path(cur)
-      val pathLabel = stringResource(MRdesktopMain.strings.sg_vault_folder_path)
-      Row(Modifier.heightIn(min = 28.dp).semantics { contentDescription = pathLabel }, verticalAlignment = Alignment.CenterVertically) {
-        chain.forEachIndexed { i, f ->
-          val last = i == chain.size - 1
-          Text(
-            f?.name ?: stringResource(MR.strings.sx_vault),
-            Modifier
-              .clickable(enabled = !last, role = Role.Button) { goFolder(f?.id, -1) }
-              .padding(horizontal = 2.dp, vertical = 4.dp),
-            style = sentinelTextStyle(if (last) 17f else 14f, if (last) SimpleGo.Text else SimpleGo.Gold, FontWeight.SemiBold),
-            maxLines = 1
-          )
-          if (!last) ChevronRight(Modifier.padding(horizontal = 4.dp))
-        }
-      }
-      // the subfolders and "Neuer Ordner"
-      val cols = VaultLayout.folderColumns(col)
-      val subs = tree.children(cur, noteFolderId)
-      val cells: List<VaultFolder?> = subs + listOf(null)
-      for (row in cells.chunked(cols)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-          for (f in row) {
-            Box(Modifier.weight(1f)) {
-              if (f == null) NewFolderTile { state.vaultSheet = VaultSheet(VaultSheetKind.NEW_FOLDER, cur) }
-              else FolderTile(state, tree, f, fresh = f.id !in folderBaseline) { goFolder(f.id, 1) }
-            }
-          }
-          repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
-        }
-      }
-      // the folder's items
-      if (cur != null) {
-        val ids = tree.itemsIn(cur)
-        val inside = entries.filter { it.id in ids }.sortedByDescending { it.ts }
-        if (inside.isNotEmpty()) {
-          Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionHeader(stringResource(MRdesktopMain.strings.sg_vault_section_content), inside.size)
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SimpleGo.Surface)) {
-              inside.forEachIndexed { i, e ->
-                FolderItemRow(state, chat, e, byId[e.id], first = i == 0, fresh = baseline != null && e.id !in baseline, actions)
-              }
-            }
-          }
-        } else if (subs.isEmpty()) {
-          EmptyText(stringResource(MRdesktopMain.strings.sg_vault_folder_empty))
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun ChevronRight(modifier: Modifier = Modifier) {
-  Canvas(modifier.size(8.dp, 12.dp)) {
-    val s = 1.dp.toPx()
-    val path = Path().apply { moveTo(1.5f * s, 1.5f * s); lineTo(6f * s, 6f * s); lineTo(1.5f * s, 10.5f * s) }
-    drawPath(path, VaultColors.Date, style = Stroke(1.8f * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
-  }
-}
-
-@Composable
-private fun FolderTile(state: MainState, tree: VaultFolderTree, f: VaultFolder, fresh: Boolean, onOpen: () -> Unit) {
+private fun SubfolderTile(state: MainState, tree: VaultFolderTree, f: VaultFolder, fresh: Boolean) {
   val count = tree.count(f.id)
   VaultMenuBox(
     listOf(stringResource(MRdesktopMain.strings.sg_vault_menu_delete_folder) to { state.vaultSheet = VaultSheet(VaultSheetKind.DELETE_FOLDER, f.id) }),
     Modifier.vaultEnter(fresh)
   ) {
-    Column(
-      Modifier
-        .fillMaxWidth()
-        .height(VaultLayout.FOLDER_HEIGHT.dp)
-        .clip(RoundedCornerShape(16.dp))
-        .background(Brush.verticalGradient(listOf(VaultColors.Card1, VaultColors.Card2)))
-        .clickable(role = Role.Button, onClick = onOpen)
-        .padding(10.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
-    ) {
-      Leuchtring(VaultIcons.Folder, 48.dp, iconSize = 24.dp)
-      Text(f.name, style = sentinelTextStyle(15f, SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 15f, align = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(plural(count, MRdesktopMain.strings.sg_vault_folder_count_one, MRdesktopMain.strings.sg_vault_folder_count), style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f), maxLines = 1)
-    }
-  }
-}
-
-@Composable
-private fun NewFolderTile(onClick: () -> Unit) {
-  Column(
-    Modifier
-      .fillMaxWidth()
-      .height(VaultLayout.FOLDER_HEIGHT.dp)
-      .clip(RoundedCornerShape(16.dp))
-      .dashedBorder(SimpleGo.Gold, 16f)
-      .clickable(role = Role.Button, onClick = onClick),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
-  ) {
-    Leuchtring(MainIcons.Plus, 46.dp, iconSize = 18.dp)
-    Text(stringResource(MRdesktopMain.strings.sg_vault_new_folder), style = sentinelTextStyle(14f, SimpleGo.Gold, FontWeight.SemiBold), maxLines = 1)
-  }
-}
-
-@Composable
-private fun FolderItemRow(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, first: Boolean, fresh: Boolean, actions: VaultActions) {
-  val badge = when (e.kind) {
-    VaultKind.NOTE -> "TXT"
-    VaultKind.PHOTO -> "IMG"
-    VaultKind.FILE -> VaultContent.badge(e.fileName)
-  }
-  val title = when (e.kind) {
-    VaultKind.NOTE -> VaultContent.title(e.text)
-    VaultKind.PHOTO -> VaultContent.photoName(e.text, e.fileName)
-    VaultKind.FILE -> e.fileName ?: ""
-  }
-  val kind = stringResource(
-    when (e.kind) {
-      VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_kind_note
-      VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_kind_photo
-      VaultKind.FILE -> MRdesktopMain.strings.sg_vault_kind_file
-    }
-  )
-  EntryRow(state, e, badge, title, kind, first, fresh, actions) { openEntry(state, chat, e, item) }
-}
-
-private fun openEntry(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?) {
-  if (e.kind == VaultKind.NOTE) state.vaultNote = e.id else openOrReceive(chat, item?.file)
-}
-
-@Composable
-private fun EntryRow(state: MainState, e: VaultEntry, badge: String, title: String, meta: String, first: Boolean, fresh: Boolean, actions: VaultActions, onOpen: () -> Unit) {
-  VaultMenuBox(entryMenu(state, e), Modifier.vaultEnter(fresh)) {
     Row(
       Modifier
         .fillMaxWidth()
-        .heightIn(min = 60.dp)
-        .drawBehind { if (!first) drawRect(VaultColors.Row, size = Size(size.width, 1.dp.toPx())) }
-        .clickable(role = Role.Button, onClick = onOpen)
-        .padding(horizontal = 14.dp),
+        .height(VaultLayout.FOLDER_HEIGHT.dp)
+        .tileHover()
+        .clip(RoundedCornerShape(18.dp))
+        .background(VaultColors.Card)
+        .clickable(role = Role.Button) { state.openVaultFolder(f.id) }
+        .padding(horizontal = 18.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(12.dp)
+      horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-      Box(Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)).background(SimpleGo.DiscTop), contentAlignment = Alignment.Center) {
-        Text(badge, style = sentinelTextStyle(10f, SimpleGo.Gold, FontWeight.SemiBold, SpaceGrotesk, letterSpacing = 0.4.sp, align = TextAlign.Center), maxLines = 1)
-      }
-      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(title, style = sentinelTextStyle(15f, SimpleGo.Text, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(meta, style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f), maxLines = 1)
+      Leuchtring(VaultIcons.Folder, 44.dp, iconSize = 22.dp)
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(f.name, style = sentinelTextStyle(15f, SimpleGo.Text, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(plural(count, MRdesktopMain.strings.sg_vault_folder_count_one, MRdesktopMain.strings.sg_vault_folder_count), style = sentinelTextStyle(12f, SimpleGo.Secondary), maxLines = 1)
       }
     }
+  }
+}
+
+/** A tile grows a little under the pointer (the file's `.tile:hover`, scale 1.02 with a spring). */
+@Composable
+private fun Modifier.tileHover(): Modifier {
+  val hover = remember { MutableInteractionSource() }
+  val hovered by hover.collectIsHoveredAsState()
+  val s by animateFloatAsState(if (hovered) 1.02f else 1f, tween(200, easing = CubicBezierEasing(.3f, 1.3f, .5f, 1f)), label = "tile")
+  return this.hoverable(hover).graphicsLayer {
+    scaleX = s
+    scaleY = s
   }
 }
 
@@ -727,10 +476,11 @@ private fun entryMenu(state: MainState, e: VaultEntry): List<Pair<String, () -> 
 
 // The sections: photos, notes, files
 
+/** A section's label with its count badge (20 high, the gold count on #2A2416). */
 @Composable
 private fun SectionHeader(label: String, count: Int) {
-  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-    Text(label, style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f, letterSpacing = 0.6.sp), maxLines = 1)
+  Row(Modifier.height(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Text(label, style = sentinelTextStyle(12f, SimpleGo.Secondary, FontWeight.SemiBold, lineHeight = 16f / 12f, letterSpacing = 0.8.sp), maxLines = 1)
     Box(Modifier.defaultMinSize(minWidth = 22.dp).height(20.dp).clip(RoundedCornerShape(10.dp)).background(SimpleGo.DiscTop).padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
       Text(count.toString(), style = sentinelTextStyle(12f, SimpleGo.Gold, FontWeight.SemiBold, align = TextAlign.Center), maxLines = 1)
     }
@@ -739,13 +489,13 @@ private fun SectionHeader(label: String, count: Int) {
 
 @Composable
 private fun EmptyText(text: String, modifier: Modifier = Modifier) {
-  Text(text, modifier.fillMaxWidth().padding(top = 4.dp), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 19f / 13f, align = TextAlign.Center))
+  Text(text, modifier.fillMaxWidth(), style = sentinelTextStyle(15f, SimpleGo.Secondary, lineHeight = 22f / 15f, align = TextAlign.Center))
 }
 
 @Composable
 private fun VaultSection(
-  kind: VaultKind, list: List<VaultEntry>, byId: Map<Long, ChatItem>, chat: Chat, state: MainState, col: Float, baseline: Set<Long>?,
-  actions: VaultActions, modifier: Modifier,
+  kind: VaultKind, list: List<VaultEntry>, byId: Map<Long, ChatItem>, chat: Chat, state: MainState, view: VaultView, tree: VaultFolderTree,
+  pw: Float, baseline: Set<Long>?, actions: VaultActions, modifier: Modifier,
 ) {
   val label = stringResource(
     when (kind) {
@@ -754,7 +504,7 @@ private fun VaultSection(
       VaultKind.FILE -> MRdesktopMain.strings.sg_vault_section_files
     }
   )
-  Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
     SectionHeader(label, list.size)
     if (list.isEmpty()) {
       EmptyText(
@@ -764,29 +514,31 @@ private fun VaultSection(
             VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_empty_notes
             VaultKind.FILE -> MRdesktopMain.strings.sg_vault_empty_files
           }
-        )
+        ),
+        Modifier.padding(top = 4.dp)
       )
       return@Column
     }
     fun fresh(e: VaultEntry) = baseline != null && e.id !in baseline
     when (kind) {
-      VaultKind.PHOTO -> Grid(list, VaultLayout.photoColumns(col)) { e -> PhotoTile(state, chat, e, byId[e.id], fresh(e)) }
-      VaultKind.NOTE -> Grid(list, VaultLayout.noteColumns(col)) { e -> NoteCard(state, e, fresh(e)) }
-      VaultKind.FILE -> Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SimpleGo.Surface)) {
-        list.forEachIndexed { i, e ->
-          val meta = VaultContent.formatSize(e.size, Locale.getDefault()) + " · " + vaultDate(e.ts, short = true)
-          EntryRow(state, e, VaultContent.badge(e.fileName), e.fileName ?: "", meta, first = i == 0, fresh = fresh(e), actions) { openOrReceive(chat, byId[e.id]?.file) }
-        }
+      VaultKind.PHOTO -> {
+        val big = VaultContent.bigPhotos(view.nav)
+        Grid(list, VaultLayout.photoColumns(pw, big)) { e -> PhotoTile(state, chat, e, byId[e.id], VaultLayout.photoHeight(big), fresh(e)) }
       }
+      VaultKind.NOTE -> {
+        val big = VaultContent.bigNotes(view.nav)
+        Grid(list, VaultLayout.noteColumns(pw)) { e -> NoteCard(state, e, VaultLayout.noteHeight(big), VaultLayout.noteLines(big), fresh(e)) }
+      }
+      VaultKind.FILE -> FileTable(state, chat, list, byId, tree, baseline, actions)
     }
   }
 }
 
 @Composable
 private fun Grid(list: List<VaultEntry>, cols: Int, cell: @Composable (VaultEntry) -> Unit) {
-  Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+  Column(verticalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
     for (row in list.chunked(cols)) {
-      Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      Row(horizontalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
         for (e in row) Box(Modifier.weight(1f)) { cell(e) }
         repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
       }
@@ -795,7 +547,7 @@ private fun Grid(list: List<VaultEntry>, cols: Int, cell: @Composable (VaultEntr
 }
 
 @Composable
-private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, fresh: Boolean) {
+private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, height: Float, fresh: Boolean) {
   val file = item?.file
   val preview = (item?.content?.msgContent as? MsgContent.MCImage)?.image
   val image by produceState<ImageBitmap?>(null, file?.fileId, file?.loaded, preview) {
@@ -807,11 +559,12 @@ private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatIte
     Box(
       Modifier
         .fillMaxWidth()
-        .aspectRatio(1f)
-        .clip(RoundedCornerShape(14.dp))
+        .height(height.dp)
+        .tileHover()
+        .clip(RoundedCornerShape(18.dp))
         .drawBehind {
           val (a, b) = VaultColors.Tones[(e.id % 3).toInt()]
-          drawRect(Brush.radialGradient(0f to a, 0.75f to b, 1f to b, center = Offset(size.width / 2, size.height * 0.38f), radius = size.maxDimension * 0.75f))
+          drawRect(Brush.linearGradient(listOf(a, b), start = Offset(size.width * 0.33f, 0f), end = Offset(size.width * 0.67f, size.height)))
         }
         .clickable(role = Role.Button) { openOrReceive(chat, file) }
         .semantics { contentDescription = name },
@@ -820,14 +573,14 @@ private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatIte
       val img = image
       if (img != null) {
         Image(img, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color(0xB30A0A0B))))
       } else {
-        Leuchtring(VaultIcons.Photo, 50.dp, iconSize = 24.dp)
+        Leuchtring(VaultIcons.Photo, 44.dp, iconSize = 22.dp)
       }
+      Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(46.dp).background(Brush.verticalGradient(listOf(Color(0x000A0A0B), Color(0xD90A0A0B)))))
       Text(
         name,
-        Modifier.align(Alignment.BottomCenter).padding(start = 8.dp, end = 8.dp, bottom = 10.dp),
-        style = sentinelTextStyle(12f, MainColors.TileText, lineHeight = 15f / 12f, align = TextAlign.Center),
+        Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
+        style = sentinelTextStyle(12f, SimpleGo.Text, FontWeight.Medium, lineHeight = 16f / 12f),
         maxLines = 1, overflow = TextOverflow.Ellipsis
       )
     }
@@ -835,22 +588,76 @@ private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatIte
 }
 
 @Composable
-private fun NoteCard(state: MainState, e: VaultEntry, fresh: Boolean) {
+private fun NoteCard(state: MainState, e: VaultEntry, height: Float, lines: Int, fresh: Boolean) {
   VaultMenuBox(entryMenu(state, e), Modifier.vaultEnter(fresh)) {
     Column(
       Modifier
         .fillMaxWidth()
-        .height(VaultLayout.NOTE_HEIGHT.dp)
-        .clip(RoundedCornerShape(16.dp))
-        .background(Brush.verticalGradient(listOf(VaultColors.Card1, VaultColors.Card2)))
+        .height(height.dp)
+        .tileHover()
+        .clip(RoundedCornerShape(18.dp))
+        .background(VaultColors.Card)
         .clickable(role = Role.Button) { state.vaultNote = e.id }
-        .padding(14.dp),
+        .padding(horizontal = 18.dp, vertical = 16.dp),
       verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
       Text(VaultContent.title(e.text), style = sentinelTextStyle(15f, SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-      // the body takes the room between the title and the date, three lines at most
-      Text(VaultContent.body(e.text), Modifier.weight(1f), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+      // the body takes the room between the title and the date, three (six) lines at most
+      Text(VaultContent.body(e.text), Modifier.weight(1f), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 19f / 13f), maxLines = lines, overflow = TextOverflow.Ellipsis)
       Text(vaultDate(e.ts), style = sentinelTextStyle(11f, VaultColors.Date, lineHeight = 14f / 11f), maxLines = 1)
+    }
+  }
+}
+
+/** The files as a table: badge, Name, Size, Folder, Added; rows of 56. */
+@Composable
+private fun FileTable(state: MainState, chat: Chat, list: List<VaultEntry>, byId: Map<Long, ChatItem>, tree: VaultFolderTree, baseline: Set<Long>?, actions: VaultActions) {
+  val none = stringResource(MRdesktopMain.strings.sg_vault_no_folder)
+  val head = sentinelTextStyle(12f, VaultColors.Date)
+  Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(VaultColors.Card)) {
+    Row(
+      Modifier.fillMaxWidth().height(40.dp).drawBehind { drawRect(SimpleGo.Hairline, Offset(0f, size.height - 1.dp.toPx()), Size(size.width, 1.dp.toPx())) }.padding(start = 74.dp, end = 18.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+      Text(stringResource(MRdesktopMain.strings.sg_vault_col_name), Modifier.weight(1f), style = head, maxLines = 1)
+      Text(stringResource(MRdesktopMain.strings.sg_vault_col_size), Modifier.width(110.dp), style = head, maxLines = 1)
+      Text(stringResource(MRdesktopMain.strings.sg_vault_col_folder), Modifier.width(150.dp), style = head, maxLines = 1)
+      Text(stringResource(MRdesktopMain.strings.sg_vault_col_added), Modifier.width(120.dp), style = head.copy(textAlign = TextAlign.End), maxLines = 1)
+    }
+    list.forEachIndexed { i, e ->
+      FileRow(state, chat, e, byId[e.id], tree.folder(tree.folderOf(e.id))?.name ?: none, first = i == 0, fresh = baseline != null && e.id !in baseline)
+    }
+  }
+}
+
+@Composable
+private fun FileRow(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, folder: String, first: Boolean, fresh: Boolean) {
+  val hover = remember { MutableInteractionSource() }
+  val hovered by hover.collectIsHoveredAsState()
+  val bg by animateColorAsState(if (hovered) VaultColors.Row else Color.Transparent, tween(160), label = "fileRow")
+  val meta = sentinelTextStyle(13f, SimpleGo.Secondary)
+  VaultMenuBox(entryMenu(state, e), Modifier.vaultEnter(fresh)) {
+    Row(
+      Modifier
+        .fillMaxWidth()
+        .height(VaultLayout.FILE_ROW.dp)
+        .drawBehind { if (!first) drawRect(SimpleGo.Hairline, size = Size(size.width, 1.dp.toPx())) }
+        .background(bg)
+        .hoverable(hover)
+        .clickable(interactionSource = hover, indication = null, role = Role.Button) { openOrReceive(chat, item?.file) }
+        .semantics { contentDescription = e.fileName ?: "" }
+        .padding(horizontal = 18.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+      Box(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(SimpleGo.DiscTop), contentAlignment = Alignment.Center) {
+        Text(VaultContent.badge(e.fileName), style = sentinelTextStyle(10f, SimpleGo.Gold, FontWeight.SemiBold, SpaceGrotesk, letterSpacing = 0.4.sp, align = TextAlign.Center), maxLines = 1)
+      }
+      Text(e.fileName ?: "", Modifier.weight(1f), style = sentinelTextStyle(15f, SimpleGo.Text, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(VaultContent.formatSize(e.size, Locale.getDefault()), Modifier.width(110.dp), style = meta, maxLines = 1)
+      Text(folder, Modifier.width(150.dp), style = meta, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(vaultDate(e.ts), Modifier.width(120.dp), style = meta.copy(textAlign = TextAlign.End), maxLines = 1)
     }
   }
 }
@@ -883,18 +690,10 @@ private fun Modifier.vaultEnter(fresh: Boolean): Modifier {
   }
 }
 
-private fun Modifier.dashedBorder(color: Color, radius: Float): Modifier = drawBehind {
-  val w = 2.dp.toPx()
-  drawRoundRect(
-    color, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(radius.dp.toPx() - w / 2),
-    style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
-  )
-}
-
 /** A right click opens the item's menu (move, delete) at the pointer. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun VaultMenuBox(actions: List<Pair<String, () -> Unit>>, modifier: Modifier, content: @Composable () -> Unit) {
+internal fun VaultMenuBox(actions: List<Pair<String, () -> Unit>>, modifier: Modifier, content: @Composable () -> Unit) {
   var open by remember { mutableStateOf(false) }
   var at by remember { mutableStateOf(DpOffset.Zero) }
   val density = LocalDensity.current
@@ -927,12 +726,18 @@ private fun VaultMenuBox(actions: List<Pair<String, () -> Unit>>, modifier: Modi
 
 // The composer and its tray
 
+/**
+ * The composer at the bottom of the pane: a zone of 100 whose top line is level with the dock line,
+ * full width with 32 on each side; plus as a 48 Leuchtring (an x while the tray is open), the field
+ * of 52, the gold send of 52 (dim while empty). Enter saves, Shift+Enter makes a new line; in a
+ * folder the note goes into it.
+ */
 @Composable
-private fun BoxScope.VaultComposer(state: MainState, col: Float, actions: VaultActions, folder: String?) {
+private fun BoxScope.VaultComposer(state: MainState, actions: VaultActions, folder: String?, folderName: String?) {
   var draft by remember { mutableStateOf(TextFieldValue("")) }
   val hasDraft = draft.text.isNotBlank()
-  val plusRotation by animateFloatAsState(if (state.tray) 45f else 0f, MainSprings.tray(), label = "vaultPlus")
-  val sendBg by animateColorAsState(if (hasDraft) SimpleGo.Gold else SimpleGo.DiscTop, tween(200), label = "vaultSendBg")
+  val plusRotation by animateFloatAsState(if (state.tray) 45f else 0f, tween(260, easing = CubicBezierEasing(.3f, 1.3f, .5f, 1f)), label = "vaultPlus")
+  val sendAlpha by animateFloatAsState(if (hasDraft) 1f else 0.45f, tween(200), label = "vaultSend")
   fun save() {
     val text = draft.text.trim()
     if (text.isEmpty()) return
@@ -942,36 +747,41 @@ private fun BoxScope.VaultComposer(state: MainState, col: Float, actions: VaultA
   }
   val plusLabel = stringResource(if (state.tray) MRdesktopMain.strings.sg_vault_add_close else MRdesktopMain.strings.sg_vault_add_open)
   val saveLabel = stringResource(MRdesktopMain.strings.sg_vault_save)
-  val placeholder = stringResource(MRdesktopMain.strings.sg_vault_composer)
+  val placeholder = if (folderName != null) stringResource(MRdesktopMain.strings.sg_vault_placeholder_in, folderName) else stringResource(MRdesktopMain.strings.sg_vault_placeholder)
   Row(
     Modifier
-      .align(Alignment.BottomCenter)
-      .padding(bottom = 24.dp)
-      .width(col.dp)
-      .heightIn(min = 52.dp)
-      .clip(RoundedCornerShape(14.dp, 14.dp, 26.dp, 26.dp))
-      .background(SimpleGo.Surface)
-      .padding(6.dp),
-    verticalAlignment = Alignment.Bottom,
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
+      .align(Alignment.BottomStart)
+      .fillMaxWidth()
+      .height(MainLayout.DOCK_HEIGHT.dp)
+      .background(SimpleGo.Background)
+      .drawBehind { drawRect(SimpleGo.Hairline, size = Size(size.width, 1.dp.toPx())) }
+      .padding(horizontal = MainLayout.PANE_PADDING.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
     Box(
-      Modifier.size(40.dp).clip(CircleShape).background(SimpleGo.DiscTop)
+      Modifier
+        .size(48.dp)
+        .simpleGoDisc()
+        .border(2.dp, SimpleGo.Gold, CircleShape)
         .clickable(role = Role.Button) { state.tray = !state.tray }
         .semantics { contentDescription = plusLabel },
       contentAlignment = Alignment.Center
     ) {
-      MainIcon(MainIcons.Plus, 18.dp, SimpleGo.Gold, Modifier.graphicsLayer { rotationZ = plusRotation })
+      MainIcon(VaultIcons.Plus, 20.dp, SimpleGo.GoldLight, Modifier.graphicsLayer { rotationZ = plusRotation })
     }
-    Box(Modifier.weight(1f).heightIn(min = 40.dp), contentAlignment = Alignment.CenterStart) {
-      val style = sentinelTextStyle(16f, SimpleGo.Text)
-      if (draft.text.isEmpty()) Text(placeholder, style = style.copy(color = SimpleGo.Secondary), maxLines = 1)
+    Box(
+      Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(SimpleGo.Surface).padding(horizontal = 20.dp),
+      contentAlignment = Alignment.CenterStart
+    ) {
+      val style = sentinelTextStyle(15f, SimpleGo.Text)
+      if (draft.text.isEmpty()) Text(placeholder, style = style.copy(color = SimpleGo.Secondary), maxLines = 1, overflow = TextOverflow.Ellipsis)
       BasicTextField(
         draft,
         { draft = it },
         Modifier
           .fillMaxWidth()
-          .padding(vertical = 9.dp)
+          .padding(vertical = 15.dp)
           .semantics { contentDescription = placeholder }
           .onFocusChanged { if (it.isFocused) state.tray = false }
           .onPreviewKeyEvent { e ->
@@ -987,24 +797,31 @@ private fun BoxScope.VaultComposer(state: MainState, col: Float, actions: VaultA
             } else false
           },
         textStyle = style,
-        maxLines = 6,
+        maxLines = 3,
         cursorBrush = SolidColor(SimpleGo.Gold)
       )
     }
     Box(
-      Modifier.size(40.dp).clip(CircleShape).background(sendBg)
+      Modifier
+        .size(52.dp)
+        .graphicsLayer { alpha = sendAlpha }
+        .clip(CircleShape)
+        .background(Brush.verticalGradient(0f to VaultColors.SendTop, 0.55f to SimpleGo.Gold, 1f to VaultColors.SendBottom))
         .clickable(role = Role.Button) { save() }
         .semantics { contentDescription = saveLabel },
       contentAlignment = Alignment.Center
     ) {
-      MainIcon(MainIcons.Send, 18.dp, if (hasDraft) SimpleGo.OnGold else SimpleGo.Gold.copy(alpha = 0.45f))
+      MainIcon(VaultIcons.Up, 20.dp, SimpleGo.OnGold)
     }
   }
 }
 
+/** The tray: a framed panel above the plus (2 dp #3A3118, radius 20) with the tiles Photo and File. */
 @Composable
-private fun BoxScope.VaultTray(state: MainState, chat: Chat, col: Float, actions: VaultActions, folder: String?) {
-  val y by animateFloatAsState(if (state.tray) 0f else 1f, MainSprings.tray(), label = "vaultTrayY")
+private fun BoxScope.VaultTray(state: MainState, chat: Chat, actions: VaultActions, folder: String?) {
+  val open = state.tray
+  val alpha by animateFloatAsState(if (open) 1f else 0f, tween(200), label = "vaultTrayA")
+  val p by animateFloatAsState(if (open) 1f else 0f, tween(320, easing = CubicBezierEasing(.2f, .9f, .3f, 1.1f)), label = "vaultTrayP")
   val currentFolder by rememberUpdatedState(folder)
   val imageLauncher = rememberFileChooserLauncher(true, chat.id) { uri ->
     if (uri != null) {
@@ -1017,44 +834,50 @@ private fun BoxScope.VaultTray(state: MainState, chat: Chat, col: Float, actions
       actions.store(VaultKind.FILE, currentFolder) { sendFile(chat, uri) }
     }
   }
-  if (y >= 1f && !state.tray) return
+  if (alpha <= 0f && !open) return
   // the chooser waits for the user after the tray has closed: it runs in the vault's scope, not the tray's
   val scope = actions.scope
   val tiles = listOf<Triple<SentinelIcon, String, () -> Unit>>(
-    Triple(MainIcons.Image, stringResource(MRdesktopMain.strings.sg_main_attach_image)) { state.tray = false; scope.launch { imageLauncher.launch("image/*") } },
-    Triple(MainIcons.File, stringResource(MRdesktopMain.strings.sg_main_attach_file)) { state.tray = false; scope.launch { fileLauncher.launch("*/*") } },
+    Triple(VaultIcons.Photos, stringResource(MRdesktopMain.strings.sg_vault_add_photo)) { state.tray = false; scope.launch { imageLauncher.launch("image/*") } },
+    Triple(VaultIcons.Files, stringResource(MRdesktopMain.strings.sg_vault_add_file)) { state.tray = false; scope.launch { fileLauncher.launch("*/*") } },
   )
-  Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 50.dp).width(col.dp).height(168.dp).clip(RoundedCornerShape(24.dp, 24.dp, 0.dp, 0.dp))) {
-    Box(
-      Modifier
-        .fillMaxSize()
-        .graphicsLayer { translationY = y * size.height }
-        .clip(RoundedCornerShape(24.dp, 24.dp, 20.dp, 20.dp))
-        .background(SimpleGo.Sheet)
-        .drawBehind {
-          val w = 2.dp.toPx()
-          drawRoundRect(SimpleGo.DiscTop, Offset(w / 2, w / 2), Size(size.width - w, size.height + 24.dp.toPx()), CornerRadius(24.dp.toPx()), style = Stroke(w))
-        }
-        .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 42.dp)
-    ) {
-      Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        tiles.forEachIndexed { i, (icon, label, action) ->
-          Column(
-            Modifier
-              .weight(1f)
-              .mainRise(state.tray, 60 + i * 30)
-              .height(96.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .background(SimpleGo.Surface)
-              .clickable(role = Role.Button, onClick = action)
-              .padding(top = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-          ) {
-            Leuchtring(icon, 42.dp, iconSize = 20.dp)
-            Text(label, style = sentinelTextStyle(13f, MainColors.TileText, FontWeight.Medium))
-          }
-        }
+  Row(
+    Modifier
+      .align(Alignment.BottomStart)
+      .padding(start = MainLayout.PANE_PADDING.dp, bottom = 92.dp)
+      .width(320.dp)
+      .graphicsLayer {
+        this.alpha = alpha
+        translationY = (1f - p) * 12.dp.toPx()
+        val s = 0.96f + 0.04f * p
+        scaleX = s
+        scaleY = s
+        transformOrigin = TransformOrigin(24f / 320f, 1f)
+      }
+      .shadow(18.dp, RoundedCornerShape(20.dp), ambientColor = Color.Black, spotColor = Color.Black)
+      .clip(RoundedCornerShape(20.dp))
+      .background(VaultColors.Card)
+      .drawBehind {
+        val w = 2.dp.toPx()
+        drawRoundRect(VaultColors.Frame, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(20.dp.toPx() - w / 2), style = Stroke(w))
+      }
+      .clickable(enabled = open, interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+      .padding(10.dp),
+    horizontalArrangement = Arrangement.spacedBy(10.dp)
+  ) {
+    for ((icon, label, action) in tiles) {
+      Column(
+        Modifier
+          .weight(1f)
+          .height(104.dp)
+          .clip(RoundedCornerShape(14.dp))
+          .background(SimpleGo.Surface)
+          .clickable(enabled = open, role = Role.Button, onClick = action),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
+      ) {
+        Leuchtring(icon, 44.dp, iconSize = 20.dp)
+        Text(label, style = sentinelTextStyle(14f, SimpleGo.Text, FontWeight.SemiBold))
       }
     }
   }
@@ -1145,41 +968,13 @@ private fun BoxScope.VaultSheetView(
   val sheet = state.vaultSheet
   var shown by remember { mutableStateOf<VaultSheet?>(null) }
   if (sheet != null) shown = sheet
-  val p by animateFloatAsState(if (sheet != null) 1f else 0f, slideSpring(), label = "sheet")
-  val dim by animateFloatAsState(if (sheet != null) 1f else 0f, tween(220), label = "sheetDim")
-  if (dim <= 0f && sheet == null) return
-  val s = shown ?: return
   val scope = rememberCoroutineScope()
   val cancel = stringResource(MRdesktopMain.strings.sg_vault_cancel)
   fun close() {
     state.vaultSheet = null
   }
-  Box(
-    Modifier
-      .matchParentSize()
-      .graphicsLayer { alpha = dim }
-      .background(VaultColors.SheetDim)
-      .clickable(enabled = sheet != null, interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button) { close() }
-      .semantics { contentDescription = cancel }
-  )
-  Column(
-    Modifier
-      .align(Alignment.Center)
-      .width(VaultLayout.SHEET_WIDTH.dp)
-      .graphicsLayer {
-        translationY = (1f - p) * 40.dp.toPx()
-        alpha = if (sheet != null) p.coerceIn(0f, 1f) else dim
-      }
-      .clip(RoundedCornerShape(24.dp))
-      .background(SimpleGo.Sheet)
-      .drawBehind {
-        val w = 2.dp.toPx()
-        drawRoundRect(SimpleGo.DiscTop, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(24.dp.toPx() - w / 2), style = Stroke(w))
-      }
-      .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-      .padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 18.dp),
-    verticalArrangement = Arrangement.spacedBy(12.dp)
-  ) {
+  MainSheet(sheet != null, onDismiss = ::close, dismissLabel = cancel) {
+    val s = shown ?: return@MainSheet
     val item = s.itemId?.let { byId[it] }
     val entry = item?.let { vaultEntry(it) }
     val itemTitle = when (entry?.kind) {
@@ -1195,7 +990,7 @@ private fun BoxScope.VaultSheetView(
         var name by remember(s) { mutableStateOf(TextFieldValue("")) }
         val focus = remember { FocusRequester() }
         var focused by remember(s) { mutableStateOf(false) }
-        // the click on the tile that opened the sheet may take the focus back: for a second the field asks again whenever it lost it
+        // the click that opened the sheet may take the focus back: for a second the field asks again whenever it lost it
         LaunchedEffect(s) {
           if (sheet == null) return@LaunchedEffect
           repeat(20) {
@@ -1245,13 +1040,13 @@ private fun BoxScope.VaultSheetView(
             textStyle = style, singleLine = true, cursorBrush = SolidColor(SimpleGo.Gold)
           )
         }
-        SheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_create), name.text.isNotBlank(), ::close) { create() }
+        MainSheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_create), name.text.isNotBlank(), danger = false, ::close) { create() }
       }
       VaultSheetKind.DELETE_FOLDER -> {
         val f = tree.folder(s.folderId)
         SheetHead(VaultIcons.Folder, stringResource(MRdesktopMain.strings.sg_vault_delete_folder_title), f?.name ?: "")
         Text(stringResource(MRdesktopMain.strings.sg_vault_delete_folder_text), style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f))
-        SheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_delete), true, ::close) {
+        MainSheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_delete), true, danger = false, ::close) {
           val id = s.folderId
           close()
           if (id != null) scope.launch { if (!VaultFolders.change { it.delete(id) }) state.toast.show(actions.error) }
@@ -1264,7 +1059,7 @@ private fun BoxScope.VaultSheetView(
         }
         SheetHead(icon, stringResource(MRdesktopMain.strings.sg_vault_delete_item_title), itemTitle)
         Text(stringResource(MRdesktopMain.strings.sg_vault_delete_item_text), style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f))
-        SheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_delete), true, ::close) {
+        MainSheetButtons(cancel, stringResource(MRdesktopMain.strings.sg_vault_delete), true, danger = false, ::close) {
           val id = s.itemId
           close()
           if (id != null) {
@@ -1291,7 +1086,7 @@ private fun BoxScope.VaultSheetView(
             }
           }
         }
-        SheetButtons(cancel, null, false, ::close) {}
+        MainSheetButtons(cancel, null, false, danger = false, ::close) {}
       }
     }
   }
@@ -1339,41 +1134,7 @@ private fun SheetHead(icon: SentinelIcon, title: String, subtitle: String) {
   }
 }
 
-@Composable
-private fun SheetButtons(cancel: String, confirm: String?, enabled: Boolean, onCancel: () -> Unit, onConfirm: () -> Unit) {
-  Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-    Box(
-      Modifier
-        .weight(1f)
-        .height(50.dp)
-        .clip(RoundedCornerShape(14.dp))
-        .drawBehind {
-          val w = 2.dp.toPx()
-          drawRoundRect(SimpleGo.RouteLine, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(14.dp.toPx() - w / 2), style = Stroke(w))
-        }
-        .clickable(role = Role.Button, onClick = onCancel),
-      contentAlignment = Alignment.Center
-    ) {
-      Text(cancel, style = sentinelTextStyle(16f, SimpleGo.Gold, FontWeight.SemiBold), maxLines = 1)
-    }
-    if (confirm != null) {
-      val bg by animateColorAsState(if (enabled) SimpleGo.Gold else SimpleGo.DiscTop, tween(200), label = "confirmBg")
-      Box(
-        Modifier
-          .weight(1f)
-          .height(50.dp)
-          .clip(RoundedCornerShape(14.dp))
-          .background(bg)
-          .clickable(enabled = enabled, role = Role.Button, onClick = onConfirm),
-        contentAlignment = Alignment.Center
-      ) {
-        Text(confirm, style = sentinelTextStyle(16f, if (enabled) SimpleGo.OnGold else SimpleGo.Gold.copy(alpha = 0.45f), FontWeight.SemiBold), maxLines = 1)
-      }
-    }
-  }
-}
-
-// The opening: the golden lock springs open and flies to the title
+// The opening: the golden lock springs open and flies to the top of the pane
 
 private val shacklePath: Path by lazy { PathParser().parsePathString("M42 56V40a18 18 0 0 1 36 0v16").toPath() }
 

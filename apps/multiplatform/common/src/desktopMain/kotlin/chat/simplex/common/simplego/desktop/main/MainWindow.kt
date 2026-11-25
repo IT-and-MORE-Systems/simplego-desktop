@@ -74,6 +74,16 @@ internal class MainState(collapsed: Boolean) {
   /** The vault's open sheet (new folder, delete, move) and its open note. */
   var vaultSheet by mutableStateOf<VaultSheet?>(null)
   var vaultNote by mutableStateOf<Long?>(null)
+  /** The vault's view (the sidebar's navigation or a folder) and the open branches of its tree. */
+  var vaultView by mutableStateOf(VaultView.OVERVIEW)
+  var vaultExpanded by mutableStateOf<Set<String>>(emptySet())
+  /** A click on the sidebar's storage line replays the opening. */
+  var vaultReplay by mutableStateOf(0)
+  /** The view changes: each slides the pane's content in once. */
+  var vaultSlides by mutableStateOf(0)
+  /** The vault's entries and its note folder, for the sidebar's counts, size and tree. */
+  var vaultEntries by mutableStateOf<List<VaultEntry>>(emptyList())
+  var vaultNoteFolder by mutableStateOf(0L)
   /** Settings mode: the sidebar shows the categories, the pane the chosen one (Briefing Desktop 13). */
   var settings by mutableStateOf(false)
   var settingsCategory by mutableStateOf(SettingsSession.category)
@@ -104,6 +114,21 @@ internal class MainState(collapsed: Boolean) {
     settingsCategory = c
     SettingsSession.category = c
     settingsSlides++
+  }
+
+  fun goVault(view: VaultView) {
+    if (view == vaultView) return
+    vaultView = view
+    vaultSlides++
+    tray = false
+    vaultNote = null
+    vaultSheet = null
+  }
+
+  /** A folder of the tree opens in the pane, and its branch in the tree. */
+  fun openVaultFolder(id: String) {
+    vaultExpanded = VaultTree.open(VaultFolders.tree, vaultExpanded, id)
+    goVault(VaultView.folder(id))
   }
 
   /** The calculator shows, as after a double click on GO. */

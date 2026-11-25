@@ -35,14 +35,65 @@ class VaultTest {
     assertNull(VaultContent.kind(null, false))
   }
 
+  private val tree = VaultFolderTree()
+    .create("Projects", null, 1, "p", 1)!!
+    .create("Laptop", "p", 1, "l", 2)!!
+    .create("Server", "p", 1, "s", 3)!!
+    .create("Rack", "s", 1, "r", 4)!!
+    .create("Travel", null, 1, "t", 5)!!
+    .assign(2, "p").assign(5, "p").assign(8, "l").assign(1, "t")
+
   @Test
-  fun theTabsFilterTheSections() {
-    assertEquals(listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE), VaultContent.sections(VaultTab.ALL))
-    assertEquals(listOf(4L, 3L, 2L, 1L), VaultContent.filter(sample, VaultTab.NOTES).map { it.id })
-    assertEquals(listOf(7L, 6L, 5L), VaultContent.filter(sample, VaultTab.PHOTOS).map { it.id })
-    assertEquals(listOf(10L, 9L, 8L), VaultContent.filter(sample, VaultTab.FILES).map { it.id })
-    assertEquals(10, VaultContent.filter(sample, VaultTab.ALL).size)
-    assertTrue(VaultContent.filter(sample, VaultTab.FOLDERS).isEmpty())
+  fun theViewsFilterTheSections() {
+    assertEquals(listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE), VaultContent.sections(VaultNav.OVERVIEW))
+    assertEquals(listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE), VaultContent.sections(VaultNav.FOLDER))
+    assertEquals(listOf(4L, 3L, 2L, 1L), VaultContent.filter(sample, VaultView(VaultNav.NOTES), tree).map { it.id })
+    assertEquals(listOf(7L, 6L, 5L), VaultContent.filter(sample, VaultView(VaultNav.PHOTOS), tree).map { it.id })
+    assertEquals(listOf(10L, 9L, 8L), VaultContent.filter(sample, VaultView(VaultNav.FILES), tree).map { it.id })
+    assertEquals(10, VaultContent.filter(sample, VaultView.OVERVIEW, tree).size)
+    // a folder shows its own items, newest first
+    assertEquals(listOf(5L, 2L), VaultContent.filter(sample, VaultView.folder("p"), tree).map { it.id })
+    assertEquals(listOf(8L), VaultContent.filter(sample, VaultView.folder("l"), tree).map { it.id })
+    assertTrue(VaultContent.filter(sample, VaultView.folder("r"), tree).isEmpty())
+    // photos are bigger in Photos and in a folder, notes only in Notes
+    assertFalse(VaultContent.bigPhotos(VaultNav.OVERVIEW))
+    assertTrue(VaultContent.bigPhotos(VaultNav.PHOTOS))
+    assertTrue(VaultContent.bigPhotos(VaultNav.FOLDER))
+    assertTrue(VaultContent.bigNotes(VaultNav.NOTES))
+    assertFalse(VaultContent.bigNotes(VaultNav.FOLDER))
+  }
+
+  @Test
+  fun theNavigationCounts() {
+    assertEquals(10, VaultContent.navCount(sample, VaultNav.OVERVIEW))
+    assertEquals(3, VaultContent.navCount(sample, VaultNav.PHOTOS))
+    assertEquals(4, VaultContent.navCount(sample, VaultNav.NOTES))
+    assertEquals(3, VaultContent.navCount(sample, VaultNav.FILES))
+    assertEquals(0, VaultContent.navCount(emptyList(), VaultNav.OVERVIEW))
+  }
+
+  @Test
+  fun theTreeExpandsAndCollapses() {
+    // closed: the top level only, chevrons where there are subfolders
+    val closed = VaultTree.rows(tree, 1, emptySet())
+    assertEquals(listOf("p", "t"), closed.map { it.folder.id })
+    assertEquals(listOf(true, false), closed.map { it.hasChildren })
+    assertEquals(listOf(false, false), closed.map { it.open })
+    // the chevron opens a branch, one level
+    val one = VaultTree.toggle(emptySet(), "p")
+    assertEquals(listOf("p" to 0, "l" to 1, "s" to 1, "t" to 0), VaultTree.rows(tree, 1, one).map { it.folder.id to it.depth })
+    // and closes it again
+    assertEquals(listOf("p", "t"), VaultTree.rows(tree, 1, VaultTree.toggle(one, "p")).map { it.folder.id })
+    // a selected folder opens its branch: every folder above it and itself
+    val opened = VaultTree.open(tree, emptySet(), "r")
+    assertEquals(setOf("p", "s", "r"), opened)
+    assertEquals(listOf("p", "l", "s", "r", "t"), VaultTree.rows(tree, 1, opened).map { it.folder.id })
+    // a closed parent hides an open child
+    assertEquals(listOf("p", "t"), VaultTree.rows(tree, 1, opened - "p").map { it.folder.id })
+    // 24 dp per level
+    assertEquals(listOf(14f, 38f, 62f), listOf(0, 1, 2).map { VaultTree.indent(it) })
+    // another note folder (another profile) has its own tree
+    assertTrue(VaultTree.rows(tree, 2, opened).isEmpty())
   }
 
   @Test
@@ -56,16 +107,32 @@ class VaultTest {
   }
 
   @Test
-  fun theGridsChooseTheirColumnsByTheColumnWidth() {
-    // 1280 x 800: the pane is 920 (expanded) or 1192 (collapsed); the column min(900, pane - 96)
-    assertEquals(824f, VaultLayout.columnWidth(920f))
-    assertEquals(900f, VaultLayout.columnWidth(1192f))
-    assertEquals(5, VaultLayout.photoColumns(824f))
-    assertEquals(4, VaultLayout.noteColumns(824f))
-    assertEquals(4, VaultLayout.folderColumns(800f))
-    assertEquals(4, VaultLayout.photoColumns(799f))
-    assertEquals(3, VaultLayout.noteColumns(799f))
-    assertEquals(3, VaultLayout.folderColumns(700f))
+  fun theColumnsGrowWithThePaneWidth() {
+    // the pane: 1280 expanded 920, 1280 collapsed 1192, 1560 at 1920 expanded; content = pane - 64
+    assertEquals(856f, VaultLayout.contentWidth(920f))
+    // overview photos: tiles at least 132 wide with a gap of 12, never fewer than 4
+    assertEquals(6, VaultLayout.photoColumns(920f, big = false))
+    assertEquals(7, VaultLayout.photoColumns(1200f, big = false))
+    assertEquals(10, VaultLayout.photoColumns(1560f, big = false))
+    assertEquals(4, VaultLayout.photoColumns(500f, big = false))
+    // Photos and folders: tiles of 196, at least 4 columns
+    assertEquals(4, VaultLayout.photoColumns(920f, big = true))
+    assertEquals(5, VaultLayout.photoColumns(1200f, big = true))
+    assertEquals(7, VaultLayout.photoColumns(1560f, big = true))
+    // notes: 3 columns below a pane of 1200, 4 from 1200
+    assertEquals(3, VaultLayout.noteColumns(920f))
+    assertEquals(3, VaultLayout.noteColumns(1199f))
+    assertEquals(4, VaultLayout.noteColumns(1200f))
+    assertEquals(4, VaultLayout.noteColumns(1560f))
+    // heights and lines
+    assertEquals(132f, VaultLayout.photoHeight(false))
+    assertEquals(196f, VaultLayout.photoHeight(true))
+    assertEquals(136f, VaultLayout.noteHeight(false))
+    assertEquals(200f, VaultLayout.noteHeight(true))
+    assertEquals(3, VaultLayout.noteLines(false))
+    assertEquals(6, VaultLayout.noteLines(true))
+    // the storage line ends 20 above the dock: from 636 at 800, as the file
+    assertEquals(636f, VaultLayout.footerTop(800f))
   }
 
   @Test
