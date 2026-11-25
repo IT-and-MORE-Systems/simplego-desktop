@@ -272,6 +272,8 @@ internal fun sidebarPreview(chat: Chat): String = when (val cInfo = chat.chatInf
 
 @Composable
 private fun lastItemPreview(chat: Chat): String {
+  // "Show last messages" (upstream's chat previews): off, no message text beside the name
+  if (!remember { ChatController.appPrefs.privacyShowChatPreviews.state }.value) return ""
   val item = chat.chatItems.lastOrNull() ?: return ""
   if (item.meta.itemDeleted != null) return ""
   val you = stringResource(MRdesktopMain.strings.sg_main_you)

@@ -21,6 +21,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
@@ -626,6 +627,10 @@ private fun ReadTicks(status: CIStatus) {
 private fun MessageImage(chat: Chat, item: ChatItem, mc: MsgContent.MCImage) {
   val bitmap = remember(mc.image) { try { base64ToBitmap(mc.image) } catch (e: Exception) { null } }
   val label = stringResource(MRdesktopMain.strings.sg_main_image)
+  // "Blur photos" (upstream's media blur): a photo stays blurred until it is clicked
+  val blur = remember { ChatController.appPrefs.privacyMediaBlurRadius.state }.value
+  var revealed by remember(item.id) { mutableStateOf(false) }
+  val blurred = blur > 0 && !revealed
   Box(
     Modifier
       .padding(top = 0.dp, bottom = 6.dp)
@@ -633,10 +638,10 @@ private fun MessageImage(chat: Chat, item: ChatItem, mc: MsgContent.MCImage) {
       .height(190.dp)
       .clip(RoundedCornerShape(14.dp))
       .background(SimpleGo.Surface)
-      .clickable { openOrReceive(chat, item.file) }
+      .clickable { if (blurred) revealed = true else openOrReceive(chat, item.file) }
       .semantics { contentDescription = label }
   ) {
-    if (bitmap != null) Image(bitmap, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+    if (bitmap != null) Image(bitmap, null, Modifier.fillMaxSize().then(if (blurred) Modifier.blur(blur.dp) else Modifier), contentScale = ContentScale.Crop)
   }
 }
 
@@ -902,7 +907,10 @@ private val drafts = HashMap<String, TextFieldValue>()
 
 @Composable
 private fun BoxScope.Composer(state: MainState, chat: Chat, col: Float, pending: Boolean) {
-  var draft by remember { mutableStateOf(drafts[chat.id] ?: TextFieldValue("")) }
+  // "Keep message drafts" (upstream's save last draft): off, a draft is not kept when another chat opens
+  val keepDrafts = remember { ChatController.appPrefs.privacySaveLastDraft.state }.value
+  LaunchedEffect(keepDrafts) { if (!keepDrafts) drafts.clear() }
+  var draft by remember { mutableStateOf((if (keepDrafts) drafts[chat.id] else null) ?: TextFieldValue("")) }
   val recorder = VoiceRecording.state
   val hasDraft = draft.text.isNotBlank() || recorder != null
   val alpha by animateFloatAsState(if (pending) 0.45f else 1f, tween(200), label = "composer")
@@ -927,7 +935,7 @@ private fun BoxScope.Composer(state: MainState, chat: Chat, col: Float, pending:
     draft = TextFieldValue("")
     drafts.remove(chat.id)
     state.tray = false
-    withBGApi { sendComposed(chat, MsgContent.MCText(text), null) }
+    withBGApi { sendComposed(chat, messageContent(text), null) }
   }
   val plusLabel = stringResource(if (state.tray) MRdesktopMain.strings.sg_main_attach_close else MRdesktopMain.strings.sg_main_attach_open)
   val sendLabel = stringResource(MRdesktopMain.strings.sg_main_send)
@@ -967,7 +975,7 @@ private fun BoxScope.Composer(state: MainState, chat: Chat, col: Float, pending:
           draft,
           {
             draft = it
-            drafts[chat.id] = it
+            if (keepDrafts) drafts[chat.id] = it
           },
           Modifier
             .fillMaxWidth()
@@ -980,7 +988,7 @@ private fun BoxScope.Composer(state: MainState, chat: Chat, col: Float, pending:
                   val sel = draft.selection
                   val next = t.substring(0, sel.min) + "\n" + t.substring(sel.max)
                   draft = TextFieldValue(next, TextRange(sel.min + 1))
-                  drafts[chat.id] = draft
+                  if (keepDrafts) drafts[chat.id] = draft
                 } else {
                   send()
                 }
@@ -1079,6 +1087,19 @@ private fun BoxScope.AttachmentTray(state: MainState, chat: Chat, col: Float, sc
 }
 
 // Sending
+
+/**
+ * The content of a typed message: with "Send link previews" on (upstream's link previews, off by
+ * default), the first link that is not a SimpleX link is sent with upstream's preview of it.
+ */
+internal suspend fun messageContent(text: String): MsgContent {
+  if (!ChatController.appPrefs.privacyLinkPreviews.get()) return MsgContent.MCText(text)
+  val url = parseToMarkdown(text)?.firstNotNullOfOrNull { ft ->
+    ft.linkUri?.takeIf { ft.format !is Format.SimplexLink && !it.startsWith("https://simplex.chat", true) && !it.startsWith("http://simplex.chat", true) }
+  } ?: return MsgContent.MCText(text)
+  val preview = getLinkPreview(url) ?: return MsgContent.MCText(text)
+  return MsgContent.MCLink(text, preview)
+}
 
 /** Sends [mc] to [chat], or stores it when [chat] is the private notes; the created items, or null when nothing was created. */
 internal suspend fun sendComposed(chat: Chat, mc: MsgContent, file: CryptoFile?): List<AChatItem>? {
