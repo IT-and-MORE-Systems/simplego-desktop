@@ -41,7 +41,29 @@ object MainLayout {
 data class GoGeometry(val left: Float, val width: Float, val size: Float, val bottom: Float, val border: Float, val font: Float)
 
 object GoLayout {
-  fun size(collapsed: Boolean): Float = if (collapsed) 52f else 64f
+  /** The outer glow of the button, fixed: 8 dp at 22 % gold, also while it is dragged. */
+  const val GLOW = 8f
+  const val GLOW_ALPHA = 0.22f
+
+  /** The chevrons sit 44 dp left and 10 dp right of the button's edge. */
+  const val CHEVRON_LEFT = 44f
+  const val CHEVRON_RIGHT = 10f
+
+  fun size(collapsed: Boolean): Float = if (collapsed) 48f else 56f
+
+  fun chevronLeft(sidebarWidth: Float, size: Float): Float = sidebarWidth / 2 - size / 2 - CHEVRON_LEFT
+
+  fun chevronRight(sidebarWidth: Float, size: Float): Float = sidebarWidth / 2 + size / 2 + CHEVRON_RIGHT
+
+  /**
+   * Whether the button at rest, with its glow, stays inside the dock: below the dock's top line and
+   * left of the sidebar's right edge (its 1 dp line included).
+   */
+  fun glowInsideDock(sidebarWidth: Float, collapsed: Boolean): Boolean {
+    val g = geometry(sidebarWidth, collapsed, GoAxis.NONE, 0f, 0f)
+    val top = MainLayout.DOCK_HEIGHT - g.bottom - g.size
+    return top - GLOW >= 1f && g.left + g.width + GLOW <= sidebarWidth - 1f && g.left - GLOW >= 0f && g.bottom - GLOW >= 0f
+  }
 
   /**
    * The button in a sidebar [sidebarWidth] wide: centred in the dock; it stretches by [stretch] to
@@ -58,7 +80,7 @@ object GoLayout {
       size = size,
       bottom = (MainLayout.DOCK_HEIGHT - size) / 2,
       border = if (collapsed) 2f else 2.5f,
-      font = if (collapsed) 17f else 22f,
+      font = if (collapsed) 16f else 20f,
     )
   }
 

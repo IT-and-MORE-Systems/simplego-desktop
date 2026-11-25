@@ -47,8 +47,8 @@ import kotlinx.coroutines.launch
 
 /**
  * The dock at the bottom of the sidebar with the GO button (design: "Dock with the GO button").
- * 100 dp high, the sidebar's width, a hairline on top. GO is 64 dp expanded and 52 dp collapsed,
- * its size and place follow the sidebar spring. The gestures are the phone's ([GoGestures]) with
+ * 100 dp high, the sidebar's width, a hairline on top. GO is 56 dp expanded and 48 dp collapsed,
+ * its size and place follow the sidebar spring; its fixed 8 dp glow stays inside the dock. The gestures are the phone's ([GoGestures]) with
  * the mouse; the gold wave starts from the button when a drag or the hold opens a board.
  */
 @Composable
@@ -100,8 +100,8 @@ internal fun BoxScope.GoDock(state: MainState, sidebarWidth: Float) {
   val chevrons by animateFloatAsState(if (!boardOpen && !state.dragging && !state.collapsed) 1f else 0f, tween(200), label = "chevrons")
   val centre = sidebarWidth / 2
   if (chevrons > 0f) {
-    GoChevrons(Modifier.align(Alignment.BottomStart).offset(x = (centre - 32 - 44).dp, y = (-41).dp).graphicsLayer { alpha = chevrons }, left = true)
-    GoChevrons(Modifier.align(Alignment.BottomStart).offset(x = (centre + 32 + 10).dp, y = (-41).dp).graphicsLayer { alpha = chevrons }, left = false)
+    GoChevrons(Modifier.align(Alignment.BottomStart).offset(x = GoLayout.chevronLeft(sidebarWidth, goSize).dp, y = (-41).dp).graphicsLayer { alpha = chevrons }, left = true)
+    GoChevrons(Modifier.align(Alignment.BottomStart).offset(x = GoLayout.chevronRight(sidebarWidth, goSize).dp, y = (-41).dp).graphicsLayer { alpha = chevrons }, left = false)
   }
 
   // The button
@@ -123,7 +123,7 @@ internal fun BoxScope.GoDock(state: MainState, sidebarWidth: Float) {
       .offset(x = geo.left.dp, y = (-geo.bottom).dp)
       .size(geo.width.dp, geo.size.dp)
       .graphicsLayer { scaleX = scale; scaleY = scale }
-      .simpleGoGlow((22f + ext * 0.12f).dp, SimpleGo.Gold.copy(alpha = 0.3f), shape)
+      .simpleGoGlow(GoLayout.GLOW.dp, SimpleGo.Gold.copy(alpha = GoLayout.GLOW_ALPHA), shape)
       .simpleGoDisc(shape)
       .border(geo.border.dp, SimpleGo.Gold, shape)
       .drawWithContent {

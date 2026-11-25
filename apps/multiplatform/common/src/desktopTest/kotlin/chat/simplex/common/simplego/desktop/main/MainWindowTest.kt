@@ -77,19 +77,32 @@ class MainWindowTest {
 
   @Test
   fun theButtonStretchesToTheDraggedSideInBothSidebarStates() {
-    // expanded: centred at 180, 64 wide
+    // expanded: centred at 180, 56 wide
     val rest = GoLayout.geometry(360f, false, GoAxis.NONE, 0f, 0f)
-    assertEquals(GoGeometry(148f, 64f, 64f, 18f, 2.5f, 22f), rest)
-    assertEquals(148f, GoLayout.geometry(360f, false, GoAxis.X, 120f, 120f).left)
-    assertEquals(184f, GoLayout.geometry(360f, false, GoAxis.X, 120f, 120f).width)
-    assertEquals(28f, GoLayout.geometry(360f, false, GoAxis.X, -120f, 120f).left)
-    // collapsed: centred at 44, 52 wide; a left drag stops 12 dp from the edge and grows to the right
+    assertEquals(GoGeometry(152f, 56f, 56f, 22f, 2.5f, 20f), rest)
+    assertEquals(152f, GoLayout.geometry(360f, false, GoAxis.X, 120f, 120f).left)
+    assertEquals(176f, GoLayout.geometry(360f, false, GoAxis.X, 120f, 120f).width)
+    assertEquals(32f, GoLayout.geometry(360f, false, GoAxis.X, -120f, 120f).left)
+    // collapsed: centred at 44, 48 wide; a left drag stops 12 dp from the edge and grows to the right
     val small = GoLayout.geometry(88f, true, GoAxis.NONE, 0f, 0f)
-    assertEquals(GoGeometry(18f, 52f, 52f, 24f, 2f, 17f), small)
+    assertEquals(GoGeometry(20f, 48f, 48f, 26f, 2f, 16f), small)
     val left = GoLayout.geometry(88f, true, GoAxis.X, -150f, 150f)
     assertEquals(12f, left.left)
-    assertEquals(202f, left.width)
-    assertEquals(18f, GoLayout.geometry(88f, true, GoAxis.X, 150f, 150f).left)
+    assertEquals(198f, left.width)
+    assertEquals(20f, GoLayout.geometry(88f, true, GoAxis.X, 150f, 150f).left)
+  }
+
+  @Test
+  fun theButtonIsSmallerAndItsGlowStaysInsideTheDock() {
+    assertEquals(56f, GoLayout.size(false))
+    assertEquals(48f, GoLayout.size(true))
+    assertEquals(8f, GoLayout.GLOW)
+    assertEquals(0.22f, GoLayout.GLOW_ALPHA)
+    assertTrue(GoLayout.glowInsideDock(MainLayout.SIDEBAR_EXPANDED, false))
+    assertTrue(GoLayout.glowInsideDock(MainLayout.SIDEBAR_COLLAPSED, true))
+    // the chevrons: 44 dp left and 10 dp right of the button's edge
+    assertEquals(108f, GoLayout.chevronLeft(360f, 56f))
+    assertEquals(218f, GoLayout.chevronRight(360f, 56f))
   }
 
   @Test
