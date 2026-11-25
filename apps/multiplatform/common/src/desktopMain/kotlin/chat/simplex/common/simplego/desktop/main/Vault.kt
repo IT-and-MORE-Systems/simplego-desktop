@@ -848,8 +848,8 @@ private fun NoteCard(state: MainState, e: VaultEntry, fresh: Boolean) {
       verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
       Text(VaultContent.title(e.text), style = sentinelTextStyle(15f, SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(VaultContent.body(e.text), Modifier.weight(1f, fill = false), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f), maxLines = 3, overflow = TextOverflow.Ellipsis)
-      Spacer(Modifier.weight(1f))
+      // the body takes the room between the title and the date, three lines at most
+      Text(VaultContent.body(e.text), Modifier.weight(1f), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f), maxLines = 3, overflow = TextOverflow.Ellipsis)
       Text(vaultDate(e.ts), style = sentinelTextStyle(11f, VaultColors.Date, lineHeight = 14f / 11f), maxLines = 1)
     }
   }
