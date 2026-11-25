@@ -217,6 +217,11 @@ class SettingsTest {
     assertEquals(SettingsRows.onionValue(HostMode.Onion, true), (page(SettingsCategory.CONNECTION).row(SettingsRowId.ONION) as SettingsRow.Value).value)
     assertEquals(SettingsRows.routingValue(SMPProxyMode.Unknown), (page(SettingsCategory.CONNECTION).row(SettingsRowId.PRIVATE_ROUTING) as SettingsRow.Value).value)
     assertTrue(SettingsRows.onionValue(HostMode.Public, true) != SettingsRows.onionValue(HostMode.Onion, true))
+    // Tor on this laptop: the proxy as the sub line; without a proxy only the value "Not used"
+    assertEquals(raw("127.0.0.1:9050"), (page(SettingsCategory.CONNECTION).row(SettingsRowId.TOR) as SettingsRow.Value).sub)
+    val direct = SettingsRows.page(SettingsCategory.CONNECTION, prefs, facts.copy(proxy = null, tor = TorState.NOT_USED), actions).row(SettingsRowId.TOR) as SettingsRow.Value
+    assertNull(direct.sub)
+    assertEquals(res(MRdesktopMain.strings.sg_set_not_used), direct.value)
     // the updates row shows the installed build, without a status dot
     val updates = page(SettingsCategory.ABOUT).row(SettingsRowId.UPDATES) as SettingsRow.Value
     assertEquals(raw("123456789"), updates.value)

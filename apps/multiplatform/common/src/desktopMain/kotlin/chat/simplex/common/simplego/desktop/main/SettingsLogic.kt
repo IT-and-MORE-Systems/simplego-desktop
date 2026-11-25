@@ -343,7 +343,8 @@ object SettingsRows {
             SettingsRowId.NET_MODE, res(S.sg_set_net_mode), res(S.sg_set_net_sub),
             listOf(res(S.sg_set_only_tor), res(S.sg_set_tor_opt), res(S.sg_set_direct)), netIndex(f.networkMode), locked = true
           ) {},
-          SettingsRow.Value(SettingsRowId.TOR, res(S.sg_set_tor), f.proxy?.let(::raw) ?: res(S.sg_set_not_used), torV, dot = torDot),
+          // the proxy's host:port; without a proxy the value alone says "Not used"
+          SettingsRow.Value(SettingsRowId.TOR, res(S.sg_set_tor), f.proxy?.let(::raw), torV, dot = torDot),
           SettingsRow.Value(SettingsRowId.ONION, res(S.sg_set_onion), res(S.sg_set_onion_sub), onionValue(f.hostMode, f.onionRequired), lock = true),
           SettingsRow.Toggle(SettingsRowId.CIRCUIT, res(S.sg_set_circuit), res(S.sg_set_circuit_sub), circuit) { on ->
             p.sessionMode.set(if (on) TransportSessionMode.Entity else TransportSessionMode.User)

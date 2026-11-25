@@ -103,7 +103,8 @@ internal object DesktopSettings {
     return SettingsFacts(
       name = user?.displayName ?: "",
       image = user?.image,
-      contacts = chats.count { (it.chatInfo as? ChatInfo.Direct)?.contact?.let { c -> c.active && !c.chatDeleted } == true },
+      // the contacts the sidebar's "Contacts" shows
+      contacts = sidebarChats(SidebarFilter.CONTACTS).count { it.chatInfo is ChatInfo.Direct },
       networkMode = DesktopSecurity.networkMode,
       viaTor = useSocks,
       route = s.route,
