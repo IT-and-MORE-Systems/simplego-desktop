@@ -29,7 +29,7 @@ fun main(args: Array<String>) {
   OwnerOnlyFiles.narrow(listOf(File(desktopPlatform.configPath), dataDir, tmpDir))
   // SimpleGo: the build flag, before anything could ask which activation keys are trusted
   DesktopActivationKeys.configure(ActivationBuildConfig.TRUST_TEST_KEY)
-  SimpleGoBuild.commit = ActivationBuildConfig.BUILD_COMMIT
+  configureSimpleGoBuild()
   try {
     // SENTINEL X: before anything can create a window, so every window of this process carries
     // our WM_CLASS. It initializes AWT, so it stays inside the try like showApp (see below).
@@ -62,6 +62,10 @@ fun main(args: Array<String>) {
     throw e
   }
 }
+
+// SimpleGo: the version and the commit of the build, from the generated build config (Briefing Desktop 14)
+internal fun configureSimpleGoBuild() =
+  SimpleGoBuild.configure(ActivationBuildConfig.VERSION, ActivationBuildConfig.STAGE, ActivationBuildConfig.BUILD_COMMIT)
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Suppress("UnsafeDynamicallyLoadedCode")

@@ -129,7 +129,7 @@ internal object DesktopSettings {
       filesEncrypted = remember { appPrefs.privacyEncryptLocalFiles.state }.value,
       keyStored = remember { appPrefs.storeDBPassphrase.state }.value,
       exportAllowed = !remember { appPrefs.initialRandomDBPassphrase.state }.value,
-      version = SimpleGoBuild.version,
+      version = SimpleGoBuild.shownVersion,
       build = SimpleGoBuild.commit,
       upstreamVersion = SimpleGoBuild.upstreamVersion,
       activated = s.activatedAt?.let { raw(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).format(Instant.fromEpochSeconds(it).toLocalDateTime(TimeZone.currentSystemDefault()).toJavaLocalDateTime())) }

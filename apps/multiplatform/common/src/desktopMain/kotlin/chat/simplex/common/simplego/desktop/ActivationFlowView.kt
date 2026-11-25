@@ -244,7 +244,8 @@ private fun StarField() {
 }
 
 /**
- * The left half: the mark (104), 28, "Welcome to", 6, the wordmark (40 high), 40, the progress
+ * The left half: the mark (104), 28, "Welcome to", 6, the wordmark (40 high), 8, the version
+ * line (16), 16, the progress
  * caption, 10, the four bars, 44, the language pill. It never moves while the steps change.
  */
 @Composable
@@ -261,7 +262,11 @@ private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (Strin
     Text(t(S.sg_act_wb), style = SgType.grotesk(18, 24, FontWeight.SemiBold))
     Spacer(Modifier.height(6.dp))
     Wordmark(Modifier.size(171.2.dp, 40.dp))
-    Spacer(Modifier.height(40.dp))
+    // the version stands small under the wordmark (Briefing Desktop 14); 8 + 16 + 16 keep the 40
+    // to the progress, so nothing below moves
+    Spacer(Modifier.height(8.dp))
+    Text(SimpleGoBuild.versionLine(t(S.sg_set_version)), style = SgType.inter(12, 16, color = C.textSecondary), maxLines = 1)
+    Spacer(Modifier.height(16.dp))
     // the welcome hides the progress but keeps its space, so nothing jumps
     val caption = String.format(t(S.sg_act_st), progress.coerceAtLeast(1))
     Box(Modifier.height(18.dp).graphicsLayer { alpha = progressAlpha }.then(if (progress == 0) Modifier.clearAndSetSemantics {} else Modifier)) {
