@@ -35,6 +35,11 @@ object DesktopMainWindow {
     SharedPreference({ settings.reactionEffects }, { settings.reactionEffects = it })
   }
 
+  /** "Tresor-Animation" in the desktop settings (Darstellung). */
+  val vaultAnimation: SharedPreference<Boolean> by lazy {
+    SharedPreference({ settings.vaultAnimation }, { settings.vaultAnimation = it })
+  }
+
   fun install() {
     SimpleGoMainWindow.view = { MainWindow() }
   }
@@ -51,6 +56,9 @@ internal class MainState(collapsed: Boolean) {
   var picker by mutableStateOf<Long?>(null)
   /** The GO button is dragged: the chevrons hide. */
   var dragging by mutableStateOf(false)
+  /** The vault's open sheet (new folder, delete, move) and its open note. */
+  var vaultSheet by mutableStateOf<VaultSheet?>(null)
+  var vaultNote by mutableStateOf<Long?>(null)
   val toast = MainToastState()
 
   fun toggleSidebar() {
@@ -76,8 +84,10 @@ internal class MainState(collapsed: Boolean) {
   }
 
   fun escape() {
-    when (MainEsc.target(picker != null, calculator, board, menu, tray)) {
+    when (MainEsc.target(picker != null, calculator, board, menu, tray, vaultSheet != null, vaultNote != null)) {
       EscTarget.PICKER -> picker = null
+      EscTarget.VAULT_SHEET -> vaultSheet = null
+      EscTarget.VAULT_NOTE -> vaultNote = null
       EscTarget.BOARD -> board = MainBoard.NONE
       EscTarget.MENU -> menu = false
       EscTarget.TRAY -> tray = false
@@ -98,7 +108,8 @@ internal class MainState(collapsed: Boolean) {
 fun MainWindow() {
   val state = remember { MainState(DesktopMainWindow.settings.sidebarCollapsed) }
   // Esc: the window's back stack (BackHandler); a closed state takes no Esc
-  val escapable = state.picker != null || (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray))
+  val escapable = state.picker != null ||
+    (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null))
   BackHandler(enabled = escapable) { state.escape() }
   // An upstream screen opened from the menu covers the pane: the menu closes below it, as on the phone
   LaunchedEffect(Unit) {

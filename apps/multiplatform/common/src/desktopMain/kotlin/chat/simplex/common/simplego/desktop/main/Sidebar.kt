@@ -133,7 +133,7 @@ private fun SidebarSegments(state: MainState, enabled: Boolean) {
       scope.launch {
         val open = chatModel.chatId.value?.let { id -> chatModel.chats.value.firstOrNull { it.id == id } }
         if (filter == SidebarFilter.VAULT) {
-          // "Tresor": the private notes, until the vault of the next briefing
+          // "Tresor": the private notes, which the pane shows as the vault
           sidebarChats(filter).firstOrNull()?.let { if (it.id != open?.id) openSidebarChat(state, it) }
         } else if (open?.chatInfo is ChatInfo.Local) {
           sidebarChats(filter).firstOrNull()?.let { openSidebarChat(state, it) }

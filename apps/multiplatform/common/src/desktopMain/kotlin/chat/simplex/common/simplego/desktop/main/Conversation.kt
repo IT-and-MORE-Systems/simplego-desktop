@@ -93,7 +93,8 @@ internal fun ConversationPane(state: MainState, sidebarWidth: Float) {
     val ph = maxHeight.value
     val col = MainLayout.columnWidth(pw)
     key(chat.remoteHostId to chat.id) {
-      Conversation(state, chat, pw, ph, col)
+      // the private notes show as the vault
+      if (chat.chatInfo is ChatInfo.Local) VaultPane(state, chat, pw, ph) else Conversation(state, chat, pw, ph, col)
     }
   }
 }
@@ -660,7 +661,7 @@ private fun MessageFile(chat: Chat, item: ChatItem, file: CIFile, mc: MsgContent
 }
 
 /** A loaded file opens in the system's app; a file that was offered is received, as upstream. */
-private fun openOrReceive(chat: Chat, file: CIFile?) {
+internal fun openOrReceive(chat: Chat, file: CIFile?) {
   file ?: return
   val source = file.fileSource
   if (file.loaded && source != null) {
@@ -1079,7 +1080,8 @@ private fun BoxScope.AttachmentTray(state: MainState, chat: Chat, col: Float) {
 
 // Sending
 
-private suspend fun sendComposed(chat: Chat, mc: MsgContent, file: CryptoFile?) {
+/** Sends [mc] to [chat], or stores it when [chat] is the private notes; the created items, or null when nothing was created. */
+internal suspend fun sendComposed(chat: Chat, mc: MsgContent, file: CryptoFile?): List<AChatItem>? {
   val cInfo = chat.chatInfo
   val sent = if (cInfo.chatType == ChatType.Local) {
     chatModel.controller.apiCreateChatItems(rh = chat.remoteHostId, noteFolderId = cInfo.apiId, composedMessages = listOf(ComposedMessage(file, null, mc, emptyMap())))
@@ -1091,22 +1093,23 @@ private suspend fun sendComposed(chat: Chat, mc: MsgContent, file: CryptoFile?) 
   }
   if (sent.isNullOrEmpty()) {
     if (file != null) removeFile(file.filePath)
-    return
+    return null
   }
   for (a in sent) withContext(Dispatchers.Main) { chatModel.addSentChatItem(chatModel.chatsContext, chat.remoteHostId, a.chatInfo, a.chatItem) }
+  return sent
 }
 
 /** An image as upstream sends one: a small preview in the message and the resized image as its file. */
-private suspend fun sendImage(chat: Chat, uri: java.net.URI) {
-  val bitmap = getBitmapFromUri(uri) ?: return
+internal suspend fun sendImage(chat: Chat, uri: java.net.URI): List<AChatItem>? {
+  val bitmap = getBitmapFromUri(uri) ?: return null
   val preview = resizeImageToStrSize(bitmap, maxDataSize = 14000)
-  val file = (if (chatModel.currentRemoteHost.value == null) saveImage(uri) else desktopSaveImageInTmp(uri)) ?: return
-  sendComposed(chat, MsgContent.MCImage("", preview), file)
+  val file = (if (chatModel.currentRemoteHost.value == null) saveImage(uri) else desktopSaveImageInTmp(uri)) ?: return null
+  return sendComposed(chat, MsgContent.MCImage("", preview), file)
 }
 
-private suspend fun sendFile(chat: Chat, uri: java.net.URI) {
-  val file = (if (chatModel.currentRemoteHost.value == null) saveFileFromUri(uri, getMaxFileSize(FileProtocol.XFTP)) else CryptoFile.desktopPlain(uri)) ?: return
-  sendComposed(chat, MsgContent.MCFile(""), file)
+internal suspend fun sendFile(chat: Chat, uri: java.net.URI): List<AChatItem>? {
+  val file = (if (chatModel.currentRemoteHost.value == null) saveFileFromUri(uri, getMaxFileSize(FileProtocol.XFTP)) else CryptoFile.desktopPlain(uri)) ?: return null
+  return sendComposed(chat, MsgContent.MCFile(""), file)
 }
 
 /** The voice message of the tray's "Sprache": upstream's recorder, sent as upstream sends a recorded voice message. */

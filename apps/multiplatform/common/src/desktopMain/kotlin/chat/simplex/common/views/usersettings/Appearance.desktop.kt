@@ -66,10 +66,11 @@ fun AppearanceScope.AppearanceLayout(
         SettingsPreferenceItem(icon = null, stringResource(MR.strings.chat_bottom_bar), ChatModel.controller.appPrefs.chatBottomBar)
       }
     }
-    // SimpleGo: the effects of the reactions in the main window, on by default
+    // SimpleGo: the effects of the reactions and the vault's opening in the main window, on by default
     SectionDividerSpaced()
     SectionView {
       SettingsPreferenceItem(icon = null, stringResource(MRdesktopMain.strings.sg_main_reaction_effects), chat.simplex.common.simplego.desktop.main.DesktopMainWindow.reactionEffects)
+      SettingsPreferenceItem(icon = null, stringResource(MRdesktopMain.strings.sg_vault_animation), chat.simplex.common.simplego.desktop.main.DesktopMainWindow.vaultAnimation)
     }
     SectionDividerSpaced()
     ThemesSection(systemDarkTheme)
