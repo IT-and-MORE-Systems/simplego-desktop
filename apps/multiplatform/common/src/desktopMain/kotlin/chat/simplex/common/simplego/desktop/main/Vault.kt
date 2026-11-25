@@ -1017,7 +1017,8 @@ private fun BoxScope.VaultTray(state: MainState, chat: Chat, col: Float, actions
     }
   }
   if (y >= 1f && !state.tray) return
-  val scope = rememberCoroutineScope()
+  // the chooser waits for the user after the tray has closed: it runs in the vault's scope, not the tray's
+  val scope = actions.scope
   val tiles = listOf<Triple<SentinelIcon, String, () -> Unit>>(
     Triple(MainIcons.Image, stringResource(MRdesktopMain.strings.sg_main_attach_image)) { state.tray = false; scope.launch { imageLauncher.launch("image/*") } },
     Triple(MainIcons.File, stringResource(MRdesktopMain.strings.sg_main_attach_file)) { state.tray = false; scope.launch { fileLauncher.launch("*/*") } },
