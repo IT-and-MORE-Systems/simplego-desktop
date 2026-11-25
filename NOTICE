@@ -1,0 +1,15 @@
+SimpleGo Messenger for the Linux desktop
+
+Copyright (c) 2026 IT & MORE Systems
+SimpleGo's changes and additions to SimpleX Chat.
+
+Based on SimpleX Chat (https://github.com/simplex-chat/simplex-chat)
+Copyright (c) 2020-2026 SimpleX Chat Ltd and the SimpleX Chat contributors
+
+Both are licensed under the GNU Affero General Public License version 3, see LICENSE.
+
+The names and logos of SimpleGo and of SimpleX Chat are not part of the licence grant
+(SimpleX Chat: docs/TRADEMARK.md and assets/ASSETS_LICENSE.md).
+
+Third-party components of the desktop app and their licences:
+apps/multiplatform/desktop/THIRD_PARTY_NOTICES.md and docs/dependencies.
