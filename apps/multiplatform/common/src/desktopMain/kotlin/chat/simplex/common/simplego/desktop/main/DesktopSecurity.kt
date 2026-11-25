@@ -38,6 +38,15 @@ internal object DesktopSecurity {
   private var modeApplied by mutableStateOf<Boolean?>(null)
   private var supportRequestedAt by mutableStateOf<String?>(null)
   private var supportConnectionId by mutableStateOf<Long?>(null)
+  /** The addresses the last test checked, in the order of [ConnectionTestState.serverResults]. */
+  var testedServers by mutableStateOf<List<String>>(emptyList())
+    private set
+  /** When the last test ended (milliseconds); null before the first one. */
+  var testedAt by mutableStateOf<Long?>(null)
+    private set
+
+  /** The activation's network mode; null until the record was read. */
+  val networkMode: NetworkMode? get() = mode
 
   fun tiles(): SecurityTiles {
     val t = test
@@ -91,7 +100,9 @@ internal object DesktopSecurity {
           false
         }
       }
+      testedServers = servers
       ConnectionTest(Env(userId)) { test = it }.run(via, servers, test)
+      testedAt = System.currentTimeMillis()
     }
   }
 

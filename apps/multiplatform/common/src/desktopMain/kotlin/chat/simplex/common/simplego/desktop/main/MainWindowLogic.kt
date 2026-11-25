@@ -102,23 +102,27 @@ enum class MainBoard { NONE, SECURITY, SEARCH, PASTE, LINK }
 
 /**
  * What Esc closes, in this order: the reaction picker; in the vault, while no board and no menu
- * lies over it, its sheet and then the open note; a board, the menu, the attachment tray (the
- * vault's tray too).
+ * lies over it, its sheet and then the open note; in the settings, likewise, their sheet; a board,
+ * the menu, the attachment tray (the vault's tray too); last, when nothing lies over the pane, the
+ * settings go back to the chats.
  */
-enum class EscTarget { PICKER, VAULT_SHEET, VAULT_NOTE, BOARD, MENU, TRAY, NOTHING }
+enum class EscTarget { PICKER, VAULT_SHEET, VAULT_NOTE, SETTINGS_SHEET, BOARD, MENU, TRAY, SETTINGS, NOTHING }
 
 object MainEsc {
   fun target(
     picker: Boolean, calculator: Boolean, board: MainBoard, menu: Boolean, tray: Boolean,
     vaultSheet: Boolean = false, vaultNote: Boolean = false,
+    settings: Boolean = false, settingsSheet: Boolean = false,
   ): EscTarget = when {
     picker -> EscTarget.PICKER
     calculator -> EscTarget.NOTHING
     vaultSheet && board == MainBoard.NONE && !menu -> EscTarget.VAULT_SHEET
     vaultNote && board == MainBoard.NONE && !menu -> EscTarget.VAULT_NOTE
+    settingsSheet && board == MainBoard.NONE && !menu -> EscTarget.SETTINGS_SHEET
     board != MainBoard.NONE -> EscTarget.BOARD
     menu -> EscTarget.MENU
     tray -> EscTarget.TRAY
+    settings -> EscTarget.SETTINGS
     else -> EscTarget.NOTHING
   }
 }
@@ -221,9 +225,15 @@ object SidebarRows {
 
 /**
  * The settings of the main window in the app's settings file (not the database): whether the
- * sidebar is collapsed, whether reactions play their effect, and whether the vault plays its opening.
+ * sidebar is collapsed, whether reactions play their effect, whether the vault plays its opening,
+ * the desktop's lock settings and whether notifications are shown.
  */
-class MainWindowSettings(private val read: (String, Boolean) -> Boolean, private val write: (String, Boolean) -> Unit) {
+class MainWindowSettings(
+  private val read: (String, Boolean) -> Boolean,
+  private val write: (String, Boolean) -> Unit,
+  private val readInt: (String, Int) -> Int = { _, d -> d },
+  private val writeInt: (String, Int) -> Unit = { _, _ -> },
+) {
   var sidebarCollapsed: Boolean
     get() = read(SIDEBAR_COLLAPSED, false)
     set(value) = write(SIDEBAR_COLLAPSED, value)
@@ -237,7 +247,25 @@ class MainWindowSettings(private val read: (String, Boolean) -> Boolean, private
     get() = read(VAULT_ANIMATION, true)
     set(value) = write(VAULT_ANIMATION, value)
 
+  /** Lock after inactivity, minutes; 0 never (Settings > Privacy and lock). */
+  var lockAfter: Int
+    get() = readInt(LOCK_AFTER, SettingsRows.LOCK_DEFAULT)
+    set(value) = writeInt(LOCK_AFTER, value)
+
+  /** Lock when the lid closes or the screen locks. */
+  var lockOnLid: Boolean
+    get() = read(LOCK_ON_LID, true)
+    set(value) = write(LOCK_ON_LID, value)
+
+  /** "Show notifications": off, the desktop shows no notification of a message. */
+  var notificationsShown: Boolean
+    get() = read(NOTIFICATIONS_SHOWN, true)
+    set(value) = write(NOTIFICATIONS_SHOWN, value)
+
   companion object {
+    const val LOCK_AFTER = "SimpleGoLockAfterMinutes"
+    const val LOCK_ON_LID = "SimpleGoLockOnLid"
+    const val NOTIFICATIONS_SHOWN = "SimpleGoNotificationsShown"
     const val SIDEBAR_COLLAPSED = "SimpleGoSidebarCollapsed"
     const val REACTION_EFFECTS = "SimpleGoReactionEffects"
     const val VAULT_ANIMATION = "SimpleGoVaultAnimation"

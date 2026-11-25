@@ -15,6 +15,12 @@ import chat.simplex.common.ui.theme.SimpleGo
 import chat.simplex.common.views.chatlist.GoAction
 import chat.simplex.common.views.chatlist.SimpleGoMainWindow
 import chat.simplex.common.views.helpers.ModalManager
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.onPointerEvent
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filter
 
 /**
@@ -22,26 +28,35 @@ import kotlinx.coroutines.flow.filter
  * main-window-desktop-v1.dc.html). Left the chat sidebar, collapsible to avatars and round icons,
  * with the dock and the GO button at its bottom; right the conversation. The boards GO opens lie
  * over the conversation, never over the sidebar. Upstream screens opened from the menu (address,
- * archive, lists, settings, contact info) open over the conversation too.
+ * archive, lists, contact info) open over the conversation too. "Settings" puts the window into
+ * settings mode (Briefing Desktop 13): the sidebar shows the categories, the pane their settings.
  */
 object DesktopMainWindow {
   val settings = MainWindowSettings(
     read = { k, d -> chat.simplex.common.platform.settings.getBoolean(k, d) },
     write = { k, v -> chat.simplex.common.platform.settings.putBoolean(k, v) },
+    readInt = { k, d -> chat.simplex.common.platform.settings.getInt(k, d) },
+    writeInt = { k, v -> chat.simplex.common.platform.settings.putInt(k, v) },
   )
 
-  /** "Reaktions-Animationen" in the desktop settings (Darstellung). */
+  /** "Show notifications" in the desktop settings (Privacy and lock). */
+  val notificationsShown: SharedPreference<Boolean> by lazy {
+    SharedPreference({ settings.notificationsShown }, { settings.notificationsShown = it })
+  }
+
+  /** "Reaction effects" in the desktop settings (Appearance). */
   val reactionEffects: SharedPreference<Boolean> by lazy {
     SharedPreference({ settings.reactionEffects }, { settings.reactionEffects = it })
   }
 
-  /** "Tresor-Animation" in the desktop settings (Darstellung). */
+  /** "Vault animation" in the desktop settings (Appearance). */
   val vaultAnimation: SharedPreference<Boolean> by lazy {
     SharedPreference({ settings.vaultAnimation }, { settings.vaultAnimation = it })
   }
 
   fun install() {
     SimpleGoMainWindow.view = { MainWindow() }
+    DesktopSettings.forceEncryptedFiles()
   }
 }
 
@@ -59,7 +74,45 @@ internal class MainState(collapsed: Boolean) {
   /** The vault's open sheet (new folder, delete, move) and its open note. */
   var vaultSheet by mutableStateOf<VaultSheet?>(null)
   var vaultNote by mutableStateOf<Long?>(null)
+  /** Settings mode: the sidebar shows the categories, the pane the chosen one (Briefing Desktop 13). */
+  var settings by mutableStateOf(false)
+  var settingsCategory by mutableStateOf(SettingsSession.category)
+  var settingsSheet by mutableStateOf<SettingsSheet?>(null)
+  var settingsBusy by mutableStateOf(false)
+  /** The category changes since the settings opened: each slides the content in once. */
+  var settingsSlides by mutableStateOf(0)
+  /** The last key or mouse event, for the lock after inactivity. */
+  var lastActivity = System.currentTimeMillis()
   val toast = MainToastState()
+
+  fun openSettings() {
+    menu = false
+    board = MainBoard.NONE
+    tray = false
+    picker = null
+    settingsSlides = 0
+    settings = true
+  }
+
+  fun leaveSettings() {
+    settings = false
+    if (settingsSheet != SettingsSheet.RESTART) settingsSheet = null
+  }
+
+  fun pickCategory(c: SettingsCategory) {
+    if (c == settingsCategory) return
+    settingsCategory = c
+    SettingsSession.category = c
+    settingsSlides++
+  }
+
+  /** The calculator shows, as after a double click on GO. */
+  fun lock() {
+    menu = false
+    board = MainBoard.NONE
+    picker = null
+    calculator = true
+  }
 
   fun toggleSidebar() {
     collapsed = !collapsed
@@ -70,11 +123,7 @@ internal class MainState(collapsed: Boolean) {
     when (action) {
       GoAction.TOGGLE_MENU -> menu = !menu
       GoAction.CLOSE_BOARD -> board = MainBoard.NONE
-      GoAction.LOCK -> {
-        menu = false
-        board = MainBoard.NONE
-        calculator = true
-      }
+      GoAction.LOCK -> lock()
       GoAction.SECURITY_CENTRE -> board = MainBoard.SECURITY
       GoAction.SEARCH -> board = MainBoard.SEARCH
       GoAction.SCAN -> board = MainBoard.PASTE
@@ -84,13 +133,17 @@ internal class MainState(collapsed: Boolean) {
   }
 
   fun escape() {
-    when (MainEsc.target(picker != null, calculator, board, menu, tray, vaultSheet != null, vaultNote != null)) {
+    // the sheet after a deletion or an import only closes with its button
+    val sheet = settingsSheet != null && settingsSheet != SettingsSheet.RESTART
+    when (MainEsc.target(picker != null, calculator, board, menu, tray, vaultSheet != null, vaultNote != null, settings, sheet)) {
       EscTarget.PICKER -> picker = null
       EscTarget.VAULT_SHEET -> vaultSheet = null
       EscTarget.VAULT_NOTE -> vaultNote = null
+      EscTarget.SETTINGS_SHEET -> settingsSheet = null
       EscTarget.BOARD -> board = MainBoard.NONE
       EscTarget.MENU -> menu = false
       EscTarget.TRAY -> tray = false
+      EscTarget.SETTINGS -> leaveSettings()
       EscTarget.NOTHING -> {}
     }
   }
@@ -101,15 +154,17 @@ internal class MainState(collapsed: Boolean) {
     board = MainBoard.NONE
     picker = null
     tray = false
+    leaveSettings()
   }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun MainWindow() {
   val state = remember { MainState(DesktopMainWindow.settings.sidebarCollapsed) }
   // Esc: the window's back stack (BackHandler); a closed state takes no Esc
   val escapable = state.picker != null ||
-    (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null))
+    (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null || state.settings))
   BackHandler(enabled = escapable) { state.escape() }
   // An upstream screen opened from the menu covers the pane: the menu closes below it, as on the phone
   LaunchedEffect(Unit) {
@@ -118,7 +173,26 @@ fun MainWindow() {
       .collect { state.menu = false }
   }
 
-  BoxWithConstraints(Modifier.fillMaxSize().background(SimpleGo.Background)) {
+  // The lock after inactivity and when the lid closes: the calculator shows
+  LaunchedEffect(Unit) { LidLock.start { state.lock() } }
+  LaunchedEffect(Unit) {
+    while (true) {
+      delay(5_000)
+      if (!state.calculator && InactivityLock.due(state.lastActivity, System.currentTimeMillis(), DesktopSettings.prefs.lockAfter.get())) state.lock()
+    }
+  }
+  BoxWithConstraints(
+    Modifier
+      .fillMaxSize()
+      .background(SimpleGo.Background)
+      .onPointerEvent(PointerEventType.Move, PointerEventPass.Initial) { state.lastActivity = System.currentTimeMillis() }
+      .onPointerEvent(PointerEventType.Press, PointerEventPass.Initial) { state.lastActivity = System.currentTimeMillis() }
+      .onPointerEvent(PointerEventType.Scroll, PointerEventPass.Initial) { state.lastActivity = System.currentTimeMillis() }
+      .onPreviewKeyEvent {
+        state.lastActivity = System.currentTimeMillis()
+        false
+      }
+  ) {
     val sidebarWidth by animateFloatAsState(MainLayout.sidebarWidth(state.collapsed), MainSprings.side(), label = "sidebar")
     val calc by animateFloatAsState(if (state.calculator) 1f else 0f, tween(220, easing = CubicBezierEasing(.4f, 0f, .2f, 1f)), label = "calc")
     Box(
@@ -132,16 +206,20 @@ fun MainWindow() {
       // The conversation pane, with the boards over it
       Box(Modifier.padding(start = sidebarWidth.dp).fillMaxSize().clipToBounds()) {
         ConversationPane(state, sidebarWidth)
+        if (state.settings) SettingsPane(state)
         MainBoards(state, sidebarWidth)
         Box(Modifier.fillMaxSize()) { ModalManager.center.showInView() }
         Box(Modifier.fillMaxSize()) { ModalManager.start.showInView() }
         Box(Modifier.fillMaxSize()) { ModalManager.end.showInView() }
         MainToast(state.toast)
       }
-      Sidebar(state, sidebarWidth)
+      if (state.settings) SettingsSidebar(state, sidebarWidth) else Sidebar(state, sidebarWidth)
       GoDock(state, sidebarWidth)
     }
-    if (calc > 0f) CalculatorScreen(calc) { state.calculator = false }
+    if (calc > 0f) CalculatorScreen(calc) {
+      state.calculator = false
+      state.lastActivity = System.currentTimeMillis()
+    }
   }
   ModalManager.fullscreen.showInView()
   // the open chat closes the boards

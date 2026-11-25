@@ -20,6 +20,8 @@ object NtfManager {
   private val macToaster by lazy { NotificationCenterToaster(ToasterFactory.getSettings()) }
 
   fun showMessage(title: String, text: String) {
+    // SimpleGo: "Show notifications" is off in the settings
+    if (!chat.simplex.common.simplego.desktop.main.DesktopMainWindow.notificationsShown.get()) return
     displayNotificationViaLib(-1, "MESSAGE", title, text, null, emptyList()) {}
   }
 
@@ -64,6 +66,8 @@ object NtfManager {
 
   fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String?, actions: List<Pair<NotificationAction, () -> Unit>>) {
     if (!user.showNotifications) return
+    // SimpleGo: "Show notifications" is off in the settings
+    if (!chat.simplex.common.simplego.desktop.main.DesktopMainWindow.notificationsShown.get()) return
     Log.d(TAG, "notifyMessageReceived $chatId")
     val previewMode = appPreferences.notificationPreviewMode.get()
     val title = if (previewMode == NotificationPreviewMode.HIDDEN.name) generalGetString(MR.strings.notification_preview_somebody) else displayName

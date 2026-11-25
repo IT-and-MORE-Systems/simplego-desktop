@@ -47,9 +47,7 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.*
-import chat.simplex.common.views.usersettings.SettingsView
 import chat.simplex.common.views.usersettings.UserProfileView
-import chat.simplex.common.AppLock
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.delay
@@ -133,11 +131,8 @@ private fun MenuBoard(state: MainState, shown: Boolean) {
         Triple(SentinelIcons.Person, stringResource(MR.strings.sx_start_address)) { state.menu = false; showAddressView(chatModel) },
         Triple(SentinelIcons.Archive, stringResource(MR.strings.sx_start_archive)) { state.menu = false; showArchivedContactsView(chatModel) },
         Triple(SentinelIcons.Lists, stringResource(MR.strings.sx_start_lists)) { state.menu = false; showListsView() },
-        Triple(SentinelIcons.Settings, stringResource(MR.strings.sx_start_settings)) {
-          state.menu = false
-          // the desktop settings list, as the upstream user picker opens it
-          ModalManager.start.showModalCloseable(cardScreen = true) { close -> SettingsView(chatModel, AppLock::setPerformLA, close) }
-        },
+        // SimpleGo's own settings for the wide screen, not upstream's settings screen (Briefing Desktop 13)
+        Triple(SentinelIcons.Settings, stringResource(MR.strings.sx_start_settings)) { state.openSettings() },
       )
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         for (row in 0 until 2) {

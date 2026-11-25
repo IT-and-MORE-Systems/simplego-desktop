@@ -478,7 +478,7 @@ private fun Welcome() {
  * translate, in its two fills.
  */
 @Composable
-private fun Wordmark(modifier: Modifier) {
+internal fun Wordmark(modifier: Modifier) {
   val glyphs = remember { SimpleGoWordmark.glyphs() }
   Canvas(modifier.semantics { contentDescription = "SimpleGo"; role = Role.Image }) {
     val sx = size.width / 4249f
