@@ -98,13 +98,22 @@ object GoLayout {
 /** The boards over the conversation pane; the menu is separate and can stay open below them. */
 enum class MainBoard { NONE, SECURITY, SEARCH, PASTE, LINK }
 
-/** What Esc closes, in this order: the reaction picker, a board, the menu, the attachment tray. */
-enum class EscTarget { PICKER, BOARD, MENU, TRAY, NOTHING }
+/**
+ * What Esc closes, in this order: the reaction picker; in the vault, while no board and no menu
+ * lies over it, its sheet and then the open note; a board, the menu, the attachment tray (the
+ * vault's tray too).
+ */
+enum class EscTarget { PICKER, VAULT_SHEET, VAULT_NOTE, BOARD, MENU, TRAY, NOTHING }
 
 object MainEsc {
-  fun target(picker: Boolean, calculator: Boolean, board: MainBoard, menu: Boolean, tray: Boolean): EscTarget = when {
+  fun target(
+    picker: Boolean, calculator: Boolean, board: MainBoard, menu: Boolean, tray: Boolean,
+    vaultSheet: Boolean = false, vaultNote: Boolean = false,
+  ): EscTarget = when {
     picker -> EscTarget.PICKER
     calculator -> EscTarget.NOTHING
+    vaultSheet && board == MainBoard.NONE && !menu -> EscTarget.VAULT_SHEET
+    vaultNote && board == MainBoard.NONE && !menu -> EscTarget.VAULT_NOTE
     board != MainBoard.NONE -> EscTarget.BOARD
     menu -> EscTarget.MENU
     tray -> EscTarget.TRAY
@@ -210,7 +219,7 @@ object SidebarRows {
 
 /**
  * The settings of the main window in the app's settings file (not the database): whether the
- * sidebar is collapsed, and whether reactions play their effect.
+ * sidebar is collapsed, whether reactions play their effect, and whether the vault plays its opening.
  */
 class MainWindowSettings(private val read: (String, Boolean) -> Boolean, private val write: (String, Boolean) -> Unit) {
   var sidebarCollapsed: Boolean
@@ -221,8 +230,14 @@ class MainWindowSettings(private val read: (String, Boolean) -> Boolean, private
     get() = read(REACTION_EFFECTS, true)
     set(value) = write(REACTION_EFFECTS, value)
 
+  /** "Tresor-Animation": the lock opens each time the vault is opened. */
+  var vaultAnimation: Boolean
+    get() = read(VAULT_ANIMATION, true)
+    set(value) = write(VAULT_ANIMATION, value)
+
   companion object {
     const val SIDEBAR_COLLAPSED = "SimpleGoSidebarCollapsed"
     const val REACTION_EFFECTS = "SimpleGoReactionEffects"
+    const val VAULT_ANIMATION = "SimpleGoVaultAnimation"
   }
 }
