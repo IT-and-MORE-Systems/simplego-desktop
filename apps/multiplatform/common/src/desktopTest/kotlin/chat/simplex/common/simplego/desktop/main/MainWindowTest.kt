@@ -136,10 +136,12 @@ class MainWindowTest {
     assertEquals(88f, MainLayout.sidebarWidth(true))
     assertEquals(128f, MainLayout.listTop(false))
     assertEquals(72f, MainLayout.listTop(true))
-    assertEquals(760f, MainLayout.columnWidth(1280f - 360f))
-    assertEquals(760f, MainLayout.columnWidth(1280f - 88f))
-    assertEquals(504f, MainLayout.columnWidth(600f))
-    assertEquals(532f, MainLayout.bubbleMax(760f))
+    // full width: the pane less 32 on each side, bubbles at most 70 % of the pane
+    assertEquals(856f, MainLayout.columnWidth(1280f - 360f))
+    assertEquals(1128f, MainLayout.columnWidth(1280f - 88f))
+    assertEquals(1496f, MainLayout.columnWidth(1920f - 360f))
+    assertEquals(644f, MainLayout.bubbleMax(920f))
+    assertEquals(1092f, MainLayout.bubbleMax(1560f))
   }
 
   @Test

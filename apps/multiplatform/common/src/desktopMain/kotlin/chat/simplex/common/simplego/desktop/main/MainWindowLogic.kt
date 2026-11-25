@@ -22,19 +22,21 @@ object MainLayout {
   const val DOCK_HEIGHT = 100f
   const val HEADER_HEIGHT = 72f
   const val ROW_HEIGHT = 72f
-  const val COLUMN_MAX = 760f
-  const val COLUMN_MARGIN = 96f
+  const val PANE_PADDING = 32f
 
   fun sidebarWidth(collapsed: Boolean): Float = if (collapsed) SIDEBAR_COLLAPSED else SIDEBAR_EXPANDED
 
   /** Where the list starts: below the segments, or under the toggle when collapsed. */
   fun listTop(collapsed: Boolean): Float = if (collapsed) 72f else 128f
 
-  /** The message column: `min(760, pane - 96)`. */
-  fun columnWidth(paneWidth: Float): Float = min(COLUMN_MAX, paneWidth - COLUMN_MARGIN)
+  /**
+   * The content of the pane (messages, composer, the vault's open note): the pane's width with
+   * 32 dp on each side (Briefing Desktop 13, section 5; before, a centred column of 760).
+   */
+  fun columnWidth(paneWidth: Float): Float = paneWidth - 2 * PANE_PADDING
 
-  /** Bubbles take at most 70 % of the column. */
-  fun bubbleMax(columnWidth: Float): Float = (columnWidth * 0.7f).roundToInt().toFloat()
+  /** Bubbles take at most 70 % of the pane. */
+  fun bubbleMax(paneWidth: Float): Float = (paneWidth * 0.7f).roundToInt().toFloat()
 }
 
 /** Where the GO button sits in the dock and how big it is; all in dp from the window's left and bottom. */

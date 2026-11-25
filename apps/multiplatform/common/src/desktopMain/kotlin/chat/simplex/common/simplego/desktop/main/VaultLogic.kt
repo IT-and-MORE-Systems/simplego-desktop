@@ -41,7 +41,7 @@ object VaultLayout {
   val RISE_SECTIONS = listOf(90, 170, 250)
 
   /** The content column: `min(900, pane - 96)`. */
-  fun columnWidth(paneWidth: Float): Float = min(COLUMN_MAX, paneWidth - MainLayout.COLUMN_MARGIN)
+  fun columnWidth(paneWidth: Float): Float = min(COLUMN_MAX, paneWidth - 96f)
 
   fun photoColumns(column: Float): Int = if (column >= WIDE) 5 else 4
   fun noteColumns(column: Float): Int = if (column >= WIDE) 4 else 3

@@ -68,8 +68,8 @@ import java.util.Locale
 
 /**
  * The conversation pane of the design: the header (72 dp: avatar, name, lock and state, the
- * contact info), the messages in a centred column of min(760, pane - 96) with bubbles of at most
- * 70 % of it, and the composer with the attachment tray. A right click or a long press (420 ms) on
+ * contact info), the messages across the pane with 32 dp on each side and bubbles of at most
+ * 70 % of the pane, and the composer with the attachment tray. A right click or a long press (420 ms) on
  * a message opens the reaction picker; a reaction of the contact plays its effect once. A contact
  * that has not accepted yet (the support before the confirmation) shows the waiting card and a
  * dimmed composer.
@@ -208,7 +208,7 @@ private fun BoxScope.Conversation(state: MainState, chat: Chat, pw: Float, ph: F
               is MsgRow.Day -> DayPill(row.date)
               is MsgRow.Pending -> PendingCard(chat, waiting, waitingName)
               is MsgRow.Event -> EventLine(row.item)
-              is MsgRow.Msg -> MessageRow(state, chat, row.item, col, fresh = baseline.value?.let { row.item.id !in it } == true, freshPills = freshPills)
+              is MsgRow.Msg -> MessageRow(state, chat, row.item, pw, fresh = baseline.value?.let { row.item.id !in it } == true, freshPills = freshPills)
             }
           }
         }
@@ -526,7 +526,7 @@ private fun TypingDots(cInfo: ChatInfo) {
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
-private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, col: Float, fresh: Boolean, freshPills: List<Pair<Long, MREmojiChar>>) {
+private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, pw: Float, fresh: Boolean, freshPills: List<Pair<Long, MREmojiChar>>) {
   val out = item.chatDir.sent
   val enter = remember(item.id) { Animatable(if (fresh) 0f else 1f) }
   LaunchedEffect(item.id) { if (enter.value < 1f) enter.animateTo(1f, SimpleGo.msg()) }
@@ -550,7 +550,7 @@ private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, col: Float,
     val shape = if (out) RoundedCornerShape(18.dp, 18.dp, 6.dp, 18.dp) else RoundedCornerShape(18.dp, 18.dp, 18.dp, 6.dp)
     Column(
       Modifier
-        .widthIn(max = MainLayout.bubbleMax(col).dp)
+        .widthIn(max = MainLayout.bubbleMax(pw).dp)
         .clip(shape)
         .background(if (out) SimpleGo.DiscTop else MainColors.Incoming)
         .onPointerEvent(PointerEventType.Press) { if (it.buttons.isSecondaryPressed) state.picker = item.id }
