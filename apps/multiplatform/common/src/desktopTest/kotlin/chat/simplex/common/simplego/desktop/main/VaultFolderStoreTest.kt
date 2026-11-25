@@ -109,7 +109,8 @@ class VaultFolderStoreTest {
     assertEquals(tree, store.read())
     // nothing of the content is readable in the file
     val text = store.file.readText()
-    for (word in listOf("Projekte", "Kunde Nord", "Werkstatt", "Privat", "Belege", "f2")) assertFalse(word in text, word)
+    // the folder names; a two-letter id like "f2" can occur in base64 by chance and is not checked
+    for (word in listOf("Projekte", "Kunde Nord", "Werkstatt", "Privat", "Belege")) assertFalse(word in text, word)
     val json = Json.parseToJsonElement(text).jsonObject
     assertEquals("simplego-vault-folders", json["format"]!!.jsonPrimitive.content)
     assertEquals(1, json["version"]!!.jsonPrimitive.content.toInt())
