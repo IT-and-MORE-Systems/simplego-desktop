@@ -1193,7 +1193,20 @@ private fun BoxScope.VaultSheetView(
         SheetHead(VaultIcons.Folder, stringResource(MRdesktopMain.strings.sg_vault_new_folder), stringResource(MRdesktopMain.strings.sg_vault_sheet_in, where))
         var name by remember(s) { mutableStateOf(TextFieldValue("")) }
         val focus = remember { FocusRequester() }
-        LaunchedEffect(s) { if (sheet != null) try { focus.requestFocus() } catch (e: Exception) {} }
+        var focused by remember(s) { mutableStateOf(false) }
+        // the click on the tile that opened the sheet may take the focus back: for a second the field asks again whenever it lost it
+        LaunchedEffect(s) {
+          if (sheet == null) return@LaunchedEffect
+          repeat(20) {
+            if (!focused) {
+              try {
+                focus.requestFocus()
+              } catch (e: Exception) {
+              }
+            }
+            delay(50)
+          }
+        }
         fun create() {
           val n = name.text.trim()
           if (n.isEmpty() || state.vaultSheet == null) return
@@ -1222,7 +1235,7 @@ private fun BoxScope.VaultSheetView(
           if (name.text.isEmpty()) Text(hint, style = style.copy(color = SimpleGo.Secondary), maxLines = 1)
           BasicTextField(
             name, { name = it },
-            Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = hint }.onPreviewKeyEvent { e ->
+            Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused }.semantics { contentDescription = hint }.onPreviewKeyEvent { e ->
               if (e.key == Key.Enter && e.type == KeyEventType.KeyDown) {
                 create()
                 true
