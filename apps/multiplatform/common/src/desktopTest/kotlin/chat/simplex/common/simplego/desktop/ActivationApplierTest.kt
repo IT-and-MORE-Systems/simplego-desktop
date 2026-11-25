@@ -238,7 +238,7 @@ class ActivationApplierTest {
     assertEquals(SocksProxy("127.0.0.1", 9050), SocksProxy.parse("localhost:9050"))
     assertEquals(SocksProxy("127.0.0.1", 9050), SocksProxy.parse("user:pass@:9050"))
     assertEquals(SocksProxy("::1", 9150), SocksProxy.parse("[::1]:9150"))
-    assertEquals(SocksProxy("10.0.0.1", 9050), SocksProxy.parse("10.0.0.1"))
+    assertEquals(SocksProxy("192.0.2.1", 9050), SocksProxy.parse("192.0.2.1"))
     assertNull(SocksProxy.parse("127.0.0.1:x"))
     assertNull(SocksProxy.parse("127.0.0.1:0"))
     assertNull(SocksProxy.parse("[::1"))

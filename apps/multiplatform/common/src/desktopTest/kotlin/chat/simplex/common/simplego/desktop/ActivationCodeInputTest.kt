@@ -7,44 +7,44 @@ class ActivationCodeInputTest {
 
   @Test
   fun aSpaceOnEachSideOfTheOperator() {
-    assertEquals("482917 + 305186", f("482917+305186"))
-    assertEquals("482917 + ", f("482917+"))
-    assertEquals("482917", f("482917"))
+    assertEquals("123456 + 654321", f("123456+654321"))
+    assertEquals("123456 + ", f("123456+"))
+    assertEquals("123456", f("123456"))
     assertEquals("", f(""))
   }
 
   @Test
   fun operatorsShowAsOnTheCard() {
-    for (op in listOf("x", "X", "*", "×")) assertEquals("482917 × 305186", f("482917${op}305186"), op)
-    for (op in listOf(":", "/", "÷")) assertEquals("482917 ÷ 305186", f("482917${op}305186"), op)
-    for (op in listOf("-", "−")) assertEquals("482917 − 305186", f("482917${op}305186"), op)
+    for (op in listOf("x", "X", "*", "×")) assertEquals("123456 × 654321", f("123456${op}654321"), op)
+    for (op in listOf(":", "/", "÷")) assertEquals("123456 ÷ 654321", f("123456${op}654321"), op)
+    for (op in listOf("-", "−")) assertEquals("123456 − 654321", f("123456${op}654321"), op)
   }
 
   @Test
   fun digitsAndOneOperatorOnly() {
-    assertEquals("482917", f("4829171"), "at most six digits")
-    assertEquals("482917 + 305186", f("482917 + 3051861"))
-    assertEquals("482917", f("48a29 17"))
-    assertEquals("482917", f("+482917"), "no operator before the first number")
-    assertEquals("482917 + 3", f("482917++3"))
-    assertEquals("482917 + 305", f("482917+30-5"), "a second operator is dropped")
-    assertEquals("482917 + 305186", f(" 482917 = + 305186 = "))
+    assertEquals("123456", f("1234561"), "at most six digits")
+    assertEquals("123456 + 654321", f("123456 + 6543211"))
+    assertEquals("123456", f("12a34 56"))
+    assertEquals("123456", f("+123456"), "no operator before the first number")
+    assertEquals("123456 + 3", f("123456++3"))
+    assertEquals("123456 + 654", f("123456+65-4"), "a second operator is dropped")
+    assertEquals("123456 + 654321", f(" 123456 = + 654321 = "))
   }
 
   @Test
   fun formattingTheShownTextChangesNothing() {
-    for (s in listOf("482917 + 305186", "482917 × 3", "482917 − ", "1")) assertEquals(s, f(s))
+    for (s in listOf("123456 + 654321", "123456 × 3", "123456 − ", "1")) assertEquals(s, f(s))
   }
 
   @Test
   fun onlyTheFullFormCanBeTried() {
-    assertTrue(ActivationCodeInput.isComplete("482917 + 305186"))
-    assertTrue(ActivationCodeInput.isComplete("482917 × 305186"))
-    assertTrue(ActivationCodeInput.isComplete("482917 ÷ 305186"))
-    assertTrue(ActivationCodeInput.isComplete("482917 − 305186"))
-    assertFalse(ActivationCodeInput.isComplete("482917 + 30518"))
-    assertFalse(ActivationCodeInput.isComplete("482917 + "))
-    assertFalse(ActivationCodeInput.isComplete("082917 + 305186"), "numbers start with 1 to 9")
+    assertTrue(ActivationCodeInput.isComplete("123456 + 654321"))
+    assertTrue(ActivationCodeInput.isComplete("123456 × 654321"))
+    assertTrue(ActivationCodeInput.isComplete("123456 ÷ 654321"))
+    assertTrue(ActivationCodeInput.isComplete("123456 − 654321"))
+    assertFalse(ActivationCodeInput.isComplete("123456 + 65432"))
+    assertFalse(ActivationCodeInput.isComplete("123456 + "))
+    assertFalse(ActivationCodeInput.isComplete("023456 + 654321"), "numbers start with 1 to 9")
     assertFalse(ActivationCodeInput.isComplete(""))
   }
 }
