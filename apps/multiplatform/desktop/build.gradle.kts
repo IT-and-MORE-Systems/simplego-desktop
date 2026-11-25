@@ -101,6 +101,9 @@ compose {
           // 'jdk.unsupported' is for vlcj
           modules("jdk.zipfs", "jdk.unsupported")
         }
+        // SimpleGo: the locale data of the languages other than English, so German dates and
+        // numbers read "25.11.2026" and "2,2 MB"; without it the runtime uses the root format
+        modules("jdk.localedata")
         val os = System.getProperty("os.name", "generic").toDefaultLowerCase()
         // 'jdk.accessibility' provides Java Access Bridge on Windows - without it the app
         // fails to start with "Failed to launch JVM" when assistive technologies are enabled
