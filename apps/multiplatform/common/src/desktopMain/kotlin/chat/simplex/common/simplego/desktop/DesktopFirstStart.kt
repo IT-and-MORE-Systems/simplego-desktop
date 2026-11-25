@@ -47,7 +47,7 @@ object DesktopFirstStart {
     val activated = record != null
     record?.wipe()
     flow = ActivationFlow(Env, scope, activated)
-    if (!activated) germanByDefault()
+    englishByDefault()
     SimpleGoFirstStart.isShown = { flow.isShown(chatModel.currentUser.value != null) }
     SimpleGoFirstStart.view = { FlowView() }
     SentinelChatStart.serversInUse = ::applyAtChatStart
@@ -71,9 +71,9 @@ object DesktopFirstStart {
     null
   }
 
-  private fun germanByDefault() {
-    val prefs = ChatController.appPrefs
-    if (prefs.appLanguage.get() == null) setLanguage("de")
+  /** A fresh install starts in English, whatever the system's language; the DE / EN switch stores the choice. */
+  private fun englishByDefault() {
+    FirstStartLanguage.initial(ChatController.appPrefs.appLanguage.get())?.let(::setLanguage)
   }
 
   private fun setLanguage(code: String) {
@@ -247,4 +247,16 @@ object ReducedMotion {
       false
     }
   }
+}
+
+/**
+ * SimpleGo: the language of the first start (Briefing Desktop 13, section 6). Every program, setting
+ * and menu is English by default and German is the additional language, so an install without a
+ * stored language starts in English; a stored choice is kept.
+ */
+object FirstStartLanguage {
+  const val DEFAULT = "en"
+
+  /** The language to store at the start, or null to keep [stored]. */
+  fun initial(stored: String?): String? = if (stored == null) DEFAULT else null
 }
