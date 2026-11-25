@@ -131,7 +131,9 @@ internal object DesktopSettings {
       version = SimpleGoBuild.version,
       build = SimpleGoBuild.commit,
       upstreamVersion = SimpleGoBuild.upstreamVersion,
-      activated = s.activatedAt?.let { raw(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).format(Instant.fromEpochSeconds(it).toLocalDateTime(TimeZone.currentSystemDefault()).toJavaLocalDateTime())) },
+      activated = s.activatedAt?.let { raw(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).format(Instant.fromEpochSeconds(it).toLocalDateTime(TimeZone.currentSystemDefault()).toJavaLocalDateTime())) }
+        // a record written before the date was kept
+        ?: res(MRdesktopMain.strings.sg_set_activated_unknown),
       support = support?.let { supportName(it) },
       running = chatModel.chatRunning.value != false,
     )
