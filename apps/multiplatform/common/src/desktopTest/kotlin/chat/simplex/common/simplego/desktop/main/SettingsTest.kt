@@ -613,4 +613,9 @@ class SettingsTest {
       assertTrue(SettingsLayout.footerTop(h) + SettingsLayout.FOOTER_HEIGHT <= h - MainLayout.DOCK_HEIGHT, "height $h")
     }
   }
+
+  @Test
+  fun sourceCodeIsSimpleGosPublicRepository() {
+    assertEquals("https://github.com/IT-and-MORE-Systems/simplego-messenger", SOURCE_URL)
+  }
 }

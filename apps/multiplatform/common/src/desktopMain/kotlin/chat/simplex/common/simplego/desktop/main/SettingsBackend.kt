@@ -722,8 +722,11 @@ object SettingsTtl {
   fun asks(current: ChatItemTTL, next: ChatItemTTL): Boolean = next.seconds != 0L && next < current
 }
 
-/** The source of SimpleX Chat, as upstream's settings link it ("Contribute"). */
-internal const val SOURCE_URL = "https://github.com/simplex-chat/simplex-chat"
+/**
+ * SimpleGo's public source code, as AGPL-3.0 asks of a modified version: the repository the
+ * builds are made from, a fork of SimpleX Chat.
+ */
+internal const val SOURCE_URL = "https://github.com/IT-and-MORE-Systems/simplego-messenger"
 
 /**
  * Lock when the lid closes (Briefing Desktop 13): logind's `PrepareForSleep` and the session's
