@@ -302,6 +302,49 @@ object VaultTree {
     view.folder?.takeIf { tree.folder(it)?.kind == kind }
 }
 
+/**
+ * The figures of the vault's dashboards (Briefing Desktop 15, section 4.3), from the real entries:
+ * the overview's storage per kind and last addition, the notes' words and last edit, the files'
+ * largest and their storage per type, a folder's items and subfolders.
+ */
+object VaultFigures {
+  /** What an entry takes: its file, or for a note its text (UTF-8). */
+  fun bytes(e: VaultEntry): Long = if (e.kind == VaultKind.NOTE) e.text.toByteArray(Charsets.UTF_8).size.toLong() else e.size.coerceAtLeast(0L)
+
+  /** The storage of each kind, in the order photos, notes, files. */
+  fun storageByKind(entries: List<VaultEntry>): List<Pair<VaultKind, Long>> =
+    VaultFolderTree.KIND_ORDER.map { k -> k to entries.filter { it.kind == k }.sumOf(::bytes) }
+
+  fun total(entries: List<VaultEntry>): Long = entries.sumOf(::bytes)
+
+  fun lastAdded(entries: List<VaultEntry>): Instant? = entries.maxOfOrNull { it.ts }
+
+  /** The notes' words: the runs of letters or digits. */
+  fun words(notes: List<VaultEntry>): Int = notes.sumOf { n -> WORD.findAll(n.text).count() }
+
+  fun lastEdited(notes: List<VaultEntry>): VaultEntry? = notes.maxByOrNull { it.edited }
+
+  /** The newest photos for the mosaic: one large, two small. */
+  fun mosaic(photos: List<VaultEntry>): List<VaultEntry> = photos.sortedByDescending { it.ts }.take(3)
+
+  fun largest(files: List<VaultEntry>): VaultEntry? = files.maxByOrNull { it.size }
+
+  /** The files' storage by type (their badge), largest first; beyond [max] types the rest is one part (null). */
+  fun byType(files: List<VaultEntry>, max: Int = 3): List<Pair<String?, Long>> {
+    val sorted = files.groupBy { VaultContent.badge(it.fileName) }.map { (t, l) -> t to l.sumOf(::bytes) }.sortedByDescending { it.second }
+    if (sorted.size <= max + 1) return sorted
+    return sorted.take(max) + (null to sorted.drop(max).sumOf { it.second })
+  }
+
+  /** A folder's items (its branch) and its direct subfolders. */
+  fun folder(tree: VaultFolderTree, id: String, entries: List<VaultEntry>): Pair<Int, Int> {
+    val ids = entries.map { it.id }.toSet()
+    return tree.itemsInBranch(id).count { it in ids } to tree.children(id).size
+  }
+
+  private val WORD = Regex("""[\p{L}\p{N}]+""")
+}
+
 /** How a date of the vault reads: today with the time, yesterday, else the day. */
 enum class VaultDay { TODAY, YESTERDAY, THIS_YEAR, OLDER }
 

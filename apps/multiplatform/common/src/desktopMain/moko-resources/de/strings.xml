@@ -407,4 +407,24 @@ Nach rechts: Link einfügen · Nach links: Einmal-Link</string>
     <string name="sg_vault_section_all_notes">ALLE NOTIZEN</string>
     <string name="sg_vault_section_all_files">ALLE DATEIEN</string>
     <string name="sg_vault_section_in_folder">IN DIESEM ORDNER</string>
+    <string name="sg_vault_d_entries">Einträge</string>
+    <string name="sg_vault_d_encrypted">Verschlüsselt auf diesem Laptop</string>
+    <string name="sg_vault_d_last_added">Zuletzt hinzugefügt %1$s</string>
+    <string name="sg_vault_d_nothing">Noch nichts hinzugefügt</string>
+    <string name="sg_vault_d_today_at">heute, %1$s</string>
+    <string name="sg_vault_d_today">Heute</string>
+    <string name="sg_vault_d_yesterday">gestern</string>
+    <string name="sg_vault_d_photos">Fotos</string>
+    <string name="sg_vault_d_on_laptop">auf diesem Laptop</string>
+    <string name="sg_vault_d_folders">Ordner</string>
+    <string name="sg_vault_d_last_edited">ZULETZT BEARBEITET</string>
+    <string name="sg_vault_d_notes">Notizen</string>
+    <string name="sg_vault_d_words">Wörter</string>
+    <string name="sg_vault_d_last_edit">letzte Änderung</string>
+    <string name="sg_vault_d_files">Dateien</string>
+    <string name="sg_vault_d_files_sub">Verschlüsselt auf diesem Laptop · %1$s</string>
+    <string name="sg_vault_d_largest">Größte</string>
+    <string name="sg_vault_d_items">Einträge</string>
+    <string name="sg_vault_d_subfolders">Unterordner</string>
+    <string name="sg_vault_d_other">Andere</string>
 </resources>

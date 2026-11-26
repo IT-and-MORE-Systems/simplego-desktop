@@ -181,6 +181,48 @@ class VaultTest {
   }
 
   @Test
+  fun theDashboardFiguresComeFromTheEntries() {
+    // the overview: the storage per kind (a note counts its text), the last addition
+    val storage = VaultFigures.storageByKind(sample)
+    assertEquals(listOf(P, N, F), storage.map { it.first })
+    assertEquals(1_500_000L, storage[0].second)
+    val noteBytes = sample.filter { it.kind == N }.sumOf { it.text.toByteArray(Charsets.UTF_8).size.toLong() }
+    assertEquals(noteBytes, storage[1].second)
+    assertEquals(1_258_291L + 253_952 + 32_768, storage[2].second)
+    assertEquals(Instant.fromEpochSeconds(10), VaultFigures.lastAdded(sample))
+    assertNull(VaultFigures.lastAdded(emptyList()))
+    // notes: the words and the last edited note
+    val notes = VaultContent.of(sample, N)
+    assertEquals(7 + 4 + 1 + 2, VaultFigures.words(notes))
+    val edited = notes.map { if (it.id == 2L) it.copy(edited = Instant.fromEpochSeconds(99)) else it }
+    assertEquals(2L, VaultFigures.lastEdited(edited)!!.id)
+    // photos: the three newest for the mosaic
+    assertEquals(listOf(7L, 6L, 5L), VaultFigures.mosaic(VaultContent.of(sample, P)).map { it.id })
+    // files: the largest and the storage per type, the largest first
+    val files = VaultContent.of(sample, F)
+    assertEquals("Angebot_SimpleGo.pdf", VaultFigures.largest(files)!!.fileName)
+    assertEquals(listOf("PDF" to 1_258_291L, "DOC" to 253_952L, "XLS" to 32_768L), VaultFigures.byType(files))
+    // beyond three types the rest is one part
+    val many = files + listOf(entry(20, F, file = "a.zip", size = 10), entry(21, F, file = "b.mp3", size = 5))
+    assertEquals(listOf("PDF", "DOC", "XLS", null), VaultFigures.byType(many).map { it.first })
+    assertEquals(15L, VaultFigures.byType(many).last().second)
+    // a folder: the items of its branch and its subfolders
+    assertEquals(2 to 2, VaultFigures.folder(tree, "p", sample))
+    assertEquals(0 to 0, VaultFigures.folder(tree, "r", sample))
+    // the bars: every part with something in it stays visible; empty parts get nothing
+    val shares = DashboardMotion.shares(listOf(1_000_000, 10, 0))
+    assertEquals(0f, shares[2])
+    assertTrue(shares[1] >= 0.019f)
+    assertEquals(1f, shares.sum(), 0.0001f)
+    assertEquals(listOf(0f, 0f), DashboardMotion.shares(listOf(0, 0)))
+    // the sheen runs once across the surface
+    assertEquals(-0.3f to 0f, DashboardMotion.sheen(0f))
+    assertEquals(1f, DashboardMotion.sheen(0.2f).second, 0.001f)
+    assertEquals(1.26f, DashboardMotion.sheen(1f).first, 0.001f)
+    assertEquals(0f, DashboardMotion.sheen(1f).second, 0.001f)
+  }
+
+  @Test
   fun aNoteIsItsFirstLineAndTheRest() {
     assertEquals("Treffpunkt Freitag", VaultContent.title("\n  Treffpunkt Freitag \nCafé am Markt\n14 Uhr"))
     assertEquals("Café am Markt\n14 Uhr", VaultContent.body("\n  Treffpunkt Freitag \nCafé am Markt\n14 Uhr"))

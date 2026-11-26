@@ -407,4 +407,24 @@ Right: paste a link · Left: one-time link</string>
     <string name="sg_vault_section_all_notes">ALL NOTES</string>
     <string name="sg_vault_section_all_files">ALL FILES</string>
     <string name="sg_vault_section_in_folder">IN THIS FOLDER</string>
+    <string name="sg_vault_d_entries">entries</string>
+    <string name="sg_vault_d_encrypted">Encrypted on this laptop</string>
+    <string name="sg_vault_d_last_added">Last added %1$s</string>
+    <string name="sg_vault_d_nothing">Nothing added yet</string>
+    <string name="sg_vault_d_today_at">today, %1$s</string>
+    <string name="sg_vault_d_today">Today</string>
+    <string name="sg_vault_d_yesterday">yesterday</string>
+    <string name="sg_vault_d_photos">photos</string>
+    <string name="sg_vault_d_on_laptop">on this laptop</string>
+    <string name="sg_vault_d_folders">folders</string>
+    <string name="sg_vault_d_last_edited">LAST EDITED</string>
+    <string name="sg_vault_d_notes">notes</string>
+    <string name="sg_vault_d_words">words</string>
+    <string name="sg_vault_d_last_edit">last edit</string>
+    <string name="sg_vault_d_files">files</string>
+    <string name="sg_vault_d_files_sub">Encrypted on this laptop · %1$s</string>
+    <string name="sg_vault_d_largest">Largest</string>
+    <string name="sg_vault_d_items">items</string>
+    <string name="sg_vault_d_subfolders">subfolders</string>
+    <string name="sg_vault_d_other">Other</string>
 </resources>

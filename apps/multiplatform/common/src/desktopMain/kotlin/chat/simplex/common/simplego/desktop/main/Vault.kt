@@ -160,6 +160,8 @@ internal object VaultIcons {
   private fun circle(cx: Float, cy: Float, r: Float) = SentinelIcons.circle(cx, cy, r)
 
   val Lock = SentinelIcon(1.8f, listOf(rect(5f, 10f, 14f, 10f, 2f), "M8 10V7.5a4 4 0 0 1 8 0V10"))
+  /** The overview's lock with its keyhole (vault-desktop-v2.dc.html). */
+  val LockKey = SentinelIcon(1.6f, listOf(rect(5f, 10f, 14f, 10f, 2f), "M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5"))
   val Folder = SentinelIcon(1.8f, listOf("M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"))
   val Photo = SentinelIcon(1.8f, listOf(rect(3f, 5f, 18f, 14f, 2f), circle(12f, 11f, 2.5f), "M5 17.5l4-3.5 3 2.5 3-2.5 4 3.5"))
 
@@ -329,6 +331,8 @@ private fun ColumnScope.VaultContentView(
     return
   }
   val overview = view.nav == VaultNav.OVERVIEW
+  // a dashboard on top of every view
+  VaultDashboard(state, chat, view, entries, byId, tree, noteFolderId, Modifier.mainRise(revealed, VaultLayout.RISE_HERO))
   // a kind and a folder: its folders as tiles, with the dashed "New folder" (only while the folders can be opened)
   val subs = if (foldersReady) VaultContent.subfolders(view, tree, noteFolderId) else null
   val kind = view.kind(tree)
@@ -611,14 +615,31 @@ private fun Grid(list: List<VaultEntry>, cols: Int, cell: @Composable (VaultEntr
   }
 }
 
+/** A photo of the vault: its preview at once, then the stored image. */
 @Composable
-private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, height: Float, fresh: Boolean) {
+internal fun vaultImage(item: ChatItem?): ImageBitmap? {
   val file = item?.file
   val preview = (item?.content?.msgContent as? MsgContent.MCImage)?.image
   val image by produceState<ImageBitmap?>(null, file?.fileId, file?.loaded, preview) {
     value = preview?.let { p -> try { base64ToBitmap(p) } catch (e: Exception) { null } }
     withContext(Dispatchers.IO) { getLoadedImage(file)?.first }?.let { value = it }
   }
+  return image
+}
+
+/** The ground of a photo tile while it has no image: one of three dark tones. */
+internal fun Modifier.photoGround(id: Long): Modifier = drawBehind {
+  val (a, b) = VaultColors.Tones[(id % 3).toInt()]
+  drawRect(Brush.linearGradient(listOf(a, b), start = Offset(size.width * 0.33f, 0f), end = Offset(size.width * 0.67f, size.height)))
+}
+
+/** Opens a photo or a file of the vault (receives it first when it is not on this laptop yet). */
+internal fun openVaultFile(chat: Chat, item: ChatItem?) = openOrReceive(chat, item?.file)
+
+@Composable
+private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatItem?, height: Float, fresh: Boolean) {
+  val file = item?.file
+  val image = vaultImage(item)
   val name = VaultContent.photoName(e.text, e.fileName)
   VaultMenuBox(entryMenu(state, e), Modifier.vaultEnter(fresh)) {
     Box(
@@ -627,10 +648,7 @@ private fun PhotoTile(state: MainState, chat: Chat, e: VaultEntry, item: ChatIte
         .height(height.dp)
         .tileHover()
         .clip(RoundedCornerShape(18.dp))
-        .drawBehind {
-          val (a, b) = VaultColors.Tones[(e.id % 3).toInt()]
-          drawRect(Brush.linearGradient(listOf(a, b), start = Offset(size.width * 0.33f, 0f), end = Offset(size.width * 0.67f, size.height)))
-        }
+        .photoGround(e.id)
         .clickable(role = Role.Button) { openOrReceive(chat, file) }
         .semantics { contentDescription = name },
       contentAlignment = Alignment.Center
