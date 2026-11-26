@@ -7,11 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.io.File
-import java.nio.ByteBuffer
-import java.nio.channels.FileChannel
 import java.nio.file.*
-import java.nio.file.attribute.PosixFilePermission
-import java.nio.file.attribute.PosixFilePermissions
 
 /** One imported file: what the format document asks an installation to keep as its record. */
 class ImportedFile(val fileId: String, val kind: ActivationFileKind, val issuedAt: String) {
@@ -127,14 +123,18 @@ class ActivationStoreException(message: String) : Exception(message)
  * folder. The file is created with mode 0600 from the start (a temporary file with that mode in the
  * same folder, then an atomic rename), so no other user can read it at any moment.
  *
- * Protection: the same as the database passphrase of the desktop, which is kept unencrypted in
- * settings.properties (the desktop cryptor is a no-op); this file is additionally limited to its
- * owner. Nothing here is logged or shown.
+ * Protection (Briefing Desktop 17): the record is sealed under the data key K ([DataKey],
+ * AES-256-GCM with the file's purpose as associated data), so the file holds only ciphertext; before
+ * the first unlock it cannot be read. A plain record of an earlier build is still read, once, so
+ * that the start of this build can seal it ([sealLegacy]). Nothing here is logged or shown.
  */
 class DesktopActivationStore(private val dir: File) {
   val file: File get() = File(dir, FILE_NAME)
 
-  /** The stored record, or null when the app was never activated. */
+  /** Whether the app was activated: the file exists, whether or not it can be read now. */
+  fun exists(): Boolean = file.exists()
+
+  /** The stored record, or null when the app was never activated; a sealed record needs K. */
   fun read(): ActivationRecord? {
     val bytes = try {
       Files.readAllBytes(file.toPath())
@@ -142,45 +142,71 @@ class DesktopActivationStore(private val dir: File) {
       return null
     }
     try {
-      val stored = try {
-        json.decodeFromString(StoredActivation.serializer(), String(bytes, Charsets.UTF_8))
-      } catch (e: SerializationException) {
-        throw ActivationStoreException("$FILE_NAME is not readable")
-      } catch (e: IllegalArgumentException) {
-        throw ActivationStoreException("$FILE_NAME is not readable")
+      val content = if (DataKeyCrypto.isSealed(bytes)) {
+        DataKey.open(PURPOSE, bytes) ?: throw ActivationStoreException("$FILE_NAME cannot be opened")
+      } else {
+        bytes.copyOf()
       }
-      return stored.toRecord()
+      try {
+        return parse(content)
+      } finally {
+        content.fill(0)
+      }
     } finally {
       bytes.fill(0)
     }
   }
 
-  fun write(record: ActivationRecord) {
-    dir.mkdirs()
-    val bytes = json.encodeToString(StoredActivation.serializer(), StoredActivation.of(record)).toByteArray(Charsets.UTF_8)
-    val target = file.toPath()
-    val tmp = if (posix) {
-      Files.createTempFile(dir.toPath(), ".activation", ".tmp", PosixFilePermissions.asFileAttribute(OWNER_ONLY))
-    } else {
-      Files.createTempFile(dir.toPath(), ".activation", ".tmp")
+  /** Whether the file is a plain record of a build before the data key. */
+  fun isLegacyPlain(): Boolean {
+    val bytes = try {
+      Files.readAllBytes(file.toPath())
+    } catch (e: NoSuchFileException) {
+      return false
     }
     try {
-      FileChannel.open(tmp, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING).use { channel ->
-        val buffer = ByteBuffer.wrap(bytes)
-        while (buffer.hasRemaining()) channel.write(buffer)
-        channel.force(true)
-      }
-      Files.move(tmp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+      return !DataKeyCrypto.isSealed(bytes)
     } finally {
       bytes.fill(0)
-      Files.deleteIfExists(tmp)
     }
+  }
+
+  /** A plain record of an earlier build, sealed under K in place (one atomic write). */
+  fun sealLegacy() {
+    if (!isLegacyPlain()) return
+    val record = read() ?: return
+    try {
+      write(record)
+    } finally {
+      record.wipe()
+    }
+  }
+
+  private fun parse(bytes: ByteArray): ActivationRecord {
+    val stored = try {
+      json.decodeFromString(StoredActivation.serializer(), String(bytes, Charsets.UTF_8))
+    } catch (e: SerializationException) {
+      throw ActivationStoreException("$FILE_NAME is not readable")
+    } catch (e: IllegalArgumentException) {
+      throw ActivationStoreException("$FILE_NAME is not readable")
+    }
+    return stored.toRecord()
+  }
+
+  /** Writes [record] sealed under K; fails before the first unlock. */
+  fun write(record: ActivationRecord) {
+    val bytes = json.encodeToString(StoredActivation.serializer(), StoredActivation.of(record)).toByteArray(Charsets.UTF_8)
+    val sealed = try {
+      DataKey.seal(PURPOSE, bytes)
+    } finally {
+      bytes.fill(0)
+    }
+    writeOwnerOnly(dir, FILE_NAME, sealed)
   }
 
   companion object {
     const val FILE_NAME = "activation.json"
-    private val OWNER_ONLY: Set<PosixFilePermission> = setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE)
-    private val posix: Boolean get() = "posix" in FileSystems.getDefault().supportedFileAttributeViews()
+    const val PURPOSE = "activation.json"
     private val json = Json { prettyPrint = true; encodeDefaults = true }
 
     /** The store in the app's data folder. */

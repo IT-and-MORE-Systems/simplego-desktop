@@ -7,6 +7,11 @@ import java.nio.file.Files
 import kotlin.test.*
 
 class SupportRequestTest {
+  init {
+    // the record is sealed under the data key (Briefing Desktop 17)
+    DataKey.use(DataKeyCrypto.randomKey())
+  }
+
   private val dir: File = Files.createTempDirectory("simplego-support-test").toFile()
   private val store = DesktopActivationStore(dir)
   private val payload: ActivationPayload by lazy {

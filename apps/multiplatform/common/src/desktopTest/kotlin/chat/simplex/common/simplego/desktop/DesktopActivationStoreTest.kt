@@ -10,10 +10,18 @@ import kotlin.test.*
 class DesktopActivationStoreTest {
   private val dir: File = Files.createTempDirectory("simplego-store-test").toFile()
 
+  // the record is sealed under the data key (Briefing Desktop 17)
+  @BeforeTest
+  fun dataKey() = DataKey.use(DataKeyCrypto.randomKey())
+
   @AfterTest
   fun cleanUp() {
+    DataKey.forget()
     dir.deleteRecursively()
   }
+
+  /** The record's JSON inside the sealed file. */
+  private fun plain(store: DesktopActivationStore): String = String(DataKey.open(DesktopActivationStore.PURPOSE, store.file.readBytes())!!, Charsets.UTF_8)
 
   private fun vector(name: String) = SxactVectors.all.single { it.name == name }
 
@@ -84,7 +92,7 @@ class DesktopActivationStoreTest {
 
     val store = DesktopActivationStore(dir)
     store.write(record)
-    val text = store.file.readText()
+    val text = plain(store)
     // the earlier key is not kept
     assertNotContains(text, a.updateKey()!!.toHex())
     assertNotContains(text, "update_keys")
@@ -102,7 +110,7 @@ class DesktopActivationStoreTest {
   fun aBrokenFileIsRefusedWithoutItsContent() {
     val store = DesktopActivationStore(dir)
     store.write(ActivationRecord.fromActivation(desktopActivation()))
-    val text = store.file.readText()
+    val text = plain(store)
     val cases = listOf(
       "{", "[]", text.replace("\"desktop\"", "\"tablet\""), text.replace("\"tor_required\"", "\"tor\""),
       text.replace("\"format\": 1", "\"format\": 2"), text.replace(Regex("\"key\": \"([0-9a-f])"), "\"key\": \"X"),
@@ -125,7 +133,7 @@ class DesktopActivationStoreTest {
     assertEquals(1_763_712_000L, r.activatedAt)
     assertEquals(1_763_712_000L, r.activationDate())
     assertNull(r.supportConnectionId)
-    assertContains(store.file.readText(), "\"tor_optional_choice\": \"tor\"")
+    assertContains(plain(store), "\"tor_optional_choice\": \"tor\"")
     store.write(r.withTorOptionalChoice(TorOptionalChoice.DIRECT).withSupportRequested("2026-11-21T12:00:00Z", 42L))
     r = assertNotNull(store.read())
     assertEquals(TorOptionalChoice.DIRECT, r.torOptionalChoice)
@@ -147,7 +155,7 @@ class DesktopActivationStoreTest {
     val store = DesktopActivationStore(dir)
     store.write(ActivationRecord.fromActivation(payload))
     // a record of Desktop 08: none of the new fields
-    val old = store.file.readText()
+    val old = plain(store)
       .replace(Regex(",\\s*\"support_connection_id\": null"), "")
       .replace(Regex(",\\s*\"tor_optional_choice\": \"tor\""), "")
       .replace(Regex(",\\s*\"activated_at\": null"), "")
@@ -159,6 +167,43 @@ class DesktopActivationStoreTest {
     assertEquals(kotlinx.datetime.Instant.parse(payload.issuedAt).epochSeconds, r.activationDate(), "issued_at of the activation file")
     store.file.writeText(old.replace("\"format\": 1", "\"format\": 1, \"tor_optional_choice\": \"maybe\""))
     assertFailsWith<ActivationStoreException> { store.read() }
+  }
+
+  @Test
+  fun theRecordIsSealedUnderTheDataKey() {
+    val store = DesktopActivationStore(dir)
+    store.write(ActivationRecord.fromActivation(desktopActivation()))
+    val bytes = store.file.readBytes()
+    assertTrue(DataKeyCrypto.isSealed(bytes))
+    assertFalse(String(bytes, Charsets.ISO_8859_1).contains("TEST-CUSTOMER"))
+    assertFalse(String(bytes, Charsets.ISO_8859_1).contains("smp://"))
+    // without K nothing reads, and nothing can be written
+    val k = DataKey.copy()!!
+    DataKey.forget()
+    assertTrue(store.exists())
+    assertFailsWith<ActivationStoreException> { store.read() }
+    assertFailsWith<IllegalStateException> { store.write(ActivationRecord.fromActivation(desktopActivation())) }
+    // another key does not open it either
+    DataKey.use(DataKeyCrypto.randomKey())
+    assertFailsWith<ActivationStoreException> { store.read() }
+    DataKey.use(k)
+    assertEquals("TEST-CUSTOMER-0001", store.read()!!.customerRef)
+  }
+
+  @Test
+  fun aPlainRecordOfAnEarlierBuildIsSealedInPlace() {
+    val store = DesktopActivationStore(dir)
+    store.write(ActivationRecord.fromActivation(desktopActivation()))
+    // the file as the builds before Desktop 17 wrote it: the JSON itself
+    val json = plain(store)
+    store.file.writeText(json)
+    assertTrue(store.isLegacyPlain())
+    assertEquals("TEST-CUSTOMER-0001", store.read()!!.customerRef)
+    store.sealLegacy()
+    assertFalse(store.isLegacyPlain())
+    assertFalse(store.file.readText(Charsets.ISO_8859_1).contains("TEST-CUSTOMER"))
+    assertEquals(json, plain(store))
+    assertEquals(listOf(DesktopActivationStore.FILE_NAME), dir.list()!!.toList(), "no temporary file is left")
   }
 
   @Test
