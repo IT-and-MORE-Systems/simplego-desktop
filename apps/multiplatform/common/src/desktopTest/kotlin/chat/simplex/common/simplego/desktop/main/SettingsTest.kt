@@ -57,9 +57,9 @@ class SettingsTest {
     override fun openNetworkDetails() { calls.add("netDetails") }
     override fun setTtl(ttl: ChatItemTTL) { calls.add("ttl=${ttl.seconds}") }
     override fun startChat() { calls.add("start") }
-    override fun openPassphrase() { calls.add("passphrase") }
     override fun openFormatting() { calls.add("formatting") }
     override fun openConsole() { calls.add("console") }
+    override fun openCode(mode: CodeSceneMode) { calls.add("code=$mode") }
   }
 
   private val store = Store()
@@ -106,10 +106,20 @@ class SettingsTest {
 
   @Test
   fun theRowsOfEachCategory() {
-    // seven categories in the file's order; the calculator comes with B16
+    // eight categories in the file's order, the calculator's after privacy (Briefing Desktop 17)
     assertEquals(
-      listOf(SettingsCategory.PROFILE, SettingsCategory.CHATS, SettingsCategory.CONNECTION, SettingsCategory.PRIVACY, SettingsCategory.APPEARANCE, SettingsCategory.DATA, SettingsCategory.ABOUT),
+      listOf(
+        SettingsCategory.PROFILE, SettingsCategory.CHATS, SettingsCategory.CONNECTION, SettingsCategory.PRIVACY, SettingsCategory.CALCULATOR,
+        SettingsCategory.APPEARANCE, SettingsCategory.DATA, SettingsCategory.ABOUT
+      ),
       SettingsCategory.entries
+    )
+    assertEquals(
+      listOf(
+        SettingsRowId.DISGUISE, SettingsRowId.CALC_CODE, SettingsRowId.WINDOW_TITLE, SettingsRowId.CALC_LOCK, SettingsRowId.WRONG_CODE,
+        SettingsRowId.CALC_PREVIEW, SettingsRowId.CALC_STEP, SettingsRowId.CALC_STEP, SettingsRowId.CALC_STEP
+      ),
+      ids(SettingsCategory.CALCULATOR)
     )
     assertEquals(listOf(SettingsRowId.NAME, SettingsRowId.PICTURE, SettingsRowId.PROFILES, SettingsRowId.HIDE_PROFILE, SettingsRowId.INCOGNITO, SettingsRowId.ADDRESS, SettingsRowId.ADDRESS_AUTO, SettingsRowId.ADDRESS_SHOW), ids(SettingsCategory.PROFILE))
     assertEquals(listOf(SettingsRowId.DISAPPEAR, SettingsRowId.REACTIONS, SettingsRowId.VOICE, SettingsRowId.FILES, SettingsRowId.DELETE_EVERYONE, SettingsRowId.MSG_STATUS, SettingsRowId.CLEAN_LINKS, SettingsRowId.OPEN_LINKS), ids(SettingsCategory.CHATS))
@@ -126,7 +136,8 @@ class SettingsTest {
     )
     assertEquals(listOf(SettingsRowId.LANGUAGE, SettingsRowId.TEXT_SIZE, SettingsRowId.ZOOM, SettingsRowId.CORNERS, SettingsRowId.COLOURS, SettingsRowId.REACTION_FX, SettingsRowId.VAULT_FX, SettingsRowId.TRAY, SettingsRowId.PREVIEW), ids(SettingsCategory.APPEARANCE))
     assertEquals(
-      listOf(SettingsRowId.EXPORT, SettingsRowId.IMPORT, SettingsRowId.STORAGE, SettingsRowId.DELETE_FILES, SettingsRowId.DB_ENCRYPTION, SettingsRowId.PASSPHRASE, SettingsRowId.TTL, SettingsRowId.RUNNING, SettingsRowId.ENCRYPT_FILES, SettingsRowId.DELETE_ALL),
+      // no database passphrase of its own: the calculator code protects the key (Briefing Desktop 17)
+      listOf(SettingsRowId.EXPORT, SettingsRowId.IMPORT, SettingsRowId.STORAGE, SettingsRowId.DELETE_FILES, SettingsRowId.DB_ENCRYPTION, SettingsRowId.TTL, SettingsRowId.RUNNING, SettingsRowId.ENCRYPT_FILES, SettingsRowId.DELETE_ALL),
       ids(SettingsCategory.DATA)
     )
     assertEquals(listOf(SettingsRowId.HOW_TO, SettingsRowId.FORMATTING, SettingsRowId.HELP_SUPPORT, SettingsRowId.ACTIVATED, SettingsRowId.UPDATES, SettingsRowId.CORE, SettingsRowId.SOURCE, SettingsRowId.DEV_TOOLS), ids(SettingsCategory.ABOUT))
@@ -146,11 +157,11 @@ class SettingsTest {
     assertFalse(SettingsRowId.OPERATORS in ids(SettingsCategory.CONNECTION, bare))
     // without an address: only its switch
     assertEquals(listOf(SettingsRowId.ADDRESS), page(SettingsCategory.PROFILE, bare).right.single().rows.map { it.id })
-    // upstream refuses the export while the database has its random first-start passphrase: the button waits for a passphrase
+    // the export waits for the backup assistant (B18), whatever passphrase the database has
     val export = page(SettingsCategory.DATA, bare).row(SettingsRowId.EXPORT) as SettingsRow.Button
     assertFalse(export.enabled)
-    assertEquals(res(MRdesktopMain.strings.sg_set_export_sub_key), export.sub)
-    assertTrue((page(SettingsCategory.DATA, facts.copy(exportAllowed = true)).row(SettingsRowId.EXPORT) as SettingsRow.Button).enabled)
+    assertEquals(res(MRdesktopMain.strings.sg_set_export_sub_assistant), export.sub)
+    assertFalse((page(SettingsCategory.DATA, facts.copy(exportAllowed = true)).row(SettingsRowId.EXPORT) as SettingsRow.Button).enabled)
     // a profile can be hidden only while another one stays visible
     assertFalse((page(SettingsCategory.PROFILE, facts.copy(canHide = false)).row(SettingsRowId.HIDE_PROFILE) as SettingsRow.Button).enabled)
   }
@@ -337,7 +348,7 @@ class SettingsTest {
   fun buttonsCallTheirActionsAndTheDeletionsAskFirst() {
     for ((c, id) in listOf(
       SettingsCategory.DATA to SettingsRowId.DELETE_FILES, SettingsCategory.DATA to SettingsRowId.IMPORT, SettingsCategory.DATA to SettingsRowId.DELETE_ALL,
-      SettingsCategory.DATA to SettingsRowId.PASSPHRASE, SettingsCategory.CONNECTION to SettingsRowId.TEST, SettingsCategory.CONNECTION to SettingsRowId.SUPPORT,
+      SettingsCategory.CALCULATOR to SettingsRowId.CALC_CODE, SettingsCategory.CONNECTION to SettingsRowId.TEST, SettingsCategory.CONNECTION to SettingsRowId.SUPPORT,
       SettingsCategory.CONNECTION to SettingsRowId.TOR, SettingsCategory.CONNECTION to SettingsRowId.ALL_SERVERS, SettingsCategory.CONNECTION to SettingsRowId.NET_DETAILS,
       SettingsCategory.PROFILE to SettingsRowId.PICTURE, SettingsCategory.PROFILE to SettingsRowId.PROFILES, SettingsCategory.PROFILE to SettingsRowId.HIDE_PROFILE,
       SettingsCategory.PROFILE to SettingsRowId.ADDRESS_SHOW, SettingsCategory.ABOUT to SettingsRowId.HOW_TO, SettingsCategory.ABOUT to SettingsRowId.FORMATTING,
@@ -345,7 +356,7 @@ class SettingsTest {
     )) button(c, id).act()
     assertEquals(
       listOf(
-        "sheet=DELETE_FILES", "sheet=IMPORT", "sheet=DELETE_ALL", "passphrase", "test", "support", "sheet=PROXY", "sheet=SERVERS", "netDetails",
+        "sheet=DELETE_FILES", "sheet=IMPORT", "sheet=DELETE_ALL", "code=CHANGE", "test", "support", "sheet=PROXY", "sheet=SERVERS", "netDetails",
         "picture", "profiles", "hide", "showAddress", "sheet=HOW_TO", "formatting", "source",
       ),
       actions.calls
@@ -467,6 +478,72 @@ class SettingsTest {
   fun theCoreVersionNamesTheCommitOnlyWhenThereIsOne() {
     assertEquals("SimpleX Chat 7.1.4 · simplexmq 7.1.0 (2ace1b1)", CoreVersionText.of("7.1.4", "7.1.0", "2ace1b1f00"))
     assertEquals("SimpleX Chat 7.1.4 · simplexmq 7.1.0", CoreVersionText.of("7.1.4", "7.1.0", ""))
+  }
+
+  @Test
+  fun theCalculatorCategory() {
+    val on = facts.copy(disguise = true, codeSetOn = "25 Nov 2026", codeDigits = 6 to 6)
+    val hero = page(SettingsCategory.CALCULATOR, on).hero as SettingsHero.Plain
+    assertEquals(res(MRdesktopMain.strings.sg_set_h_calc), hero.title)
+    assertEquals(res(MRdesktopMain.strings.sg_set_h_calc_sub, raw("25 Nov 2026"), res(MRdesktopMain.strings.sg_set_str_strong)), hero.sub)
+    assertEquals(res(MRdesktopMain.strings.sg_set_digits, 6, 6), hero.stats[0].value)
+    assertTrue(hero.stats[0].gold)
+    assertEquals(res(MRdesktopMain.strings.sg_calc_title), hero.stats[1].value)
+    val code = page(SettingsCategory.CALCULATOR, on).row(SettingsRowId.CALC_CODE) as SettingsRow.Button
+    assertTrue(code.enabled)
+    assertEquals(res(MRdesktopMain.strings.sg_set_code_sub, raw("25 Nov 2026"), res(MRdesktopMain.strings.sg_set_str_strong)), code.sub)
+    assertEquals(res(MRdesktopMain.strings.sg_set_str_weak), SettingsRows.strengthText(2 to 6))
+    assertEquals(res(MRdesktopMain.strings.sg_set_str_medium), SettingsRows.strengthText(4 to 6))
+    // the switch opens the code's scene: off asks for the code, on sets one
+    val disguise = page(SettingsCategory.CALCULATOR, on).row(SettingsRowId.DISGUISE) as SettingsRow.Toggle
+    assertTrue(disguise.on)
+    disguise.set(false)
+    assertEquals("code=DISABLE", actions.calls.last())
+    val off = facts.copy(disguise = false)
+    (page(SettingsCategory.CALCULATOR, off).row(SettingsRowId.DISGUISE) as SettingsRow.Toggle).set(true)
+    assertEquals("code=ENABLE", actions.calls.last())
+    // off: no code, the window says SimpleGo, the code row waits
+    assertFalse((page(SettingsCategory.CALCULATOR, off).row(SettingsRowId.CALC_CODE) as SettingsRow.Button).enabled)
+    assertEquals(raw("SimpleGo"), (page(SettingsCategory.CALCULATOR, off).row(SettingsRowId.WINDOW_TITLE) as SettingsRow.Value).value)
+    assertEquals(res(MRdesktopMain.strings.sg_set_start_calc), (page(SettingsCategory.CALCULATOR, off).hero as SettingsHero.Plain).title)
+    assertEquals(res(MRdesktopMain.strings.sg_set_v_on), SettingsRows.sidebarValue(SettingsCategory.CALCULATOR, on))
+    assertNull(SettingsRows.sidebarValue(SettingsCategory.CALCULATOR, off))
+  }
+
+  @Test
+  fun theLockNeedsTheDisguise() {
+    val off = facts.copy(disguise = false)
+    assertTrue((page(SettingsCategory.PRIVACY, off).row(SettingsRowId.LOCK_AFTER) as SettingsRow.Choice).locked)
+    assertFalse((page(SettingsCategory.PRIVACY, off).row(SettingsRowId.LOCK_LID) as SettingsRow.Toggle).enabled)
+    assertEquals(res(MRdesktopMain.strings.sg_set_lock_needs_calc), (page(SettingsCategory.PRIVACY, off).row(SettingsRowId.LOCK_AFTER) as SettingsRow.Choice).sub)
+    assertFalse((page(SettingsCategory.PRIVACY, facts).row(SettingsRowId.LOCK_AFTER) as SettingsRow.Choice).locked)
+    // a stored choice stays while the disguise is off
+    store.values["lockAfter"] = 5
+    assertEquals(0, (page(SettingsCategory.PRIVACY, off).row(SettingsRowId.LOCK_AFTER) as SettingsRow.Choice).selected)
+  }
+
+  @Test
+  fun theDeveloperToolsAreFixedOffInAReleaseBuild() {
+    val release = facts.copy(devToolsSwitchable = false)
+    store.values["developerTools"] = true
+    val row = page(SettingsCategory.ABOUT, release).row(SettingsRowId.DEV_TOOLS)
+    assertTrue(row is SettingsRow.Value && row.lock)
+    assertEquals(res(MRdesktopMain.strings.sg_set_by_admin), (row as SettingsRow.Value).sub)
+    assertFalse(SettingsRowId.CONSOLE in ids(SettingsCategory.ABOUT, release))
+    // a test build: the switch
+    assertTrue(page(SettingsCategory.ABOUT, facts).row(SettingsRowId.DEV_TOOLS) is SettingsRow.Toggle)
+    // at the start: off in a release build; in a test build moved off once, then the user's choice
+    val tools = SharedPreference({ store.values["developerTools"] as Boolean }, { store.values["developerTools"] = it })
+    var moved = false
+    chat.simplex.common.simplego.desktop.DesktopDeveloperTools.apply(false, tools, { moved }, { moved = true })
+    assertFalse(tools.get())
+    tools.set(true)
+    chat.simplex.common.simplego.desktop.DesktopDeveloperTools.apply(true, tools, { moved }, { moved = true })
+    assertFalse(tools.get())
+    assertTrue(moved)
+    tools.set(true)
+    chat.simplex.common.simplego.desktop.DesktopDeveloperTools.apply(true, tools, { moved }, { moved = true })
+    assertTrue(tools.get())
   }
 
   @Test

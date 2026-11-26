@@ -73,6 +73,11 @@ internal object SettingsIcons {
   val Appearance = SentinelIcon(1.8f, listOf("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"))
   val Data = SentinelIcon(1.8f, listOf("M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z", "M12 8.5v6M9.2 11.8L12 14.6l2.8-2.8"))
   val About = SentinelIcon(1.8f, listOf("M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z", "M12 11v5M12 8h.01"))
+  // the file's arc flags written out (Compose's parser misreads "0 0119")
+  val Calculator = SentinelIcon(1.8f, listOf(
+    "M7.5 3.5h9A2.5 2.5 0 0 1 19 6v12a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2.5-2.5z",
+    "M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01",
+  ))
   val Lock = SentinelIcon(2f, listOf(SentinelIcons.rect(5f, 10f, 14f, 10f, 2f), "M8 10V7.5a4 4 0 0 1 8 0V10"))
   val Back = SentinelIcon(2.4f, listOf("M15 5l-7 7 7 7"))
 
@@ -81,6 +86,7 @@ internal object SettingsIcons {
     SettingsCategory.CHATS -> Chats
     SettingsCategory.CONNECTION -> Connection
     SettingsCategory.PRIVACY -> Privacy
+    SettingsCategory.CALCULATOR -> Calculator
     SettingsCategory.APPEARANCE -> Appearance
     SettingsCategory.DATA -> Data
     SettingsCategory.ABOUT -> About
@@ -366,6 +372,8 @@ internal fun BoxScope.SettingsPane(state: MainState) {
     }
   }
   SettingsSheetView(state)
+  // Calculator: the code's scene beside the settings list (calculator-desktop-v2.dc.html)
+  state.codeScene?.let { mode -> CalculatorCodeScene(state, mode) }
 }
 
 @Composable
@@ -403,6 +411,66 @@ private fun SettingsRowView(state: MainState, row: SettingsRow) {
     is SettingsRow.Field -> FieldRowView(row)
     is SettingsRow.Storage -> StorageRowView(row)
     is SettingsRow.Preview -> PreviewRowView()
+    is SettingsRow.CalcPreview -> CalcPreviewRowView()
+    is SettingsRow.Step -> StepRowView(row)
+  }
+}
+
+/** A numbered step of "How it works": the 36 ring with its number, the label and its line. */
+@Composable
+private fun StepRowView(row: SettingsRow.Step) {
+  Row(
+    Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(vertical = 10.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(14.dp)
+  ) {
+    chat.simplex.common.simplego.ui.LeuchtRing(36.dp, glowBlur = 0.dp, glowColor = Color.Transparent) {
+      Text("${row.n}", style = sentinelTextStyle(16f, SimpleGo.GoldLight, FontWeight.Bold, SpaceGrotesk))
+    }
+    RowLabels(settingsText(row.label), settingsText(row.sub), Modifier.weight(1f))
+  }
+}
+
+private val MINI_KEYS = listOf("C", "( )", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "0", ",", "⌫", "=")
+
+/** "What others see when SimpleGo starts": the small calculator of the design file (236 wide, keys 30). */
+@Composable
+private fun CalcPreviewRowView() {
+  Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+      Modifier.width(236.dp).clip(RoundedCornerShape(20.dp)).background(Color.Black).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp).clearAndSetSemantics {},
+      verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+      Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text("1.250 + 380", style = sentinelTextStyle(12f, chat.simplex.common.simplego.ui.SgColors.disabled, lineHeight = 16f / 12f))
+        Text("1.630", style = sentinelTextStyle(34f, SimpleGo.Text, FontWeight.Light, lineHeight = 40f / 34f))
+      }
+      Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        for (row in MINI_KEYS.chunked(4)) {
+          Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            for (k in row) {
+              val op = k in listOf("÷", "×", "−", "+")
+              val fn = k in listOf("C", "( )", "%")
+              val bg = when {
+                k == "=" -> SimpleGo.Gold
+                op -> SimpleGo.DiscTop
+                fn -> MainColors.CalcFn
+                else -> MainColors.CalcKey
+              }
+              val fg = when {
+                k == "=" -> SimpleGo.OnGold
+                op -> SimpleGo.Gold
+                else -> SimpleGo.Text
+              }
+              Box(Modifier.weight(1f).height(30.dp).clip(RoundedCornerShape(15.dp)).background(bg), contentAlignment = Alignment.Center) {
+                Text(k, style = sentinelTextStyle(13f, fg, FontWeight.Medium, align = TextAlign.Center), maxLines = 1, softWrap = false)
+              }
+            }
+          }
+        }
+      }
+    }
+    Text(stringResource(MRdesktopMain.strings.sg_set_calc_seen), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f))
   }
 }
 

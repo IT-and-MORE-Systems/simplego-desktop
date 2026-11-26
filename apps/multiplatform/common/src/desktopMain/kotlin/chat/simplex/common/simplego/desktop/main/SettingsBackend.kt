@@ -5,6 +5,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
 import chat.simplex.common.simplego.desktop.DesktopActivationStore
+import chat.simplex.common.simplego.desktop.DesktopDeveloperTools
+import chat.simplex.common.simplego.desktop.DesktopDisguise
 import chat.simplex.common.simplego.desktop.SimpleGoBuild
 import chat.simplex.common.simplego.desktop.TorSocksCheck
 import chat.simplex.common.views.database.deleteChatAsync
@@ -15,7 +17,6 @@ import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.TerminalView
 import chat.simplex.common.views.chatlist.ServersSummaryView
 import chat.simplex.common.views.chatlist.showAddressView
-import chat.simplex.common.views.database.DatabaseEncryptionView
 import chat.simplex.common.views.usersettings.HiddenProfileView
 import chat.simplex.common.views.usersettings.MarkdownHelpView
 import chat.simplex.common.views.usersettings.UserProfilesView
@@ -127,6 +128,9 @@ internal object DesktopSettings {
     val visible = users.count { !it.user.hidden }
     val address = chatModel.userAddress.value
     val prefs = user?.fullPreferences
+    // the code's date and digits are sealed under K; read again when the code or the switch changed
+    val revision = DesktopDisguise.revision
+    val code = remember(revision, DesktopDisguise.enabled) { if (DesktopDisguise.enabled) DesktopDisguise.info() else null }
     return SettingsFacts(
       name = user?.displayName ?: "",
       image = user?.image,
@@ -176,7 +180,18 @@ internal object DesktopSettings {
         ?: res(MRdesktopMain.strings.sg_set_activated_unknown),
       support = support?.let { supportName(it) },
       running = chatModel.chatRunning.value != false,
+      disguise = DesktopDisguise.enabled,
+      codeSetOn = code?.let { codeDate(it.setAt) },
+      codeDigits = code?.let { it.first to it.second },
+      devToolsSwitchable = DesktopDeveloperTools.switchable,
     )
+  }
+
+  /** The day a code was set: "25 Nov 2026", in German "25.11.2026", as the design file writes it. */
+  private fun codeDate(seconds: Long): String {
+    val d = Instant.fromEpochSeconds(seconds).toLocalDateTime(TimeZone.currentSystemDefault()).toJavaLocalDateTime()
+    val german = Locale.getDefault().language == "de"
+    return d.format(DateTimeFormatter.ofPattern(if (german) "dd.MM.yyyy" else "d MMM yyyy", if (german) Locale.GERMAN else Locale.ENGLISH))
   }
 
   @Composable
@@ -703,15 +718,15 @@ internal fun rememberSettingsActions(state: MainState): SettingsActions {
         }
       }
       override fun startChat() = DesktopSettings.startChat()
-      // upstream's passphrase screen: set your own; kept on this laptop or asked for at every start
-      override fun openPassphrase() {
-        ModalManager.start.showModal(cardScreen = true) { DatabaseEncryptionView(chatModel, false) }
-      }
       override fun openFormatting() {
         ModalManager.start.showModal { MarkdownHelpView() }
       }
+      // the chat console only while the developer tools are on (Briefing Desktop 17, section 6)
       override fun openConsole() {
-        ModalManager.start.showModalCloseable { TerminalView(false) }
+        if (DesktopDeveloperTools.switchable && ChatController.appPrefs.developerTools.get()) ModalManager.start.showModalCloseable { TerminalView(false) }
+      }
+      override fun openCode(mode: CodeSceneMode) {
+        state.codeScene = mode
       }
     }
   }

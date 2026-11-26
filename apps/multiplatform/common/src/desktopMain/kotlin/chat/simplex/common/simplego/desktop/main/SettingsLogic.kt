@@ -18,9 +18,13 @@ import kotlin.math.abs
  * SimpleGo: the desktop settings (Briefing Desktop 15, settings-desktop-v3.dc.html). Not upstream's
  * settings screen: the sidebar shows the categories, the pane a dashboard and every setting of the
  * chosen one in two columns of cards. This file is the model: which dashboard, cards and rows each
- * category has and what each row reads and writes. The calculator category comes with B16.
+ * category has and what each row reads and writes. The eighth category, the calculator, came with
+ * Briefing Desktop 17.
  */
-enum class SettingsCategory { PROFILE, CHATS, CONNECTION, PRIVACY, APPEARANCE, DATA, ABOUT }
+enum class SettingsCategory { PROFILE, CHATS, CONNECTION, PRIVACY, CALCULATOR, APPEARANCE, DATA, ABOUT }
+
+/** What the code's scene beside the settings list does: change the code, switch the disguise on, or off. */
+enum class CodeSceneMode { CHANGE, ENABLE, DISABLE }
 
 /** The category shown when the settings open: the last one of this run of the app, Profile at first. */
 object SettingsSession {
@@ -34,7 +38,7 @@ object SettingsLayout {
   const val CATEGORIES_TOP = 76f
   const val CATEGORY_HEIGHT = 48f
   const val CATEGORY_GAP = 2f
-  /** With the calculator of B16 the sidebar has eight categories; until then seven. */
+  /** The sidebar's eight categories, the calculator's included. */
   const val CATEGORIES_WITH_CALCULATOR = 8
   /** The wordmark (28), the version line (16), the DE / EN switch (10 + 36), 6 apart. */
   const val FOOTER_HEIGHT = 102f
@@ -88,6 +92,7 @@ enum class SettingsRowId {
   LANGUAGE, TEXT_SIZE, ZOOM, CORNERS, COLOURS, REACTION_FX, VAULT_FX, TRAY, PREVIEW,
   EXPORT, IMPORT, STORAGE, DELETE_FILES, DB_ENCRYPTION, PASSPHRASE, TTL, RUNNING, ENCRYPT_FILES, DELETE_ALL,
   HOW_TO, FORMATTING, HELP_SUPPORT, ACTIVATED, UPDATES, CORE, SOURCE, DEV_TOOLS, CONSOLE, DB_UPGRADES,
+  DISGUISE, CALC_CODE, WINDOW_TITLE, CALC_LOCK, WRONG_CODE, CALC_PREVIEW, CALC_STEP,
 }
 
 /** The gold dot of a status value, or the warning dot. */
@@ -132,6 +137,16 @@ sealed class SettingsRow {
 
   class Preview(val scale: Float) : SettingsRow() {
     override val id = SettingsRowId.PREVIEW
+  }
+
+  /** "What others see when SimpleGo starts": the small calculator of the design file. */
+  object CalcPreview : SettingsRow() {
+    override val id = SettingsRowId.CALC_PREVIEW
+  }
+
+  /** A numbered step of "How it works". */
+  class Step(val n: Int, val label: SText, val sub: SText) : SettingsRow() {
+    override val id = SettingsRowId.CALC_STEP
   }
 }
 
@@ -256,6 +271,13 @@ data class SettingsFacts(
   /** The support contact's name; null without a support contact. */
   val support: String? = null,
   val running: Boolean = true,
+  /** The calculator disguise is on (a code wrap exists). */
+  val disguise: Boolean = true,
+  /** When the code was set, as shown ("25 Nov 2026"), and the digits of its two numbers; null without a code. */
+  val codeSetOn: String? = null,
+  val codeDigits: Pair<Int, Int>? = null,
+  /** Whether the developer tools can be switched: only in a test build until the admin tool can fix them. */
+  val devToolsSwitchable: Boolean = true,
 )
 
 /** The confirmation sheets and the sheets with a form of the settings. */
@@ -286,9 +308,10 @@ interface SettingsActions {
   /** A shorter time asks first (upstream deletes the older messages at once). */
   fun setTtl(ttl: ChatItemTTL) {}
   fun startChat() {}
-  fun openPassphrase() {}
   fun openFormatting() {}
   fun openConsole() {}
+  /** The code's scene beside the settings list (Calculator). */
+  fun openCode(mode: CodeSceneMode) {}
 }
 
 object SettingsRows {
@@ -358,6 +381,7 @@ object SettingsRows {
     SettingsCategory.PROFILE -> f.name.takeIf { it.isNotBlank() }?.let(::raw)
     SettingsCategory.CONNECTION -> if (f.networkMode == null) null else res(if (f.viaTor) MRdesktopMain.strings.sg_set_v_tor else MRdesktopMain.strings.sg_set_v_direct)
     SettingsCategory.APPEARANCE -> res(MRdesktopMain.strings.sg_set_v_dark)
+    SettingsCategory.CALCULATOR -> if (f.disguise) res(MRdesktopMain.strings.sg_set_v_on) else null
     else -> null
   }
 
@@ -366,6 +390,7 @@ object SettingsRows {
     SettingsCategory.CHATS -> MRdesktopMain.strings.sg_set_c_chats
     SettingsCategory.CONNECTION -> MRdesktopMain.strings.sg_set_c_connection
     SettingsCategory.PRIVACY -> MRdesktopMain.strings.sg_set_c_privacy
+    SettingsCategory.CALCULATOR -> MRdesktopMain.strings.sg_set_c_calc
     SettingsCategory.APPEARANCE -> MRdesktopMain.strings.sg_set_c_appearance
     SettingsCategory.DATA -> MRdesktopMain.strings.sg_set_c_data
     SettingsCategory.ABOUT -> MRdesktopMain.strings.sg_set_c_about
@@ -376,6 +401,7 @@ object SettingsRows {
     SettingsCategory.CHATS -> chats(p, f, a)
     SettingsCategory.CONNECTION -> connection(p, f, a)
     SettingsCategory.PRIVACY -> privacy(p, f, a)
+    SettingsCategory.CALCULATOR -> calculator(f, a)
     SettingsCategory.APPEARANCE -> appearance(p, f, a)
     SettingsCategory.DATA -> data(f, a)
     SettingsCategory.ABOUT -> about(p, f, a)
@@ -590,8 +616,8 @@ object SettingsRows {
       add(p.askRelays.get())
       add(p.sessionMode.get() == TransportSessionMode.Entity)
       add(p.sanitizeLinks.get())
-      add(p.lockAfter.get() > 0)
-      if (f.lidLock) add(p.lockOnLid.get())
+      add(f.disguise && p.lockAfter.get() > 0)
+      if (f.lidLock) add(f.disguise && p.lockOnLid.get())
       add(previewIndex(p.notificationPreview.get()) != 0)
     }
     return list.count { it } to list.size
@@ -600,12 +626,16 @@ object SettingsRows {
   private fun privacy(p: SettingsPrefs, f: SettingsFacts, a: SettingsActions): SettingsPageModel {
     val lockOptions = listOf(res(S.sg_set_m5), res(S.sg_set_m15), res(S.sg_set_h1), res(S.sg_set_never))
     val previewOptions = listOf(res(S.sg_set_n_full), res(S.sg_set_n_name), res(S.sg_set_n_none))
+    // the lock shows the calculator: with the disguise off nothing locks, so the rows wait for it
+    val needs = res(S.sg_set_lock_needs_calc)
     val lock = buildList {
-      add(SettingsRow.Choice(SettingsRowId.LOCK_AFTER, res(S.sg_set_lock_after), res(S.sg_set_lock_sub), lockOptions, lockIndex(p.lockAfter.get()), locked = false) {
+      add(SettingsRow.Choice(SettingsRowId.LOCK_AFTER, res(S.sg_set_lock_after), if (f.disguise) res(S.sg_set_lock_sub) else needs, lockOptions, lockIndex(p.lockAfter.get()), locked = !f.disguise) {
         p.lockAfter.set(LOCK_MINUTES[it])
       })
-      if (f.lidLock) add(toggle(SettingsRowId.LOCK_LID, S.sg_set_lock_lid, S.sg_set_lock_lid_sub, p.lockOnLid))
-      add(SettingsRow.Value(SettingsRowId.LOCK_GO, res(S.sg_set_lock_go), res(S.sg_set_lock_go_sub), res(S.sg_set_always), muted = true))
+      if (f.lidLock) {
+        add(SettingsRow.Toggle(SettingsRowId.LOCK_LID, res(S.sg_set_lock_lid), if (f.disguise) res(S.sg_set_lock_lid_sub) else needs, p.lockOnLid.get(), enabled = f.disguise) { p.lockOnLid.set(it) })
+      }
+      add(SettingsRow.Value(SettingsRowId.LOCK_GO, res(S.sg_set_lock_go), if (f.disguise) res(S.sg_set_lock_go_sub) else needs, if (f.disguise) res(S.sg_set_always) else res(S.sg_set_off), muted = true))
     }
     val (on, of) = protections(p, f)
     return SettingsPageModel(
@@ -633,6 +663,58 @@ object SettingsRows {
           toggle(SettingsRowId.AUTO_IMAGES, S.sg_set_auto_img, S.sg_set_auto_img_sub, p.acceptImages),
           toggle(SettingsRowId.DRAFTS, S.sg_set_drafts, S.sg_set_drafts_sub, p.saveDraft),
           toggle(SettingsRowId.LAST_MESSAGES, S.sg_set_last_msg, S.sg_set_last_msg_sub, p.showChatPreviews),
+        )),
+      ),
+    )
+  }
+
+  // Calculator
+
+  /** The strength of a code by its digits, as the settings write it ("strong"). */
+  fun strengthText(digits: Pair<Int, Int>): SText = res(
+    when {
+      minOf(digits.first, digits.second) >= 6 -> S.sg_set_str_strong
+      minOf(digits.first, digits.second) >= 4 -> S.sg_set_str_medium
+      else -> S.sg_set_str_weak
+    }
+  )
+
+  private fun calculator(f: SettingsFacts, a: SettingsActions): SettingsPageModel {
+    val digits = f.codeDigits
+    val set = if (f.disguise && f.codeSetOn != null && digits != null) Pair(raw(f.codeSetOn), strengthText(digits)) else null
+    val title = res(S.sg_calc_title)
+    return SettingsPageModel(
+      hero = SettingsHero.Plain(
+        HeroMark.ICON, res(if (f.disguise) S.sg_set_h_calc else S.sg_set_start_calc),
+        if (set != null) res(S.sg_set_h_calc_sub, set.first, set.second) else if (!f.disguise) res(S.sg_set_h_calc_off_sub) else null,
+        listOf(
+          HeroStat(if (f.disguise && digits != null) res(S.sg_set_digits, digits.first, digits.second) else raw("-"), res(S.sg_set_hs_digits), gold = f.disguise && digits != null),
+          HeroStat(if (f.disguise) title else raw("SimpleGo"), res(S.sg_set_hs_title)),
+        )
+      ),
+      left = listOf(
+        SettingsCard(res(S.sg_set_k_disguise), listOf(
+          SettingsRow.Toggle(SettingsRowId.DISGUISE, res(S.sg_set_start_calc), res(S.sg_set_start_calc_sub), f.disguise) { on ->
+            a.openCode(if (on) CodeSceneMode.ENABLE else CodeSceneMode.DISABLE)
+          },
+          SettingsRow.Button(
+            SettingsRowId.CALC_CODE, res(S.sg_set_code),
+            if (set != null) res(S.sg_set_code_sub, set.first, set.second) else res(S.sg_set_code_off),
+            res(S.sg_set_change_code), danger = false, enabled = f.disguise
+          ) { a.openCode(CodeSceneMode.CHANGE) },
+          SettingsRow.Value(SettingsRowId.WINDOW_TITLE, res(S.sg_set_win_title), res(S.sg_set_win_title_sub), if (f.disguise) title else raw("SimpleGo")),
+          SettingsRow.Value(SettingsRowId.CALC_LOCK, res(S.sg_set_lock_go), res(S.sg_set_lock_go_sub), res(if (f.disguise) S.sg_set_always else S.sg_set_off), muted = true),
+        )),
+        SettingsCard(res(S.sg_set_k_wrong), listOf(
+          SettingsRow.Value(SettingsRowId.WRONG_CODE, res(S.sg_set_wrong), res(S.sg_set_wrong_sub), res(S.sg_set_wrong_v), muted = true),
+        )),
+      ),
+      right = listOf(
+        SettingsCard(res(S.sg_set_k_how), listOf(
+          SettingsRow.CalcPreview,
+          SettingsRow.Step(1, res(S.sg_set_s1), res(S.sg_set_s1b)),
+          SettingsRow.Step(2, res(S.sg_set_s2), res(S.sg_set_s2b)),
+          SettingsRow.Step(3, res(S.sg_set_s3), res(S.sg_set_s3b)),
         )),
       ),
     )
@@ -709,11 +791,12 @@ object SettingsRows {
         )
       ),
       left = listOf(
-        // what works today (B17 brings the assistant): the export and the import of upstream
+        // what works today: upstream's import; the export comes with the backup assistant (B18), which
+        // protects the backup with the recovery key instead of a second passphrase
         SettingsCard(res(S.sg_set_k_backup), listOf(
           SettingsRow.Button(
-            SettingsRowId.EXPORT, res(S.sg_set_export), res(if (f.exportAllowed) S.sg_set_export_sub else S.sg_set_export_sub_key), res(S.sg_set_export_btn),
-            danger = false, enabled = f.exportAllowed
+            SettingsRowId.EXPORT, res(S.sg_set_export), res(S.sg_set_export_sub_assistant), res(S.sg_set_export_btn),
+            danger = false, enabled = false
           ) { a.export() },
           SettingsRow.Button(SettingsRowId.IMPORT, res(S.sg_set_import), res(S.sg_set_import_sub), res(S.sg_set_import_btn), danger = false, enabled = true) { a.confirm(SettingsSheet.IMPORT) },
         )),
@@ -725,7 +808,6 @@ object SettingsRows {
       right = listOf(
         SettingsCard(res(S.sg_set_k_database), listOf(
           SettingsRow.Value(SettingsRowId.DB_ENCRYPTION, res(S.sg_set_db_enc), res(if (f.keyStored) S.sg_set_db_enc_sub else S.sg_set_db_enc_sub_entered), res(S.sg_set_encrypted), lock = true),
-          SettingsRow.Button(SettingsRowId.PASSPHRASE, res(S.sg_set_passphrase), res(S.sg_set_passphrase_sub), res(S.sg_set_change), danger = false, enabled = true) { a.openPassphrase() },
           SettingsRow.Choice(SettingsRowId.TTL, res(S.sg_set_ttl), res(S.sg_set_ttl_sub), ttlOptions, ttlIndex(f.ttl), locked = !f.running) { a.setTtl(TTLS[it]) },
           SettingsRow.Toggle(SettingsRowId.RUNNING, res(S.sg_set_running_chat), res(S.sg_set_running_chat_sub), f.running) { on ->
             if (on) a.startChat() else a.confirm(SettingsSheet.STOP_CHAT)
@@ -764,8 +846,12 @@ object SettingsRows {
       ),
       right = listOf(
         SettingsCard(res(S.sg_set_k_developer), buildList {
-          add(toggle(SettingsRowId.DEV_TOOLS, S.sg_set_dev_tools, S.sg_set_dev_tools_sub, p.developerTools))
-          if (dev) {
+          if (f.devToolsSwitchable) {
+            add(toggle(SettingsRowId.DEV_TOOLS, S.sg_set_dev_tools, S.sg_set_dev_tools_sub, p.developerTools))
+          } else {
+            add(SettingsRow.Value(SettingsRowId.DEV_TOOLS, res(S.sg_set_dev_tools), res(S.sg_set_by_admin), res(S.sg_set_off), lock = true))
+          }
+          if (dev && f.devToolsSwitchable) {
             add(SettingsRow.Button(SettingsRowId.CONSOLE, res(S.sg_set_console), res(S.sg_set_console_sub), res(S.sg_set_open), danger = false, enabled = f.running) { a.openConsole() })
             add(toggle(SettingsRowId.DB_UPGRADES, S.sg_set_db_upgrades, S.sg_set_db_upgrades_sub, p.confirmDBUpgrades))
           }
