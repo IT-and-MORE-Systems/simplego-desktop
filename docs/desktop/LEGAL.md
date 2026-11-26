@@ -52,6 +52,7 @@ Apache-2.0 is compatible with GPL-3.0 and AGPL-3.0, but not with GPL-2.0-only: n
 | NanoHTTPD | BSD-3-Clause | https://github.com/NanoHttpd/nanohttpd | submodule `apps/multiplatform/external/nanohttpd/upstream` |
 | Inter 3.019 | OFL-1.1 | https://github.com/rsms/inter | font, licence in the app's `licenses/` |
 | Space Grotesk 2.000 | OFL-1.1 | https://github.com/floriankarsten/space-grotesk | font, licence in the app's `licenses/` |
+| Calculator launcher icon (`ic_launcher_calculator.png`, 192 x 192) | Apache-2.0 | https://android.googlesource.com/platform/packages/apps/ExactCalculator (Android Open Source Project) | the phone calculator module's icon (`apps/multiplatform/calculator/src/main/res/mipmap-xxxhdpi`), copied unchanged to `common/src/desktopMain/resources/simplego/calculator.png`: the window, tray and menu icon while the calculator disguise is on |
 
 ## 4. Java and Kotlin libraries
 

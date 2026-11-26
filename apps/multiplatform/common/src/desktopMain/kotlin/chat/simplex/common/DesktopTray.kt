@@ -14,6 +14,8 @@ import chat.simplex.common.model.CloseBehavior
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.platform.Log
 import chat.simplex.common.platform.TAG
+import chat.simplex.common.simplego.desktop.DesktopDisguise
+import chat.simplex.common.simplego.desktop.simpleGoWindowIcon
 import chat.simplex.common.views.helpers.AlertManager
 import chat.simplex.common.views.helpers.generalGetString
 import chat.simplex.res.*
@@ -58,6 +60,20 @@ fun ApplicationScope.SimplexTray() {
         if (!it.user.showNtfs && !it.user.activeUser) 0 else it.unreadCount
       }
     }
+  }
+  // SimpleGo: while the disguise is on the tray is the calculator's, with no unread count (Briefing Desktop 17)
+  if (DesktopDisguise.enabled) {
+    Tray(
+      icon = simpleGoWindowIcon(),
+      tooltip = stringResource(MRdesktopMain.strings.sg_calc_title),
+      onAction = ::showWindow,
+      menu = {
+        Item(stringResource(MRdesktopMain.strings.sg_calc_tray_show), onClick = ::showWindow)
+        Separator()
+        Item(stringResource(MRdesktopMain.strings.sg_calc_tray_quit), onClick = { exitApplication() })
+      }
+    )
+    return
   }
   // the mark carries its own black disc, so light and dark panels use the same icon
   val iconRes = if (unread > 0) MRdesktopMain.images.simplego_mark_small_dot else MRdesktopMain.images.simplego_mark_small

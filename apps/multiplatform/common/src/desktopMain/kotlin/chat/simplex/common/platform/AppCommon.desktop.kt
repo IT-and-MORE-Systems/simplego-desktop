@@ -2,7 +2,11 @@ package chat.simplex.common.platform
 
 import chat.simplex.common.model.*
 import chat.simplex.common.simplexWindowState
+import chat.simplex.common.simplego.desktop.DesktopDeveloperTools
+import chat.simplex.common.simplego.desktop.DesktopDisguise
+import chat.simplex.common.simplego.desktop.DesktopDisguiseSettings
 import chat.simplex.common.simplego.desktop.DesktopFirstStart
+import chat.simplex.common.simplego.desktop.DesktopLegacyData
 import chat.simplex.common.ui.theme.DefaultTheme
 import chat.simplex.common.views.database.deleteOldChatArchive
 import chat.simplex.common.views.helpers.*
@@ -26,16 +30,32 @@ fun initApp() {
     override fun hasNotificationsForChat(chatId: String): Boolean = chat.simplex.common.model.NtfManager.hasNotificationsForChat(chatId)
     override fun cancelNotificationsForChat(chatId: String) = chat.simplex.common.model.NtfManager.cancelNotificationsForChat(chatId)
     override fun cancelNotificationsForUser(userId: Long) = chat.simplex.common.model.NtfManager.cancelNotificationsForUser(userId)
-    override fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String?, actions: List<Pair<NotificationAction, () -> Unit>>) = chat.simplex.common.model.NtfManager.displayNotification(user, chatId, displayName, msgText, image, actions)
+    // SimpleGo: while the calculator shows, no notification at all, not even a neutral one (Briefing Desktop 17)
+    override fun displayNotification(user: UserLike, chatId: String, displayName: String, msgText: String, image: String?, actions: List<Pair<NotificationAction, () -> Unit>>) {
+      if (DesktopDisguise.notificationsAllowed()) chat.simplex.common.model.NtfManager.displayNotification(user, chatId, displayName, msgText, image, actions)
+    }
     override fun androidCreateNtfChannelsMaybeShowAlert() {}
     override fun cancelAllNotifications() = chat.simplex.common.model.NtfManager.cancelAllNotifications()
-    override fun showMessage(title: String, text: String) = chat.simplex.common.model.NtfManager.showMessage(title, text)
+    override fun showMessage(title: String, text: String) {
+      if (DesktopDisguise.notificationsAllowed()) chat.simplex.common.model.NtfManager.showMessage(title, text)
+    }
   }
   applyAppLocale()
   leaveLinkAMobileStage()
   resetDeveloperPreferences()
   startDarkByDefault()
   deleteOldChatArchive()
+  // SimpleGo: the developer tools are fixed off in a release build (Briefing Desktop 17, section 6)
+  DesktopDeveloperTools.applyAtStart()
+  // SimpleGo: the data key decides what starts (Briefing Desktop 17). With a calculator code nothing of the
+  // messenger runs until the code was typed once: no chat core, no network, no notification.
+  DesktopDisguise.prepare(DesktopDisguiseSettings, DesktopLegacyData, ::startMessenger)
+  // LALAL
+  //testCrypto()
+}
+
+/** The messenger: the activation, the main window and the chat core, once the data key is open. */
+private fun startMessenger() {
   // SimpleGo: the activation decides the first start and is applied at every start of the chat
   DesktopFirstStart.install()
   // SimpleGo: the main window after the activation (Briefing Desktop 11)
@@ -43,8 +63,6 @@ fun initApp() {
   if (DatabaseUtils.ksSelfDestructPassword.get() == null) {
     DesktopFirstStart.initChatController()
   }
-  // LALAL
-  //testCrypto()
 }
 
 //fun discoverVlcLibs(path: String) {

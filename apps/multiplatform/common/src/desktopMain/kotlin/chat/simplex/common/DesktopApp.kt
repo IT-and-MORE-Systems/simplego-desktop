@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
 import chat.simplex.common.model.*
 import chat.simplex.common.platform.*
+import chat.simplex.common.simplego.desktop.SimpleGoGate
+import chat.simplex.common.simplego.desktop.simpleGoWindowIcon
+import chat.simplex.common.simplego.desktop.simpleGoWindowTitle
 import chat.simplex.common.ui.theme.SimpleXTheme
 import chat.simplex.common.views.helpers.*
 import chat.simplex.res.*
@@ -121,16 +124,18 @@ private fun ApplicationScope.AppWindow(closedByError: MutableState<Boolean>) {
   simplexWindowState.windowState = windowState
   // Reload all strings in all @Composable's after language change at runtime
   if (remember { ChatController.appPrefs.appLanguage.state }.value != "") {
-    Window(state = windowState, visible = simplexWindowState.windowVisible.value, icon = painterResource(MRdesktopMain.images.simplego_mark_small), onCloseRequest = { handleCloseRequest(closedByError) }, onKeyEvent = {
+    // SimpleGo: "Calculator" and the calculator's icon while the disguise is on (Briefing Desktop 17)
+    Window(state = windowState, visible = simplexWindowState.windowVisible.value, icon = simpleGoWindowIcon(), onCloseRequest = { handleCloseRequest(closedByError) }, onKeyEvent = {
       if (it.key == Key.Escape && it.type == KeyEventType.KeyUp) {
         simplexWindowState.backstack.lastOrNull()?.invoke() != null
       } else {
         false
       }
-    }, title = "SimpleGo") {
+    }, title = simpleGoWindowTitle()) {
 //      val hardwareAccelerationDisabled = remember { listOf(GraphicsApi.SOFTWARE_FAST, GraphicsApi.SOFTWARE_COMPAT, GraphicsApi.UNKNOWN).contains(window.renderApi) }
       simplexWindowState.window = window
-      AppScreen()
+      // SimpleGo: before the first unlock only the calculator; the messenger's screens are not composed
+      SimpleGoGate { AppScreen() }
       if (simplexWindowState.openDialog.isAwaiting) {
         FileDialogChooser(
           title = "SimpleGo",

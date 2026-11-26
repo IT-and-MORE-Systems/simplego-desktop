@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import chat.simplex.common.model.SharedPreference
 import chat.simplex.common.platform.BackHandler
 import chat.simplex.common.platform.chatModel
+import chat.simplex.common.simplego.desktop.DesktopDisguise
 import chat.simplex.common.ui.theme.SimpleGo
 import chat.simplex.common.views.chatlist.GoAction
 import chat.simplex.common.views.chatlist.SimpleGoMainWindow
@@ -73,7 +74,6 @@ internal class MainState(collapsed: Boolean) {
   var filter by mutableStateOf(SidebarFilter.ALL)
   var menu by mutableStateOf(false)
   var board by mutableStateOf(MainBoard.NONE)
-  var calculator by mutableStateOf(false)
   var tray by mutableStateOf(false)
   var picker by mutableStateOf<Long?>(null)
   /** The GO button is dragged: the chevrons hide. */
@@ -95,6 +95,8 @@ internal class MainState(collapsed: Boolean) {
   var settings by mutableStateOf(false)
   var settingsCategory by mutableStateOf(SettingsSession.category)
   var settingsSheet by mutableStateOf<SettingsSheet?>(null)
+  /** The code's scene of Settings > Calculator (change, switch on, switch off), beside the list. */
+  var codeScene by mutableStateOf<CodeSceneMode?>(null)
   var settingsBusy by mutableStateOf(false)
   /** The shorter time of "Delete messages after" that waits for its sheet. */
   var settingsPendingTtl by mutableStateOf<chat.simplex.common.model.ChatItemTTL?>(null)
@@ -122,6 +124,7 @@ internal class MainState(collapsed: Boolean) {
 
   fun leaveSettings() {
     settings = false
+    codeScene = null
     if (settingsSheet != SettingsSheet.RESTART) settingsSheet = null
   }
 
@@ -149,12 +152,16 @@ internal class MainState(collapsed: Boolean) {
     goVault(VaultView.folder(id))
   }
 
-  /** The calculator shows, as after a double click on GO. */
+  /**
+   * The calculator shows over the running messenger, as after a double click on GO (Briefing Desktop
+   * 17): only while the disguise is on; with it off nothing locks.
+   */
   fun lock() {
+    if (!DesktopDisguise.enabled) return
     menu = false
     board = MainBoard.NONE
     picker = null
-    calculator = true
+    DesktopDisguise.lockView()
   }
 
   fun toggleSidebar() {
@@ -181,9 +188,14 @@ internal class MainState(collapsed: Boolean) {
       linkAsk = null
       return
     }
+    // the code's scene of the calculator settings closes first
+    if (codeScene != null) {
+      codeScene = null
+      return
+    }
     // the sheet after a deletion or an import only closes with its button
     val sheet = settingsSheet != null && settingsSheet != SettingsSheet.RESTART
-    when (MainEsc.target(picker != null, calculator, board, menu, tray, vaultSheet != null, vaultNote != null, settings, sheet)) {
+    when (MainEsc.target(picker != null, DesktopDisguise.viewLocked, board, menu, tray, vaultSheet != null, vaultNote != null, settings, sheet)) {
       EscTarget.PICKER -> picker = null
       EscTarget.VAULT_SHEET -> vaultSheet = null
       EscTarget.VAULT_NOTE -> vaultNote = null
@@ -211,8 +223,8 @@ internal class MainState(collapsed: Boolean) {
 fun MainWindow() {
   val state = remember { MainState(DesktopMainWindow.settings.sidebarCollapsed) }
   // Esc: the window's back stack (BackHandler); a closed state takes no Esc
-  val escapable = state.picker != null || state.linkAsk != null ||
-    (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null || state.settings))
+  val escapable = state.picker != null || state.linkAsk != null || state.codeScene != null ||
+    (!DesktopDisguise.viewLocked && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null || state.settings))
   BackHandler(enabled = escapable) { state.escape() }
   // An upstream screen opened from the menu covers the pane: the menu closes below it, as on the phone
   LaunchedEffect(Unit) {
@@ -232,7 +244,7 @@ fun MainWindow() {
   LaunchedEffect(Unit) {
     while (true) {
       delay(5_000)
-      if (!state.calculator && InactivityLock.due(state.lastActivity, System.currentTimeMillis(), DesktopSettings.prefs.lockAfter.get())) state.lock()
+      if (DesktopDisguise.messengerVisible && InactivityLock.due(state.lastActivity, System.currentTimeMillis(), DesktopSettings.prefs.lockAfter.get())) state.lock()
     }
   }
   BoxWithConstraints(
@@ -248,19 +260,12 @@ fun MainWindow() {
       }
   ) {
     val sidebarWidth by animateFloatAsState(MainLayout.sidebarWidth(state.collapsed), MainSprings.side(), label = "sidebar")
-    val calc by animateFloatAsState(if (state.calculator) 1f else 0f, tween(220, easing = CubicBezierEasing(.4f, 0f, .2f, 1f)), label = "calc")
     // A change of the language (DE / EN) draws the window anew: a part whose inputs did not change
     // would otherwise be skipped and keep its texts in the old language
     val language = remember { chat.simplex.common.model.ChatController.appPrefs.appLanguage.state }.value
     key(language) {
-    Box(
-      Modifier.fillMaxSize().graphicsLayer {
-        val s = 1f - 0.14f * calc
-        scaleX = s
-        scaleY = s
-        alpha = 1f - calc
-      }
-    ) {
+    // the calculator over the window and its transition are the gate's (SimpleGoGate)
+    Box(Modifier.fillMaxSize()) {
       // The conversation pane, with the boards over it
       Box(Modifier.padding(start = sidebarWidth.dp).fillMaxSize().clipToBounds()) {
         ConversationPane(state, sidebarWidth)
@@ -279,12 +284,12 @@ fun MainWindow() {
       GoDock(state, sidebarWidth)
     }
     }
-    if (calc > 0f) CalculatorScreen(calc) {
-      state.calculator = false
-      state.lastActivity = System.currentTimeMillis()
-    }
   }
   ModalManager.fullscreen.showInView()
+  // after an unlock the inactivity counts from the unlock
+  LaunchedEffect(Unit) {
+    snapshotFlow { DesktopDisguise.viewLocked }.collect { if (!it) state.lastActivity = System.currentTimeMillis() }
+  }
   // the open chat closes the boards
   LaunchedEffect(Unit) {
     snapshotFlow { chatModel.chatId.value }.collect { if (it != null) state.picker = null }

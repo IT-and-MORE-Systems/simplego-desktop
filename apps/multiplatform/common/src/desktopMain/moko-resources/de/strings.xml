@@ -5,11 +5,11 @@
     <string name="sg_act_lock">Von Ihrem Administrator festgelegt</string>
     <string name="sg_act_wb">Willkommen bei</string>
     <string name="sg_act_w2">Halten Sie Ihre Datei\nund Ihre Karte bereit.</string>
-    <string name="sg_act_w0">In drei Schritten bereit</string>
+    <string name="sg_act_w0">In vier Schritten bereit</string>
     <string name="sg_act_wa">Ihre Aktivierungsdatei</string>
     <string name="sg_act_wc">Der Code von Ihrer Karte</string>
     <string name="sg_act_wn">Ihr Name für Ihre Kontakte</string>
-    <string name="sg_act_st">Schritt %d von 4</string>
+    <string name="sg_act_st">Schritt %d von 5</string>
     <string name="sg_act_f1">Ihre Aktivierungsdatei</string>
     <string name="sg_act_f2">Ziehen Sie die Datei hierher oder wählen Sie sie aus.</string>
     <string name="sg_act_f3">Datei hierher ziehen</string>
@@ -567,4 +567,94 @@
     <string name="sg_set_db_upgrades_sub">Fragt, bevor eine neue Version die Datenbank ändert.</string>
     <string name="sg_main_link_ask_title">Diesen Link öffnen?</string>
     <string name="sg_main_link_ask_text">Er öffnet sich in Ihrem Browser. Ein Link kann seinem Server verraten, dass Sie ihn geöffnet haben.</string>
+    <!-- SimpleGo: the calculator disguise and the data key (Briefing Desktop 17, calculator-desktop-v2, activation-desktop-v4, settings-desktop-v3) -->
+    <string name="sg_calc_title">Rechner</string>
+    <string name="sg_calc_history">VERLAUF</string>
+    <string name="sg_calc_clear">Leeren</string>
+    <string name="sg_calc_memory">Speicher</string>
+    <string name="sg_calc_functions">FUNKTIONEN</string>
+    <string name="sg_calc_tray_show">Rechner anzeigen</string>
+    <string name="sg_calc_tray_quit">Rechner beenden</string>
+    <string name="sg_calc_step">SCHRITT %1$d VON %2$d</string>
+    <string name="sg_calc_current">Jetziger Code</string>
+    <string name="sg_calc_new">Neuer Code</string>
+    <string name="sg_calc_confirm">Code bestätigen</string>
+    <string name="sg_calc_h_current">Tippen Sie Ihren jetzigen Code und dann =</string>
+    <string name="sg_calc_h_new_first">Tippen Sie Ihre Rechnung und dann =</string>
+    <string name="sg_calc_h_new">Tippen Sie Ihre neue Rechnung und dann =</string>
+    <string name="sg_calc_h_confirm_first">Dieselbe Rechnung noch einmal und dann =\nIhr Code wird nicht angezeigt.</string>
+    <string name="sg_calc_h_confirm">Dieselbe Rechnung noch einmal und dann =\nIhr neuer Code wird nicht angezeigt.</string>
+    <string name="sg_calc_invalid">Bitte eine Rechnung: Zahl, Zeichen, Zahl.</string>
+    <string name="sg_calc_wrong">Das ist nicht Ihr jetziger Code.\nBitte noch einmal.</string>
+    <string name="sg_calc_same">Das ist Ihr jetziger Code.\nBitte wählen Sie einen neuen.</string>
+    <string name="sg_calc_mismatch">Die Codes stimmen nicht überein.\nBitte noch einmal.</string>
+    <string name="sg_calc_failed">Der Code konnte nicht gespeichert werden.\nBitte noch einmal.</string>
+    <string name="sg_calc_set">Festgelegt</string>
+    <string name="sg_calc_ok">Bestätigt</string>
+    <string name="sg_calc_strength">Stärke</string>
+    <string name="sg_calc_weak">Schwach</string>
+    <string name="sg_calc_medium">Mittel</string>
+    <string name="sg_calc_strong">Stark</string>
+    <string name="sg_calc_w_t">Ihr Code ist kurz</string>
+    <string name="sg_calc_w_p">Kurze Codes sind leichter zu erraten.\nAm sichersten sind 6 Ziffern je Zahl.</string>
+    <string name="sg_calc_w_a">Längeren Code wählen</string>
+    <string name="sg_calc_w_b">Trotzdem diesen Code verwenden</string>
+    <string name="sg_calc_cancel">Abbrechen</string>
+    <string name="sg_calc_keyboard">Tastatur: Ziffern, + − * /, Enter für =, Esc bricht ab.</string>
+    <string name="sg_calc_i1">Rechnercode ändern</string>
+    <string name="sg_calc_i2">Zuerst bestätigen Sie Ihren jetzigen Code.\nDann legen Sie einen neuen fest.</string>
+    <string name="sg_calc_r1">Jetzigen Code eingeben</string>
+    <string name="sg_calc_r1b">Im Rechner, dann = drücken.</string>
+    <string name="sg_calc_r2">Neue Rechnung festlegen</string>
+    <string name="sg_calc_r2b">Zahl, Zeichen, Zahl, je 6 Ziffern.</string>
+    <string name="sg_calc_r3">Noch einmal bestätigen</string>
+    <string name="sg_calc_r3b">Dieselbe Rechnung, dann wieder =.</string>
+    <string name="sg_calc_open">Rechner öffnen</string>
+    <string name="sg_calc_done">Fertig</string>
+    <string name="sg_calc_d1">Neuer Code festgelegt</string>
+    <string name="sg_calc_d2">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
+    <string name="sg_act_wr">Ihre geheime Rechnung</string>
+    <string name="sg_act_c1">Ihr Rechnercode</string>
+    <string name="sg_act_c2">SimpleGo startet als Rechner.\nIhre geheime Rechnung und =\nöffnen den Messenger.</string>
+    <string name="sg_act_cr1">Rechnung festlegen</string>
+    <string name="sg_act_cr1b">Zahl, Zeichen, Zahl, je 6 Ziffern.</string>
+    <string name="sg_act_cr2">Noch einmal bestätigen</string>
+    <string name="sg_act_cr2b">Dieselbe Rechnung, dann wieder =.</string>
+    <string name="sg_act_g4">Startet als Rechner</string>
+    <string name="sg_act_pc5">Rechner öffnen</string>
+    <string name="sg_set_c_calc">Rechner</string>
+    <string name="sg_set_h_calc">Startet als Rechner</string>
+    <string name="sg_set_h_calc_sub">Code festgelegt am %1$s · %2$s</string>
+    <string name="sg_set_h_calc_off_sub">Aus: SimpleGo startet direkt in den Messenger.</string>
+    <string name="sg_set_hs_digits">Ziffern</string>
+    <string name="sg_set_hs_title">Fenstertitel</string>
+    <string name="sg_set_digits">%1$d + %2$d</string>
+    <string name="sg_set_k_disguise">RECHNER-TARNUNG</string>
+    <string name="sg_set_start_calc">Als Rechner starten</string>
+    <string name="sg_set_start_calc_sub">Fenster und obere Leiste heißen Rechner.</string>
+    <string name="sg_set_code">Rechnercode</string>
+    <string name="sg_set_code_sub">Festgelegt am %1$s · %2$s</string>
+    <string name="sg_set_code_off">Wird beim Einschalten des Rechners festgelegt.</string>
+    <string name="sg_set_change_code">Code ändern</string>
+    <string name="sg_set_win_title">Fenstertitel im gesperrten Zustand</string>
+    <string name="sg_set_win_title_sub">Auch in der oberen Leiste von SimpleGo OS.</string>
+    <string name="sg_set_k_wrong">FALSCHER CODE</string>
+    <string name="sg_set_wrong">Eine falsche Rechnung</string>
+    <string name="sg_set_wrong_sub">Zeigt nur ihr Ergebnis, wie jeder Rechner.</string>
+    <string name="sg_set_wrong_v">Kein Hinweis</string>
+    <string name="sg_set_k_how">SO FUNKTIONIERT ES</string>
+    <string name="sg_set_calc_seen">Das sehen andere, wenn SimpleGo startet.</string>
+    <string name="sg_set_s1">SimpleGo startet als Rechner</string>
+    <string name="sg_set_s1b">Er rechnet wirklich. Niemand sieht den Messenger.</string>
+    <string name="sg_set_s2">Ihre geheime Rechnung, dann =</string>
+    <string name="sg_set_s2b">Öffnet den Messenger und den Tresor.</string>
+    <string name="sg_set_s3">Doppelklick auf GO</string>
+    <string name="sg_set_s3b">Zeigt sofort wieder den Rechner.</string>
+    <string name="sg_set_str_weak">schwach</string>
+    <string name="sg_set_str_medium">mittel</string>
+    <string name="sg_set_str_strong">stark</string>
+    <string name="sg_set_v_on">An</string>
+    <string name="sg_set_lock_needs_calc">Nur mit eingeschalteter Rechner-Tarnung.</string>
+    <string name="sg_set_export_sub_assistant">Kommt mit dem Sicherungsassistenten.</string>
+    <string name="sg_set_by_admin">Von Ihrem Administrator festgelegt</string>
 </resources>
