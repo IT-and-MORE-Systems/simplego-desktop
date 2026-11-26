@@ -394,6 +394,8 @@ fun BoxScope.CodeKeypad(entry: CodeEntry?, open: Boolean, place: CodeKeypadPlace
     WeakSheet(entry, activation)
   }
   LaunchedEffect(open) { if (open) focus.requestFocus() }
+  // a click on the short-code sheet takes the focus with it when the sheet leaves: the keys come back to the keypad
+  LaunchedEffect(entry.weak) { if (!entry.weak && open) focus.requestFocus() }
 }
 
 private val CODE_KEYBOARD = mapOf(
