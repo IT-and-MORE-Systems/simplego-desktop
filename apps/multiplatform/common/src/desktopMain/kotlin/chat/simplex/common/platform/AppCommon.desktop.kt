@@ -60,11 +60,13 @@ private fun leaveLinkAMobileStage() {
   }
 }
 
-// SENTINEL X: there are no developer tools on the desktop, so developer behaviour from the settings of an earlier
-// SimpleX install would stay on without a switch. Set back to the defaults before the chat controller starts.
+// SENTINEL X: developer behaviour from the settings of an earlier SimpleX install would stay on without a switch.
+// Set back to the defaults before the chat controller starts. SimpleGo's settings (Help and about > Developer,
+// Briefing Desktop 15) have switches for the developer tools and the confirmation of database upgrades: those
+// two keep what the user chose.
 private fun resetDeveloperPreferences() {
   val prefs = ChatController.appPrefs
-  listOf(prefs.developerTools, prefs.showInternalErrors, prefs.showSlowApiCalls, prefs.terminalAlwaysVisible, prefs.confirmDBUpgrades).forEach {
+  listOf(prefs.showInternalErrors, prefs.showSlowApiCalls, prefs.terminalAlwaysVisible).forEach {
     if (it.get()) it.set(false)
   }
   if (prefs.logLevel.get() != LogLevel.WARNING) prefs.logLevel.set(LogLevel.WARNING)
