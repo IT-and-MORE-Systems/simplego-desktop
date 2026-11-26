@@ -13,7 +13,7 @@ characters), never in full.
                                                      the tracked files that differ from upstream's tag
 
 Allowed values and paths: scripts/simplego/secret-guard-allow.txt (committed).
-Names of our own machines, users and servers: .git/info/simplego-guard-local (never committed;
+Names and folders of our own machines, users and servers: .git/info/simplego-guard-local (never committed;
 one literal per line, matched without case). See scripts/simplego/README.md.
 """
 import fnmatch
@@ -72,7 +72,6 @@ CONTENT = [
     ("user-path", re.compile(r"(?<![\w.])/home/([a-z_][a-z0-9_-]{1,31})(?=/|\b)"), 1),
     ("secrets-path", re.compile(r"(?i)(?<![\w-])_secrets\b"), 0),
     ("secrets-path", re.compile(r"(?i)\bsentinelx-provisioning\b"), 0),
-    ("secrets-path", re.compile(r"(?i)\b[A-Z]:[\\/]+Projects[\\/]+SENTINELX\b"), 0),
     ("test-only-key-id", re.compile(r"(?i)\bdbbf11596d8029cbde96c679267d911e\b"), 0),
     ("sentinelx-path", re.compile(r"(?<![\w-])\.sentinelx/"), 0),
 ]

@@ -37,10 +37,10 @@ In the added lines:
 - IPv4 addresses, except 127.x.x.x, 0.0.0.0, 255.x and the documentation ranges 192.0.2.x,
   198.51.100.x and 203.0.113.x;
 - mail addresses and phone numbers (at least 8 digits);
-- user folders (`C:\Users\<name>`, `/home/<name>`), `_secrets`, the provisioning repository and
-  the former projects folder of our machines;
+- user folders (`C:\Users\<name>`, `/home/<name>`), `_secrets` and the provisioning repository;
 - the key id of the TEST ONLY activation key;
-- every name in `.git/info/simplego-guard-local`, without case.
+- every name and folder in `.git/info/simplego-guard-local` (our machines, users, servers and project
+  folders), without case.
 
 Findings are printed with the value masked (at most its first 4 and last 4 characters).
 
