@@ -99,7 +99,6 @@
     <string name="sg_main_sidebar_expand">Seitenleiste ausklappen</string>
     <string name="sg_main_go_description">GO. Klicken: Menü. Nach unten ziehen: Suche. Nach rechts: Link einfügen. Nach links: Einmal-Link erzeugen. Doppelklick: Rechner. Halten: Sicherheitszentrale.</string>
     <string name="sg_main_go_paste">Link einfügen</string>
-    <string name="sg_main_menu_hint">GO nach unten ziehen: Suche\nNach rechts: Link einfügen · Nach links: Einmal-Link\nDoppelklick: Rechner · 2 Sekunden halten: Sicherheitszentrale</string>
     <string name="sg_main_route_laptop">Laptop</string>
     <string name="sg_main_sec_server">Server</string>
     <string name="sg_main_sec_support">Support</string>
@@ -398,4 +397,10 @@
     <string name="sg_vault_placeholder_in">Notiz schreiben in %1$s…</string>
     <string name="sg_vault_add_photo">Foto</string>
     <string name="sg_vault_add_file">Datei</string>
+    <string name="sg_menu_paste">Link einfügen</string>
+    <string name="sg_menu_address">Ihre Adresse</string>
+    <string name="sg_menu_backup">Sicherung</string>
+    <string name="sg_menu_security">Sicherheit</string>
+    <string name="sg_menu_hint">GO nach unten ziehen: Suche
+Nach rechts: Link einfügen · Nach links: Einmal-Link</string>
 </resources>

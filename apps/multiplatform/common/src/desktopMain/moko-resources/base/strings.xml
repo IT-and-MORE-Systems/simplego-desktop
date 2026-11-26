@@ -99,7 +99,6 @@
     <string name="sg_main_sidebar_expand">Expand sidebar</string>
     <string name="sg_main_go_description">GO. Click: menu. Drag down: search. Right: paste a link. Left: create a one-time link. Double click: calculator. Hold: security centre.</string>
     <string name="sg_main_go_paste">Paste link</string>
-    <string name="sg_main_menu_hint">Drag GO down: search\nRight: paste link · Left: one-time link\nDouble click: calculator · Hold 2 seconds: security centre</string>
     <string name="sg_main_route_laptop">Laptop</string>
     <string name="sg_main_sec_server">Server</string>
     <string name="sg_main_sec_support">Support</string>
@@ -398,4 +397,10 @@
     <string name="sg_vault_placeholder_in">Write a note in %1$s…</string>
     <string name="sg_vault_add_photo">Photo</string>
     <string name="sg_vault_add_file">File</string>
+    <string name="sg_menu_paste">Paste a link</string>
+    <string name="sg_menu_address">Your address</string>
+    <string name="sg_menu_backup">Backup</string>
+    <string name="sg_menu_security">Security</string>
+    <string name="sg_menu_hint">Drag GO down: search
+Right: paste a link · Left: one-time link</string>
 </resources>

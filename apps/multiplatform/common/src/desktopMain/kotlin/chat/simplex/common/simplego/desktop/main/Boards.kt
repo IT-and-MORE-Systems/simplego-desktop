@@ -47,7 +47,6 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.chatlist.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.newchat.*
-import chat.simplex.common.views.usersettings.UserProfileView
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import kotlinx.coroutines.delay
@@ -55,8 +54,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * The boards over the conversation pane (design: "Boards over the conversation"): the menu and the
- * security centre slide up from below with the stage spring; search, "Link einfügen" and the
+ * The boards over the conversation pane (design: "Boards over the conversation"): the security
+ * centre slides up from below with the stage spring (the GO menu lives in the sidebar, GoMenu.kt); search, "Link einfügen" and the
  * one-time link open as a circle from the GO button (1700 dp, 620 ms, cubic-bezier(.65, 0, .15, 1))
  * and close back into it (420 ms, cubic-bezier(.4, 0, .6, 1)).
  */
@@ -68,19 +67,7 @@ internal fun BoxScope.MainBoards(state: MainState, sidebarWidth: Float) {
     val board = state.board
     val reveal = board == MainBoard.SEARCH || board == MainBoard.PASTE || board == MainBoard.LINK
     val sec = board == MainBoard.SECURITY
-    val menuTarget = when {
-      board == MainBoard.NONE && state.menu -> 0f
-      reveal && state.menu -> 0f
-      sec && state.menu -> -h
-      else -> h
-    }
-    val menuY by animateFloatAsState(menuTarget, SimpleGo.stage(), label = "menuY")
     val secY by animateFloatAsState(if (sec) 0f else h, SimpleGo.stage(), label = "secY")
-    if (menuY < h && menuY > -h) {
-      Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { menuY.dp.roundToPx() }) }) {
-        MenuBoard(state, shown = board == MainBoard.NONE && state.menu)
-      }
-    }
     if (secY < h) {
       Box(Modifier.fillMaxSize().offset { IntOffset(0, with(density) { secY.dp.roundToPx() }) }) {
         SecurityBoard(shown = sec)
@@ -91,109 +78,6 @@ internal fun BoxScope.MainBoards(state: MainState, sidebarWidth: Float) {
     RevealBoard(board == MainBoard.SEARCH, origin) { SearchBoard(state, it) }
     RevealBoard(board == MainBoard.PASTE, origin) { PasteBoard(state, it) }
     RevealBoard(board == MainBoard.LINK, origin) { LinkBoard(state, it) }
-  }
-}
-
-// The menu
-
-@Composable
-private fun MenuBoard(state: MainState, shown: Boolean) {
-  val user = remember { chatModel.currentUser }.value
-  val stopped = chatModel.chatRunning.value == false
-  Box(Modifier.fillMaxSize().background(SimpleGo.Background).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}, contentAlignment = Alignment.Center) {
-    Column(Modifier.width(460.dp), verticalArrangement = Arrangement.spacedBy(28.dp)) {
-      if (user != null) {
-        Column(
-          Modifier
-            .align(Alignment.CenterHorizontally)
-            .mainRise(shown, 60)
-            .clickable(enabled = !stopped, role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) {
-              ModalManager.start.showCustomModal { close -> UserProfileView(chatModel, close) }
-            },
-          horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-          ProfileAvatar(user)
-          Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(user.displayName, style = sentinelTextStyle(26f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 32f / 26f, align = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text(stringResource(MR.strings.sx_start_profile), style = sentinelTextStyle(14f, SimpleGo.Gold, FontWeight.SemiBold))
-              SentinelIconView(SentinelIcons.ChevronRight, 14.dp, SimpleGo.Gold)
-            }
-          }
-        }
-      }
-      // The phone's symmetric entry order: top middle first, then both outer; then the bottom row
-      val delays = listOf(180, 100, 180, 340, 260, 340)
-      val tiles = listOf(
-        Triple(SentinelIcons.Link, stringResource(MR.strings.sx_start_one_time_link)) { state.board = MainBoard.LINK },
-        Triple(MainIcons.Clipboard, stringResource(MRdesktopMain.strings.sg_main_go_paste)) { state.board = MainBoard.PASTE },
-        Triple(SentinelIcons.Person, stringResource(MR.strings.sx_start_address)) { state.menu = false; showAddressView(chatModel) },
-        Triple(SentinelIcons.Archive, stringResource(MR.strings.sx_start_archive)) { state.menu = false; showArchivedContactsView(chatModel) },
-        Triple(SentinelIcons.Lists, stringResource(MR.strings.sx_start_lists)) { state.menu = false; showListsView() },
-        // SimpleGo's own settings for the wide screen, not upstream's settings screen (Briefing Desktop 13)
-        Triple(SentinelIcons.Settings, stringResource(MR.strings.sx_start_settings)) { state.openSettings() },
-      )
-      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        for (row in 0 until 2) {
-          Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (col in 0 until 3) {
-              val i = row * 3 + col
-              val (icon, label, action) = tiles[i]
-              val enabled = !stopped || icon == SentinelIcons.Settings
-              MenuTile(Modifier.weight(1f).mainRise(shown, delays[i]), icon, label, enabled, action)
-            }
-          }
-        }
-      }
-      val hint by animateFloatAsState(if (shown) 1f else 0f, if (shown) tween(300, delayMillis = 300) else tween(120), label = "hint")
-      Text(
-        stringResource(MRdesktopMain.strings.sg_main_menu_hint),
-        Modifier.fillMaxWidth().graphicsLayer { alpha = hint },
-        style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 1.5f, align = TextAlign.Center)
-      )
-    }
-  }
-}
-
-@Composable
-private fun ProfileAvatar(user: User) {
-  val density = LocalDensity.current
-  Box(
-    Modifier.size(88.dp).simpleGoGlow(30.dp, SimpleGo.Gold.copy(alpha = 0.3f)).simpleGoDisc().border(3.dp, SimpleGo.Gold, CircleShape),
-    contentAlignment = Alignment.Center
-  ) {
-    val image = user.image
-    if (image != null) {
-      ProfileImage(size = 82.dp, image = image)
-    } else {
-      Text(
-        sentinelInitials(user.displayName),
-        style = TextStyle(
-          fontFamily = SpaceGrotesk, fontSize = 36.sp, fontWeight = FontWeight.SemiBold, color = SimpleGo.GoldLight,
-          shadow = Shadow(SimpleGo.Gold.copy(alpha = 0.7f), Offset.Zero, with(density) { 14.dp.toPx() })
-        )
-      )
-    }
-  }
-}
-
-@Composable
-private fun MenuTile(modifier: Modifier, icon: SentinelIcon, label: String, enabled: Boolean, onClick: () -> Unit) {
-  val shape = RoundedCornerShape(22.dp)
-  Column(
-    modifier
-      .height(124.dp)
-      .clip(shape)
-      .background(SimpleGo.Surface)
-      .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-      .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
-      .padding(horizontal = 6.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
-  ) {
-    Leuchtring(icon, 52.dp, iconSize = 22.dp)
-    Text(label, style = sentinelTextStyle(14f, MainColors.TileText, FontWeight.Medium, lineHeight = 18f / 14f, align = TextAlign.Center), maxLines = 2)
   }
 }
 

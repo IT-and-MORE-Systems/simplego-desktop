@@ -26,8 +26,8 @@ import kotlinx.coroutines.flow.filter
 /**
  * SimpleGo: the desktop main window after the activation (Briefing Desktop 11,
  * main-window-desktop-v1.dc.html). Left the chat sidebar, collapsible to avatars and round icons,
- * with the dock and the GO button at its bottom; right the conversation. The boards GO opens lie
- * over the conversation, never over the sidebar. Upstream screens opened from the menu (address,
+ * with the dock and the GO button at its bottom; right the conversation. The GO menu opens in the
+ * sidebar (Briefing Desktop 15); the boards it opens lie over the conversation, never over the sidebar. Upstream screens opened from the menu (address,
  * archive, lists, contact info) open over the conversation too. "Settings" puts the window into
  * settings mode (Briefing Desktop 13): the sidebar shows the categories, the pane their settings.
  */
@@ -95,12 +95,17 @@ internal class MainState(collapsed: Boolean) {
   var lastActivity = System.currentTimeMillis()
   val toast = MainToastState()
 
-  fun openSettings() {
+  /** The settings open on [category], or on the last one of this run. */
+  fun openSettings(category: SettingsCategory? = null) {
     menu = false
     board = MainBoard.NONE
     tray = false
     picker = null
     settingsSlides = 0
+    if (category != null) {
+      settingsCategory = category
+      SettingsSession.category = category
+    }
     settings = true
   }
 
@@ -242,7 +247,10 @@ fun MainWindow() {
         Box(Modifier.fillMaxSize()) { ModalManager.end.showInView() }
         MainToast(state.toast)
       }
-      if (state.settings) SettingsSidebar(state, sidebarWidth) else Sidebar(state, sidebarWidth)
+      // the GO menu lives in the sidebar: what the sidebar shows moves up and out while it is open
+      SidebarWithMenu(state, sidebarWidth) {
+        if (state.settings) SettingsSidebar(state, sidebarWidth) else Sidebar(state, sidebarWidth)
+      }
       GoDock(state, sidebarWidth)
     }
     }
