@@ -320,6 +320,37 @@ class SettingsTest {
   }
 
   @Test
+  fun theLockAfterInactivityIsNeverUntilTheCalculatorAndTheOldDefaultMovesOnce() {
+    fun settingsOf(values: MutableMap<String, Any>) = MainWindowSettings(
+      read = { k, d -> values[k] as? Boolean ?: d },
+      write = { k, v -> values[k] = v },
+      readInt = { k, d -> values[k] as? Int ?: d },
+      writeInt = { k, v -> values[k] = v },
+      has = { k -> k in values },
+    )
+    // a fresh install: Never
+    assertEquals(0, settingsOf(mutableMapOf()).lockAfter)
+    assertEquals(3, SettingsRows.lockIndex(SettingsRows.LOCK_DEFAULT))
+    // an install that kept the old default of 15 minutes (nothing stored): Never, once
+    val old = mutableMapOf<String, Any>()
+    settingsOf(old).moveLockDefaultToNever()
+    assertEquals(0, old[MainWindowSettings.LOCK_AFTER])
+    assertEquals(true, old[MainWindowSettings.LOCK_DEFAULT_MOVED])
+    // a value the user chose stays, also 15 minutes, and the move runs only once
+    for (chosen in listOf(5, 15, 60)) {
+      val v = mutableMapOf<String, Any>(MainWindowSettings.LOCK_AFTER to chosen)
+      settingsOf(v).moveLockDefaultToNever()
+      assertEquals(chosen, settingsOf(v).lockAfter)
+    }
+    val later = mutableMapOf<String, Any>(MainWindowSettings.LOCK_DEFAULT_MOVED to true)
+    settingsOf(later).moveLockDefaultToNever()
+    assertFalse(MainWindowSettings.LOCK_AFTER in later)
+    later[MainWindowSettings.LOCK_AFTER] = 15
+    settingsOf(later).moveLockDefaultToNever()
+    assertEquals(15, settingsOf(later).lockAfter)
+  }
+
+  @Test
   fun theLidAndTheScreenLockOverDBus() {
     val session = LidLockSignals.sessionPath("2")
     assertEquals("/org/freedesktop/login1/session/_32", session)

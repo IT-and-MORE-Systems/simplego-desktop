@@ -233,6 +233,7 @@ class MainWindowSettings(
   private val write: (String, Boolean) -> Unit,
   private val readInt: (String, Int) -> Int = { _, d -> d },
   private val writeInt: (String, Int) -> Unit = { _, _ -> },
+  private val has: (String) -> Boolean = { false },
 ) {
   var sidebarCollapsed: Boolean
     get() = read(SIDEBAR_COLLAPSED, false)
@@ -252,6 +253,18 @@ class MainWindowSettings(
     get() = readInt(LOCK_AFTER, SettingsRows.LOCK_DEFAULT)
     set(value) = writeInt(LOCK_AFTER, value)
 
+  /**
+   * Once per install (Briefing Desktop 15, section 5b): an install that still has the old default
+   * of the lock after inactivity, 15 minutes never chosen by the user, moves to Never. The value is
+   * stored only when the user picks one, so an install without a stored value has the old default;
+   * a stored value is the user's choice and stays.
+   */
+  fun moveLockDefaultToNever() {
+    if (read(LOCK_DEFAULT_MOVED, false)) return
+    if (!has(LOCK_AFTER)) writeInt(LOCK_AFTER, 0)
+    write(LOCK_DEFAULT_MOVED, true)
+  }
+
   /** Lock when the lid closes or the screen locks. */
   var lockOnLid: Boolean
     get() = read(LOCK_ON_LID, true)
@@ -264,6 +277,7 @@ class MainWindowSettings(
 
   companion object {
     const val LOCK_AFTER = "SimpleGoLockAfterMinutes"
+    const val LOCK_DEFAULT_MOVED = "SimpleGoLockDefaultNever"
     const val LOCK_ON_LID = "SimpleGoLockOnLid"
     const val NOTIFICATIONS_SHOWN = "SimpleGoNotificationsShown"
     const val SIDEBAR_COLLAPSED = "SimpleGoSidebarCollapsed"

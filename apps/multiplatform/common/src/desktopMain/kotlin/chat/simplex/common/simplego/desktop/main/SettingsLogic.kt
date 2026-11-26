@@ -224,7 +224,11 @@ interface SettingsActions {
 object SettingsRows {
   /** Lock after inactivity, minutes; 0 is never. */
   val LOCK_MINUTES = listOf(5, 15, 60, 0)
-  const val LOCK_DEFAULT = 15
+  /**
+   * Never, until the real calculator (B16): the lock shows today's placeholder calculator of B11
+   * (Briefing Desktop 15, section 5b). It was 15 minutes up to B14.
+   */
+  const val LOCK_DEFAULT = 0
   /** Upstream's font scale for Small, Normal and Large. */
   val TEXT_SCALES = listOf(0.9f, 1f, 1.15f)
   /** Upstream's "soft" blur, the blur of "Blur photos". */

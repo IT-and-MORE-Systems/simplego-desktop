@@ -37,6 +37,7 @@ object DesktopMainWindow {
     write = { k, v -> chat.simplex.common.platform.settings.putBoolean(k, v) },
     readInt = { k, d -> chat.simplex.common.platform.settings.getInt(k, d) },
     writeInt = { k, v -> chat.simplex.common.platform.settings.putInt(k, v) },
+    has = { k -> chat.simplex.common.platform.settings.hasKey(k) },
   )
 
   /** "Show notifications" in the desktop settings (Privacy and lock). */
@@ -57,6 +58,7 @@ object DesktopMainWindow {
   fun install() {
     SimpleGoMainWindow.view = { MainWindow() }
     DesktopSettings.forceEncryptedFiles()
+    settings.moveLockDefaultToNever()
   }
 }
 
