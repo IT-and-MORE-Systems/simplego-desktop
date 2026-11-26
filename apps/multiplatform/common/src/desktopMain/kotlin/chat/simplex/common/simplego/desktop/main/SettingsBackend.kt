@@ -202,7 +202,7 @@ internal object DesktopSettings {
       } catch (e: Exception) {
         null
       }
-      if (v != null) slow = slow.copy(core = "SimpleX Chat ${v.version} · simplexmq ${v.simplexmqVersion} (${v.simplexmqCommit.take(7)})")
+      if (v != null) slow = slow.copy(core = CoreVersionText.of(v.version, v.simplexmqVersion, v.simplexmqCommit))
     }
     while (currentCoroutineContext().isActive) {
       when (category) {
@@ -570,6 +570,14 @@ internal object DesktopSettings {
   /** After an import or a deletion: upstream's start of the chat with the new database. */
   fun restart() {
     restartChatOrApp()
+  }
+}
+
+/** The chat core's version as Help and about shows it; the simplexmq commit only when the core names one. */
+object CoreVersionText {
+  fun of(version: String, simplexmq: String, commit: String): String {
+    val c = commit.trim().take(7)
+    return "SimpleX Chat $version · simplexmq $simplexmq" + if (c.isEmpty()) "" else " ($c)"
   }
 }
 

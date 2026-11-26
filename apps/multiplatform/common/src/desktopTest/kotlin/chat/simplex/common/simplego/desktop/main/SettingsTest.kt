@@ -464,6 +464,12 @@ class SettingsTest {
   }
 
   @Test
+  fun theCoreVersionNamesTheCommitOnlyWhenThereIsOne() {
+    assertEquals("SimpleX Chat 7.1.4 · simplexmq 7.1.0 (2ace1b1)", CoreVersionText.of("7.1.4", "7.1.0", "2ace1b1f00"))
+    assertEquals("SimpleX Chat 7.1.4 · simplexmq 7.1.0", CoreVersionText.of("7.1.4", "7.1.0", ""))
+  }
+
+  @Test
   fun theSidebarValues() {
     assertEquals(raw("Ada"), SettingsRows.sidebarValue(SettingsCategory.PROFILE, facts))
     assertEquals(res(MRdesktopMain.strings.sg_set_v_tor), SettingsRows.sidebarValue(SettingsCategory.CONNECTION, facts))

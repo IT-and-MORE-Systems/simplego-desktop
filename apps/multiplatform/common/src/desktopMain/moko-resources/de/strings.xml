@@ -209,7 +209,7 @@
     <string name="sg_set_k_privacy">PRIVATSPHÄRE</string>
     <string name="sg_set_k_chats">GESPRÄCHE</string>
     <string name="sg_set_k_language">SPRACHE</string>
-    <string name="sg_set_k_text">TEXT</string>
+    <string name="sg_set_k_text">TEXT UND GRÖSSE</string>
     <string name="sg_set_k_effects">EFFEKTE</string>
     <string name="sg_set_k_preview">VORSCHAU</string>
     <string name="sg_set_k_storage">SPEICHER</string>
@@ -383,8 +383,7 @@
     <string name="sg_menu_address">Ihre Adresse</string>
     <string name="sg_menu_backup">Sicherung</string>
     <string name="sg_menu_security">Sicherheit</string>
-    <string name="sg_menu_hint">GO nach unten ziehen: Suche
-Nach rechts: Link einfügen · Nach links: Einmal-Link</string>
+    <string name="sg_menu_hint">GO nach unten ziehen: Suche\nNach rechts: Link einfügen · Nach links: Einmal-Link</string>
     <string name="sg_vault_section_newest_photos">NEUESTE FOTOS</string>
     <string name="sg_vault_section_newest_notes">NEUESTE NOTIZEN</string>
     <string name="sg_vault_section_newest_files">NEUESTE DATEIEN</string>

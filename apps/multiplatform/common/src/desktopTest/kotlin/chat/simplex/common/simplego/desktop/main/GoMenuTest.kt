@@ -1,6 +1,9 @@
 package chat.simplex.common.simplego.desktop.main
 
+import androidx.compose.ui.graphics.vector.PathParser
 import chat.simplex.common.views.chatlist.GoAction
+import chat.simplex.res.*
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -88,6 +91,20 @@ class GoMenuTest {
     s.onGo(GoAction.TOGGLE_MENU)
     s.onGo(GoAction.TOGGLE_MENU)
     assertFalse(s.menu)
+  }
+
+  @Test
+  fun theIconsOfTheTilesAreDrawnWhole() {
+    // the file's compact arcs ("a4 4 0 005.7 0") are written out: each icon spans its 24 x 24 box
+    for (t in GoTile.entries) {
+      val b = PathParser().parsePathString(GoMenuIcons.of(t).paths.single()).toPath().getBounds()
+      assertTrue(b.width >= 7f && b.height >= 12f && b.width * b.height >= 120f && b.right <= 24.5f && b.bottom <= 24.5f, "$t: $b")
+    }
+  }
+
+  @Test
+  fun theHintHasTwoLines() {
+    for (l in listOf(Locale.ENGLISH, Locale.GERMAN)) assertEquals(2, MRdesktopMain.strings.sg_menu_hint.localized(l).lines().size, "$l")
   }
 
   @Test

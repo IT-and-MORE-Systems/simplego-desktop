@@ -39,7 +39,8 @@ internal fun SettingsHeroView(c: SettingsCategory, hero: SettingsHero, facts: Se
         horizontalArrangement = Arrangement.spacedBy(28.dp)
       ) {
         HeroRoute(hero.viaTor, Modifier.weight(1f))
-        HeroStats(hero.stats, fixed = true)
+        // at least 112 wide: "Connected" and "Verbunden" are wider than the file's figures
+        HeroStats(hero.stats)
       }
       is SettingsHero.Plain -> Row(
         Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 24.dp),
@@ -55,19 +56,19 @@ internal fun SettingsHeroView(c: SettingsCategory, hero: SettingsHero, facts: Se
           Text(settingsText(hero.title), style = sentinelTextStyle(28f, SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 34f / 28f), maxLines = 2, overflow = TextOverflow.Ellipsis)
           hero.sub?.let { Text(settingsText(it), style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f), maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
-        HeroStats(hero.stats, fixed = false)
+        HeroStats(hero.stats)
       }
     }
   }
 }
 
 @Composable
-private fun HeroStats(stats: List<HeroStat>, fixed: Boolean) {
+private fun HeroStats(stats: List<HeroStat>) {
   if (stats.isEmpty()) return
   Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
     for (s in stats) {
       Column(
-        Modifier.then(if (fixed) Modifier.width(112.dp) else Modifier.widthIn(min = 112.dp)).height(88.dp).dashTile().padding(horizontal = 16.dp),
+        Modifier.widthIn(min = 112.dp).height(88.dp).dashTile().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)
       ) {
         Text(settingsText(s.value), style = sentinelTextStyle(22f, if (s.gold) SimpleGo.Gold else SimpleGo.Text, FontWeight.SemiBold, SpaceGrotesk, lineHeight = 28f / 22f), maxLines = 1, overflow = TextOverflow.Ellipsis)
