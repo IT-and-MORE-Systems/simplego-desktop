@@ -1,7 +1,7 @@
 # SimpleGo Messenger for the Linux desktop
 
 SimpleGo is a private messenger by IT & MORE Systems. This repository holds the source code of
-its desktop app for Linux (x86_64). Version 0.1.0, stage Alpha.
+its desktop app for Linux (x86_64): SimpleGo Messenger 0.1.0 alpha.
 
 SimpleGo is based on [SimpleX Chat](https://github.com/simplex-chat/simplex-chat), the messenger
 without user identifiers. The repository starts from SimpleX Chat's tag `v7.1.4`; SimpleGo's

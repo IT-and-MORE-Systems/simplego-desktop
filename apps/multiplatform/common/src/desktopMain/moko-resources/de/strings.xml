@@ -192,7 +192,7 @@
     <string name="sg_set_title">Einstellungen</string>
     <string name="sg_set_chats">Gespräche</string>
     <string name="sg_set_back">Zurück zu den Gesprächen (Esc)</string>
-    <string name="sg_set_version">Version %1$s · Build %2$s</string>
+    <string name="sg_set_version">SimpleGo Messenger %1$s (Build %2$s)</string>
     <string name="sg_set_language">Sprache von SimpleGo</string>
     <string name="sg_set_c_profile">Profil</string>
     <string name="sg_set_c_connection">Verbindung</string>

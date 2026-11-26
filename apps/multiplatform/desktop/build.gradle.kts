@@ -33,21 +33,21 @@ val simpleGoBuildCommit: String = run {
   }
   (fromProperty ?: fromFile ?: fromGit ?: "unknown").filter { it.isLetterOrDigit() }.take(9)
 }
-// SimpleGo: its own version (Briefing Desktop 14), defined only here. The app shows
-// "<version> <stage>" under the wordmark; the packages get the numeric version alone.
-val simpleGoVersion = "0.1.0"
-val simpleGoStage = "Alpha"
+// SimpleGo: its own version (Briefing Desktop 14), defined only here, after the repository
+// standard (Briefing Desktop 15, section 5c): MAJOR.MINOR.PATCH-stage. The app shows
+// "SimpleGo Messenger 0.1.0 alpha (build <commit>)"; packaging tools that need a numeric
+// version get MAJOR.MINOR.PATCH alone.
+val simpleGoVersion = "0.1.0-alpha"
+val simpleGoPackageVersion = simpleGoVersion.substringBefore('-')
 val activationBuildConfigDir = layout.buildDirectory.dir("generated/simplego/kotlin")
 val generateActivationBuildConfig by tasks.registering {
   val trust = trustTestActivationKey
   val commit = simpleGoBuildCommit
   val appVersion = simpleGoVersion
-  val stage = simpleGoStage
   val outDir = activationBuildConfigDir
   inputs.property("trustTestKey", trust)
   inputs.property("buildCommit", commit)
   inputs.property("version", appVersion)
-  inputs.property("stage", stage)
   outputs.dir(outDir)
   doLast {
     val file = outDir.get().file("chat/simplex/desktop/ActivationBuildConfig.kt").asFile
@@ -60,7 +60,6 @@ val generateActivationBuildConfig by tasks.registering {
         "  const val TRUST_TEST_KEY = $trust\n" +
         "  const val BUILD_COMMIT = \"$commit\"\n" +
         "  const val VERSION = \"$appVersion\"\n" +
-        "  const val STAGE = \"$stage\"\n" +
         "}\n"
     )
   }
@@ -141,7 +140,7 @@ compose {
           // SimpleGo: the Linux distribution and deb carry SimpleGo's version (Briefing Desktop 14).
           // macOS and Windows keep the version derived from upstream's: SimpleGo builds only Linux,
           // and a DMG refuses a major version of 0.
-          packageVersion = simpleGoVersion
+          packageVersion = simpleGoPackageVersion
         }
         windows {
           packageName = "SimpleX"

@@ -65,7 +65,7 @@ fun main(args: Array<String>) {
 
 // SimpleGo: the version and the commit of the build, from the generated build config (Briefing Desktop 14)
 internal fun configureSimpleGoBuild() =
-  SimpleGoBuild.configure(ActivationBuildConfig.VERSION, ActivationBuildConfig.STAGE, ActivationBuildConfig.BUILD_COMMIT)
+  SimpleGoBuild.configure(ActivationBuildConfig.VERSION, ActivationBuildConfig.BUILD_COMMIT)
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Suppress("UnsafeDynamicallyLoadedCode")
