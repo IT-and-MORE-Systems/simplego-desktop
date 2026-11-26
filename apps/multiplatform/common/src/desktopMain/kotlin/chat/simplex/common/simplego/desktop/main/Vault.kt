@@ -86,8 +86,14 @@ internal object VaultFolders {
   enum class Status { UNLOADED, READY, LOCKED, UNREADABLE }
 
   private val store by lazy {
-    VaultFolderStore(dataDir, { DatabaseUtils.ksDatabasePassword.get()?.toByteArray(Charsets.UTF_8) })
+    // the key kept on this laptop; when it was removed during this run (a passphrase entered at each
+    // start), the key the file was opened with, so that the folders keep working until the app ends
+    VaultFolderStore(dataDir, { (DatabaseUtils.ksDatabasePassword.get() ?: openedWith)?.toByteArray(Charsets.UTF_8) })
   }
+
+  /** The database key the folder file was opened with in this run. */
+  @Volatile
+  private var openedWith: String? = null
   var tree by mutableStateOf(VaultFolderTree())
     private set
   var status by mutableStateOf(Status.UNLOADED)
@@ -107,6 +113,28 @@ internal object VaultFolders {
     tree = t
     status = s
     fileVersion = store.readVersion
+    if (s == Status.READY) openedWith = DatabaseUtils.ksDatabasePassword.get()
+  }
+
+  /**
+   * The database passphrase changed (Settings > Database passphrase, upstream's screen): the folder
+   * file's data key is wrapped under the new key kept on this laptop. Without a kept key (asked for at
+   * every start) the file keeps the old wrap: it opens in this run, not after the next start.
+   */
+  suspend fun followKeyChange() = lock.withLock {
+    val old = openedWith ?: return@withLock
+    val now = DatabaseUtils.ksDatabasePassword.get() ?: return@withLock
+    if (now == old || status != Status.READY) return@withLock
+    val ok = withContext(Dispatchers.IO) {
+      try {
+        store.rewrap(old.toByteArray(Charsets.UTF_8), now.toByteArray(Charsets.UTF_8))
+        true
+      } catch (e: Exception) {
+        Log.e(TAG, "Vault folders: not wrapped under the new key: ${e.message}")
+        false
+      }
+    }
+    if (ok) openedWith = now
   }
 
   /** The format version of the folder file as it was read; 0 without a file. */

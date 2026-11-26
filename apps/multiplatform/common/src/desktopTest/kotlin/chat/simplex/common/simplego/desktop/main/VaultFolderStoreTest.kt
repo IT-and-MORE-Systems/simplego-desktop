@@ -219,6 +219,26 @@ class VaultFolderStoreTest {
   }
 
   @Test
+  fun aNewDatabasePassphraseWrapsTheDataKeyAnew() {
+    val tree = designTree().assign(10, "n-work", N)!!
+    VaultFolderStore(dir, key("old passphrase")).write(tree)
+    val before = Json.parseToJsonElement(VaultFolderStore(dir, key("old passphrase")).file.readText()).jsonObject
+    // the database key changed (Settings > Database passphrase): the folders open with the new key, not with the old one
+    VaultFolderStore(dir, key("new passphrase")).rewrap("old passphrase".toByteArray(), "new passphrase".toByteArray())
+    assertEquals(tree, VaultFolderStore(dir, key("new passphrase")).read())
+    assertEquals(VaultFolderStoreException.Reason.LOCKED, assertFailsWith<VaultFolderStoreException> { VaultFolderStore(dir, key("old passphrase")).read() }.reason)
+    // the content is the same, only the wrap of the data key changed
+    val after = Json.parseToJsonElement(VaultFolderStore(dir, key("new passphrase")).file.readText()).jsonObject
+    assertEquals(before["data"], after["data"])
+    assertEquals(before["nonce"], after["nonce"])
+    assertNotEquals(before["keys"], after["keys"])
+    // a wrong old key changes nothing
+    val bytes = VaultFolderStore(dir, key("new passphrase")).file.readBytes()
+    assertFailsWith<VaultFolderStoreException> { VaultFolderStore(dir, key("x")).rewrap("wrong".toByteArray(), "x".toByteArray()) }
+    assertContentEquals(bytes, VaultFolderStore(dir, key("new passphrase")).file.readBytes())
+  }
+
+  @Test
   fun everyWriteHasAFreshNonceAndKeepsTheKeys() {
     val store = VaultFolderStore(dir, key("k"))
     store.write(designTree())

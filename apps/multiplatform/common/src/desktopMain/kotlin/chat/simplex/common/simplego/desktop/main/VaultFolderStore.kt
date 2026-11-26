@@ -283,10 +283,26 @@ class VaultFolderStore(private val dir: File, private val databaseKey: () -> Byt
     return envelope
   }
 
-  private fun unwrap(envelope: StoredEnvelope): ByteArray {
+  /**
+   * The database key changed from [oldKey] to [newKey] (Settings > Database passphrase): the data key
+   * is wrapped anew under the new key; the content and the other wraps stay as they are.
+   */
+  fun rewrap(oldKey: ByteArray, newKey: ByteArray) {
+    val envelope = readEnvelope() ?: return
+    val dataKey = unwrap(envelope, oldKey.copyOf())
+    try {
+      val keys = envelope.keys.filter { it.kind != KIND_DB_KEY } + wrapForDatabase(dataKey, newKey.copyOf())
+      val next = StoredEnvelope(envelope.format, envelope.version, keys, envelope.nonce, envelope.data)
+      writeAtomically(json.encodeToString(StoredEnvelope.serializer(), next).toByteArray(Charsets.UTF_8))
+    } finally {
+      dataKey.fill(0)
+    }
+  }
+
+  private fun unwrap(envelope: StoredEnvelope, given: ByteArray? = null): ByteArray {
     val wrap = envelope.keys.firstOrNull { it.kind == KIND_DB_KEY }
       ?: throw VaultFolderStoreException(VaultFolderStoreException.Reason.LOCKED, "no key of kind $KIND_DB_KEY")
-    val secret = databaseKey() ?: throw VaultFolderStoreException(VaultFolderStoreException.Reason.LOCKED, "the app keeps no database key")
+    val secret = given ?: databaseKey() ?: throw VaultFolderStoreException(VaultFolderStoreException.Reason.LOCKED, "the app keeps no database key")
     val kek = try {
       derive(secret, b64(wrap.salt))
     } finally {
@@ -301,8 +317,8 @@ class VaultFolderStore(private val dir: File, private val databaseKey: () -> Byt
     }
   }
 
-  private fun wrapForDatabase(dataKey: ByteArray): StoredKey {
-    val secret = databaseKey() ?: throw VaultFolderStoreException(VaultFolderStoreException.Reason.LOCKED, "the app keeps no database key")
+  private fun wrapForDatabase(dataKey: ByteArray, given: ByteArray? = null): StoredKey {
+    val secret = given ?: databaseKey() ?: throw VaultFolderStoreException(VaultFolderStoreException.Reason.LOCKED, "the app keeps no database key")
     val salt = ByteArray(32).also { random.nextBytes(it) }
     val kek = try {
       derive(secret, salt)
