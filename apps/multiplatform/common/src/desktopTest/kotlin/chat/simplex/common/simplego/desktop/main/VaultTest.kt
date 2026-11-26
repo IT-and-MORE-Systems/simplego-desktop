@@ -35,32 +35,51 @@ class VaultTest {
     assertNull(VaultContent.kind(null, false))
   }
 
+  private val P = VaultKind.PHOTO
+  private val N = VaultKind.NOTE
+  private val F = VaultKind.FILE
+
+  /** Photos: Projects with Laptop and Server, Server with Rack; Notes: Travel; Files: Contracts. */
   private val tree = VaultFolderTree()
-    .create("Projects", null, 1, "p", 1)!!
-    .create("Laptop", "p", 1, "l", 2)!!
-    .create("Server", "p", 1, "s", 3)!!
-    .create("Rack", "s", 1, "r", 4)!!
-    .create("Travel", null, 1, "t", 5)!!
-    .assign(2, "p").assign(5, "p").assign(8, "l").assign(1, "t")
+    .create("Projects", P, null, 1, "p", 1)!!
+    .create("Laptop", P, "p", 1, "l", 2)!!
+    .create("Server", P, "p", 1, "s", 3)!!
+    .create("Rack", P, "s", 1, "r", 4)!!
+    .create("Travel", N, null, 1, "t", 5)!!
+    .create("Contracts", F, null, 1, "c", 6)!!
+    .assign(5, "p", P)!!.assign(6, "l", P)!!.assign(2, "t", N)!!.assign(8, "c", F)!!
 
   @Test
   fun theViewsFilterTheSections() {
-    assertEquals(listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE), VaultContent.sections(VaultNav.OVERVIEW))
-    assertEquals(listOf(VaultKind.PHOTO, VaultKind.NOTE, VaultKind.FILE), VaultContent.sections(VaultNav.FOLDER))
+    assertEquals(listOf(P, N, F), VaultContent.sections(VaultView.OVERVIEW, tree))
+    // a kind and its folders show only that kind
+    assertEquals(listOf(P), VaultContent.sections(VaultView(VaultNav.PHOTOS), tree))
+    assertEquals(listOf(P), VaultContent.sections(VaultView.folder("l"), tree))
+    assertEquals(listOf(N), VaultContent.sections(VaultView.folder("t"), tree))
     assertEquals(listOf(4L, 3L, 2L, 1L), VaultContent.filter(sample, VaultView(VaultNav.NOTES), tree).map { it.id })
     assertEquals(listOf(7L, 6L, 5L), VaultContent.filter(sample, VaultView(VaultNav.PHOTOS), tree).map { it.id })
     assertEquals(listOf(10L, 9L, 8L), VaultContent.filter(sample, VaultView(VaultNav.FILES), tree).map { it.id })
     assertEquals(10, VaultContent.filter(sample, VaultView.OVERVIEW, tree).size)
-    // a folder shows its own items, newest first
-    assertEquals(listOf(5L, 2L), VaultContent.filter(sample, VaultView.folder("p"), tree).map { it.id })
-    assertEquals(listOf(8L), VaultContent.filter(sample, VaultView.folder("l"), tree).map { it.id })
+    // a folder shows what is in its branch, newest first (the file)
+    assertEquals(listOf(6L, 5L), VaultContent.filter(sample, VaultView.folder("p"), tree).map { it.id })
+    assertEquals(listOf(6L), VaultContent.filter(sample, VaultView.folder("l"), tree).map { it.id })
     assertTrue(VaultContent.filter(sample, VaultView.folder("r"), tree).isEmpty())
-    // photos are bigger in Photos and in a folder, notes only in Notes
-    assertFalse(VaultContent.bigPhotos(VaultNav.OVERVIEW))
-    assertTrue(VaultContent.bigPhotos(VaultNav.PHOTOS))
-    assertTrue(VaultContent.bigPhotos(VaultNav.FOLDER))
-    assertTrue(VaultContent.bigNotes(VaultNav.NOTES))
-    assertFalse(VaultContent.bigNotes(VaultNav.FOLDER))
+    assertEquals(listOf(8L), VaultContent.filter(sample, VaultView.folder("c"), tree).map { it.id })
+    // the overview shows the newest: 6 photos, 3 notes, 3 files; a kind shows all
+    val photos = (1L..9L).map { entry(100 + it, P) }
+    assertEquals(6, VaultContent.shown(photos, P, overview = true).size)
+    assertEquals(9, VaultContent.shown(photos, P, overview = false).size)
+    assertEquals(3, VaultContent.shown(VaultContent.of(sample, N), N, overview = true).size)
+    assertEquals(3, VaultContent.shown(VaultContent.of(sample, F), F, overview = true).size)
+    // the folders as tiles: a kind its top level, a folder its own, the overview none
+    assertEquals(listOf("p"), VaultContent.subfolders(VaultView(VaultNav.PHOTOS), tree, 1)!!.map { it.id })
+    assertEquals(listOf("l", "s"), VaultContent.subfolders(VaultView.folder("p"), tree, 1)!!.map { it.id })
+    assertEquals(emptyList(), VaultContent.subfolders(VaultView(VaultNav.FILES), tree, 2))
+    assertNull(VaultContent.subfolders(VaultView.OVERVIEW, tree, 1))
+    // what is added goes into the open folder of its kind, else to the kind's top level
+    assertEquals("t", VaultContent.target(VaultView.folder("t"), tree, N))
+    assertNull(VaultContent.target(VaultView.folder("t"), tree, P))
+    assertNull(VaultContent.target(VaultView(VaultNav.NOTES), tree, N))
   }
 
   @Test
@@ -73,27 +92,62 @@ class VaultTest {
   }
 
   @Test
-  fun theTreeExpandsAndCollapses() {
-    // closed: the top level only, chevrons where there are subfolders
-    val closed = VaultTree.rows(tree, 1, emptySet())
-    assertEquals(listOf("p", "t"), closed.map { it.folder.id })
-    assertEquals(listOf(true, false), closed.map { it.hasChildren })
-    assertEquals(listOf(false, false), closed.map { it.open })
-    // the chevron opens a branch, one level
-    val one = VaultTree.toggle(emptySet(), "p")
-    assertEquals(listOf("p" to 0, "l" to 1, "s" to 1, "t" to 0), VaultTree.rows(tree, 1, one).map { it.folder.id to it.depth })
-    // and closes it again
-    assertEquals(listOf("p", "t"), VaultTree.rows(tree, 1, VaultTree.toggle(one, "p")).map { it.folder.id })
-    // a selected folder opens its branch: every folder above it and itself
+  fun eachKindOpensItsOwnTree() {
+    fun keys(expanded: Set<String>) = VaultTree.rows(tree, 1, expanded, sample).map { it.key }
+    // closed: Overview and the three kinds, each with its count and a chevron
+    val closed = VaultTree.rows(tree, 1, emptySet(), sample)
+    assertEquals(listOf("overview", "kind:photos", "kind:notes", "kind:files"), closed.map { it.key })
+    assertEquals(listOf(10, 3, 4, 3), closed.map { it.count })
+    assertEquals(listOf(false, true, true, true), closed.map { it.chevron })
+    // a kind opens its tree: its top-level folders, then its "New folder"
+    val photos = VaultTree.toggle(emptySet(), VaultTree.kindKey(P))
+    assertEquals(listOf("overview", "kind:photos", "p", "new:kind:photos", "kind:notes", "kind:files"), keys(photos))
+    // a folder with subfolders has a chevron and opens one level; 18 per level from 28
+    val p = VaultTree.toggle(photos, "p")
+    val rows = VaultTree.rows(tree, 1, p, sample)
+    assertEquals(listOf("p" to 1, "l" to 2, "s" to 2), rows.filter { it.type == VaultNavRowType.FOLDER }.map { it.key to it.depth })
+    assertEquals(listOf(true, false, true), rows.filter { it.type == VaultNavRowType.FOLDER }.map { it.chevron })
+    // a folder counts the items of its branch
+    assertEquals(2, rows.first { it.key == "p" }.count)
+    assertEquals(listOf(12f, 46f, 64f, 82f), listOf(0, 1, 2, 3).map { VaultTree.indent(it) })
+    // and closes again
+    assertEquals(keys(photos), keys(VaultTree.toggle(p, "p")))
+    // the kinds open independently
+    val both = VaultTree.toggle(p, VaultTree.kindKey(F))
+    assertEquals(listOf("overview", "kind:photos", "p", "l", "s", "new:kind:photos", "kind:notes", "kind:files", "c", "new:kind:files"), keys(both))
+    // a selected folder opens its kind and its branch
     val opened = VaultTree.open(tree, emptySet(), "r")
-    assertEquals(setOf("p", "s", "r"), opened)
-    assertEquals(listOf("p", "l", "s", "r", "t"), VaultTree.rows(tree, 1, opened).map { it.folder.id })
-    // a closed parent hides an open child
-    assertEquals(listOf("p", "t"), VaultTree.rows(tree, 1, opened - "p").map { it.folder.id })
-    // 24 dp per level
-    assertEquals(listOf(14f, 38f, 62f), listOf(0, 1, 2).map { VaultTree.indent(it) })
-    // another note folder (another profile) has its own tree
-    assertTrue(VaultTree.rows(tree, 2, opened).isEmpty())
+    assertEquals(setOf("p", "s", "r", "kind:photos"), opened)
+    assertEquals(listOf("overview", "kind:photos", "p", "l", "s", "r", "new:kind:photos", "kind:notes", "kind:files"), keys(opened))
+    // a closed kind hides its open folders
+    assertEquals(listOf("overview", "kind:photos", "kind:notes", "kind:files"), keys(opened - "kind:photos"))
+    // a view opens its kind
+    assertEquals(setOf("kind:notes"), VaultTree.openFor(VaultView(VaultNav.NOTES), tree, emptySet()))
+    assertEquals(emptySet(), VaultTree.openFor(VaultView.OVERVIEW, tree, emptySet()))
+    // "New folder" goes into the selected folder of that kind, else to the kind's top level
+    assertEquals("s", VaultTree.newFolderParent(VaultView.folder("s"), tree, P))
+    assertNull(VaultTree.newFolderParent(VaultView.folder("s"), tree, N))
+    assertNull(VaultTree.newFolderParent(VaultView(VaultNav.PHOTOS), tree, P))
+    // another note folder (another profile) has its own trees
+    assertTrue(VaultTree.rows(tree, 2, opened, emptyList()).none { it.type == VaultNavRowType.FOLDER })
+  }
+
+  @Test
+  fun aClickOnTheNavigation() {
+    val s = MainState(collapsed = false)
+    val kindRow = VaultTree.rows(VaultFolderTree(), 1, emptySet(), sample).first { it.key == "kind:notes" }
+    // a kind opens its view and its tree
+    s.clickVaultRow(kindRow)
+    assertEquals(VaultView(VaultNav.NOTES), s.vaultView)
+    assertTrue("kind:notes" in s.vaultExpanded)
+    // a click on the selected kind closes and opens its tree
+    s.clickVaultRow(kindRow.copy(open = true))
+    assertFalse("kind:notes" in s.vaultExpanded)
+    s.clickVaultRow(kindRow)
+    assertTrue("kind:notes" in s.vaultExpanded)
+    // "New folder" opens the sheet for that kind at its top level
+    s.clickVaultRow(VaultNavRow(VaultNavRowType.NEW_FOLDER, F, null, 1, 0, chevron = false, open = false))
+    assertEquals(VaultSheet(VaultSheetKind.NEW_FOLDER, null, folderKind = F), s.vaultSheet)
   }
 
   @Test
@@ -107,32 +161,23 @@ class VaultTest {
   }
 
   @Test
-  fun theColumnsGrowWithThePaneWidth() {
-    // the pane: 1280 expanded 920, 1280 collapsed 1192, 1560 at 1920 expanded; content = pane - 64
+  fun theSizesOfThePane() {
+    // the pane: 1280 expanded 920, 1560 at 1920 expanded; content = pane - 64
     assertEquals(856f, VaultLayout.contentWidth(920f))
-    // overview photos: tiles at least 132 wide with a gap of 12, never fewer than 4
-    assertEquals(6, VaultLayout.photoColumns(920f, big = false))
-    assertEquals(7, VaultLayout.photoColumns(1200f, big = false))
-    assertEquals(10, VaultLayout.photoColumns(1560f, big = false))
-    assertEquals(4, VaultLayout.photoColumns(500f, big = false))
-    // Photos and folders: tiles of 196, at least 4 columns
-    assertEquals(4, VaultLayout.photoColumns(920f, big = true))
-    assertEquals(5, VaultLayout.photoColumns(1200f, big = true))
-    assertEquals(7, VaultLayout.photoColumns(1560f, big = true))
-    // notes: 3 columns below a pane of 1200, 4 from 1200
-    assertEquals(3, VaultLayout.noteColumns(920f))
-    assertEquals(3, VaultLayout.noteColumns(1199f))
-    assertEquals(4, VaultLayout.noteColumns(1200f))
-    assertEquals(4, VaultLayout.noteColumns(1560f))
-    // heights and lines
-    assertEquals(132f, VaultLayout.photoHeight(false))
-    assertEquals(196f, VaultLayout.photoHeight(true))
-    assertEquals(136f, VaultLayout.noteHeight(false))
-    assertEquals(200f, VaultLayout.noteHeight(true))
-    assertEquals(3, VaultLayout.noteLines(false))
-    assertEquals(6, VaultLayout.noteLines(true))
-    // the storage line ends 20 above the dock: from 636 at 800, as the file
-    assertEquals(636f, VaultLayout.footerTop(800f))
+    // the overview: the newest photos in 6 columns of 132; a kind and a folder: 4 columns of 180
+    assertEquals(6, VaultLayout.photoColumns(overview = true))
+    assertEquals(4, VaultLayout.photoColumns(overview = false))
+    assertEquals(132f, VaultLayout.photoHeight(overview = true))
+    assertEquals(180f, VaultLayout.photoHeight(overview = false))
+    // notes in 3 columns, 136 high, 3 lines; folder tiles 84 in 4 columns
+    assertEquals(3, VaultLayout.NOTE_COLUMNS)
+    assertEquals(136f, VaultLayout.NOTE_HEIGHT)
+    assertEquals(3, VaultLayout.NOTE_LINES)
+    assertEquals(84f, VaultLayout.FOLDER_HEIGHT)
+    assertEquals(4, VaultLayout.FOLDER_COLUMNS)
+    // the storage line ends 8 above the dock (from 652 at 800, as the file); the navigation ends 8 above it
+    assertEquals(652f, VaultLayout.footerTop(800f))
+    assertEquals(644f - 128f, VaultLayout.navHeight(800f, 128f))
   }
 
   @Test

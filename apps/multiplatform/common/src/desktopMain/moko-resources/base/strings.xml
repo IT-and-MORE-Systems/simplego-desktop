@@ -151,9 +151,6 @@
     <string name="sg_main_image">Image</string>
     <!-- SimpleGo: the vault (Tresor) in the main window, main-window-desktop-v2.dc.html (Briefing Desktop 12) -->
     <string name="sg_vault_replay">Close and reopen the vault</string>
-    <string name="sg_vault_section_photos">PHOTOS</string>
-    <string name="sg_vault_section_notes">NOTES</string>
-    <string name="sg_vault_section_files">FILES</string>
     <string name="sg_vault_empty_all">The vault is empty.\nWrite a note below or add\nan image or a file with plus.</string>
     <string name="sg_vault_empty_notes">No notes yet.</string>
     <string name="sg_vault_empty_photos">No photos yet.</string>
@@ -403,4 +400,11 @@
     <string name="sg_menu_security">Security</string>
     <string name="sg_menu_hint">Drag GO down: search
 Right: paste a link · Left: one-time link</string>
+    <string name="sg_vault_section_newest_photos">NEWEST PHOTOS</string>
+    <string name="sg_vault_section_newest_notes">NEWEST NOTES</string>
+    <string name="sg_vault_section_newest_files">NEWEST FILES</string>
+    <string name="sg_vault_section_all_photos">ALL PHOTOS</string>
+    <string name="sg_vault_section_all_notes">ALL NOTES</string>
+    <string name="sg_vault_section_all_files">ALL FILES</string>
+    <string name="sg_vault_section_in_folder">IN THIS FOLDER</string>
 </resources>

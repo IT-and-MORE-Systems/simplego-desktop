@@ -12,7 +12,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
@@ -27,90 +26,134 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import chat.simplex.common.ui.theme.*
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
 import java.util.Locale
 
 /**
- * The sidebar in vault mode (vault-desktop-v1.dc.html): below the segments the navigation Overview,
- * Photos, Notes, Files with their counts, the label FOLDERS, the folder tree with "New folder", and
- * at the bottom the storage line (a click replays the opening). Only the tree scrolls.
- * Collapsed, the navigation's icons with tooltips.
+ * The sidebar in vault mode (vault-desktop-v2.dc.html): below the segments Overview, then Photos,
+ * Notes and Files; each kind opens its own folder tree under it (rows 40, 18 per level), with "New
+ * folder" as the tree's last row. There are no folders outside the kinds. At the bottom the storage
+ * line (a click replays the opening). The navigation scrolls without a visible bar. Collapsed, the
+ * icons of Overview and the kinds with tooltips.
  */
 @Composable
 internal fun BoxScope.VaultSidebar(state: MainState, width: Float, height: Float, top: Float, expanded: Float) {
   val entries = state.vaultEntries
+  val status = VaultFolders.status
+  val ready = status == VaultFolders.Status.READY
+  val tree = VaultFolders.tree
+  val all = VaultTree.rows(tree, state.vaultNoteFolder, state.vaultExpanded, entries)
+  // collapsed, and while the folders cannot be opened: Overview and the kinds only
+  val rows = if (state.collapsed || !ready) all.filter { it.type == VaultNavRowType.OVERVIEW || it.type == VaultNavRowType.KIND } else all
   Column(
-    Modifier.offset(x = 12.dp, y = top.dp).width((width - 24f).coerceAtLeast(0f).dp),
+    Modifier
+      .offset(x = 12.dp, y = top.dp)
+      .width((width - 24f).coerceAtLeast(0f).dp)
+      .height(VaultLayout.navHeight(height, top).dp)
+      .verticalScroll(rememberScrollState()),
     verticalArrangement = Arrangement.spacedBy(VaultLayout.NAV_GAP.dp)
   ) {
-    for (nav in listOf(VaultNav.OVERVIEW, VaultNav.PHOTOS, VaultNav.NOTES, VaultNav.FILES)) {
-      NavRow(state, nav, VaultContent.navCount(entries, nav), expanded)
+    for (row in rows) key(row.key) { NavRow(state, row, expanded) }
+    if (!state.collapsed && (status == VaultFolders.Status.LOCKED || status == VaultFolders.Status.UNREADABLE)) {
+      Text(
+        stringResource(if (status == VaultFolders.Status.UNREADABLE) MRdesktopMain.strings.sg_vault_folders_unreadable else MRdesktopMain.strings.sg_vault_folders_locked),
+        Modifier.padding(horizontal = 20.dp, vertical = 8.dp).graphicsLayer { alpha = expanded },
+        style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f)
+      )
     }
   }
   if (expanded <= 0f) return
-  val footerTop = VaultLayout.footerTop(height)
-  Box(Modifier.fillMaxSize().graphicsLayer { alpha = expanded }) {
-    Text(
-      stringResource(MRdesktopMain.strings.sg_vault_folders_label),
-      Modifier.offset(x = 32.dp, y = VaultLayout.FOLDERS_LABEL_TOP.dp).height(24.dp).wrapContentHeight(Alignment.CenterVertically),
-      style = sentinelTextStyle(12f, SimpleGo.Secondary, FontWeight.SemiBold, lineHeight = 16f / 12f, letterSpacing = 0.8.sp),
-      maxLines = 1
-    )
-    val treeHeight = (footerTop - VaultLayout.TREE_TOP).coerceAtLeast(0f)
-    Column(
-      Modifier
-        .offset(x = 12.dp, y = VaultLayout.TREE_TOP.dp)
-        .fixedWidth(336.dp)
-        .height(treeHeight.dp)
-        .verticalScroll(rememberScrollState())
-    ) {
-      val status = VaultFolders.status
-      if (status == VaultFolders.Status.LOCKED || status == VaultFolders.Status.UNREADABLE) {
-        Text(
-          stringResource(if (status == VaultFolders.Status.UNREADABLE) MRdesktopMain.strings.sg_vault_folders_unreadable else MRdesktopMain.strings.sg_vault_folders_locked),
-          Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-          style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f)
-        )
-      } else if (status == VaultFolders.Status.READY) {
-        val tree = VaultFolders.tree
-        for (row in VaultTree.rows(tree, state.vaultNoteFolder, state.vaultExpanded)) {
-          key(row.folder.id) { TreeRow(state, tree, row) }
-        }
-        NewFolderRow(state)
-      }
-    }
-    StorageLine(state, VaultContent.sizeUsed(entries), Modifier.offset(y = footerTop.dp).fixedWidth(360.dp))
+  StorageLine(
+    state, VaultContent.sizeUsed(entries),
+    Modifier.offset(y = VaultLayout.footerTop(height).dp).fixedWidth(360.dp).graphicsLayer { alpha = expanded }
+  )
+}
+
+@Composable
+private fun navLabel(row: VaultNavRow): String = when (row.type) {
+  VaultNavRowType.OVERVIEW -> stringResource(MRdesktopMain.strings.sg_vault_nav_overview)
+  VaultNavRowType.KIND -> stringResource(kindLabel(row.kind!!))
+  VaultNavRowType.FOLDER -> row.folder!!.name
+  VaultNavRowType.NEW_FOLDER -> stringResource(MRdesktopMain.strings.sg_vault_new_folder)
+}
+
+internal fun kindLabel(k: VaultKind) = when (k) {
+  VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_nav_photos
+  VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_nav_notes
+  VaultKind.FILE -> MRdesktopMain.strings.sg_vault_nav_files
+}
+
+private fun rowView(row: VaultNavRow): VaultView? = when (row.type) {
+  VaultNavRowType.OVERVIEW -> VaultView.OVERVIEW
+  VaultNavRowType.KIND -> VaultView.of(row.kind!!)
+  VaultNavRowType.FOLDER -> VaultView.folder(row.folder!!.id)
+  VaultNavRowType.NEW_FOLDER -> null
+}
+
+/** A click on a row: "New folder" opens its sheet; a selected row with a tree opens or closes it; any other row opens its view. */
+internal fun MainState.clickVaultRow(row: VaultNavRow) {
+  if (row.type == VaultNavRowType.NEW_FOLDER) {
+    val k = row.kind!!
+    vaultSheet = VaultSheet(VaultSheetKind.NEW_FOLDER, VaultTree.newFolderParent(vaultView, VaultFolders.tree, k), folderKind = k)
+    return
   }
+  val view = rowView(row) ?: return
+  if (view == vaultView && row.chevron) {
+    vaultExpanded = VaultTree.toggle(vaultExpanded, row.key)
+    return
+  }
+  if (row.type == VaultNavRowType.FOLDER) openVaultFolder(row.folder!!.id) else goVault(view)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun NavRow(state: MainState, nav: VaultNav, count: Int, expanded: Float) {
-  val selected = state.vaultView.nav == nav
-  val label = stringResource(
-    when (nav) {
-      VaultNav.OVERVIEW -> MRdesktopMain.strings.sg_vault_nav_overview
-      VaultNav.PHOTOS -> MRdesktopMain.strings.sg_vault_nav_photos
-      VaultNav.NOTES -> MRdesktopMain.strings.sg_vault_nav_notes
-      else -> MRdesktopMain.strings.sg_vault_nav_files
-    }
-  )
-  val row: @Composable () -> Unit = {
-    NavRowFrame(selected, VaultLayout.NAV_ROW, 12f, onClick = { state.goVault(VaultView(nav)) }, description = label) {
-      Leuchtring(VaultIcons.of(nav), 32.dp, iconSize = 16.dp)
-      Row(Modifier.weight(1f).wrapContentWidth(Alignment.Start, unbounded = true).width(272.dp).graphicsLayer { alpha = expanded }, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = sentinelTextStyle(15f, if (selected) SimpleGo.GoldLight else SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 15f), maxLines = 1)
-        Text(count.toString(), style = sentinelTextStyle(13f, if (selected) SimpleGo.Gold else SimpleGo.Secondary, FontWeight.SemiBold), maxLines = 1)
+private fun NavRow(state: MainState, row: VaultNavRow, expanded: Float) {
+  val selected = rowView(row)?.let { it == state.vaultView } ?: false
+  val label = navLabel(row)
+  val big = row.type == VaultNavRowType.OVERVIEW || row.type == VaultNavRowType.KIND
+  val height = if (big) VaultLayout.NAV_ROW else VaultLayout.TREE_ROW
+  val rotation by animateFloatAsState(if (row.open) 90f else 0f, tween(220), label = "chevron")
+  val content: @Composable () -> Unit = {
+    NavRowFrame(selected, height, VaultTree.indent(row.depth), onClick = { state.clickVaultRow(row) }, description = label) {
+      when (row.type) {
+        VaultNavRowType.OVERVIEW -> Leuchtring(VaultIcons.of(VaultNav.OVERVIEW), 32.dp, iconSize = 16.dp)
+        VaultNavRowType.KIND -> Leuchtring(VaultIcons.of(VaultView.of(row.kind!!).nav), 32.dp, iconSize = 16.dp)
+        VaultNavRowType.FOLDER -> MainIcon(VaultIcons.Folder, 18.dp, SimpleGo.Gold)
+        VaultNavRowType.NEW_FOLDER -> MainIcon(VaultIcons.Plus, 18.dp, SimpleGo.Gold)
+      }
+      Row(
+        Modifier.weight(1f).graphicsLayer { alpha = expanded },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+      ) {
+        val color = when {
+          row.type == VaultNavRowType.NEW_FOLDER -> SimpleGo.Gold
+          selected -> SimpleGo.GoldLight
+          else -> SimpleGo.Text
+        }
+        Text(
+          label, Modifier.weight(1f),
+          style = sentinelTextStyle(if (big) 15f else 14f, color, if (big) FontWeight.SemiBold else FontWeight.Medium, lineHeight = 20f / 15f),
+          maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
+        if (row.type != VaultNavRowType.NEW_FOLDER) {
+          Text(row.count.toString(), style = sentinelTextStyle(13f, if (selected) SimpleGo.Gold else SimpleGo.Secondary, FontWeight.SemiBold), maxLines = 1)
+        }
+        Box(Modifier.size(10.dp).graphicsLayer { alpha = if (row.chevron) 1f else 0f }, contentAlignment = Alignment.Center) {
+          MainIcon(VaultIcons.Chevron, 10.dp, SimpleGo.Secondary, Modifier.graphicsLayer { rotationZ = rotation })
+        }
       }
     }
   }
-  if (state.collapsed) {
-    TooltipArea(tooltip = { MainTooltip(label) }, delayMillis = 300, tooltipPlacement = TooltipPlacement.CursorPoint(offset = DpOffset(16.dp, 0.dp))) { row() }
-  } else {
-    row()
+  when {
+    state.collapsed -> TooltipArea(tooltip = { MainTooltip(label) }, delayMillis = 300, tooltipPlacement = TooltipPlacement.CursorPoint(offset = DpOffset(16.dp, 0.dp))) { content() }
+    row.type == VaultNavRowType.FOLDER -> {
+      val f = row.folder!!
+      VaultMenuBox(listOf(stringResource(MRdesktopMain.strings.sg_vault_menu_delete_folder) to { state.vaultSheet = VaultSheet(VaultSheetKind.DELETE_FOLDER, f.id) }), Modifier) { content() }
+    }
+    else -> content()
   }
 }
 
@@ -144,43 +187,6 @@ private fun NavRowFrame(selected: Boolean, height: Float, start: Float, onClick:
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     content = content
   )
-}
-
-@Composable
-private fun TreeRow(state: MainState, tree: VaultFolderTree, row: VaultTreeRow) {
-  val f = row.folder
-  val selected = state.vaultView.folder == f.id
-  val rotation by animateFloatAsState(if (row.open) 90f else 0f, tween(220), label = "chevron")
-  val toggle = stringResource(MRdesktopMain.strings.sg_vault_tree_toggle)
-  VaultMenuBox(listOf(stringResource(MRdesktopMain.strings.sg_vault_menu_delete_folder) to { state.vaultSheet = VaultSheet(VaultSheetKind.DELETE_FOLDER, f.id) }), Modifier) {
-    NavRowFrame(selected, VaultLayout.TREE_ROW, VaultTree.indent(row.depth), onClick = { state.openVaultFolder(f.id) }, description = f.name) {
-      // the chevron opens and closes the branch without leaving the view
-      Box(
-        Modifier
-          .size(20.dp)
-          .graphicsLayer { alpha = if (row.hasChildren) 1f else 0f }
-          .clip(CircleShape)
-          .clickable(enabled = row.hasChildren, role = Role.Button) { state.vaultExpanded = VaultTree.toggle(state.vaultExpanded, f.id) }
-          .semantics { contentDescription = toggle },
-        contentAlignment = Alignment.Center
-      ) {
-        MainIcon(VaultIcons.Chevron, 10.dp, SimpleGo.Secondary, Modifier.graphicsLayer { rotationZ = rotation })
-      }
-      MainIcon(VaultIcons.Folder, 20.dp, SimpleGo.Gold)
-      Text(f.name, Modifier.weight(1f), style = sentinelTextStyle(15f, if (selected) SimpleGo.GoldLight else SimpleGo.Text, FontWeight.Medium, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-      Text(tree.count(f.id).toString(), style = sentinelTextStyle(13f, SimpleGo.Secondary), maxLines = 1)
-    }
-  }
-}
-
-@Composable
-private fun NewFolderRow(state: MainState) {
-  val label = stringResource(MRdesktopMain.strings.sg_vault_new_folder)
-  // the new folder goes into the selected folder, else to the top level
-  NavRowFrame(false, VaultLayout.TREE_ROW, 34f, onClick = { state.vaultSheet = VaultSheet(VaultSheetKind.NEW_FOLDER, state.vaultView.folder) }, description = label) {
-    MainIcon(VaultIcons.Plus, 20.dp, SimpleGo.Gold)
-    Text(label, style = sentinelTextStyle(15f, SimpleGo.Gold, FontWeight.SemiBold), maxLines = 1)
-  }
 }
 
 @Composable

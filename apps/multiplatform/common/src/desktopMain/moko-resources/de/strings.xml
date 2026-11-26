@@ -151,16 +151,13 @@
     <string name="sg_main_image">Bild</string>
     <!-- SimpleGo: the vault (Tresor) in the main window, main-window-desktop-v2.dc.html (Briefing Desktop 12) -->
     <string name="sg_vault_replay">Tresor schließen und neu öffnen</string>
-    <string name="sg_vault_section_photos">FOTOS</string>
-    <string name="sg_vault_section_notes">NOTIZEN</string>
-    <string name="sg_vault_section_files">DATEIEN</string>
     <string name="sg_vault_empty_all">Der Tresor ist leer.\nSchreiben Sie unten eine Notiz oder fügen Sie\nmit Plus ein Bild oder eine Datei hinzu.</string>
     <string name="sg_vault_empty_notes">Noch keine Notizen.</string>
     <string name="sg_vault_empty_photos">Noch keine Fotos.</string>
     <string name="sg_vault_empty_files">Noch keine Dateien.</string>
     <string name="sg_vault_new_folder">Neuer Ordner</string>
-    <string name="sg_vault_folder_count_one">%1$d Element</string>
-    <string name="sg_vault_folder_count">%1$d Elemente</string>
+    <string name="sg_vault_folder_count_one">%1$d Eintrag</string>
+    <string name="sg_vault_folder_count">%1$d Einträge</string>
     <string name="sg_vault_folder_empty">Dieser Ordner ist leer.\nSchreiben Sie eine Notiz oder legen Sie hier ein Foto oder eine Datei ab.</string>
     <string name="sg_vault_folders_locked">Ordner sind nicht verfügbar:\nDer Schlüssel der Datenbank ist nicht auf diesem Gerät gespeichert.</string>
     <string name="sg_vault_folders_unreadable">Ordner sind nicht verfügbar:\nDie Ordner-Datei lässt sich nicht öffnen.</string>
@@ -403,4 +400,11 @@
     <string name="sg_menu_security">Sicherheit</string>
     <string name="sg_menu_hint">GO nach unten ziehen: Suche
 Nach rechts: Link einfügen · Nach links: Einmal-Link</string>
+    <string name="sg_vault_section_newest_photos">NEUESTE FOTOS</string>
+    <string name="sg_vault_section_newest_notes">NEUESTE NOTIZEN</string>
+    <string name="sg_vault_section_newest_files">NEUESTE DATEIEN</string>
+    <string name="sg_vault_section_all_photos">ALLE FOTOS</string>
+    <string name="sg_vault_section_all_notes">ALLE NOTIZEN</string>
+    <string name="sg_vault_section_all_files">ALLE DATEIEN</string>
+    <string name="sg_vault_section_in_folder">IN DIESEM ORDNER</string>
 </resources>

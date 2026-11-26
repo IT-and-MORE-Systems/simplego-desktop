@@ -125,6 +125,8 @@ internal class MainState(collapsed: Boolean) {
 
   fun goVault(view: VaultView) {
     if (view == vaultView) return
+    // a view opens its kind's tree in the sidebar, and a folder's branch
+    vaultExpanded = VaultTree.openFor(view, VaultFolders.tree, vaultExpanded)
     vaultView = view
     vaultSlides++
     tray = false

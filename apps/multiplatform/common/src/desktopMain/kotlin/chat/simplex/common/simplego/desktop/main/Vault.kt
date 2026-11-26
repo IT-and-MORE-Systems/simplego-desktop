@@ -106,6 +106,34 @@ internal object VaultFolders {
     }
     tree = t
     status = s
+    fileVersion = store.readVersion
+  }
+
+  /** The format version of the folder file as it was read; 0 without a file. */
+  private var fileVersion = 0
+
+  /**
+   * The folders of a version 1 file get their kind once the items of [noteFolderId] are known
+   * (Briefing Desktop 15, section 4.4: [VaultFolderTree.migrate]); the file is written as version 2,
+   * also when nothing in it changed.
+   */
+  suspend fun migrate(noteFolderId: Long, kindOf: (Long) -> VaultKind?) = lock.withLock {
+    if (status != Status.READY) return@withLock
+    if (!tree.needsMigration(noteFolderId) && (fileVersion == 0 || fileVersion >= VaultFolderStore.VERSION)) return@withLock
+    val next = tree.migrate(noteFolderId, kindOf)
+    val ok = withContext(Dispatchers.IO) {
+      try {
+        store.write(next)
+        true
+      } catch (e: Exception) {
+        Log.e(TAG, "Vault folders: not migrated: ${e.message}")
+        false
+      }
+    }
+    if (ok) {
+      tree = next
+      fileVersion = VaultFolderStore.VERSION
+    }
   }
 
   /** Applies [change] and writes it; false when the folders are not available or the change does not apply. */
@@ -157,6 +185,7 @@ internal object VaultColors {
   val Row = Color(0xFF161618)
   val Date = Color(0xFF5C5C62)
   val Frame = Color(0xFF3A3118)
+  val Dash = Color(0xFF8C7425)
   val SendTop = Color(0xFFE2C25A)
   val SendBottom = Color(0xFFBE9A2C)
   val Tones = listOf(
@@ -202,8 +231,12 @@ internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Flo
         if (chatModel.chatsContext.chatItems.value.firstOrNull()?.id == first.id) break
       }
     }
-    val ids = chatModel.chatsContext.chatItems.value.map { it.id }.toSet()
+    val all = chatModel.chatsContext.chatItems.value
+    val ids = all.map { it.id }.toSet()
     baseline = ids
+    // a version 1 folder file: the folders get their kind from the items they hold
+    val kinds = all.mapNotNull { ci -> vaultEntry(ci)?.let { ci.id to it.kind } }.toMap()
+    VaultFolders.migrate(noteFolderId) { kinds[it] }
     VaultFolders.change { it.prune(ids, noteFolderId) }
   }
   val folderBaseline = remember(foldersReady) { folders.folders.map { it.id }.toSet() }
@@ -246,7 +279,7 @@ internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Flo
 
   val error = stringResource(MRdesktopMain.strings.sg_vault_error)
   // what was added shows: a view without its kind changes to the overview, as in the design
-  val actions = VaultActions(chat, state, scope, error) { kind -> if (kind !in VaultContent.sections(state.vaultView.nav)) state.vaultView = VaultView.OVERVIEW }
+  val actions = VaultActions(chat, state, scope, error) { kind -> if (kind !in VaultContent.sections(state.vaultView, VaultFolders.tree)) state.vaultView = VaultView.OVERVIEW }
 
   // Content: a change of the view slides it in from 24 dp right with a fade, 420 ms
   Box(Modifier.fillMaxSize().background(SimpleGo.Background).padding(bottom = MainLayout.DOCK_HEIGHT.dp)) {
@@ -263,17 +296,18 @@ internal fun BoxScope.VaultPane(state: MainState, chat: Chat, pw: Float, ph: Flo
             translationX = (1f - p.value) * SettingsLayout.SLIDE.dp.toPx()
             alpha = p.value.coerceIn(0f, 1f)
           },
-        verticalArrangement = Arrangement.spacedBy(26.dp)
+        verticalArrangement = Arrangement.spacedBy(VaultLayout.SECTION_GAP.dp)
       ) {
         VaultContentView(state, chat, view, entries, byId, folders, noteFolderId, foldersReady, folderBaseline, baseline, pw, revealed, actions)
       }
     }
   }
 
-  // The composer zone: its top line is level with the dock line
-  val target = view.folder
-  VaultComposer(state, actions, target, folders.folder(target)?.name)
-  VaultTray(state, chat, actions, target)
+  // The composer zone: its top line is level with the dock line. What is added goes into the open
+  // folder when it is of its kind, else to its kind's top level
+  val noteTarget = VaultContent.target(view, folders, VaultKind.NOTE)
+  VaultComposer(state, actions, noteTarget, folders.folder(noteTarget)?.name)
+  VaultTray(state, chat, actions, VaultContent.target(view, folders, VaultKind.PHOTO), VaultContent.target(view, folders, VaultKind.FILE))
 
   VaultNoteView(state, chat, byId, MainLayout.columnWidth(pw), ph, noteEdit)
   VaultSheetView(state, chat, folders, noteFolderId, byId, actions) { created, parent ->
@@ -288,30 +322,33 @@ private fun ColumnScope.VaultContentView(
   noteFolderId: Long, foldersReady: Boolean, folderBaseline: Set<String>, baseline: Set<Long>?, pw: Float, revealed: Boolean, actions: VaultActions,
 ) {
   val shown = VaultContent.filter(entries, view, tree)
-  val subs = if (view.folder != null) tree.children(view.folder, noteFolderId) else emptyList()
   if (view.nav == VaultNav.FOLDER && !foldersReady) {
     if (VaultFolders.status != VaultFolders.Status.UNLOADED) {
       EmptyText(stringResource(if (VaultFolders.status == VaultFolders.Status.UNREADABLE) MRdesktopMain.strings.sg_vault_folders_unreadable else MRdesktopMain.strings.sg_vault_folders_locked))
     }
     return
   }
-  if (subs.isNotEmpty()) {
-    SubfolderGrid(state, tree, subs, folderBaseline, Modifier.mainRise(revealed, VaultLayout.RISE_STRIP))
+  val overview = view.nav == VaultNav.OVERVIEW
+  // a kind and a folder: its folders as tiles, with the dashed "New folder" (only while the folders can be opened)
+  val subs = if (foldersReady) VaultContent.subfolders(view, tree, noteFolderId) else null
+  val kind = view.kind(tree)
+  if (subs != null && kind != null) {
+    SubfolderGrid(state, view, tree, kind, subs, folderBaseline, Modifier.mainRise(revealed, VaultLayout.RISE_STRIP))
   }
-  val sections = VaultContent.sections(view.nav)
-  // the overview and a folder show only what they have; a single view shows its header with 0
-  val single = view.nav == VaultNav.PHOTOS || view.nav == VaultNav.NOTES || view.nav == VaultNav.FILES
-  val nonEmpty = sections.filter { k -> single || shown.any { it.kind == k } }
-  if (nonEmpty.isEmpty() && subs.isEmpty()) {
-    val empty = when (view.nav) {
-      VaultNav.FOLDER -> MRdesktopMain.strings.sg_vault_folder_empty
+  val sections = VaultContent.sections(view, tree).filter { k -> shown.any { it.kind == k } }
+  if (sections.isEmpty()) {
+    val empty = when {
+      view.nav == VaultNav.FOLDER -> MRdesktopMain.strings.sg_vault_folder_empty
+      kind == VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_empty_photos
+      kind == VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_empty_notes
+      kind == VaultKind.FILE -> MRdesktopMain.strings.sg_vault_empty_files
       else -> MRdesktopMain.strings.sg_vault_empty_all
     }
-    EmptyText(stringResource(empty), Modifier.padding(top = 120.dp).mainRise(revealed, VaultLayout.RISE_SECTIONS[0]))
+    EmptyText(stringResource(empty), Modifier.padding(top = if (overview) 40.dp else 8.dp).mainRise(revealed, VaultLayout.RISE_SECTIONS[0]))
   }
-  for (kind in nonEmpty) {
-    val delay = VaultLayout.RISE_SECTIONS[when (kind) { VaultKind.PHOTO -> 0; VaultKind.NOTE -> 1; VaultKind.FILE -> 2 }]
-    VaultSection(kind, VaultContent.of(shown, kind), byId, chat, state, view, tree, pw, baseline, actions, Modifier.mainRise(revealed, delay))
+  for (k in sections) {
+    val delay = VaultLayout.RISE_SECTIONS[when (k) { VaultKind.PHOTO -> 0; VaultKind.NOTE -> 1; VaultKind.FILE -> 2 }]
+    VaultSection(k, VaultContent.of(shown, k), byId, chat, state, view, tree, baseline, actions, Modifier.mainRise(revealed, delay))
   }
 }
 
@@ -321,7 +358,7 @@ private fun vaultEntry(ci: ChatItem): VaultEntry? {
   val mc = ci.content.msgContent
   val kind = VaultContent.kind(mc, ci.file != null) ?: return null
   val size = ci.file?.let { realSize(it) } ?: 0L
-  return VaultEntry(ci.id, kind, mc?.text ?: ci.text, ci.file?.fileName, size, ci.meta.itemTs)
+  return VaultEntry(ci.id, kind, mc?.text ?: ci.text, ci.file?.fileName, size, ci.meta.itemTs, ci.meta.updatedAt)
 }
 
 /** The bytes a file takes on this device; its announced size while it is not there. */
@@ -345,7 +382,8 @@ internal class VaultActions(val chat: Chat, val state: MainState, val scope: Cor
         return@launch
       }
       if (folder != null) {
-        val ok = VaultFolders.change { t -> created.fold(t) { acc, a -> acc.assign(a.chatItem.id, folder) } }
+        // only into a folder of the item's kind
+        val ok = VaultFolders.change { t -> created.fold<AChatItem, VaultFolderTree?>(t) { acc, a -> acc?.assign(a.chatItem.id, folder, kind) } }
         if (!ok) state.toast.show(error)
       }
     }
@@ -367,12 +405,13 @@ internal class VaultActions(val chat: Chat, val state: MainState, val scope: Cor
         if (to == null) chatModel.chatsContext.removeChatItem(chat.remoteHostId, cInfo, d.deletedChatItem.chatItem)
         else chatModel.chatsContext.upsertChatItem(chat.remoteHostId, cInfo, to.chatItem)
       }
-      VaultFolders.change { it.assign(itemId, null) }
+      VaultFolders.change { it.unassign(itemId) }
     }
   }
 
-  fun move(itemId: Long, folder: String?) {
-    scope.launch { if (!VaultFolders.change { it.assign(itemId, folder) }) state.toast.show(error) }
+  /** [itemId] of [kind] into [folder] (a folder of its kind), or back to the kind's top level. */
+  fun move(itemId: Long, kind: VaultKind, folder: String?) {
+    scope.launch { if (!VaultFolders.change { if (folder == null) it.unassign(itemId) else it.assign(itemId, folder, kind) }) state.toast.show(error) }
   }
 }
 
@@ -408,19 +447,53 @@ private class NoteEdit {
 internal fun plural(n: Int, one: StringResource, many: StringResource): String =
   if (n == 1) stringResource(one, n) else stringResource(many, n)
 
-// The subfolders of a folder: tiles of 96 in 4 columns with their count
+// The folders of a kind or a folder: tiles of 84 in 4 columns with their count, then the dashed "New folder"
 
 @Composable
-private fun SubfolderGrid(state: MainState, tree: VaultFolderTree, subs: List<VaultFolder>, folderBaseline: Set<String>, modifier: Modifier) {
-  Column(modifier, verticalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
-    for (row in subs.chunked(VaultLayout.FOLDER_COLUMNS)) {
-      Row(horizontalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
-        for (f in row) {
-          Box(Modifier.weight(1f)) { SubfolderTile(state, tree, f, fresh = f.id !in folderBaseline) }
+private fun SubfolderGrid(state: MainState, view: VaultView, tree: VaultFolderTree, kind: VaultKind, subs: List<VaultFolder>, folderBaseline: Set<String>, modifier: Modifier) {
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    SectionHeader(stringResource(MRdesktopMain.strings.sg_vault_folders_label), subs.size)
+    val cells: List<VaultFolder?> = subs + listOf(null)
+    Column(verticalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
+      for (row in cells.chunked(VaultLayout.FOLDER_COLUMNS)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(VaultLayout.GRID_GAP.dp)) {
+          for (f in row) {
+            Box(Modifier.weight(1f)) {
+              if (f != null) SubfolderTile(state, tree, f, fresh = f.id !in folderBaseline)
+              else NewFolderTile { state.vaultSheet = VaultSheet(VaultSheetKind.NEW_FOLDER, VaultTree.newFolderParent(view, tree, kind), folderKind = kind) }
+            }
+          }
+          repeat(VaultLayout.FOLDER_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
         }
-        repeat(VaultLayout.FOLDER_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
       }
     }
+  }
+}
+
+/** The dashed tile (2 dp #8C7425, radius 18) that opens the new-folder sheet. */
+@Composable
+private fun NewFolderTile(onClick: () -> Unit) {
+  val label = stringResource(MRdesktopMain.strings.sg_vault_new_folder)
+  Row(
+    Modifier
+      .fillMaxWidth()
+      .height(VaultLayout.FOLDER_HEIGHT.dp)
+      .tileHover()
+      .clip(RoundedCornerShape(18.dp))
+      .drawBehind {
+        val w = 2.dp.toPx()
+        drawRoundRect(
+          VaultColors.Dash, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), CornerRadius(18.dp.toPx() - w / 2),
+          style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
+        )
+      }
+      .clickable(role = Role.Button, onClick = onClick)
+      .semantics { contentDescription = label },
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
+  ) {
+    MainIcon(VaultIcons.Plus, 18.dp, SimpleGo.Gold)
+    Text(label, style = sentinelTextStyle(14f, SimpleGo.Gold, FontWeight.SemiBold), maxLines = 1)
   }
 }
 
@@ -443,7 +516,7 @@ private fun SubfolderTile(state: MainState, tree: VaultFolderTree, f: VaultFolde
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-      Leuchtring(VaultIcons.Folder, 44.dp, iconSize = 22.dp)
+      Leuchtring(VaultIcons.Folder, 40.dp, iconSize = 20.dp)
       Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(f.name, style = sentinelTextStyle(15f, SimpleGo.Text, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(plural(count, MRdesktopMain.strings.sg_vault_folder_count_one, MRdesktopMain.strings.sg_vault_folder_count), style = sentinelTextStyle(12f, SimpleGo.Secondary), maxLines = 1)
@@ -495,41 +568,33 @@ private fun EmptyText(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun VaultSection(
   kind: VaultKind, list: List<VaultEntry>, byId: Map<Long, ChatItem>, chat: Chat, state: MainState, view: VaultView, tree: VaultFolderTree,
-  pw: Float, baseline: Set<Long>?, actions: VaultActions, modifier: Modifier,
+  baseline: Set<Long>?, actions: VaultActions, modifier: Modifier,
 ) {
+  val overview = view.nav == VaultNav.OVERVIEW
+  // the overview: the newest of each kind; a kind: all of it; a folder: what is in it
   val label = stringResource(
-    when (kind) {
-      VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_section_photos
-      VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_section_notes
-      VaultKind.FILE -> MRdesktopMain.strings.sg_vault_section_files
+    when {
+      view.nav == VaultNav.FOLDER -> MRdesktopMain.strings.sg_vault_section_in_folder
+      overview -> when (kind) {
+        VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_section_newest_photos
+        VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_section_newest_notes
+        VaultKind.FILE -> MRdesktopMain.strings.sg_vault_section_newest_files
+      }
+      else -> when (kind) {
+        VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_section_all_photos
+        VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_section_all_notes
+        VaultKind.FILE -> MRdesktopMain.strings.sg_vault_section_all_files
+      }
     }
   )
+  val shown = VaultContent.shown(list, kind, overview)
   Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
     SectionHeader(label, list.size)
-    if (list.isEmpty()) {
-      EmptyText(
-        stringResource(
-          when (kind) {
-            VaultKind.PHOTO -> MRdesktopMain.strings.sg_vault_empty_photos
-            VaultKind.NOTE -> MRdesktopMain.strings.sg_vault_empty_notes
-            VaultKind.FILE -> MRdesktopMain.strings.sg_vault_empty_files
-          }
-        ),
-        Modifier.padding(top = 4.dp)
-      )
-      return@Column
-    }
     fun fresh(e: VaultEntry) = baseline != null && e.id !in baseline
     when (kind) {
-      VaultKind.PHOTO -> {
-        val big = VaultContent.bigPhotos(view.nav)
-        Grid(list, VaultLayout.photoColumns(pw, big)) { e -> PhotoTile(state, chat, e, byId[e.id], VaultLayout.photoHeight(big), fresh(e)) }
-      }
-      VaultKind.NOTE -> {
-        val big = VaultContent.bigNotes(view.nav)
-        Grid(list, VaultLayout.noteColumns(pw)) { e -> NoteCard(state, e, VaultLayout.noteHeight(big), VaultLayout.noteLines(big), fresh(e)) }
-      }
-      VaultKind.FILE -> FileTable(state, chat, list, byId, tree, baseline, actions)
+      VaultKind.PHOTO -> Grid(shown, VaultLayout.photoColumns(overview)) { e -> PhotoTile(state, chat, e, byId[e.id], VaultLayout.photoHeight(overview), fresh(e)) }
+      VaultKind.NOTE -> Grid(shown, VaultLayout.NOTE_COLUMNS) { e -> NoteCard(state, e, VaultLayout.NOTE_HEIGHT, VaultLayout.NOTE_LINES, fresh(e)) }
+      VaultKind.FILE -> FileTable(state, chat, shown, byId, tree, baseline, actions)
     }
   }
 }
@@ -818,20 +883,21 @@ private fun BoxScope.VaultComposer(state: MainState, actions: VaultActions, fold
 
 /** The tray: a framed panel above the plus (2 dp #3A3118, radius 20) with the tiles Photo and File. */
 @Composable
-private fun BoxScope.VaultTray(state: MainState, chat: Chat, actions: VaultActions, folder: String?) {
+private fun BoxScope.VaultTray(state: MainState, chat: Chat, actions: VaultActions, photoFolder: String?, fileFolder: String?) {
   val open = state.tray
   val alpha by animateFloatAsState(if (open) 1f else 0f, tween(200), label = "vaultTrayA")
   val p by animateFloatAsState(if (open) 1f else 0f, tween(320, easing = CubicBezierEasing(.2f, .9f, .3f, 1.1f)), label = "vaultTrayP")
-  val currentFolder by rememberUpdatedState(folder)
+  val currentPhotoFolder by rememberUpdatedState(photoFolder)
+  val currentFileFolder by rememberUpdatedState(fileFolder)
   val imageLauncher = rememberFileChooserLauncher(true, chat.id) { uri ->
     if (uri != null) {
       // upstream stores the image under a new name (IMG_<time>): the chosen file's name is kept as its caption
-      actions.store(VaultKind.PHOTO, currentFolder) { sendImage(chat, uri, File(uri).nameWithoutExtension) }
+      actions.store(VaultKind.PHOTO, currentPhotoFolder) { sendImage(chat, uri, File(uri).nameWithoutExtension) }
     }
   }
   val fileLauncher = rememberFileChooserLauncher(true, chat.id) { uri ->
     if (uri != null) {
-      actions.store(VaultKind.FILE, currentFolder) { sendFile(chat, uri) }
+      actions.store(VaultKind.FILE, currentFileFolder) { sendFile(chat, uri) }
     }
   }
   if (alpha <= 0f && !open) return
@@ -985,7 +1051,8 @@ private fun BoxScope.VaultSheetView(
     }
     when (s.kind) {
       VaultSheetKind.NEW_FOLDER -> {
-        val where = tree.folder(s.folderId)?.name ?: stringResource(MR.strings.sx_vault)
+        val folderKind = s.folderKind ?: tree.folder(s.folderId)?.kind ?: VaultKind.NOTE
+        val where = tree.folder(s.folderId)?.name ?: stringResource(kindLabel(folderKind))
         SheetHead(VaultIcons.Folder, stringResource(MRdesktopMain.strings.sg_vault_new_folder), stringResource(MRdesktopMain.strings.sg_vault_sheet_in, where))
         var name by remember(s) { mutableStateOf(TextFieldValue("")) }
         val focus = remember { FocusRequester() }
@@ -1009,7 +1076,7 @@ private fun BoxScope.VaultSheetView(
           val id = UUID.randomUUID().toString()
           close()
           scope.launch {
-            val ok = VaultFolders.change { it.create(n, s.folderId, noteFolderId, id, Clock.System.now().epochSeconds) }
+            val ok = VaultFolders.change { it.create(n, folderKind, s.folderId, noteFolderId, id, Clock.System.now().epochSeconds) }
             if (ok) onCreated(id, s.folderId) else state.toast.show(actions.error)
           }
         }
@@ -1071,18 +1138,20 @@ private fun BoxScope.VaultSheetView(
       VaultSheetKind.MOVE_ITEM -> {
         SheetHead(VaultIcons.Folder, stringResource(MRdesktopMain.strings.sg_vault_move_title), itemTitle)
         val current = s.itemId?.let { tree.folderOf(it) }
-        val rows = remember(tree) { flatten(tree, noteFolderId) }
+        // only the folders of the item's own kind
+        val itemKind = entry?.kind
+        val rows = remember(tree, itemKind) { if (itemKind == null) emptyList() else flatten(tree, noteFolderId, itemKind) }
         Column(Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
           MoveRow(stringResource(MRdesktopMain.strings.sg_vault_move_top), 0, current == null) {
             val id = s.itemId
             close()
-            if (id != null) actions.move(id, null)
+            if (id != null && itemKind != null) actions.move(id, itemKind, null)
           }
           for ((f, depth) in rows) {
             MoveRow(f.name, depth + 1, current == f.id) {
               val id = s.itemId
               close()
-              if (id != null) actions.move(id, f.id)
+              if (id != null && itemKind != null) actions.move(id, itemKind, f.id)
             }
           }
         }
@@ -1092,16 +1161,16 @@ private fun BoxScope.VaultSheetView(
   }
 }
 
-/** The folders depth first with their depth. */
-private fun flatten(tree: VaultFolderTree, noteFolderId: Long): List<Pair<VaultFolder, Int>> {
+/** The folders of [kind] depth first with their depth. */
+private fun flatten(tree: VaultFolderTree, noteFolderId: Long, kind: VaultKind): List<Pair<VaultFolder, Int>> {
   val out = ArrayList<Pair<VaultFolder, Int>>()
-  fun walk(parent: String?, depth: Int) {
-    for (f in tree.children(parent, noteFolderId)) {
+  fun walk(folders: List<VaultFolder>, depth: Int) {
+    for (f in folders) {
       out.add(f to depth)
-      walk(f.id, depth + 1)
+      walk(tree.children(f.id), depth + 1)
     }
   }
-  walk(null, 0)
+  walk(tree.children(null, noteFolderId, kind), 0)
   return out
 }
 
