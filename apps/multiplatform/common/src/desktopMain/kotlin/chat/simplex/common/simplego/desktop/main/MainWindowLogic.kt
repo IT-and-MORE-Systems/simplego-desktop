@@ -270,6 +270,11 @@ class MainWindowSettings(
     get() = read(LOCK_ON_LID, true)
     set(value) = write(LOCK_ON_LID, value)
 
+  /** "Show message status": off, a sent message shows no ticks. */
+  var messageStatus: Boolean
+    get() = read(MESSAGE_STATUS, true)
+    set(value) = write(MESSAGE_STATUS, value)
+
   /** "Show notifications": off, the desktop shows no notification of a message. */
   var notificationsShown: Boolean
     get() = read(NOTIFICATIONS_SHOWN, true)
@@ -280,6 +285,7 @@ class MainWindowSettings(
     const val LOCK_DEFAULT_MOVED = "SimpleGoLockDefaultNever"
     const val LOCK_ON_LID = "SimpleGoLockOnLid"
     const val NOTIFICATIONS_SHOWN = "SimpleGoNotificationsShown"
+    const val MESSAGE_STATUS = "SimpleGoShowMessageStatus"
     const val SIDEBAR_COLLAPSED = "SimpleGoSidebarCollapsed"
     const val REACTION_EFFECTS = "SimpleGoReactionEffects"
     const val VAULT_ANIMATION = "SimpleGoVaultAnimation"

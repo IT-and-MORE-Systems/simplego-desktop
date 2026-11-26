@@ -1,8 +1,20 @@
 package chat.simplex.common.simplego.desktop.main
 
+import chat.simplex.common.model.ChatItemTTL
+import chat.simplex.common.model.CloseBehavior
+import chat.simplex.common.model.FeatureAllowed
+import chat.simplex.common.model.Format
+import chat.simplex.common.model.FormattedText
+import chat.simplex.common.model.FullChatPreferences
 import chat.simplex.common.model.HostMode
+import chat.simplex.common.model.NetworkProxyAuth
+import chat.simplex.common.model.PrivacyChatListOpenLinksMode
+import chat.simplex.common.model.SMPProxyFallback
 import chat.simplex.common.model.SMPProxyMode
 import chat.simplex.common.model.SharedPreference
+import chat.simplex.common.model.SimpleChatPreference
+import chat.simplex.common.model.SimplexLinkType
+import chat.simplex.common.model.TimedMessagesPreference
 import chat.simplex.common.model.TransportSessionMode
 import chat.simplex.common.simplego.activation.NetworkMode
 import chat.simplex.res.*
@@ -34,6 +46,20 @@ class SettingsTest {
     override fun confirm(sheet: SettingsSheet) { calls.add("sheet=$sheet") }
     override fun export() { calls.add("export") }
     override fun showSource() { calls.add("source") }
+    override fun saveName(name: String) { calls.add("name=$name") }
+    override fun openProfiles() { calls.add("profiles") }
+    override fun hideProfile() { calls.add("hide") }
+    override fun createAddress() { calls.add("address") }
+    override fun setAutoAccept(on: Boolean) { calls.add("autoAccept=$on") }
+    override fun showAddress() { calls.add("showAddress") }
+    override fun saveDefaults(d: ContactDefaults) { calls.add("defaults=$d") }
+    override fun setTimeouts(index: Int) { calls.add("timeouts=$index") }
+    override fun openNetworkDetails() { calls.add("netDetails") }
+    override fun setTtl(ttl: ChatItemTTL) { calls.add("ttl=${ttl.seconds}") }
+    override fun startChat() { calls.add("start") }
+    override fun openPassphrase() { calls.add("passphrase") }
+    override fun openFormatting() { calls.add("formatting") }
+    override fun openConsole() { calls.add("console") }
   }
 
   private val store = Store()
@@ -52,12 +78,26 @@ class SettingsTest {
     reactionEffects = store.pref("reactionEffects", true),
     vaultAnimation = store.pref("vaultAnimation", true),
     sessionMode = store.pref("sessionMode", TransportSessionMode.Session),
+    incognito = store.pref("incognito", false),
+    showMessageStatus = store.pref("showMessageStatus", true),
+    sanitizeLinks = store.pref("sanitizeLinks", false),
+    openLinks = store.pref("openLinks", PrivacyChatListOpenLinksMode.ASK),
+    keepAlive = store.pref("keepAlive", true),
+    askRelays = store.pref("askRelays", true),
+    densityScale = store.pref("densityScale", 1f),
+    cornerRadius = store.pref("cornerRadius", 22.5f),
+    closeBehavior = store.pref("closeBehavior", CloseBehavior.Ask),
+    developerTools = store.pref("developerTools", false),
+    confirmDBUpgrades = store.pref("confirmDBUpgrades", false),
   )
   private val facts = SettingsFacts(
-    name = "Ada", contacts = 3, networkMode = NetworkMode.TOR_REQUIRED, viaTor = true, route = RouteState.CONNECTED,
+    name = "Ada", profiles = 2, contacts = 3, chats = 4, canHide = true, address = true, autoAccept = false,
+    networkMode = NetworkMode.TOR_REQUIRED, viaTor = true, route = RouteState.CONNECTED,
     proxy = "127.0.0.1:9050", tor = TorState.RUNNING, hostMode = HostMode.Onion, onionRequired = true,
     servers = listOf(ServerFact(ServerKind.MESSAGES, "abcd…wxyz.onion", true), ServerFact(ServerKind.FILES, "efgh…stuv.onion", null)),
-    privateRouting = SMPProxyMode.Unknown, receipts = true, lidLock = true, support = "Support", build = "123456789",
+    privateRouting = SMPProxyMode.Unknown, fallback = SMPProxyFallback.Prohibit, operators = emptyList(), connectTimeout = 30_000_000,
+    receipts = true, lidLock = true, tray = true, support = "Support", build = "123456789", version = "0.1.0 alpha", upstreamVersion = "7.1.4",
+    coreVersion = "SimpleX Chat 7.1.4", storageMessages = 1_000, storageFiles = 2_000, storageVault = 3_000,
   )
   private val actions = Actions()
 
@@ -66,67 +106,75 @@ class SettingsTest {
 
   @Test
   fun theRowsOfEachCategory() {
-    assertEquals(6, SettingsCategory.entries.size)
+    // seven categories in the file's order; the calculator comes with B16
     assertEquals(
-      listOf(SettingsRowId.PROFILE, SettingsRowId.PICTURE, SettingsRowId.CONTACTS, SettingsRowId.ADD_CONTACT, SettingsRowId.PASTE_LINK, SettingsRowId.CONTACTS_SEE),
-      ids(SettingsCategory.PROFILE)
+      listOf(SettingsCategory.PROFILE, SettingsCategory.CHATS, SettingsCategory.CONNECTION, SettingsCategory.PRIVACY, SettingsCategory.APPEARANCE, SettingsCategory.DATA, SettingsCategory.ABOUT),
+      SettingsCategory.entries
     )
+    assertEquals(listOf(SettingsRowId.NAME, SettingsRowId.PICTURE, SettingsRowId.PROFILES, SettingsRowId.HIDE_PROFILE, SettingsRowId.INCOGNITO, SettingsRowId.ADDRESS, SettingsRowId.ADDRESS_AUTO, SettingsRowId.ADDRESS_SHOW), ids(SettingsCategory.PROFILE))
+    assertEquals(listOf(SettingsRowId.DISAPPEAR, SettingsRowId.REACTIONS, SettingsRowId.VOICE, SettingsRowId.FILES, SettingsRowId.DELETE_EVERYONE, SettingsRowId.MSG_STATUS, SettingsRowId.CLEAN_LINKS, SettingsRowId.OPEN_LINKS), ids(SettingsCategory.CHATS))
     assertEquals(
       listOf(
-        SettingsRowId.ROUTE, SettingsRowId.NET_MODE, SettingsRowId.TOR, SettingsRowId.ONION, SettingsRowId.CIRCUIT,
-        SettingsRowId.SERVER, SettingsRowId.SERVER, SettingsRowId.PRIVATE_ROUTING, SettingsRowId.TEST, SettingsRowId.SUPPORT
+        SettingsRowId.NET_MODE, SettingsRowId.TOR, SettingsRowId.ONION, SettingsRowId.CIRCUIT, SettingsRowId.PRIVATE_ROUTING, SettingsRowId.FALLBACK,
+        SettingsRowId.SERVER, SettingsRowId.SERVER, SettingsRowId.OPERATORS, SettingsRowId.ALL_SERVERS, SettingsRowId.TEST, SettingsRowId.TIMEOUTS, SettingsRowId.KEEP_ALIVE, SettingsRowId.NET_DETAILS, SettingsRowId.SUPPORT
       ),
       ids(SettingsCategory.CONNECTION)
     )
     assertEquals(
-      listOf(
-        SettingsRowId.LOCK_AFTER, SettingsRowId.LOCK_LID, SettingsRowId.LOCK_GO, SettingsRowId.NOTIFY, SettingsRowId.NOTIFY_PREVIEW,
-        SettingsRowId.LINK_PREVIEWS, SettingsRowId.RECEIPTS, SettingsRowId.BLUR, SettingsRowId.AUTO_IMAGES, SettingsRowId.DRAFTS, SettingsRowId.LAST_MESSAGES
-      ),
+      listOf(SettingsRowId.LOCK_AFTER, SettingsRowId.LOCK_LID, SettingsRowId.LOCK_GO, SettingsRowId.NOTIFY, SettingsRowId.NOTIFY_PREVIEW, SettingsRowId.LINK_PREVIEWS, SettingsRowId.RECEIPTS, SettingsRowId.BLUR, SettingsRowId.ASK_RELAYS, SettingsRowId.AUTO_IMAGES, SettingsRowId.DRAFTS, SettingsRowId.LAST_MESSAGES),
       ids(SettingsCategory.PRIVACY)
     )
+    assertEquals(listOf(SettingsRowId.LANGUAGE, SettingsRowId.TEXT_SIZE, SettingsRowId.ZOOM, SettingsRowId.CORNERS, SettingsRowId.COLOURS, SettingsRowId.REACTION_FX, SettingsRowId.VAULT_FX, SettingsRowId.TRAY, SettingsRowId.PREVIEW), ids(SettingsCategory.APPEARANCE))
     assertEquals(
-      listOf(SettingsRowId.LANGUAGE, SettingsRowId.TEXT_SIZE, SettingsRowId.COLOURS, SettingsRowId.REACTION_FX, SettingsRowId.VAULT_FX, SettingsRowId.PREVIEW),
-      ids(SettingsCategory.APPEARANCE)
-    )
-    assertEquals(
-      listOf(
-        SettingsRowId.STORAGE, SettingsRowId.DELETE_FILES, SettingsRowId.ENCRYPT_FILES, SettingsRowId.VAULT_FOLDERS,
-        SettingsRowId.DB_ENCRYPTION, SettingsRowId.IMPORT, SettingsRowId.DELETE_ALL
-      ),
+      listOf(SettingsRowId.EXPORT, SettingsRowId.IMPORT, SettingsRowId.STORAGE, SettingsRowId.DELETE_FILES, SettingsRowId.DB_ENCRYPTION, SettingsRowId.PASSPHRASE, SettingsRowId.TTL, SettingsRowId.RUNNING, SettingsRowId.ENCRYPT_FILES, SettingsRowId.DELETE_ALL),
       ids(SettingsCategory.DATA)
     )
-    assertEquals(
-      listOf(SettingsRowId.ABOUT, SettingsRowId.ACTIVATED, SettingsRowId.UPDATES, SettingsRowId.HELP_SUPPORT, SettingsRowId.SOURCE),
-      ids(SettingsCategory.ABOUT)
-    )
+    assertEquals(listOf(SettingsRowId.HOW_TO, SettingsRowId.FORMATTING, SettingsRowId.HELP_SUPPORT, SettingsRowId.ACTIVATED, SettingsRowId.UPDATES, SettingsRowId.CORE, SettingsRowId.SOURCE, SettingsRowId.DEV_TOOLS), ids(SettingsCategory.ABOUT))
+    // developer tools on: the console and the confirmation of database upgrades
+    store.values["developerTools"] = true
+    assertEquals(listOf(SettingsRowId.DEV_TOOLS, SettingsRowId.CONSOLE, SettingsRowId.DB_UPGRADES), ids(SettingsCategory.ABOUT).takeLast(3))
   }
 
   @Test
   fun rowsWithoutABackendAreLeftOut() {
-    val bare = facts.copy(lidLock = false, support = null, exportAllowed = false)
+    val bare = facts.copy(lidLock = false, support = null, tray = false, address = false, coreVersion = null, operators = null)
     assertFalse(SettingsRowId.LOCK_LID in ids(SettingsCategory.PRIVACY, bare))
     assertFalse(SettingsRowId.SUPPORT in ids(SettingsCategory.CONNECTION, bare))
     assertFalse(SettingsRowId.HELP_SUPPORT in ids(SettingsCategory.ABOUT, bare))
-    // upstream refuses the export while the database has its random first-start passphrase
-    assertFalse(SettingsRowId.EXPORT in ids(SettingsCategory.DATA, bare))
-    assertTrue(SettingsRowId.EXPORT in ids(SettingsCategory.DATA, facts.copy(exportAllowed = true)))
+    assertFalse(SettingsRowId.TRAY in ids(SettingsCategory.APPEARANCE, bare))
+    assertFalse(SettingsRowId.CORE in ids(SettingsCategory.ABOUT, bare))
+    assertFalse(SettingsRowId.OPERATORS in ids(SettingsCategory.CONNECTION, bare))
+    // without an address: only its switch
+    assertEquals(listOf(SettingsRowId.ADDRESS), page(SettingsCategory.PROFILE, bare).right.single().rows.map { it.id })
+    // upstream refuses the export while the database has its random first-start passphrase: the button waits for a passphrase
+    val export = page(SettingsCategory.DATA, bare).row(SettingsRowId.EXPORT) as SettingsRow.Button
+    assertFalse(export.enabled)
+    assertEquals(res(MRdesktopMain.strings.sg_set_export_sub_key), export.sub)
+    assertTrue((page(SettingsCategory.DATA, facts.copy(exportAllowed = true)).row(SettingsRowId.EXPORT) as SettingsRow.Button).enabled)
+    // a profile can be hidden only while another one stays visible
+    assertFalse((page(SettingsCategory.PROFILE, facts.copy(canHide = false)).row(SettingsRowId.HIDE_PROFILE) as SettingsRow.Button).enabled)
   }
 
   private fun toggle(c: SettingsCategory, id: SettingsRowId) = page(c).row(id) as SettingsRow.Toggle
   private fun choice(c: SettingsCategory, id: SettingsRowId) = page(c).row(id) as SettingsRow.Choice
+  private fun button(c: SettingsCategory, id: SettingsRowId) = page(c).row(id) as SettingsRow.Button
 
   @Test
   fun everySwitchWritesAndReadsItsSetting() {
     val bound = listOf(
+      Triple(SettingsCategory.PROFILE, SettingsRowId.INCOGNITO, "incognito"),
+      Triple(SettingsCategory.CHATS, SettingsRowId.MSG_STATUS, "showMessageStatus"),
+      Triple(SettingsCategory.CHATS, SettingsRowId.CLEAN_LINKS, "sanitizeLinks"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.LOCK_LID, "lockOnLid"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.NOTIFY, "notificationsShown"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.LINK_PREVIEWS, "linkPreviews"),
+      Triple(SettingsCategory.PRIVACY, SettingsRowId.ASK_RELAYS, "askRelays"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.AUTO_IMAGES, "acceptImages"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.DRAFTS, "saveDraft"),
       Triple(SettingsCategory.PRIVACY, SettingsRowId.LAST_MESSAGES, "showChatPreviews"),
       Triple(SettingsCategory.APPEARANCE, SettingsRowId.REACTION_FX, "reactionEffects"),
       Triple(SettingsCategory.APPEARANCE, SettingsRowId.VAULT_FX, "vaultAnimation"),
+      Triple(SettingsCategory.ABOUT, SettingsRowId.DEV_TOOLS, "developerTools"),
     )
     for ((c, id, key) in bound) {
       val before = store.values[key] as Boolean
@@ -135,28 +183,58 @@ class SettingsTest {
       assertEquals(!before, store.values[key], "$id writes $key")
       assertEquals(!before, toggle(c, id).on, "$id reads $key again")
     }
+    store.values["developerTools"] = true
+    toggle(SettingsCategory.ABOUT, SettingsRowId.DB_UPGRADES).set(true)
+    assertEquals(true, store.values["confirmDBUpgrades"])
     // blur: on is upstream's soft blur, off no blur
     assertFalse(toggle(SettingsCategory.PRIVACY, SettingsRowId.BLUR).on)
     toggle(SettingsCategory.PRIVACY, SettingsRowId.BLUR).set(true)
     assertEquals(SettingsRows.BLUR_RADIUS, store.values["blurRadius"])
-    assertTrue(toggle(SettingsCategory.PRIVACY, SettingsRowId.BLUR).on)
     toggle(SettingsCategory.PRIVACY, SettingsRowId.BLUR).set(false)
     assertEquals(0, store.values["blurRadius"])
-    // the own Tor circuit per contact: upstream's transport isolation per entity, else per user; sent to the core
-    assertFalse(toggle(SettingsCategory.CONNECTION, SettingsRowId.CIRCUIT).on)
+    // keep running when closed: upstream's close behaviour, minimize to the tray or quit
+    assertFalse(toggle(SettingsCategory.APPEARANCE, SettingsRowId.TRAY).on)
+    toggle(SettingsCategory.APPEARANCE, SettingsRowId.TRAY).set(true)
+    assertEquals(CloseBehavior.MinimizeToTray, store.values["closeBehavior"])
+    toggle(SettingsCategory.APPEARANCE, SettingsRowId.TRAY).set(false)
+    assertEquals(CloseBehavior.Quit, store.values["closeBehavior"])
+    // the network switches go to the core: the own Tor circuit (transport isolation per entity, else per user), keep-alive
+    actions.calls.clear()
     toggle(SettingsCategory.CONNECTION, SettingsRowId.CIRCUIT).set(true)
     assertEquals(TransportSessionMode.Entity, store.values["sessionMode"])
-    assertTrue(toggle(SettingsCategory.CONNECTION, SettingsRowId.CIRCUIT).on)
     toggle(SettingsCategory.CONNECTION, SettingsRowId.CIRCUIT).set(false)
     assertEquals(TransportSessionMode.User, store.values["sessionMode"])
-    assertEquals(listOf("network", "network"), actions.calls)
-    // delivery receipts go through upstream's API
+    toggle(SettingsCategory.CONNECTION, SettingsRowId.KEEP_ALIVE).set(false)
+    assertEquals(false, store.values["keepAlive"])
+    assertEquals(listOf("network", "network", "network"), actions.calls)
+    // through upstream's API: delivery receipts, the address and its acceptance, what new contacts get
     toggle(SettingsCategory.PRIVACY, SettingsRowId.RECEIPTS).set(false)
-    assertEquals("receipts=false", actions.calls.last())
-    assertFalse(toggle(SettingsCategory.PRIVACY, SettingsRowId.RECEIPTS).copyOn(facts.copy(receipts = false)))
+    toggle(SettingsCategory.PROFILE, SettingsRowId.ADDRESS_AUTO).set(true)
+    toggle(SettingsCategory.PROFILE, SettingsRowId.ADDRESS).set(false)
+    toggle(SettingsCategory.PROFILE, SettingsRowId.ADDRESS).copyIn(facts.copy(address = false)).set(true)
+    toggle(SettingsCategory.CHATS, SettingsRowId.REACTIONS).set(false)
+    toggle(SettingsCategory.CHATS, SettingsRowId.DELETE_EVERYONE).set(true)
+    assertEquals(
+      listOf(
+        "receipts=false", "autoAccept=true", "sheet=DELETE_ADDRESS", "address",
+        "defaults=${facts.defaults.copy(reactions = false)}", "defaults=${facts.defaults.copy(fullDelete = true)}",
+      ),
+      actions.calls.drop(3)
+    )
+    // the chat stops only after its sheet; it starts at once
+    actions.calls.clear()
+    toggle(SettingsCategory.DATA, SettingsRowId.RUNNING).set(false)
+    toggle(SettingsCategory.DATA, SettingsRowId.RUNNING).copyIn(facts.copy(running = false), SettingsCategory.DATA).set(true)
+    assertEquals(listOf("sheet=STOP_CHAT", "start"), actions.calls)
+    // a switch that waits for the chat changes nothing
+    val stopped = page(SettingsCategory.CHATS, facts.copy(running = false)).row(SettingsRowId.VOICE) as SettingsRow.Toggle
+    assertFalse(stopped.enabled)
+    stopped.set(false)
+    assertEquals(listOf("sheet=STOP_CHAT", "start"), actions.calls)
   }
 
-  private fun SettingsRow.Toggle.copyOn(f: SettingsFacts): Boolean = (SettingsRows.page(SettingsCategory.PRIVACY, prefs, f, actions).row(id) as SettingsRow.Toggle).on
+  private fun SettingsRow.Toggle.copyIn(f: SettingsFacts, c: SettingsCategory = SettingsCategory.PROFILE): SettingsRow.Toggle =
+    SettingsRows.page(c, prefs, f, actions).row(id) as SettingsRow.Toggle
 
   @Test
   fun everyChoiceWritesAndReadsItsSetting() {
@@ -173,22 +251,43 @@ class SettingsTest {
       assertEquals(mode, store.values["notificationPreview"])
       assertEquals(i, choice(SettingsCategory.PRIVACY, SettingsRowId.NOTIFY_PREVIEW).selected)
     }
-    // text size: upstream's font scale 0.9 / 1.0 / 1.15
-    for ((i, scale) in listOf(0.9f, 1f, 1.15f).withIndex().reversed()) {
-      choice(SettingsCategory.APPEARANCE, SettingsRowId.TEXT_SIZE).pick(i)
-      assertEquals(scale, store.values["fontScale"])
-      assertEquals(i, choice(SettingsCategory.APPEARANCE, SettingsRowId.TEXT_SIZE).selected)
+    // text size, zoom and the corners of profile pictures: upstream's font scale, density and radius
+    for ((id, key, values) in listOf(
+      Triple(SettingsRowId.TEXT_SIZE, "fontScale", listOf(0.9f, 1f, 1.15f)),
+      Triple(SettingsRowId.ZOOM, "densityScale", listOf(0.9f, 1f, 1.25f)),
+      Triple(SettingsRowId.CORNERS, "cornerRadius", listOf(50f, 22.5f, 0f)),
+    )) {
+      for ((i, v) in values.withIndex().reversed()) {
+        choice(SettingsCategory.APPEARANCE, id).pick(i)
+        assertEquals(v, store.values[key], "$id")
+        assertEquals(i, choice(SettingsCategory.APPEARANCE, id).selected, "$id")
+      }
+    }
+    // open links from chats: never, ask, open
+    for ((i, mode) in listOf(PrivacyChatListOpenLinksMode.NO, PrivacyChatListOpenLinksMode.ASK, PrivacyChatListOpenLinksMode.YES).withIndex().reversed()) {
+      choice(SettingsCategory.CHATS, SettingsRowId.OPEN_LINKS).pick(i)
+      assertEquals(mode, store.values["openLinks"])
+      assertEquals(i, choice(SettingsCategory.CHATS, SettingsRowId.OPEN_LINKS).selected)
     }
     // language: the same setting as the DE / EN switch; the locale follows
     assertTrue(choice(SettingsCategory.APPEARANCE, SettingsRowId.LANGUAGE).pick(1))
     assertEquals("de", store.values["language"])
-    assertEquals(1, choice(SettingsCategory.APPEARANCE, SettingsRowId.LANGUAGE).selected)
     assertEquals("language=de", actions.calls.last())
     SettingsRows.setLanguage(prefs, actions, "en")
-    assertEquals("en", store.values["language"])
     assertEquals(0, choice(SettingsCategory.APPEARANCE, SettingsRowId.LANGUAGE).selected)
     // the selected option again changes nothing
     assertFalse(choice(SettingsCategory.APPEARANCE, SettingsRowId.LANGUAGE).pick(0))
+    // what goes to upstream's API: disappearing messages for new contacts, the waiting times, delete messages after
+    actions.calls.clear()
+    assertEquals(0, choice(SettingsCategory.CHATS, SettingsRowId.DISAPPEAR).selected)
+    choice(SettingsCategory.CHATS, SettingsRowId.DISAPPEAR).pick(2)
+    assertEquals(1, choice(SettingsCategory.CONNECTION, SettingsRowId.TIMEOUTS).selected)
+    choice(SettingsCategory.CONNECTION, SettingsRowId.TIMEOUTS).pick(2)
+    choice(SettingsCategory.DATA, SettingsRowId.TTL).pick(4)
+    assertEquals(listOf("defaults=${facts.defaults.copy(ttl = 7 * 86400)}", "timeouts=2", "ttl=${365 * 86400L}"), actions.calls)
+    assertEquals(3, (page(SettingsCategory.CHATS, facts.copy(defaults = facts.defaults.copy(ttl = 30 * 86400))).row(SettingsRowId.DISAPPEAR) as SettingsRow.Choice).selected)
+    assertEquals(2, (page(SettingsCategory.CONNECTION, facts.copy(connectTimeout = 60_000_000)).row(SettingsRowId.TIMEOUTS) as SettingsRow.Choice).selected)
+    assertEquals(2, (page(SettingsCategory.DATA, facts.copy(ttl = ChatItemTTL.Week)).row(SettingsRowId.TTL) as SettingsRow.Choice).selected)
   }
 
   @Test
@@ -197,17 +296,20 @@ class SettingsTest {
     assertTrue(net.locked)
     assertEquals(0, net.selected)
     assertFalse(net.pick(2))
-    assertEquals(0, choice(SettingsCategory.CONNECTION, SettingsRowId.NET_MODE).selected)
-    assertEquals(1, SettingsRows.page(SettingsCategory.CONNECTION, prefs, facts.copy(networkMode = NetworkMode.TOR_OPTIONAL), actions).let { (it.row(SettingsRowId.NET_MODE) as SettingsRow.Choice).selected })
-    assertEquals(2, SettingsRows.page(SettingsCategory.CONNECTION, prefs, facts.copy(networkMode = NetworkMode.DIRECT), actions).let { (it.row(SettingsRowId.NET_MODE) as SettingsRow.Choice).selected })
+    assertEquals(1, (page(SettingsCategory.CONNECTION, facts.copy(networkMode = NetworkMode.TOR_OPTIONAL)).row(SettingsRowId.NET_MODE) as SettingsRow.Choice).selected)
+    assertEquals(2, (page(SettingsCategory.CONNECTION, facts.copy(networkMode = NetworkMode.DIRECT)).row(SettingsRowId.NET_MODE) as SettingsRow.Choice).selected)
     for ((c, id) in listOf(
       SettingsCategory.CONNECTION to SettingsRowId.ONION, SettingsCategory.CONNECTION to SettingsRowId.PRIVATE_ROUTING,
+      SettingsCategory.CONNECTION to SettingsRowId.FALLBACK, SettingsCategory.CONNECTION to SettingsRowId.OPERATORS,
       SettingsCategory.APPEARANCE to SettingsRowId.COLOURS, SettingsCategory.DATA to SettingsRowId.ENCRYPT_FILES,
-      SettingsCategory.DATA to SettingsRowId.VAULT_FOLDERS, SettingsCategory.DATA to SettingsRowId.DB_ENCRYPTION,
+      SettingsCategory.DATA to SettingsRowId.DB_ENCRYPTION,
     )) {
       val row = page(c).row(id)
       assertTrue(row is SettingsRow.Value && row.lock, "$id is a value with the lock")
     }
+    // while the chat is stopped, the choices that need it wait
+    assertFalse(choice(SettingsCategory.DATA, SettingsRowId.TTL).locked)
+    assertTrue((page(SettingsCategory.DATA, facts.copy(running = false)).row(SettingsRowId.TTL) as SettingsRow.Choice).locked)
     // nothing was written
     assertTrue(actions.calls.isEmpty())
   }
@@ -216,32 +318,149 @@ class SettingsTest {
   fun theValuesOfTheLockedRows() {
     assertEquals(SettingsRows.onionValue(HostMode.Onion, true), (page(SettingsCategory.CONNECTION).row(SettingsRowId.ONION) as SettingsRow.Value).value)
     assertEquals(SettingsRows.routingValue(SMPProxyMode.Unknown), (page(SettingsCategory.CONNECTION).row(SettingsRowId.PRIVATE_ROUTING) as SettingsRow.Value).value)
-    assertTrue(SettingsRows.onionValue(HostMode.Public, true) != SettingsRows.onionValue(HostMode.Onion, true))
-    // Tor on this laptop: the proxy as the sub line; without a proxy only the value "Not used"
-    assertEquals(raw("127.0.0.1:9050"), (page(SettingsCategory.CONNECTION).row(SettingsRowId.TOR) as SettingsRow.Value).sub)
-    val direct = SettingsRows.page(SettingsCategory.CONNECTION, prefs, facts.copy(proxy = null, tor = TorState.NOT_USED), actions).row(SettingsRowId.TOR) as SettingsRow.Value
-    assertNull(direct.sub)
-    assertEquals(res(MRdesktopMain.strings.sg_set_not_used), direct.value)
-    // the updates row shows the installed build, without a status dot
+    assertEquals(res(MRdesktopMain.strings.sg_set_fb_never), (page(SettingsCategory.CONNECTION).row(SettingsRowId.FALLBACK) as SettingsRow.Value).value)
+    // operators: none on is "Only ours", else their names
+    assertEquals(res(MRdesktopMain.strings.sg_set_operators_own), (page(SettingsCategory.CONNECTION).row(SettingsRowId.OPERATORS) as SettingsRow.Value).value)
+    assertEquals(raw("SimpleX Chat, Flux"), SettingsRows.operatorsValue(listOf("SimpleX Chat", "Flux")))
+    // Tor on this laptop: the proxy and whether it runs, behind "Change"
+    val tor = button(SettingsCategory.CONNECTION, SettingsRowId.TOR)
+    assertEquals(res(MRdesktopMain.strings.sg_set_tor_line, "127.0.0.1:9050", res(MRdesktopMain.strings.sg_set_running)), tor.sub)
+    assertEquals(res(MRdesktopMain.strings.sg_set_not_used), SettingsRows.torLine(facts.copy(proxy = null)))
+    // the updates row shows the installed build, without a status dot; the core its version
     val updates = page(SettingsCategory.ABOUT).row(SettingsRowId.UPDATES) as SettingsRow.Value
     assertEquals(raw("123456789"), updates.value)
     assertNull(updates.dot)
+    assertEquals(raw("SimpleX Chat 7.1.4"), (page(SettingsCategory.ABOUT).row(SettingsRowId.CORE) as SettingsRow.Value).sub)
   }
 
   @Test
   fun buttonsCallTheirActionsAndTheDeletionsAskFirst() {
-    (page(SettingsCategory.DATA).row(SettingsRowId.DELETE_FILES) as SettingsRow.Button).act()
-    (page(SettingsCategory.DATA).row(SettingsRowId.IMPORT) as SettingsRow.Button).act()
-    val wipe = page(SettingsCategory.DATA).row(SettingsRowId.DELETE_ALL) as SettingsRow.Button
-    assertTrue(wipe.danger)
-    wipe.act()
-    (page(SettingsCategory.CONNECTION).row(SettingsRowId.TEST) as SettingsRow.Button).act()
-    (page(SettingsCategory.CONNECTION).row(SettingsRowId.SUPPORT) as SettingsRow.Button).act()
-    (page(SettingsCategory.PROFILE).row(SettingsRowId.PICTURE) as SettingsRow.Button).act()
-    (page(SettingsCategory.ABOUT).row(SettingsRowId.SOURCE) as SettingsRow.Button).act()
-    assertEquals(listOf("sheet=DELETE_FILES", "sheet=IMPORT", "sheet=DELETE_ALL", "test", "support", "picture", "source"), actions.calls)
+    for ((c, id) in listOf(
+      SettingsCategory.DATA to SettingsRowId.DELETE_FILES, SettingsCategory.DATA to SettingsRowId.IMPORT, SettingsCategory.DATA to SettingsRowId.DELETE_ALL,
+      SettingsCategory.DATA to SettingsRowId.PASSPHRASE, SettingsCategory.CONNECTION to SettingsRowId.TEST, SettingsCategory.CONNECTION to SettingsRowId.SUPPORT,
+      SettingsCategory.CONNECTION to SettingsRowId.TOR, SettingsCategory.CONNECTION to SettingsRowId.ALL_SERVERS, SettingsCategory.CONNECTION to SettingsRowId.NET_DETAILS,
+      SettingsCategory.PROFILE to SettingsRowId.PICTURE, SettingsCategory.PROFILE to SettingsRowId.PROFILES, SettingsCategory.PROFILE to SettingsRowId.HIDE_PROFILE,
+      SettingsCategory.PROFILE to SettingsRowId.ADDRESS_SHOW, SettingsCategory.ABOUT to SettingsRowId.HOW_TO, SettingsCategory.ABOUT to SettingsRowId.FORMATTING,
+      SettingsCategory.ABOUT to SettingsRowId.SOURCE,
+    )) button(c, id).act()
+    assertEquals(
+      listOf(
+        "sheet=DELETE_FILES", "sheet=IMPORT", "sheet=DELETE_ALL", "passphrase", "test", "support", "sheet=PROXY", "sheet=SERVERS", "netDetails",
+        "picture", "profiles", "hide", "showAddress", "sheet=HOW_TO", "formatting", "source",
+      ),
+      actions.calls
+    )
+    assertTrue(button(SettingsCategory.DATA, SettingsRowId.DELETE_ALL).danger)
+    store.values["developerTools"] = true
+    button(SettingsCategory.ABOUT, SettingsRowId.CONSOLE).act()
+    assertEquals("console", actions.calls.last())
+    // the name is saved with upstream's profile update
+    (page(SettingsCategory.PROFILE).row(SettingsRowId.NAME) as SettingsRow.Field).save("Ada K.")
+    assertEquals("name=Ada K.", actions.calls.last())
     // while a test runs, the button waits
     assertFalse((page(SettingsCategory.CONNECTION, facts.copy(testing = true)).row(SettingsRowId.TEST) as SettingsRow.Button).enabled)
+  }
+
+  @Test
+  fun theDashboardsShowTheRealFigures() {
+    val profile = page(SettingsCategory.PROFILE).hero as SettingsHero.Plain
+    assertEquals(HeroMark.AVATAR, profile.mark)
+    assertEquals(raw("Ada"), profile.title)
+    assertEquals(listOf("2", "3", "4"), profile.stats.map { (it.value as SText.Raw).text })
+    assertEquals(
+      res(MRdesktopMain.strings.sg_set_h_profile, res(MRdesktopMain.strings.sg_set_n_profiles, 2), res(MRdesktopMain.strings.sg_set_n_contacts, 3), res(MRdesktopMain.strings.sg_set_n_chats, 4)),
+      profile.sub
+    )
+    val one = page(SettingsCategory.PROFILE, facts.copy(profiles = 1, contacts = 1, chats = 1)).hero as SettingsHero.Plain
+    assertEquals(
+      res(MRdesktopMain.strings.sg_set_h_profile, res(MRdesktopMain.strings.sg_set_n_profiles_one, 1), res(MRdesktopMain.strings.sg_set_n_contacts_one, 1), res(MRdesktopMain.strings.sg_set_n_chats_one, 1)),
+      one.sub
+    )
+    // chats: disappearing and the features on of four
+    val chats = page(SettingsCategory.CHATS, facts.copy(defaults = ContactDefaults(86400, reactions = true, voice = false, files = true, fullDelete = false))).hero as SettingsHero.Plain
+    assertEquals(listOf(res(MRdesktopMain.strings.sg_set_d1), raw("2 / 4")), chats.stats.map { it.value })
+    // connection: the route, the servers that answered the last test (gold when all did), the route's state, the network
+    val conn = page(SettingsCategory.CONNECTION, facts.copy(lastTest = TestFact(raw("12:00"), 2, 2, false))).hero as SettingsHero.Route
+    assertTrue(conn.viaTor)
+    assertEquals(raw("2 / 2"), conn.stats[0].value)
+    assertTrue(conn.stats[0].gold)
+    assertEquals(res(MRdesktopMain.strings.sg_set_connected), conn.stats[1].value)
+    assertEquals(raw("-"), (page(SettingsCategory.CONNECTION).hero as SettingsHero.Route).stats[0].value)
+    // privacy: the protections on of all (link previews off, blur, relays, circuit, clean links, lock, lid, notification preview)
+    assertEquals(4 to 8, SettingsRows.protections(prefs, facts))
+    assertEquals(3 to 7, SettingsRows.protections(prefs, facts.copy(lidLock = false)))
+    assertEquals(res(MRdesktopMain.strings.sg_set_h_privacy, 4, 8), (page(SettingsCategory.PRIVACY).hero as SettingsHero.Plain).title)
+    // data: the storage on this laptop and the vault
+    val data = page(SettingsCategory.DATA).hero as SettingsHero.Plain
+    assertEquals(res(MRdesktopMain.strings.sg_set_h_data, SizeText(6_000)), data.title)
+    assertEquals(SizeText(3_000).asText(), data.stats[0].value)
+    // about: the version text of the repository standard and the base
+    val about = page(SettingsCategory.ABOUT).hero as SettingsHero.Plain
+    assertEquals(HeroMark.LOGO, about.mark)
+    assertEquals(res(MRdesktopMain.strings.sg_set_version, "0.1.0 alpha", "123456789"), about.title)
+    assertEquals(res(MRdesktopMain.strings.sg_set_based_on, "7.1.4"), about.sub)
+  }
+
+  @Test
+  fun whatNewContactsGetIsTheProfilesPreferences() {
+    val p = FullChatPreferences(
+      timedMessages = TimedMessagesPreference(FeatureAllowed.NO, null),
+      fullDelete = SimpleChatPreference(FeatureAllowed.NO),
+      reactions = SimpleChatPreference(FeatureAllowed.YES),
+      voice = SimpleChatPreference(FeatureAllowed.ALWAYS),
+      files = SimpleChatPreference(FeatureAllowed.YES),
+      calls = SimpleChatPreference(FeatureAllowed.NO),
+      commands = emptyList(),
+    )
+    val d = ContactDefaultsOf.of(p)
+    assertEquals(ContactDefaults(null, reactions = true, voice = true, files = true, fullDelete = false), d)
+    val next = ContactDefaultsOf.apply(p, d.copy(ttl = 86400, voice = false, fullDelete = true))
+    assertEquals(TimedMessagesPreference(FeatureAllowed.YES, 86400), next.timedMessages)
+    assertEquals(FeatureAllowed.NO, next.voice.allow)
+    assertEquals(FeatureAllowed.YES, next.fullDelete.allow)
+    // what did not change stays as it was (ALWAYS too); the calls preference is not touched
+    assertEquals(p.reactions, next.reactions)
+    assertEquals(SimpleChatPreference(FeatureAllowed.ALWAYS), ContactDefaultsOf.apply(p, d).voice)
+    assertEquals(p.calls, next.calls)
+    assertEquals(TimedMessagesPreference(FeatureAllowed.NO, 86400), ContactDefaultsOf.apply(next, ContactDefaultsOf.of(next).copy(ttl = null)).timedMessages)
+  }
+
+  @Test
+  fun theProxyFormAndTheTtlSheet() {
+    assertEquals(9150, ProxyForm.proxy("127.0.0.1", "9150", perProfile = true, user = "", password = "")!!.port)
+    assertEquals(NetworkProxyAuth.ISOLATE, ProxyForm.proxy("localhost", "9050", perProfile = true, user = "x", password = "y")!!.auth)
+    val user = ProxyForm.proxy(" tor.local ", "9050", false, " ada ", "x")!!
+    assertEquals(NetworkProxyAuth.USERNAME, user.auth)
+    assertEquals("tor.local", user.host)
+    assertEquals("ada", user.username)
+    for ((h, p) in listOf("" to "9050", "a b" to "9050", "localhost" to "0", "localhost" to "70000", "localhost" to "")) assertNull(ProxyForm.proxy(h, p, true, "", ""), "$h:$p")
+    // a shorter time deletes older messages at once: it asks; a longer one or never does not
+    assertTrue(SettingsTtl.asks(ChatItemTTL.None, ChatItemTTL.Month))
+    assertTrue(SettingsTtl.asks(ChatItemTTL.Year, ChatItemTTL.Day))
+    assertFalse(SettingsTtl.asks(ChatItemTTL.Day, ChatItemTTL.Week))
+    assertFalse(SettingsTtl.asks(ChatItemTTL.Week, ChatItemTTL.None))
+  }
+
+  @Test
+  fun theLinksOfTheConversation() {
+    val parts = listOf(
+      FormattedText("see "),
+      FormattedText("https://example.org/?utm_source=x", Format.Uri()),
+      FormattedText(" and "),
+      FormattedText("[docs](https://example.org/docs?fbclid=1)", Format.HyperLink("docs", "https://example.org/docs?fbclid=1")),
+      FormattedText(" or "),
+      FormattedText("simplex:/invitation#x", Format.SimplexLink(null, SimplexLinkType.invitation, "simplex:/invitation#x", emptyList())),
+    )
+    // only the web links are links of the bubble, at their places
+    assertEquals(listOf(Triple(4, 37, "https://example.org/?utm_source=x"), Triple(42, 83, "https://example.org/docs?fbclid=1")), ConversationLinks.links(parts))
+    // clean links: the tracking parts go, the shown text of a hyperlink stays
+    val cleaned = ConversationLinks.clean(parts) { it.substringBefore('?') }
+    assertEquals("see https://example.org/ and [docs](https://example.org/docs) or simplex:/invitation#x", cleaned)
+    assertEquals("a https://x.org/?a=1", ConversationLinks.clean(listOf(FormattedText("a "), FormattedText("https://x.org/?a=1", Format.Uri()))) { null })
+    // never, ask, open
+    assertEquals(LinkClick.NOTHING, ConversationLinks.click(PrivacyChatListOpenLinksMode.NO))
+    assertEquals(LinkClick.ASK, ConversationLinks.click(PrivacyChatListOpenLinksMode.ASK))
+    assertEquals(LinkClick.OPEN, ConversationLinks.click(PrivacyChatListOpenLinksMode.YES))
   }
 
   @Test
@@ -365,23 +584,27 @@ class SettingsTest {
   }
 
   @Test
-  fun theTitleIsCentredUnlessItRunsIntoTheChatsButton() {
-    // "Settings" (about 88 wide) beside "Chats" (ending at 117): centred
-    assertEquals(136, SettingsLayout.titleLeft(360, 88, 117, 12))
-    // "Einstellungen" (about 150) beside "Gespräche" (ending at 147): right of the button
-    assertEquals(159, SettingsLayout.titleLeft(360, 150, 147, 12))
+  fun theTitleStandsRightOfTheChatsButton() {
+    // the file: the button, 16, then the title (also the German "Einstellungen" beside "Gespräche")
+    assertEquals(16f, SettingsLayout.TITLE_GAP)
   }
 
   @Test
   fun theSidebarFitsWithoutScrolling() {
-    // six categories: 80 + 6 x 56 + 5 x 4 = 436; the footer of 102 ends 36 above the dock
-    assertEquals(436f, SettingsLayout.categoriesBottom(6))
-    assertEquals(562f, SettingsLayout.footerTop(800f))
-    assertEquals(690f, SettingsLayout.minHeight(6))
-    assertTrue(SettingsLayout.fits(720f, 6))
-    assertTrue(SettingsLayout.fits(800f, 6))
-    // with the calculator of B14 (seven categories) 720 is too low by 30
-    assertEquals(750f, SettingsLayout.minHeight(7))
-    assertFalse(SettingsLayout.fits(720f, 7))
+    // rows of 48, 2 apart, from 76: seven categories end at 424, eight (with the calculator of B16) at 474
+    assertEquals(424f, SettingsLayout.categoriesBottom(7))
+    assertEquals(474f, SettingsLayout.categoriesBottom(SettingsLayout.CATEGORIES_WITH_CALCULATOR))
+    // the footer (wordmark, version, DE / EN) at 500 in 800 as the file, and at 720; lower in a higher window
+    assertEquals(500f, SettingsLayout.footerTop(800f))
+    assertEquals(500f, SettingsLayout.footerTop(720f))
+    assertEquals(780f, SettingsLayout.footerTop(1080f))
+    // everything fits 1280 x 720 without scrolling, the dock included: 500 + 102 + 100 = 702
+    assertEquals(702f, SettingsLayout.minHeight())
+    assertTrue(SettingsLayout.fits(720f))
+    assertTrue(SettingsLayout.fits(800f))
+    for (h in listOf(720f, 800f, 1080f)) {
+      assertTrue(SettingsLayout.categoriesBottom(SettingsLayout.CATEGORIES_WITH_CALCULATOR) <= SettingsLayout.footerTop(h), "height $h")
+      assertTrue(SettingsLayout.footerTop(h) + SettingsLayout.FOOTER_HEIGHT <= h - MainLayout.DOCK_HEIGHT, "height $h")
+    }
   }
 }

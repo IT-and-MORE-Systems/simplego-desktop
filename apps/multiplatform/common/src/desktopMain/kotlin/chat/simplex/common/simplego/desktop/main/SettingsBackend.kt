@@ -12,6 +12,14 @@ import chat.simplex.common.views.database.restartChatOrApp
 import chat.simplex.common.views.database.startChat
 import chat.simplex.common.views.database.stopChatAsync
 import chat.simplex.common.views.helpers.*
+import chat.simplex.common.views.TerminalView
+import chat.simplex.common.views.chatlist.ServersSummaryView
+import chat.simplex.common.views.chatlist.showAddressView
+import chat.simplex.common.views.database.DatabaseEncryptionView
+import chat.simplex.common.views.usersettings.HiddenProfileView
+import chat.simplex.common.views.usersettings.MarkdownHelpView
+import chat.simplex.common.views.usersettings.UserProfilesView
+import androidx.compose.runtime.saveable.rememberSaveable
 import chat.simplex.common.views.isValidDisplayName
 import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.stringResource
@@ -57,6 +65,17 @@ internal object DesktopSettings {
       reactionEffects = DesktopMainWindow.reactionEffects,
       vaultAnimation = DesktopMainWindow.vaultAnimation,
       sessionMode = appPrefs.networkSessionMode,
+      incognito = appPrefs.incognito,
+      showMessageStatus = DesktopMainWindow.messageStatus,
+      sanitizeLinks = appPrefs.privacySanitizeLinks,
+      openLinks = appPrefs.privacyChatListOpenLinks,
+      keepAlive = appPrefs.networkEnableKeepAlive,
+      askRelays = appPrefs.privacyAskToApproveRelays,
+      densityScale = appPrefs.densityScale,
+      cornerRadius = appPrefs.profileImageCornerRadius,
+      closeBehavior = appPrefs.closeBehavior,
+      developerTools = appPrefs.developerTools,
+      confirmDBUpgrades = appPrefs.confirmDBUpgrades,
     )
   }
 
@@ -67,19 +86,23 @@ internal object DesktopSettings {
     listOf(
       p.lockAfter.state, p.lockOnLid.state, p.notificationsShown.state, p.notificationPreview.state, p.linkPreviews.state,
       p.blurRadius.state, p.acceptImages.state, p.saveDraft.state, p.showChatPreviews.state, p.language.state, p.fontScale.state,
-      p.reactionEffects.state, p.vaultAnimation.state, p.sessionMode.state,
+      p.reactionEffects.state, p.vaultAnimation.state, p.sessionMode.state, p.incognito.state, p.showMessageStatus.state,
+      p.sanitizeLinks.state, p.openLinks.state, p.keepAlive.state, p.askRelays.state, p.densityScale.state, p.cornerRadius.state,
+      p.closeBehavior.state, p.developerTools.state, p.confirmDBUpgrades.state,
     ).forEach { it.value }
   }
 
-  /** The facts that take a while (network, files); read when the settings show and again every few seconds. */
-  private class Slow(
+  /** The facts that take a while (network, files, the core); read when the settings show and again every few seconds. */
+  private data class Slow(
     val route: RouteState = RouteState.UNKNOWN,
     val tor: TorState = TorState.CHECKING,
     val servers: List<Pair<ServerKind, String>> = emptyList(),
+    val operators: List<String>? = null,
     val messages: Long = 0,
     val files: Long = 0,
     val vault: Long = 0,
     val activatedAt: Long? = null,
+    val core: String? = null,
   )
 
   private var slow by mutableStateOf(Slow())
@@ -100,11 +123,27 @@ internal object DesktopSettings {
     val proxy = remember { appPrefs.networkProxy.state }.value
     val useSocks = remember { appPrefs.networkUseSocksProxy.state }.value
     val support = supportChat(chats)
+    val users = chatModel.users.toList()
+    val visible = users.count { !it.user.hidden }
+    val address = chatModel.userAddress.value
+    val prefs = user?.fullPreferences
     return SettingsFacts(
       name = user?.displayName ?: "",
       image = user?.image,
-      // the contacts the sidebar's "Contacts" shows
+      profiles = visible.coerceAtLeast(1),
+      // the contacts the sidebar's "Contacts" shows, the chats of "All"
       contacts = sidebarChats(SidebarFilter.CONTACTS).count { it.chatInfo is ChatInfo.Direct },
+      chats = sidebarChats(SidebarFilter.ALL).size,
+      canHide = user != null && !user.hidden && visible > 1,
+      address = address != null,
+      autoAccept = address?.addressSettings?.autoAccept != null,
+      defaults = prefs?.let { ContactDefaultsOf.of(it) } ?: ContactDefaults(null, reactions = true, voice = true, files = true, fullDelete = false),
+      fallback = remember { appPrefs.networkSMPProxyFallback.state }.value,
+      operators = s.operators,
+      connectTimeout = remember { appPrefs.networkTCPConnectTimeoutInteractive.state }.value,
+      tray = chat.simplex.common.trayIsAvailable,
+      ttl = chatModel.chatItemTTL.value,
+      coreVersion = s.core,
       networkMode = DesktopSecurity.networkMode,
       viaTor = useSocks,
       route = s.route,
@@ -155,24 +194,43 @@ internal object DesktopSettings {
     DesktopSecurity.loadRecord()
     DesktopSecurity.loadSupport()
     val activatedAt = slow.activatedAt ?: withContext(Dispatchers.IO) { activatedAt() }
-    slow = Slow(slow.route, slow.tor, slow.servers, slow.messages, slow.files, slow.vault, activatedAt)
+    slow = slow.copy(activatedAt = activatedAt)
+    if (category == SettingsCategory.ABOUT && slow.core == null) {
+      // upstream's version info: the core's version and its simplexmq commit
+      val v = try {
+        chatModel.controller.apiGetVersion()
+      } catch (e: Exception) {
+        null
+      }
+      if (v != null) slow = slow.copy(core = "SimpleX Chat ${v.version} · simplexmq ${v.simplexmqVersion} (${v.simplexmqCommit.take(7)})")
+    }
     while (currentCoroutineContext().isActive) {
-      val s = slow
       when (category) {
         SettingsCategory.CONNECTION -> {
           val route = routeState()
           val tor = withContext(Dispatchers.IO) { torState() }
           val servers = userServers()
-          slow = Slow(route, tor, servers, s.messages, s.files, s.vault, s.activatedAt)
+          val operators = operators()
+          slow = slow.copy(route = route, tor = tor, servers = servers, operators = operators ?: slow.operators)
         }
         SettingsCategory.DATA -> {
           val (m, f, v) = withContext(Dispatchers.IO) { storage() }
-          slow = Slow(s.route, s.tor, s.servers, m, f, v, s.activatedAt)
+          slow = slow.copy(messages = m, files = f, vault = v)
         }
         else -> return
       }
       delay(5_000)
     }
+  }
+
+  /** The names of upstream's server operators that are on; empty when none is (only the own servers). */
+  private suspend fun operators(): List<String>? {
+    val c = try {
+      chatModel.controller.getServerOperators(null)
+    } catch (e: Exception) {
+      null
+    } ?: return null
+    return c.serverOperators.filter { it.enabled }.map { it.tradeName }
   }
 
   private fun activatedAt(): Long? = try {
@@ -312,6 +370,127 @@ internal object DesktopSettings {
     Locale.setDefault(Locale.forLanguageTag(code))
   }
 
+  /** Upstream's creation of the SimpleX address (UserAddressView): the address, then shared via the profile, as upstream offers it. */
+  fun createAddress(error: () -> Unit) {
+    val user = chatModel.currentUser.value ?: return
+    scope.launch {
+      val link = withContext(Dispatchers.Default) { chatModel.controller.apiCreateUserAddress(user.remoteHostId) }
+      if (link == null) {
+        error()
+        return@launch
+      }
+      val short = link.connShortLink != null
+      chatModel.userAddress.value = UserContactLinkRec(link, shortLinkDataSet = short, shortLinkLargeDataSet = short, addressSettings = AddressSettings(businessAddress = false, autoAccept = null, autoReply = null))
+    }
+  }
+
+  /** Upstream's deletion of the address: everyone who has it can no longer send a request. */
+  fun deleteAddress(error: () -> Unit) {
+    val user = chatModel.currentUser.value ?: return
+    scope.launch {
+      val u = withContext(Dispatchers.Default) { chatModel.controller.apiDeleteUserAddress(user.remoteHostId) }
+      if (u == null) {
+        error()
+        return@launch
+      }
+      chatModel.userAddress.value = null
+      chatModel.updateUser(u)
+    }
+  }
+
+  /** The address' automatic acceptance (upstream's address settings; incognito stays off). */
+  fun setAutoAccept(on: Boolean, error: () -> Unit) {
+    val user = chatModel.currentUser.value ?: return
+    val current = chatModel.userAddress.value ?: return
+    val settings = current.addressSettings.copy(autoAccept = if (on) AutoAccept(acceptIncognito = false) else null)
+    scope.launch {
+      val rec = withContext(Dispatchers.Default) { chatModel.controller.apiSetUserAddressSettings(user.remoteHostId, settings) }
+      if (rec != null) chatModel.userAddress.value = rec else error()
+    }
+  }
+
+  /** What new contacts get: the profile's preferences, saved as upstream's preferences view saves them. */
+  fun saveDefaults(d: ContactDefaults, error: () -> Unit) {
+    val user = chatModel.currentUser.value ?: return
+    val prefs = ContactDefaultsOf.apply(user.fullPreferences, d)
+    scope.launch {
+      val profile = user.profile.toProfile().copy(preferences = prefs.toPreferences())
+      val updated = withContext(Dispatchers.Default) { chatModel.controller.apiUpdateProfile(user.remoteHostId, profile) }
+      if (updated == null) {
+        error()
+        return@launch
+      }
+      val (p, contacts) = updated
+      chatModel.updateCurrentUser(user.remoteHostId, p, prefs)
+      contacts.forEach { chatModel.chatsContext.updateContact(user.remoteHostId, it) }
+    }
+  }
+
+  /** The waiting times: upstream's timeouts of [SettingsRows.TIMEOUTS], then the network goes to the core. */
+  fun setTimeouts(index: Int) {
+    val t = SettingsRows.TIMEOUTS.getOrNull(index) ?: return
+    appPrefs.networkTCPConnectTimeoutBackground.set(t[0])
+    appPrefs.networkTCPConnectTimeoutInteractive.set(t[1])
+    appPrefs.networkTCPTimeoutBackground.set(t[2])
+    appPrefs.networkTCPTimeoutInteractive.set(t[3])
+    appPrefs.networkTCPTimeoutPerKb.set(t[4])
+    applyNetwork()
+  }
+
+  /** The proxy (host, port, and whether each profile gets its own Tor circuit or a user name and password), saved as upstream's SOCKS settings save it. */
+  fun saveProxy(proxy: NetworkProxy, done: (Boolean) -> Unit) {
+    val before = appPrefs.networkProxy.get()
+    appPrefs.networkProxy.set(proxy)
+    scope.launch {
+      val ok = withContext(Dispatchers.Default) { chatModel.controller.apiSetNetworkConfig(ChatController.getNetCfg(), showAlertOnError = false) }
+      if (!ok) appPrefs.networkProxy.set(before)
+      done(ok)
+    }
+  }
+
+  /** Upstream's time after which messages are deleted, for all chats (the private notes, the vault, are not part of it). */
+  fun setTtl(ttl: ChatItemTTL, error: () -> Unit) {
+    val rh = chatModel.remoteHostId()
+    scope.launch {
+      try {
+        withContext(Dispatchers.Default) { chatModel.controller.setChatItemTTL(rh, ttl) }
+        chatModel.chatItemTTL.value = ttl
+      } catch (e: Exception) {
+        Log.e(TAG, "Settings: TTL not set: ${e.message}")
+        error()
+      }
+    }
+  }
+
+  fun stopChat() {
+    scope.launch { stopChatAsync(chatModel) }
+  }
+
+  fun startChat() {
+    scope.launch { startChat(chatModel, mutableStateOf<Instant?>(null), chatModel.chatDbChanged) }
+  }
+
+  /** Every server of the profile (upstream's servers of all operators and the own ones), not deleted. */
+  suspend fun allServers(): List<ServerEntry> {
+    val ops = try {
+      chatModel.controller.getUserServers(null)
+    } catch (e: Exception) {
+      null
+    } ?: return emptyList()
+    return ops.flatMap { o ->
+      val by = o.operator?.tradeName
+      o.smpServers.filter { !it.deleted }.map { ServerEntry(ServerKind.MESSAGES, it.server, by, it.enabled) } +
+        o.xftpServers.filter { !it.deleted }.map { ServerEntry(ServerKind.FILES, it.server, by, it.enabled) }
+    }
+  }
+
+  /** Upstream's test of one server: null when it answered, else what failed. */
+  suspend fun testServer(address: String): String? = try {
+    withContext(Dispatchers.Default) { chatModel.controller.testProtoServer(null, address) }?.localizedDescription
+  } catch (e: Exception) {
+    e.message ?: "error"
+  }
+
   /** Upstream's export of the chat archive: the chat stops, the archive is written and saved where the user chose, the chat starts again. */
   suspend fun export(save: suspend (String) -> URI?): Boolean {
     val wasRunning = chatModel.chatRunning.value != false
@@ -394,6 +573,32 @@ internal object DesktopSettings {
   }
 }
 
+/** One server of the list "All servers": its kind, address, operator (null: an own server) and whether it is on. */
+data class ServerEntry(val kind: ServerKind, val address: String, val operator: String?, val enabled: Boolean)
+
+/** The profile's preferences as the settings show them, and back (Chats and calls, "New contacts get"). */
+object ContactDefaultsOf {
+  private fun on(p: ChatPreference): Boolean = p.allow != FeatureAllowed.NO
+
+  fun of(p: FullChatPreferences): ContactDefaults = ContactDefaults(
+    ttl = p.timedMessages.ttl.takeIf { p.timedMessages.allow != FeatureAllowed.NO },
+    reactions = on(p.reactions), voice = on(p.voice), files = on(p.files), fullDelete = on(p.fullDelete),
+  )
+
+  /** [d] applied to [p]: a switch sets YES or NO (an ALWAYS stays while it is on); disappearing messages YES with the time, or NO. */
+  fun apply(p: FullChatPreferences, d: ContactDefaults): FullChatPreferences {
+    fun simple(current: SimpleChatPreference, on: Boolean) =
+      if (on == on(current)) current else SimpleChatPreference(if (on) FeatureAllowed.YES else FeatureAllowed.NO)
+    return p.copy(
+      timedMessages = if (d.ttl == null) TimedMessagesPreference(FeatureAllowed.NO, p.timedMessages.ttl) else TimedMessagesPreference(FeatureAllowed.YES, d.ttl),
+      reactions = simple(p.reactions, d.reactions),
+      voice = simple(p.voice, d.voice),
+      files = simple(p.files, d.files),
+      fullDelete = simple(p.fullDelete, d.fullDelete),
+    )
+  }
+}
+
 object RouteStates {
   /** The route's note from the current profile's SMP sessions (upstream's servers summary). */
   fun of(connected: Int, errors: Int, connecting: Int): RouteState = when {
@@ -456,8 +661,57 @@ internal fun rememberSettingsActions(state: MainState): SettingsActions {
           state.toast.show(error)
         }
       }
+      override fun saveName(name: String) = DesktopSettings.saveName(name)
+      // upstream's list of the chat profiles: switch, add, delete (and show hidden ones with their password)
+      override fun openProfiles() {
+        ModalManager.start.showCustomModal(keyboardCoversBar = false) { close ->
+          val search = rememberSaveable { mutableStateOf("") }
+          val profileHidden = remember { stateGetOrPut("profileHidden") { false } }
+          ModalView({ close() }, showSearch = true, searchAlwaysVisible = true, onSearchValueChanged = { search.value = it }, content = {
+            UserProfilesView(chatModel, search, profileHidden) { block -> block() }
+          })
+        }
+      }
+      // upstream's hidden profile: a password, then the profile leaves the list
+      override fun hideProfile() {
+        val user = chatModel.currentUser.value ?: return
+        ModalManager.start.showModalCloseable(true) { close -> HiddenProfileView(chatModel, user, close) }
+      }
+      override fun createAddress() = DesktopSettings.createAddress { state.toast.show(error) }
+      override fun setAutoAccept(on: Boolean) = DesktopSettings.setAutoAccept(on) { state.toast.show(error) }
+      override fun showAddress() = showAddressView(chatModel)
+      override fun saveDefaults(d: ContactDefaults) = DesktopSettings.saveDefaults(d) { state.toast.show(error) }
+      override fun setTimeouts(index: Int) = DesktopSettings.setTimeouts(index)
+      // upstream's servers summary: sessions, errors and traffic
+      override fun openNetworkDetails() {
+        ModalManager.start.showModalCloseable { ServersSummaryView(chatModel.currentRemoteHost.value, mutableStateOf<PresentedServersSummary?>(null)) }
+      }
+      override fun setTtl(ttl: ChatItemTTL) {
+        if (SettingsTtl.asks(chatModel.chatItemTTL.value, ttl)) {
+          state.settingsPendingTtl = ttl
+          state.settingsSheet = SettingsSheet.TTL
+        } else {
+          DesktopSettings.setTtl(ttl) { state.toast.show(error) }
+        }
+      }
+      override fun startChat() = DesktopSettings.startChat()
+      // upstream's passphrase screen: set your own; kept on this laptop or asked for at every start
+      override fun openPassphrase() {
+        ModalManager.start.showModal(cardScreen = true) { DatabaseEncryptionView(chatModel, false) }
+      }
+      override fun openFormatting() {
+        ModalManager.start.showModal { MarkdownHelpView() }
+      }
+      override fun openConsole() {
+        ModalManager.start.showModalCloseable { TerminalView(false) }
+      }
     }
   }
+}
+
+/** Deleting messages after a time: a shorter time than now deletes older messages at once, so it asks first (as upstream). */
+object SettingsTtl {
+  fun asks(current: ChatItemTTL, next: ChatItemTTL): Boolean = next.seconds != 0L && next < current
 }
 
 /** The source of SimpleX Chat, as upstream's settings link it ("Contribute"). */

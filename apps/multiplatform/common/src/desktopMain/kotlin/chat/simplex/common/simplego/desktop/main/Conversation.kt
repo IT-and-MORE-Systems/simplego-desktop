@@ -590,14 +590,18 @@ private fun MessageRow(state: MainState, chat: Chat, item: ChatItem, pw: Float, 
       if ((mc is MsgContent.MCFile || mc is MsgContent.MCVoice || mc is MsgContent.MCVideo) && item.file != null) MessageFile(chat, item, item.file, mc)
       val text = if (mc is MsgContent.MCFile || mc is MsgContent.MCVoice) mc.text else if (mc != null) mc.text else item.text
       if (text.isNotEmpty() || item.meta.itemDeleted != null) {
-        Text(
-          if (item.meta.itemDeleted != null) item.text else text,
-          style = sentinelTextStyle(15f, if (item.meta.itemDeleted != null) SimpleGo.Secondary else SimpleGo.Text, lineHeight = 21f / 15f)
+        // its web links open as "Open links from chats" says
+        val deleted = item.meta.itemDeleted != null
+        BubbleText(
+          state, if (deleted) item.text else text,
+          sentinelTextStyle(15f, if (deleted) SimpleGo.Secondary else SimpleGo.Text, lineHeight = 21f / 15f),
+          plain = deleted
         )
       }
       Row(Modifier.align(Alignment.End).padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(item.timestampText, style = sentinelTextStyle(11f, if (out) SimpleGo.SecondaryStrong else SimpleGo.Secondary, lineHeight = 14f / 11f))
-        if (out) ReadTicks(item.meta.itemStatus)
+        // "Show message status" (Chats and calls): off, no ticks
+        if (out && DesktopMainWindow.messageStatus.state.value) ReadTicks(item.meta.itemStatus)
       }
     }
     val reactions = item.reactions.filter { it.totalReacted > 0 }
@@ -1092,7 +1096,9 @@ private fun BoxScope.AttachmentTray(state: MainState, chat: Chat, col: Float, sc
  * The content of a typed message: with "Send link previews" on (upstream's link previews, off by
  * default), the first link that is not a SimpleX link is sent with upstream's preview of it.
  */
-internal suspend fun messageContent(text: String): MsgContent {
+internal suspend fun messageContent(typed: String): MsgContent {
+  // "Clean links": the tracking parts of the links go before the message is sent
+  val text = ConversationLinks.outgoing(typed)
   if (!ChatController.appPrefs.privacyLinkPreviews.get()) return MsgContent.MCText(text)
   val url = parseToMarkdown(text)?.firstNotNullOfOrNull { ft ->
     ft.linkUri?.takeIf { ft.format !is Format.SimplexLink && !it.startsWith("https://simplex.chat", true) && !it.startsWith("http://simplex.chat", true) }

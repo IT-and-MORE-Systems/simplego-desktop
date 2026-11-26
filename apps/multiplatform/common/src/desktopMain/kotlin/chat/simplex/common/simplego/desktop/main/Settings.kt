@@ -61,21 +61,24 @@ internal object SettingsColors {
   val DangerBg = Color(0xFF2A1A12)
   val RouteMid = Color(0xFF8C7425)
   val Heart = Color(0xFFF2545B)
+  val HopRing = Color(0xFF171512)
 }
 
 /** The icons of the categories, the lock and the back chevron, with the file's path data. */
 internal object SettingsIcons {
   val Profile = SentinelIcon(1.8f, listOf("M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z", "M5 19.5a7 7 0 0 1 14 0"))
+  val Chats = SentinelIcon(1.8f, listOf("M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M8 10h8M8 13.5h5"))
   val Connection = SentinelIcon(1.8f, listOf("M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z", "M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"))
   val Privacy = SentinelIcon(1.8f, listOf("M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z", "M9.5 12l2 2 3.5-4"))
   val Appearance = SentinelIcon(1.8f, listOf("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"))
-  val Data = SentinelIcon(1.8f, listOf("M19 6c0 1.4-3.1 2.5-7 2.5S5 7.4 5 6s3.1-2.5 7-2.5 7 1.1 7 2.5z", "M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"))
+  val Data = SentinelIcon(1.8f, listOf("M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z", "M12 8.5v6M9.2 11.8L12 14.6l2.8-2.8"))
   val About = SentinelIcon(1.8f, listOf("M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z", "M12 11v5M12 8h.01"))
   val Lock = SentinelIcon(2f, listOf(SentinelIcons.rect(5f, 10f, 14f, 10f, 2f), "M8 10V7.5a4 4 0 0 1 8 0V10"))
   val Back = SentinelIcon(2.4f, listOf("M15 5l-7 7 7 7"))
 
   fun of(c: SettingsCategory): SentinelIcon = when (c) {
     SettingsCategory.PROFILE -> Profile
+    SettingsCategory.CHATS -> Chats
     SettingsCategory.CONNECTION -> Connection
     SettingsCategory.PRIVACY -> Privacy
     SettingsCategory.APPEARANCE -> Appearance
@@ -90,7 +93,13 @@ internal fun settingsText(t: SText): String = when (t) {
   is SText.Raw -> t.text
   is SText.Res -> if (t.args.isEmpty()) stringResource(t.res) else {
     val args = ArrayList<Any>()
-    for (a in t.args) args.add(if (a is SText) settingsText(a) else a)
+    for (a in t.args) args.add(
+      when (a) {
+        is SText -> settingsText(a)
+        is SizeText -> VaultContent.formatSize(a.bytes, java.util.Locale.getDefault())
+        else -> a
+      }
+    )
     stringResource(t.res, *args.toTypedArray())
   }
 }
@@ -99,8 +108,8 @@ internal fun settingsText(t: SText): String = when (t) {
 
 /**
  * The settings sidebar: the same width as the chat sidebar (360 / 88), its dock and GO stay. The
- * "Chats" button and Esc go back to the chats; the categories; the wordmark with the version and
- * the DE / EN switch. It never scrolls.
+ * "Chats" button and Esc go back to the chats, the title beside it; the categories (rows 48, 2 apart);
+ * the wordmark with the version and the DE / EN switch. It never scrolls and fits 1280 x 720.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -128,15 +137,15 @@ internal fun SettingsSidebar(state: MainState, width: Float) {
         CategoryRow(state, c, width, expanded, facts)
       }
     }
-    // the wordmark, the version and the language: only expanded, and only where they fit below the categories
+    // the wordmark, the version and the language: only expanded, and only where they fit above the dock
     val footerTop = SettingsLayout.footerTop(h)
-    if (footerTop >= SettingsLayout.categoriesBottom(SettingsCategory.entries.size) + SettingsLayout.FOOTER_GAP) {
+    if (footerTop + SettingsLayout.FOOTER_HEIGHT <= h - MainLayout.DOCK_HEIGHT) {
       SettingsFooter(Modifier.offset(y = footerTop.dp).fixedWidth(360.dp).graphicsLayer { alpha = expanded }, enabled = !state.collapsed, facts)
     }
   }
 }
 
-/** The title, centred in the sidebar; when that would run into the "Chats" button, right of it. */
+/** The title, 16 right of the "Chats" button (settings-desktop-v3.dc.html). */
 @Composable
 private fun SettingsTitle(modifier: Modifier, backRight: Int) {
   val density = LocalDensity.current
@@ -154,7 +163,7 @@ private fun SettingsTitle(modifier: Modifier, backRight: Int) {
     val gap = with(density) { SettingsLayout.TITLE_GAP.dp.roundToPx() }
     val edge = with(density) { SettingsLayout.TITLE_EDGE.dp.roundToPx() }
     val title = measurables[0].measure(Constraints(maxWidth = (width - edge - backRight - gap).coerceAtLeast(0)))
-    layout(width, title.height) { title.place(SettingsLayout.titleLeft(width, title.width, backRight, gap), 0) }
+    layout(width, title.height) { title.place(backRight + gap, 0) }
   }
 }
 
@@ -242,9 +251,9 @@ private fun CategoryRow(state: MainState, c: SettingsCategory, width: Float, exp
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-      Leuchtring(SettingsIcons.of(c), 36.dp, iconSize = 18.dp)
-      Row(Modifier.weight(1f).wrapContentWidth(Alignment.Start, unbounded = true).width(260.dp).graphicsLayer { alpha = expanded }, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = sentinelTextStyle(16f, if (selected) SimpleGo.GoldLight else SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 16f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Leuchtring(SettingsIcons.of(c), 32.dp, iconSize = 18.dp)
+      Row(Modifier.weight(1f).wrapContentWidth(Alignment.Start, unbounded = true).width(264.dp).graphicsLayer { alpha = expanded }, verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f), style = sentinelTextStyle(15f, if (selected) SimpleGo.GoldLight else SimpleGo.Text, FontWeight.SemiBold, lineHeight = 20f / 15f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (value.isNotEmpty()) Text(value, style = sentinelTextStyle(13f, if (selected) SimpleGo.Gold else SimpleGo.Secondary), maxLines = 1)
       }
     }
@@ -319,9 +328,9 @@ private fun LanguageButton(label: String, selected: Boolean, enabled: Boolean, o
 // The pane
 
 /**
- * Every setting of the chosen category in two columns of cards: padding 16 / 32, gap 24, no title,
- * no scroll bar (the content scrolls only when the window is too low). A category change slides the
- * content in from 24 dp right with a fade, 420 ms, once.
+ * The chosen category: its dashboard across the pane, then every setting in two columns of cards
+ * (padding 16 / 32, gap 24, no title). The content scrolls without a visible bar when it is taller
+ * than the window. A category change slides the content in from 24 dp right with a fade, 420 ms, once.
  */
 @Composable
 internal fun BoxScope.SettingsPane(state: MainState) {
@@ -335,21 +344,23 @@ internal fun BoxScope.SettingsPane(state: MainState) {
   key(category) {
     val p = remember { Animatable(if (state.settingsSlides == 0) 1f else 0f) }
     LaunchedEffect(Unit) { if (p.value < 1f) p.animateTo(1f, tween(SettingsLayout.SLIDE_MS, easing = CubicBezierEasing(.32f, .72f, 0f, 1f))) }
-    Row(
+    Column(
       Modifier
         .matchParentSize()
         .verticalScroll(rememberScrollState())
-        .padding(start = MainLayout.PANE_PADDING.dp, end = MainLayout.PANE_PADDING.dp, top = SettingsLayout.PANE_TOP.dp, bottom = 24.dp)
+        .padding(start = MainLayout.PANE_PADDING.dp, end = MainLayout.PANE_PADDING.dp, top = SettingsLayout.PANE_TOP.dp, bottom = SettingsLayout.PANE_BOTTOM.dp)
         .graphicsLayer {
           translationX = (1f - p.value) * SettingsLayout.SLIDE.dp.toPx()
           alpha = p.value.coerceIn(0f, 1f)
         },
-      horizontalArrangement = Arrangement.spacedBy(SettingsLayout.COLUMN_GAP.dp),
-      verticalAlignment = Alignment.Top
+      verticalArrangement = Arrangement.spacedBy(SettingsLayout.HERO_GAP.dp)
     ) {
-      for (cards in listOf(page.left, page.right)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SettingsLayout.CARD_GAP.dp)) {
-          for (card in cards) SettingsCardView(state, card)
+      SettingsHeroView(category, page.hero, facts)
+      Row(horizontalArrangement = Arrangement.spacedBy(SettingsLayout.COLUMN_GAP.dp), verticalAlignment = Alignment.Top) {
+        for (cards in listOf(page.left, page.right)) {
+          Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SettingsLayout.CARD_GAP.dp)) {
+            for (card in cards) SettingsCardView(state, card)
+          }
         }
       }
     }
@@ -389,10 +400,8 @@ private fun SettingsRowView(state: MainState, row: SettingsRow) {
     is SettingsRow.Choice -> ChoiceRowView(row)
     is SettingsRow.Value -> ValueRowView(row)
     is SettingsRow.Button -> ButtonRowView(state, row)
-    is SettingsRow.Route -> RouteRowView(row)
+    is SettingsRow.Field -> FieldRowView(row)
     is SettingsRow.Storage -> StorageRowView(row)
-    is SettingsRow.Profile -> ProfileRowView(row)
-    is SettingsRow.About -> AboutRowView(row)
     is SettingsRow.Preview -> PreviewRowView()
   }
 }
@@ -420,22 +429,23 @@ private fun ToggleRowView(row: SettingsRow.Toggle) {
   val label = settingsText(row.label)
   RowFrame {
     RowLabels(label, row.sub?.let { settingsText(it) }, Modifier.weight(1f))
-    SettingsSwitch(row.on, label) { row.set(it) }
+    SettingsSwitch(row.on, label, row.enabled) { row.set(it) }
   }
 }
 
 /** The switch of the file: 46 x 28; on, a gold track and a dark knob; off, #2A2A2E and a grey knob; the knob springs. */
 @Composable
-internal fun SettingsSwitch(on: Boolean, label: String, onChange: (Boolean) -> Unit) {
+internal fun SettingsSwitch(on: Boolean, label: String, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
   val x by animateFloatAsState(if (on) 21f else 3f, tween(260, easing = CubicBezierEasing(.3f, 1.3f, .5f, 1f)), label = "knobX")
   val track by animateColorAsState(if (on) SimpleGo.Gold else SettingsColors.TrackOff, tween(220), label = "track")
   val knob by animateColorAsState(if (on) SimpleGo.OnGold else SimpleGo.Secondary, tween(220), label = "knob")
   Box(
     Modifier
       .size(46.dp, 28.dp)
+      .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
       .clip(RoundedCornerShape(14.dp))
       .background(track)
-      .toggleable(on, role = Role.Switch, onValueChange = onChange)
+      .toggleable(on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
       .semantics { contentDescription = label }
   ) {
     Box(Modifier.offset(x = x.dp, y = 3.dp).size(22.dp).clip(CircleShape).background(knob))
@@ -450,6 +460,15 @@ private fun ChoiceRowView(row: SettingsRow.Choice) {
       RowLabels(label, row.sub?.let { settingsText(it) }, Modifier.weight(1f))
       if (row.locked) MainIcon(SettingsIcons.Lock, 14.dp, SimpleGo.Gold)
     }
+    ChoicePill(row)
+  }
+}
+
+/** The options of a choice in the pill (#1A1A1D, 4 apart); the selected one gold. */
+@Composable
+internal fun ChoicePill(row: SettingsRow.Choice) {
+  val label = settingsText(row.label)
+  run {
     Row(
       Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(SettingsColors.Field).padding(4.dp).selectableGroup().semantics { contentDescription = label },
       horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -523,37 +542,6 @@ internal fun SettingsButton(label: String, danger: Boolean, enabled: Boolean, on
   }
 }
 
-/** The route: this laptop, Tor with three hops (or direct), your server. */
-@Composable
-private fun RouteRowView(row: SettingsRow.Route) {
-  Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    Box(Modifier.fillMaxWidth().height(52.dp)) {
-      Canvas(Modifier.matchParentSize()) {
-        val l = 26.dp.toPx()
-        drawRect(
-          Brush.horizontalGradient(listOf(SimpleGo.Gold, SettingsColors.RouteMid, SimpleGo.Gold), startX = l, endX = size.width - l),
-          Offset(l, 25.dp.toPx()), Size(size.width - 2 * l, 2.dp.toPx())
-        )
-        if (row.viaTor) {
-          for (dx in listOf(-66f, 0f, 66f)) {
-            val c = Offset(size.width / 2 + dx.dp.toPx(), 26.dp.toPx())
-            drawCircle(SettingsColors.Card, 14.dp.toPx(), c)
-            drawCircle(SimpleGo.Gold, 9.dp.toPx(), c)
-          }
-        }
-      }
-      Leuchtring(MainIcons.Laptop, 52.dp, iconSize = 24.dp, modifier = Modifier.align(Alignment.CenterStart))
-      Leuchtring(MainIcons.Server, 52.dp, iconSize = 24.dp, modifier = Modifier.align(Alignment.CenterEnd))
-    }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-      val style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f)
-      Text(stringResource(MRdesktopMain.strings.sg_set_this_laptop), style = style, maxLines = 1)
-      Text(stringResource(if (row.viaTor) MRdesktopMain.strings.sg_set_tor_hops else MRdesktopMain.strings.sg_set_direct_hop), style = style, maxLines = 1)
-      Text(stringResource(MRdesktopMain.strings.sg_set_your_server), style = style, maxLines = 1)
-    }
-  }
-}
-
 @Composable
 private fun StorageRowView(row: SettingsRow.Storage) {
   val locale = java.util.Locale.getDefault()
@@ -585,31 +573,23 @@ private fun StorageRowView(row: SettingsRow.Storage) {
   }
 }
 
-/** The avatar (the picture when one is set, else the initial) and the name field, saved with upstream's profile update. */
+/** A text field with its label (settings-desktop-v3.dc.html): the profile's name, saved on Enter or when it loses the focus. */
 @Composable
-private fun ProfileRowView(row: SettingsRow.Profile) {
-  var name by remember(row.name) { mutableStateOf(TextFieldValue(row.name)) }
-  val hint = stringResource(MRdesktopMain.strings.sg_set_name)
-  fun save() = DesktopSettings.saveName(name.text)
-  Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    Box(Modifier.size(96.dp).simpleGoDisc().border(2.5.dp, SimpleGo.Gold, CircleShape), contentAlignment = Alignment.Center) {
-      if (row.image != null) {
-        ProfileImage(size = 91.dp, image = row.image)
-      } else {
-        Text(sentinelInitials(name.text.ifBlank { row.name }).take(1).ifEmpty { "?" }, style = sentinelTextStyle(40f, SimpleGo.GoldLight, FontWeight.SemiBold, SpaceGrotesk))
-      }
-    }
+private fun FieldRowView(row: SettingsRow.Field) {
+  var value by remember(row.value) { mutableStateOf(TextFieldValue(row.value)) }
+  val label = settingsText(row.label)
+  fun save() = row.save(value.text)
+  Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    RowLabels(label, row.sub?.let { settingsText(it) }, Modifier)
     Box(
-      Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(50)).background(SettingsColors.Field).padding(horizontal = 18.dp),
-      contentAlignment = Alignment.Center
+      Modifier.fillMaxWidth().height(46.dp).clip(RoundedCornerShape(14.dp)).background(SettingsColors.Field).padding(horizontal = 16.dp),
+      contentAlignment = Alignment.CenterStart
     ) {
-      val style = sentinelTextStyle(18f, SimpleGo.Text, align = TextAlign.Center)
-      if (name.text.isEmpty()) Text(hint, style = style.copy(color = SimpleGo.Secondary), maxLines = 1)
       BasicTextField(
-        name, { name = it },
+        value, { value = it },
         Modifier
           .fillMaxWidth()
-          .semantics { contentDescription = hint }
+          .semantics { contentDescription = label }
           .onFocusChanged { if (!it.isFocused) save() }
           .onPreviewKeyEvent { e ->
             if (e.key == Key.Enter && e.type == KeyEventType.KeyDown) {
@@ -617,23 +597,10 @@ private fun ProfileRowView(row: SettingsRow.Profile) {
               true
             } else false
           },
-        enabled = chatModel.chatRunning.value != false,
-        textStyle = style, singleLine = true, cursorBrush = SolidColor(SimpleGo.Gold)
+        enabled = row.enabled,
+        textStyle = sentinelTextStyle(15f, SimpleGo.Text), singleLine = true, cursorBrush = SolidColor(SimpleGo.Gold)
       )
     }
-    Text(stringResource(MRdesktopMain.strings.sg_set_name_sub), style = sentinelTextStyle(13f, SimpleGo.Secondary, lineHeight = 18f / 13f, align = TextAlign.Center))
-  }
-}
-
-@Composable
-private fun AboutRowView(row: SettingsRow.About) {
-  Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    SimpleGoMark(80.dp)
-    Wordmark(Modifier.size(206.dp, 48.dp))
-    Text(
-      stringResource(MRdesktopMain.strings.sg_set_version, row.version, row.build) + "\n" + stringResource(MRdesktopMain.strings.sg_set_based_on, row.upstreamVersion),
-      style = sentinelTextStyle(14f, SimpleGo.Secondary, lineHeight = 20f / 14f, align = TextAlign.Center)
-    )
   }
 }
 
@@ -842,6 +809,32 @@ private fun BoxScope.SettingsSheetView(state: MainState) {
           }
         }
       }
+      SettingsSheet.DELETE_ADDRESS -> {
+        MainSheetHead(SettingsIcons.Profile, stringResource(S.sg_set_sh_address_title), stringResource(S.sg_set_sh_address_text))
+        MainSheetButtons(cancel, stringResource(S.sg_set_delete), true, danger = true, { state.settingsSheet = null }) {
+          state.settingsSheet = null
+          DesktopSettings.deleteAddress { state.toast.show(error) }
+        }
+      }
+      SettingsSheet.TTL -> {
+        MainSheetHead(SettingsIcons.Data, stringResource(S.sg_set_sh_ttl_title), stringResource(S.sg_set_sh_ttl_text))
+        MainSheetButtons(cancel, stringResource(S.sg_set_sh_ttl_btn), true, danger = true, { state.settingsSheet = null; state.settingsPendingTtl = null }) {
+          val ttl = state.settingsPendingTtl
+          state.settingsSheet = null
+          state.settingsPendingTtl = null
+          if (ttl != null) DesktopSettings.setTtl(ttl) { state.toast.show(error) }
+        }
+      }
+      SettingsSheet.STOP_CHAT -> {
+        MainSheetHead(SettingsIcons.Data, stringResource(S.sg_set_sh_stop_title), stringResource(S.sg_set_sh_stop_text))
+        MainSheetButtons(cancel, stringResource(S.sg_set_sh_stop_btn), true, danger = true, { state.settingsSheet = null }) {
+          state.settingsSheet = null
+          DesktopSettings.stopChat()
+        }
+      }
+      SettingsSheet.PROXY -> ProxySheet(state)
+      SettingsSheet.SERVERS -> ServersSheet(state)
+      SettingsSheet.HOW_TO -> HowToSheet(state)
       SettingsSheet.RESTART -> {
         MainSheetHead(SettingsIcons.About, stringResource(S.sg_set_sh_restart_title), stringResource(restartText))
         MainSheetButtons(null, stringResource(S.sg_set_restart), true, danger = false, {}) {

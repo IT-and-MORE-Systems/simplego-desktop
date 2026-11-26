@@ -50,6 +50,11 @@ object DesktopMainWindow {
     SharedPreference({ settings.reactionEffects }, { settings.reactionEffects = it })
   }
 
+  /** "Show message status" in the desktop settings (Chats and calls): the ticks of a sent message. */
+  val messageStatus: SharedPreference<Boolean> by lazy {
+    SharedPreference({ settings.messageStatus }, { settings.messageStatus = it })
+  }
+
   /** "Vault animation" in the desktop settings (Appearance). */
   val vaultAnimation: SharedPreference<Boolean> by lazy {
     SharedPreference({ settings.vaultAnimation }, { settings.vaultAnimation = it })
@@ -91,6 +96,10 @@ internal class MainState(collapsed: Boolean) {
   var settingsCategory by mutableStateOf(SettingsSession.category)
   var settingsSheet by mutableStateOf<SettingsSheet?>(null)
   var settingsBusy by mutableStateOf(false)
+  /** The shorter time of "Delete messages after" that waits for its sheet. */
+  var settingsPendingTtl by mutableStateOf<chat.simplex.common.model.ChatItemTTL?>(null)
+  /** A link of the conversation that waits for "Open" (Open links from chats: Ask). */
+  var linkAsk by mutableStateOf<String?>(null)
   /** The category changes since the settings opened: each slides the content in once. */
   var settingsSlides by mutableStateOf(0)
   /** The last key or mouse event, for the lock after inactivity. */
@@ -167,6 +176,11 @@ internal class MainState(collapsed: Boolean) {
   }
 
   fun escape() {
+    // the link sheet of the conversation lies over everything of the pane
+    if (linkAsk != null) {
+      linkAsk = null
+      return
+    }
     // the sheet after a deletion or an import only closes with its button
     val sheet = settingsSheet != null && settingsSheet != SettingsSheet.RESTART
     when (MainEsc.target(picker != null, calculator, board, menu, tray, vaultSheet != null, vaultNote != null, settings, sheet)) {
@@ -197,7 +211,7 @@ internal class MainState(collapsed: Boolean) {
 fun MainWindow() {
   val state = remember { MainState(DesktopMainWindow.settings.sidebarCollapsed) }
   // Esc: the window's back stack (BackHandler); a closed state takes no Esc
-  val escapable = state.picker != null ||
+  val escapable = state.picker != null || state.linkAsk != null ||
     (!state.calculator && (state.board != MainBoard.NONE || state.menu || state.tray || state.vaultSheet != null || state.vaultNote != null || state.settings))
   BackHandler(enabled = escapable) { state.escape() }
   // An upstream screen opened from the menu covers the pane: the menu closes below it, as on the phone
@@ -205,6 +219,12 @@ fun MainWindow() {
     snapshotFlow { ModalManager.start.modalCount.value }
       .filter { it > 0 }
       .collect { state.menu = false }
+  }
+
+  // A new database passphrase: the vault's folder file follows it
+  LaunchedEffect(Unit) {
+    snapshotFlow { chat.simplex.common.model.ChatController.appPrefs.encryptedDBPassphrase.state.value }
+      .collect { VaultFolders.followKeyChange() }
   }
 
   // The lock after inactivity and when the lid closes: the calculator shows
@@ -249,6 +269,7 @@ fun MainWindow() {
         Box(Modifier.fillMaxSize()) { ModalManager.center.showInView() }
         Box(Modifier.fillMaxSize()) { ModalManager.start.showInView() }
         Box(Modifier.fillMaxSize()) { ModalManager.end.showInView() }
+        LinkAskSheet(state)
         MainToast(state.toast)
       }
       // the GO menu lives in the sidebar: what the sidebar shows moves up and out while it is open
