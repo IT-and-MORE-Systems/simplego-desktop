@@ -38,7 +38,7 @@ In the added lines:
   198.51.100.x and 203.0.113.x;
 - mail addresses and phone numbers (at least 8 digits);
 - user folders (`C:\Users\<name>`, `/home/<name>`), `_secrets`, the provisioning repository and
-  `C:\Projects\SENTINELX`;
+  the former projects folder of our machines;
 - the key id of the TEST ONLY activation key;
 - every name in `.git/info/simplego-guard-local`, without case.
 
