@@ -164,7 +164,8 @@ fun ActivationFlowView(
         .focusRequester(rootFocus)
         .focusable()
         .onPreviewKeyEvent {
-          if ((it.key == Key.Enter || it.key == Key.NumPadEnter) && it.type == KeyEventType.KeyDown && plate.enabled) {
+          // the code's calculator takes its own keys, Enter included
+          if (!flow.codeOpen && (it.key == Key.Enter || it.key == Key.NumPadEnter) && it.type == KeyEventType.KeyDown && plate.enabled) {
             flow.pressPlate(chooseFile)
             true
           } else false
@@ -199,7 +200,8 @@ fun ActivationFlowView(
                   2 -> CodeScene(flow)
                   3 -> ActivatedScene(flow)
                   4 -> NameScene(flow)
-                  5 -> ReadyScene(flow)
+                  5 -> CalcCodeScene()
+                  6 -> ReadyScene(flow)
                   else -> ApplyFailedScene()
                 }
               }
@@ -217,6 +219,8 @@ fun ActivationFlowView(
               glow = false,
             )
             BackButton(flow.backVisible(), t(S.sg_act_back), { flow.back() }, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
+            // step 5: the calculator opens inside the right half as a circle from the plate (its centre 240 / 542)
+            CodeKeypad(flow.codeEntry, flow.codeOpen, CodeKeypadPlace.ACTIVATION, Offset(ActivationPanel.HALF / 2, ActivationPanel.HEIGHT - 72f - 26f), flow::closeCodeCalculator)
           }
         }
       }
@@ -246,7 +250,7 @@ private fun StarField() {
 /**
  * The left half: the mark (104), 28, "Welcome to", 6, the wordmark (40 high), 8, the version
  * line (16), 16, the progress
- * caption, 10, the four bars, 44, the language pill. It never moves while the steps change.
+ * caption, 10, the five bars, 44, the language pill. It never moves while the steps change.
  */
 @Composable
 private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (String) -> Unit, reducedMotion: Boolean) {
@@ -274,7 +278,7 @@ private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (Strin
     }
     Spacer(Modifier.height(10.dp))
     Row(Modifier.graphicsLayer { alpha = progressAlpha }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (k in 1..4) {
+      for (k in 1..ActivationFlow.STEPS) {
         val color by animateColorAsState(if (k <= progress) C.gold else BAR_OFF, tween(600, easing = SgEasing.Ease))
         Box(Modifier.size(40.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(color))
       }
@@ -411,6 +415,7 @@ private fun plateText(label: PlateLabel): String = t(
     PlateLabel.ONE_MOMENT -> S.sg_act_pw
     PlateLabel.CONTINUE -> S.sg_act_p3
     PlateLabel.START_SIMPLEGO -> S.sg_act_p4
+    PlateLabel.OPEN_CALCULATOR -> S.sg_act_pc5
     PlateLabel.GO_TO_CHATS -> S.sg_act_p5
     PlateLabel.TRY_AGAIN -> S.sg_act_try_again
   }
@@ -461,13 +466,16 @@ private fun IconRow(icon: SgIcon, row: Int, vertical: Dp, iconStroke: Float = 1.
   }
 }
 
-/** Scene 0: what the setup needs, the title, the text and a card with the three things. */
+/** Scene 0: what the setup needs, the title, the text and a card with the four things. */
 @Composable
 private fun Welcome() {
   Title(t(S.sg_act_w0), 0)
   Body(t(S.sg_act_w2), 1)
   SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
-    val rows = listOf(WelcomeIcons.file to t(S.sg_act_wa), WelcomeIcons.keypad to t(S.sg_act_wc), WelcomeIcons.person to t(S.sg_act_wn))
+    val rows = listOf(
+      WelcomeIcons.file to t(S.sg_act_wa), WelcomeIcons.keypad to t(S.sg_act_wc), WelcomeIcons.person to t(S.sg_act_wn),
+      WelcomeIcons.keypad to t(S.sg_act_wr),
+    )
     rows.forEachIndexed { i, (icon, text) ->
       if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp).fillMaxWidth().height(2.dp).background(C.divider))
       IconRow(icon, 2 * i, 10.dp) {
@@ -731,15 +739,41 @@ private fun InitialDisc(initial: String, modifier: Modifier) {
   }
 }
 
+/** Step 5, the calculator code: what the code does and its two steps; the plate opens the calculator. */
+@Composable
+private fun CalcCodeScene() {
+  StepRing(WelcomeIcons.keypad, 0)
+  Title(t(S.sg_act_c1), 1)
+  Body(t(S.sg_act_c2), 2)
+  SgCard(Modifier.fillMaxWidth().sgItem(3), background = CARD) {
+    val rows = listOf(t(S.sg_act_cr1) to t(S.sg_act_cr1b), t(S.sg_act_cr2) to t(S.sg_act_cr2b))
+    rows.forEachIndexed { i, (label, sub) ->
+      if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp).fillMaxWidth().height(2.dp).background(C.divider))
+      Row(
+        Modifier.fillMaxWidth().sgRow(2 * i).padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+      ) {
+        Ring(36.dp) { Text("${i + 1}", style = SgType.grotesk(16, 20, FontWeight.Bold, C.goldPale)) }
+        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+          Text(label, style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start))
+          Text(sub, style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
+        }
+      }
+    }
+  }
+}
+
 @Composable
 private fun ReadyScene(flow: ActivationFlow) {
   Title(String.format("%s, %s", t(S.sg_act_d1), flow.readyName), 0)
   Body(t(S.sg_act_d2), 1)
   SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
-    val rows = listOf(
+    val rows = listOfNotNull(
       SgIcons.server to t(S.sg_act_g1),
       SgIcons.tor to t(if (flow.readyViaTor()) S.sg_act_gTor else S.sg_act_gDir),
       SgIcons.chat to t(S.sg_act_g3),
+      if (flow.codeSet) WelcomeIcons.keypad to t(S.sg_act_g4) else null,
     )
     rows.forEachIndexed { i, (icon, text) ->
       if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp)) { SgDivider() }

@@ -12,7 +12,7 @@ import kotlinx.coroutines.*
  * are states of scene 1, and the failed apply has a scene of its own built like the refused file.
  */
 enum class ActivationStep(val scene: Int) {
-  WELCOME(0), FILE(1), CHECKING(1), REFUSED(1), CODE(2), ACTIVATED(3), NAME(4), READY(5), APPLY_FAILED(6)
+  WELCOME(0), FILE(1), CHECKING(1), REFUSED(1), CODE(2), ACTIVATED(3), NAME(4), CALC_CODE(5), READY(6), APPLY_FAILED(7)
 }
 
 /** What step 3 shows: the network mode and the number of own servers (SMP plus XFTP). */
@@ -31,7 +31,7 @@ class ChosenActivationFile(val name: String, bytes: ByteArray, val preinstalled:
 }
 
 /** The labels of the continue plate (`p0` to `p5`, `pc`, `px`, `pw` of the design file, and the retry). */
-enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, GO_TO_CHATS, TRY_AGAIN }
+enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, OPEN_CALCULATOR, GO_TO_CHATS, TRY_AGAIN }
 
 /** The continue plate of a step: its label, whether it can be pressed and whether it shows the arrow. */
 data class ActivationPlate(val label: PlateLabel, val enabled: Boolean, val arrow: Boolean)
@@ -62,6 +62,12 @@ interface ActivationFlowEnv {
   suspend fun delay(millis: Long)
   /** Where the signature check and the key derivation run, off the UI thread. */
   val work: CoroutineDispatcher
+  /** Whether step 5 sets the calculator code: the disguise is on and has no code yet (Briefing Desktop 17). */
+  fun codeStepWanted(): Boolean = false
+  /** Writes the first calculator code (a valid normalized code); true when it was written. */
+  suspend fun setCode(code: String): Boolean = false
+  /** The code step of an existing install is done. */
+  fun codeStepDone() {}
 }
 
 /**
@@ -81,10 +87,24 @@ interface ActivationFlowEnv {
  *   it. The chat is started for the profile, which applies the activation (start hook); a failed
  *   apply is its own scene until a retry succeeds.
  */
-class ActivationFlow(private val env: ActivationFlowEnv, private val scope: CoroutineScope, activated: Boolean) {
-  var activated by mutableStateOf(activated)
+class ActivationFlow(
+  private val env: ActivationFlowEnv,
+  private val scope: CoroutineScope,
+  activated: Boolean,
+  /** An activated install of an earlier build: only step 5, the calculator code, as its own scene. */
+  val codeOnly: Boolean = false,
+) {
+  var activated by mutableStateOf(activated || codeOnly)
     private set
-  var step by mutableStateOf(if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
+  var step by mutableStateOf(if (codeOnly) ActivationStep.CALC_CODE else if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
+    private set
+  /** The calculator of step 5 and whether it is open. */
+  var codeEntry by mutableStateOf<CodeEntry?>(null)
+    private set
+  var codeOpen by mutableStateOf(false)
+    private set
+  /** The code was set in step 5: the last step says that SimpleGo starts as a calculator. */
+  var codeSet by mutableStateOf(false)
     private set
   /** A check runs (the ring draws itself) or the chat starts; the plate waits. */
   var busy by mutableStateOf(false)
@@ -278,8 +298,39 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
       busy = false
       if (running && !applyFailed) {
         readyName = env.profileName()
-        step = ActivationStep.READY
+        step = afterStart()
       }
+    }
+  }
+
+  /** After the chat started: step 5 while the calculator code is still to be set, else the last step. */
+  private fun afterStart(): ActivationStep = if (env.codeStepWanted()) ActivationStep.CALC_CODE else ActivationStep.READY
+
+  /** Step 5's plate: the code's calculator opens as a circle from the plate. */
+  fun openCodeCalculator() {
+    if (step != ActivationStep.CALC_CODE || codeOpen) return
+    codeEntry = CodeEntry(
+      listOf(CodeStep.NEW, CodeStep.CONFIRM), scope,
+      verify = { false },
+      finish = { code -> withContext(env.work) { env.setCode(code) } },
+      pause = { env.delay(it) },
+      onDone = ::codeAccepted,
+    )
+    codeOpen = true
+  }
+
+  /** Back chevron or Esc: the calculator closes into the plate; nothing is set. */
+  fun closeCodeCalculator() {
+    if (codeEntry?.done == true) return
+    codeOpen = false
+  }
+
+  private fun codeAccepted() {
+    codeOpen = false
+    codeSet = true
+    scope.launch {
+      env.delay(CODE_CLOSE_MS)
+      if (codeOnly) env.codeStepDone() else step = ActivationStep.READY
     }
   }
 
@@ -300,7 +351,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
       busy = false
       if (running && !applyFailed) {
         readyName = profileName
-        step = ActivationStep.READY
+        step = afterStart()
       }
     }
   }
@@ -320,7 +371,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
       if (running && !applyFailed) {
         if (finishing) {
           readyName = env.profileName()
-          step = ActivationStep.READY
+          step = afterStart()
         } else {
           step = ActivationStep.NAME
         }
@@ -350,6 +401,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     }
     ActivationStep.ACTIVATED -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
     ActivationStep.NAME -> ActivationPlate(PlateLabel.START_SIMPLEGO, canStart(), true)
+    ActivationStep.CALC_CODE -> ActivationPlate(PlateLabel.OPEN_CALCULATOR, !codeOpen, true)
     ActivationStep.READY -> ActivationPlate(PlateLabel.GO_TO_CHATS, true, true)
     ActivationStep.APPLY_FAILED -> ActivationPlate(PlateLabel.TRY_AGAIN, !busy, true)
   }
@@ -364,6 +416,7 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
       ActivationStep.CODE -> if (otherDevice) chooseOtherFileAfterCode() else activate()
       ActivationStep.ACTIVATED -> continueAfterActivated()
       ActivationStep.NAME -> startSimpleGo()
+      ActivationStep.CALC_CODE -> openCodeCalculator()
       ActivationStep.READY -> goToChats()
       ActivationStep.APPLY_FAILED -> retryApply()
     }
@@ -373,16 +426,18 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
   fun backVisible(): Boolean = step in BACK_STEPS
 
   /**
-   * The progress of the left half (`PROG` of `activation-desktop-v3.dc.html`): 0 on the welcome,
-   * which hides it, then the reached bar of 4. The activated step still counts as 2. The failed
-   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name.
+   * The progress of the left half (`PROG` of `activation-desktop-v4.dc.html`): 0 on the welcome,
+   * which hides it, then the reached bar of [STEPS]. The activated step still counts as 2. The failed
+   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name. The code
+   * step of an existing install hides it too: it is not part of an activation.
    */
-  fun progress(): Int = when (step) {
+  fun progress(): Int = if (codeOnly) 0 else when (step) {
     ActivationStep.WELCOME -> 0
     ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED -> 1
     ActivationStep.CODE, ActivationStep.ACTIVATED -> 2
     ActivationStep.NAME, ActivationStep.APPLY_FAILED -> 3
-    ActivationStep.READY -> 4
+    ActivationStep.CALC_CODE -> 4
+    ActivationStep.READY -> 5
   }
 
   /** Step 1's ring draws itself while the file is checked; step 2's while the code is derived. */
@@ -419,6 +474,10 @@ class ActivationFlow(private val env: ActivationFlowEnv, private val scope: Coro
     // One byte more than the format allows, so a larger file is refused as too large
     const val MAX_READ_BYTES = 65_536 + 1
     const val PREINSTALLED_NAME = "messenger.sxact"
+    /** The steps of the progress (activation-desktop-v4: "Step n of 5"). */
+    const val STEPS = 5
+    /** After the calculator closed into the plate, the next scene cuts in (the design file's 420 ms). */
+    const val CODE_CLOSE_MS = 420L
     private val BACK_STEPS = setOf(ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED, ActivationStep.CODE)
   }
 }

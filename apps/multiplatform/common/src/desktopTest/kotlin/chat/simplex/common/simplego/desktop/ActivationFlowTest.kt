@@ -24,6 +24,10 @@ class ActivationFlowTest {
     val coolingDuringDelay = mutableListOf<Boolean>()
     val logs = mutableListOf<String>()
     var clock = 1_763_712_000_123L
+    /** Step 5: the disguise is on and has no code yet. */
+    var wantCode = false
+    val codes = mutableListOf<String>()
+    var codeStepsDone = 0
 
     override fun trustedKeys() = keys
     override fun readPreinstalled() = preinstalled?.copyOf()
@@ -46,6 +50,14 @@ class ActivationFlowTest {
       logs += message
     }
     override fun now() = clock
+    override fun codeStepWanted() = wantCode && codes.isEmpty()
+    override suspend fun setCode(code: String): Boolean {
+      codes += code
+      return true
+    }
+    override fun codeStepDone() {
+      codeStepsDone++
+    }
     override suspend fun delay(millis: Long) {
       delays += millis
       coolingDuringDelay += flow.coolingDown && !flow.canActivate()
@@ -336,7 +348,7 @@ class ActivationFlowTest {
     f.onNameChange("Ada")
     f.startSimpleGo()!!.join()
     assertEquals(ActivationStep.APPLY_FAILED, f.step)
-    assertEquals(6, f.step.scene, "its own scene")
+    assertEquals(7, f.step.scene, "its own scene")
     assertEquals(ActivationPlate(PlateLabel.TRY_AGAIN, true, true), f.plate())
     assertTrue(f.isShown(hasProfile = true))
     f.retryApply()!!.join()
@@ -357,6 +369,98 @@ class ActivationFlowTest {
     assertTrue(f.isShown(hasProfile = true))
     f.retryApply()!!.join()
     assertFalse(f.isShown(hasProfile = true))
+  }
+
+  private fun CodeEntry.type(code: String) {
+    for (c in code) press(c.toString())
+    press("=")
+  }
+
+  @Test
+  fun step5SetsTheCalculatorCodeInTwoSteps() = runBlocking {
+    val (f, env) = flow(activated = true)
+    env.wantCode = true
+    f.onNameChange("Ada")
+    f.startSimpleGo()!!.join()
+    assertEquals(ActivationStep.CALC_CODE, f.step)
+    assertEquals(5, f.step.scene)
+    assertEquals(4, f.progress())
+    assertEquals(ActivationPlate(PlateLabel.OPEN_CALCULATOR, true, true), f.plate())
+    assertFalse(f.backVisible())
+    f.pressPlate {}
+    assertTrue(f.codeOpen)
+    val entry = f.codeEntry!!
+    assertEquals(listOf(CodeStep.NEW, CodeStep.CONFIRM), entry.steps)
+    // the new code is shown as typed, the confirmation as dots
+    for (c in "123456+654321") entry.press(c.toString())
+    assertEquals("123456+654321", entry.display())
+    assertEquals(chat.simplex.common.simplego.unlock.CalculatorCode.Strength.STRONG, entry.strength())
+    entry.press("=")
+    while (entry.step != CodeStep.CONFIRM) yield()
+    for (c in "123456+654321") entry.press(c.toString())
+    assertEquals("•".repeat(13), entry.display())
+    entry.press("=")
+    while (f.step != ActivationStep.READY) yield()
+    assertEquals(listOf("123456+654321"), env.codes)
+    assertFalse(f.codeOpen)
+    assertTrue(f.codeSet)
+    assertEquals(5, f.progress())
+  }
+
+  @Test
+  fun step5WarnsOfAShortCodeAndRefusesAnotherConfirmation() = runBlocking {
+    val (f, env) = flow(activated = true)
+    env.wantCode = true
+    f.onNameChange("Ada")
+    f.startSimpleGo()!!.join()
+    f.openCodeCalculator()
+    val entry = f.codeEntry!!
+    // not a code by the shared rules
+    entry.type("4+73")
+    assertEquals(CodeMessage.INVALID, entry.message)
+    entry.press("C")
+    entry.type("48+73")
+    assertTrue(entry.weak)
+    entry.chooseLonger()
+    assertFalse(entry.weak)
+    assertEquals("0", entry.display())
+    entry.type("48+73")
+    entry.useAnyway()!!.join()
+    assertEquals(CodeStep.CONFIRM, entry.step)
+    entry.type("48+74")
+    assertEquals(CodeMessage.MISMATCH, entry.message)
+    assertEquals("0", entry.display())
+    // the back chevron closes the calculator; nothing is set
+    f.closeCodeCalculator()
+    assertFalse(f.codeOpen)
+    assertTrue(env.codes.isEmpty())
+    assertEquals(ActivationStep.CALC_CODE, f.step)
+  }
+
+  @Test
+  fun withTheDisguiseOffThereIsNoStep5() = runBlocking {
+    val (f, _) = flow(activated = true)
+    f.onNameChange("Ada")
+    f.startSimpleGo()!!.join()
+    assertEquals(ActivationStep.READY, f.step)
+    assertFalse(f.codeSet)
+  }
+
+  @Test
+  fun anInstallOfAnEarlierBuildShowsOnlyTheCodeStep() = runBlocking {
+    val env = FakeEnv(desktop.trustedKeys)
+    env.wantCode = true
+    val f = ActivationFlow(env, this, activated = true, codeOnly = true)
+    env.flow = f
+    assertEquals(ActivationStep.CALC_CODE, f.step)
+    assertEquals(0, f.progress(), "not part of an activation")
+    f.openCodeCalculator()
+    f.codeEntry!!.type("123456+654321")
+    while (f.codeEntry!!.step != CodeStep.CONFIRM) yield()
+    f.codeEntry!!.type("123456+654321")
+    while (env.codeStepsDone == 0) yield()
+    assertEquals(listOf("123456+654321"), env.codes)
+    assertEquals(ActivationStep.CALC_CODE, f.step, "the calculator follows, not the last step")
   }
 
   @Test
@@ -381,7 +485,7 @@ class ActivationFlowTest {
     check(ActivationStep.NAME, 3, false)
     f.onNameChange("Ada")
     f.startSimpleGo()!!.join()
-    check(ActivationStep.READY, 4, false)
+    check(ActivationStep.READY, 5, false)
 
     val (r, _) = flow(activated = false)
     r.begin()
