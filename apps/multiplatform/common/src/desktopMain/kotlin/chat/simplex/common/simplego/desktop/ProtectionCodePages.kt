@@ -338,7 +338,7 @@ internal fun HelpTip(help: String, label: String) {
       ) {
         SgBoxShadow(shape, SgColors.rgba(0, 0, 0, .5f), offsetY = 18.dp, blur = 40.dp)
         Box(Modifier.fillMaxWidth().clip(shape).background(CodePageColors.TipGround).border(2.dp, CodePageColors.TipFrame, shape).padding(horizontal = 16.dp, vertical = 14.dp)) {
-          Text(help, style = SgType.inter(13, 19, color = CodePageColors.TipText, align = TextAlign.Start))
+          BalancedText(help, SgType.inter(13, 19, color = CodePageColors.TipText, align = TextAlign.Start), Modifier.fillMaxWidth())
         }
       }
     }

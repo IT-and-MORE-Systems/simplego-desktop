@@ -223,7 +223,7 @@ internal fun ColumnScope.SetupDoneScene(flow: ActivationFlow, text: @Composable 
         PageRing(row.icon, 40.dp, 20.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(text(row.title), style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start))
-          Text(text(row.sub), style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
+          BalancedText(text(row.sub), SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start), Modifier.fillMaxWidth())
         }
         if (row.pending) Text(text(S.sg_done_pending), style = SgType.inter(12, 16, FontWeight.SemiBold, C.textSecondary))
         else SgIconView(PageIcons.check, 18.dp, C.gold, 2.4f)
