@@ -614,14 +614,7 @@
     <string name="sg_calc_done">Fertig</string>
     <string name="sg_calc_d1">Neuer Code festgelegt</string>
     <string name="sg_calc_d2">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
-    <string name="sg_act_c1">Ihr Rechnercode</string>
-    <string name="sg_act_c2">SimpleGo startet als Rechner.\nIhre geheime Rechnung und =\nöffnen den Messenger.</string>
-    <string name="sg_act_cr1">Rechnung festlegen</string>
-    <string name="sg_act_cr1b">Zahl, Zeichen, Zahl, je 6 Ziffern.</string>
-    <string name="sg_act_cr2">Noch einmal bestätigen</string>
-    <string name="sg_act_cr2b">Dieselbe Rechnung, dann wieder =.</string>
     <string name="sg_act_g4">Startet als Rechner</string>
-    <string name="sg_act_pc5">Rechner öffnen</string>
     <string name="sg_set_c_calc">Rechner</string>
     <string name="sg_set_h_calc">Startet als Rechner</string>
     <string name="sg_set_h_calc_sub">Code festgelegt am %1$s · %2$s</string>
@@ -664,4 +657,22 @@
     <string name="sg_pm_off_sub">Öffnet direkt. Sie können ihn später in den Einstellungen einschalten.</string>
     <string name="sg_pm_on">Ein</string>
     <string name="sg_pm_on_sub">Startet als funktionierender Rechner. Ihre geheime Rechnung öffnet SimpleGo.</string>
+    <string name="sg_pm_label">SCHUTZMODUS</string>
+    <string name="sg_pm_step">Schritt %1$d von %2$d</string>
+    <string name="sg_pm_t_new">Ihre geheime Rechnung</string>
+    <string name="sg_pm_t_confirm">Noch einmal bestätigen</string>
+    <string name="sg_pm_t_current">Aktueller Code</string>
+    <string name="sg_pm_h_new">Zahl, Zeichen, Zahl. Dann = drücken</string>
+    <string name="sg_pm_h_confirm">Dieselbe Rechnung noch einmal, dann =</string>
+    <string name="sg_pm_h_current">Ihre aktuelle Rechnung, dann =</string>
+    <string name="sg_pm_help">Hilfe</string>
+    <string name="sg_pm_help_new">Wählen Sie eine Rechnung, die nur Sie kennen, zum Beispiel 7272+7272. Später tippen Sie sie in den Rechner und drücken =, um SimpleGo zu öffnen. Am sichersten sind 6 Ziffern pro Zahl.</string>
+    <string name="sg_pm_help_confirm">Tippen Sie dieselbe Rechnung noch einmal und drücken Sie =. Sie wird nicht angezeigt, damit niemand sie über Ihre Schulter lesen kann.</string>
+    <string name="sg_pm_help_current">Zuerst wird Ihre aktuelle Rechnung gebraucht, damit nur Sie den Schutzmodus ändern können. Tippen Sie sie ein und drücken Sie =. Sie wird nicht angezeigt.</string>
+    <string name="sg_pm_m_invalid">Bitte Zahl, Zeichen, Zahl eingeben.</string>
+    <string name="sg_pm_m_wrong">Das ist nicht Ihre aktuelle Rechnung.</string>
+    <string name="sg_pm_m_same">Das ist Ihre aktuelle Rechnung. Wählen Sie eine neue.</string>
+    <string name="sg_pm_m_mismatch">Nicht dieselbe Rechnung. Bitte noch einmal.</string>
+    <string name="sg_pm_m_failed">Der Code konnte nicht gespeichert werden. Bitte noch einmal.</string>
+    <string name="sg_pm_footer">SimpleGo · %1$s</string>
 </resources>

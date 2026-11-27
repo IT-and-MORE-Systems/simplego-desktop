@@ -422,19 +422,69 @@ class ActivationFlowTest {
     f.continueAfterName()
     f.selectProtection(true)
     assertNull(f.continueProtection())
-    assertEquals(ActivationStep.CALC_CODE, f.step)
+    assertEquals(ActivationStep.CALC_CODE, f.step, "the code pages")
+    assertFalse(f.plateShown(), "= of the keypad ends each step")
     assertNull(env.profile, "SimpleGo starts after the code")
-    f.openCodeCalculator()
     val entry = f.codeEntry!!
     assertEquals(listOf(CodeStep.NEW, CodeStep.CONFIRM), entry.steps)
-    entry.type("123456+654321")
+    // step 1: the new code as typed, with its strength
+    assertEquals("", entry.display(), "empty: only the cursor")
+    for (c in "123456+654321") entry.press(c.toString())
+    assertEquals("123456+654321", entry.display())
+    assertTrue(entry.meterShown())
+    assertEquals(chat.simplex.common.simplego.unlock.CalculatorCode.Strength.STRONG, entry.strength())
+    entry.press("=")
     while (entry.step != CodeStep.CONFIRM) yield()
-    entry.type("123456+654321")
+    // step 2 starts empty and shows nothing of what is typed
+    assertEquals("", entry.display())
+    for (c in "123456+654321") {
+      entry.press(c.toString())
+      assertEquals("", entry.display(), "nothing shown while step 2 is typed")
+    }
+    assertFalse(entry.meterShown())
+    entry.press("=")
     while (f.step != ActivationStep.READY) yield()
     assertEquals(listOf("123456+654321"), env.codes)
     assertTrue(f.codeSet)
     assertEquals("Ada", env.profile)
     assertEquals(0, f.progress(), "the last page shows no counter")
+  }
+
+  @Test
+  fun theCodePagesGoBackStepByStepAndWarnOfAShortCode() = runBlocking {
+    val (f, env) = flow(activated = true)
+    f.onNameChange("Ada")
+    f.continueAfterName()
+    f.selectProtection(true)
+    f.continueProtection()
+    val entry = f.codeEntry!!
+    // not a code by the shared rules
+    entry.type("4+73")
+    assertEquals(CodeMessage.INVALID, entry.message)
+    entry.press("C")
+    // a short code: the sheet, a longer one, or this one anyway
+    entry.type("48+73")
+    assertTrue(entry.weak)
+    entry.chooseLonger()
+    assertFalse(entry.weak)
+    assertEquals("", entry.display())
+    entry.type("48+73")
+    entry.useAnyway()!!.join()
+    assertEquals(CodeStep.CONFIRM, entry.step)
+    entry.type("48+74")
+    assertEquals(CodeMessage.MISMATCH, entry.message)
+    // back: step 2 to step 1, empty again; then step 1 to the choice; nothing is set
+    for (c in "48+7") entry.press(c.toString())
+    f.codeBack()
+    assertEquals(ActivationStep.CALC_CODE, f.step)
+    assertEquals(CodeStep.NEW, entry.step)
+    assertEquals("", entry.display())
+    assertEquals(CodeMessage.NONE, entry.message)
+    f.codeBack()
+    assertEquals(ActivationStep.PROTECTION, f.step)
+    assertTrue(f.protection, "the choice is kept")
+    assertTrue(env.codes.isEmpty())
+    assertNull(env.profile)
   }
 
   @Test

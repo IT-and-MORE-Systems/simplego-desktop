@@ -31,7 +31,7 @@ class ChosenActivationFile(val name: String, bytes: ByteArray, val preinstalled:
 }
 
 /** The labels of the continue plate (`p0` to `p5`, `pc`, `px`, `pw` of the design file, and the retry). */
-enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, OPEN_CALCULATOR, GO_TO_CHATS, TRY_AGAIN }
+enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, GO_TO_CHATS, TRY_AGAIN }
 
 /** The continue plate of a step: its label, whether it can be pressed and whether it shows the arrow. */
 data class ActivationPlate(val label: PlateLabel, val enabled: Boolean, val arrow: Boolean)
@@ -95,10 +95,8 @@ class ActivationFlow(
     private set
   var step by mutableStateOf(if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
     private set
-  /** The calculator of step 5 and whether it is open. */
+  /** The code pages of protection mode (Briefing Desktop 17b): the new code, then the same once more. */
   var codeEntry by mutableStateOf<CodeEntry?>(null)
-    private set
-  var codeOpen by mutableStateOf(false)
     private set
   /** The choice of the page "Protection mode": off (preselected) or on (Briefing Desktop 17b). */
   var protection by mutableStateOf(false)
@@ -326,38 +324,31 @@ class ActivationFlow(
   fun continueProtection(): Job? {
     if (step != ActivationStep.PROTECTION || busy) return null
     if (protection && !codeSet) {
+      codeEntry = CodeEntry(
+        listOf(CodeStep.NEW, CodeStep.CONFIRM), scope,
+        verify = { false },
+        finish = { code -> withContext(env.work) { env.setCode(code) } },
+        pause = { env.delay(it) },
+        onDone = ::codeAccepted,
+      )
       step = ActivationStep.CALC_CODE
       return null
     }
     return startSimpleGo()
   }
 
-  /** The code step's plate: the code's calculator opens as a circle from the plate. */
-  fun openCodeCalculator() {
-    if (step != ActivationStep.CALC_CODE || codeOpen) return
-    codeEntry = CodeEntry(
-      listOf(CodeStep.NEW, CodeStep.CONFIRM), scope,
-      verify = { false },
-      finish = { code -> withContext(env.work) { env.setCode(code) } },
-      pause = { env.delay(it) },
-      onDone = ::codeAccepted,
-    )
-    codeOpen = true
+  /** The code pages' back button or Esc: step 2 to step 1 (empty), step 1 to the choice; nothing is set. */
+  fun codeBack() {
+    if (step != ActivationStep.CALC_CODE) return
+    val entry = codeEntry ?: return
+    if (!entry.canGoBack() || entry.back()) return
+    step = ActivationStep.PROTECTION
   }
 
-  /** Back chevron or Esc: the calculator closes into the plate; nothing is set. */
-  fun closeCodeCalculator() {
-    if (codeEntry?.done == true) return
-    codeOpen = false
-  }
-
+  /** The code was written: SimpleGo starts, then the last page. */
   private fun codeAccepted() {
-    codeOpen = false
     codeSet = true
-    scope.launch {
-      env.delay(CODE_CLOSE_MS)
-      startSimpleGo()
-    }
+    startSimpleGo()
   }
 
   fun onNameChange(raw: String) {
@@ -436,7 +427,8 @@ class ActivationFlow(
     ActivationStep.ACTIVATED -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
     ActivationStep.NAME -> ActivationPlate(PlateLabel.CONTINUE, canStart(), true)
     ActivationStep.PROTECTION -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
-    ActivationStep.CALC_CODE -> ActivationPlate(PlateLabel.OPEN_CALCULATOR, !codeOpen, true)
+    // the code pages have no plate: = of the keypad ends each step
+    ActivationStep.CALC_CODE -> ActivationPlate(PlateLabel.CONTINUE, false, false)
     ActivationStep.READY -> ActivationPlate(PlateLabel.GO_TO_CHATS, true, true)
     ActivationStep.APPLY_FAILED -> ActivationPlate(PlateLabel.TRY_AGAIN, !busy, true)
   }
@@ -452,7 +444,7 @@ class ActivationFlow(
       ActivationStep.ACTIVATED -> continueAfterActivated()
       ActivationStep.NAME -> continueAfterName()
       ActivationStep.PROTECTION -> continueProtection()
-      ActivationStep.CALC_CODE -> openCodeCalculator()
+      ActivationStep.CALC_CODE -> {}
       ActivationStep.READY -> goToChats()
       ActivationStep.APPLY_FAILED -> retryApply()
     }
@@ -462,7 +454,7 @@ class ActivationFlow(
   fun backVisible(): Boolean = step in BACK_STEPS
 
   /** The pages of Briefing Desktop 17b draw their own button in the page: no plate at the bottom. */
-  fun plateShown(): Boolean = step != ActivationStep.PROTECTION
+  fun plateShown(): Boolean = step != ActivationStep.PROTECTION && step != ActivationStep.CALC_CODE
 
   /** The round back button at the panel's top left (the 17b pages). */
   fun topBackVisible(): Boolean = step == ActivationStep.PROTECTION && !busy
@@ -521,8 +513,6 @@ class ActivationFlow(
     const val PREINSTALLED_NAME = "messenger.sxact"
     /** The steps of the progress, the ones every user does ("Step n of 3", matching the welcome's three things). */
     const val STEPS = 3
-    /** After the calculator closed into the plate, the next scene cuts in (the design file's 420 ms). */
-    const val CODE_CLOSE_MS = 420L
     private val BACK_STEPS = setOf(ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED, ActivationStep.CODE)
   }
 }

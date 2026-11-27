@@ -170,11 +170,24 @@ class CodeEntry(
     }
   }
 
-  /** What the display shows: the new code as typed, every other code as dots; "0" while empty. */
-  fun display(): String = when {
-    field.isEmpty() -> "0"
-    step == CodeStep.NEW -> field
-    else -> "•".repeat(field.length)
+  /**
+   * What the display shows: the new code as typed; nothing of every other step, not even dots, so
+   * nobody can read it over the user's shoulder (Briefing Desktop 17b, section 4). Empty: only the cursor.
+   */
+  fun display(): String = if (step == CodeStep.NEW) field else ""
+
+  /** Whether the back button can act: not while a code is checked, flashes or was written. */
+  fun canGoBack(): Boolean = !busy && !flash && !done
+
+  /** One step back, that step and the ones after it empty again; false on the first step (the pages are left). */
+  fun back(): Boolean {
+    if (!canGoBack() || index == 0) return false
+    weak = false
+    message = CodeMessage.NONE
+    index--
+    for (i in index until steps.size) set(steps[i], "")
+    if (step == CodeStep.CURRENT) current = null
+    return true
   }
 
   /** The strength of the new code while it is typed; the meter shows only then. */

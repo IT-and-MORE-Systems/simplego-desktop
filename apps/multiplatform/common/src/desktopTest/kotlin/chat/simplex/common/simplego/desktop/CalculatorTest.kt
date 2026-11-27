@@ -159,7 +159,7 @@ class CalculatorTest {
     type("123456×654321")
     while (e.busy) yield()
     assertEquals(CodeMessage.WRONG, e.message)
-    assertEquals("0", e.display())
+    assertEquals("", e.display())
     type("123456+654321")
     while (e.step != CodeStep.NEW) yield()
     // the current code is not a new one
@@ -172,7 +172,8 @@ class CalculatorTest {
     while (!e.done) yield()
     // keys do nothing afterwards
     e.press("1")
-    assertEquals("0", e.display())
+    assertEquals("", e.display())
+    assertFalse(e.canGoBack(), "written: no way back")
   }
 
   @Test
@@ -180,7 +181,7 @@ class CalculatorTest {
     var given: String? = null
     val e = CodeEntry(listOf(CodeStep.CURRENT), this, verify = { it == "48+73" }, finish = { given = it; true }, pause = {})
     for (ch in "48+73") e.press(ch.toString())
-    assertEquals("•••••", e.display())
+    assertEquals("", e.display(), "the current code is not shown, not even as dots")
     e.press("=")
     while (!e.done) yield()
     assertEquals("48+73", given)

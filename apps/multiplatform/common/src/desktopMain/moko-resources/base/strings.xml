@@ -614,14 +614,7 @@
     <string name="sg_calc_done">Done</string>
     <string name="sg_calc_d1">New code set</string>
     <string name="sg_calc_d2">The old code no longer works.\nYour new calculation opens the messenger.</string>
-    <string name="sg_act_c1">Your calculator code</string>
-    <string name="sg_act_c2">SimpleGo starts as a calculator.\nYour secret calculation and =\nopen the messenger.</string>
-    <string name="sg_act_cr1">Choose a calculation</string>
-    <string name="sg_act_cr1b">Number, sign, number, 6 digits each.</string>
-    <string name="sg_act_cr2">Confirm it once more</string>
-    <string name="sg_act_cr2b">The same calculation, then = again.</string>
     <string name="sg_act_g4">Starts as a calculator</string>
-    <string name="sg_act_pc5">Open calculator</string>
     <string name="sg_set_c_calc">Calculator</string>
     <string name="sg_set_h_calc">Starts as a calculator</string>
     <string name="sg_set_h_calc_sub">Code set on %1$s · %2$s</string>
@@ -664,4 +657,22 @@
     <string name="sg_pm_off_sub">Opens directly. You can turn it on later in the settings.</string>
     <string name="sg_pm_on">On</string>
     <string name="sg_pm_on_sub">Starts as a working calculator. Your secret calculation opens it.</string>
+    <string name="sg_pm_label">PROTECTION MODE</string>
+    <string name="sg_pm_step">Step %1$d of %2$d</string>
+    <string name="sg_pm_t_new">Your secret calculation</string>
+    <string name="sg_pm_t_confirm">Confirm it once more</string>
+    <string name="sg_pm_t_current">Current code</string>
+    <string name="sg_pm_h_new">Number, sign, number. Then press =</string>
+    <string name="sg_pm_h_confirm">The same calculation again, then =</string>
+    <string name="sg_pm_h_current">Your current calculation, then =</string>
+    <string name="sg_pm_help">Help</string>
+    <string name="sg_pm_help_new">Choose a calculation only you know, for example 7272+7272. Later you type it into the calculator and press = to open SimpleGo. Safest are 6 digits per number.</string>
+    <string name="sg_pm_help_confirm">Type the same calculation once more and press =. It is not shown, so nobody can read it over your shoulder.</string>
+    <string name="sg_pm_help_current">First the current calculation is needed, so that only you can change protection mode. Type it and press =. It is not shown.</string>
+    <string name="sg_pm_m_invalid">Please type number, sign, number.</string>
+    <string name="sg_pm_m_wrong">That is not your current calculation.</string>
+    <string name="sg_pm_m_same">That is your current calculation. Choose a new one.</string>
+    <string name="sg_pm_m_mismatch">Not the same calculation. Please try again.</string>
+    <string name="sg_pm_m_failed">The code could not be saved. Please try again.</string>
+    <string name="sg_pm_footer">SimpleGo · %1$s</string>
 </resources>

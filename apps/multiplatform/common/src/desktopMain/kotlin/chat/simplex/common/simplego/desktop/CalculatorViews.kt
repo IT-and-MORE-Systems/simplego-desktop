@@ -72,7 +72,10 @@ private fun isFn(k: String) = k in listOf("C", "( )", "%")
 
 /** A key of the calculators: pressed it springs to [pressScale] and lightens, hovered it lightens a little. */
 @Composable
-internal fun CalcKey(label: String, shape: RoundedCornerShape, background: Color?, brush: Brush?, foreground: Color, fontSize: Int, modifier: Modifier, pressScale: Float = 0.94f, onClick: () -> Unit) {
+internal fun CalcKey(
+  label: String, shape: RoundedCornerShape, background: Color?, brush: Brush?, foreground: Color, fontSize: Int, modifier: Modifier,
+  pressScale: Float = 0.94f, weight: FontWeight = FontWeight.Medium, icon: SgIcon? = null, onClick: () -> Unit,
+) {
   val interaction = remember { MutableInteractionSource() }
   val pressed by interaction.collectIsPressedAsState()
   val hovered by interaction.collectIsHoveredAsState()
@@ -90,7 +93,8 @@ internal fun CalcKey(label: String, shape: RoundedCornerShape, background: Color
       .semantics { contentDescription = label },
     contentAlignment = Alignment.Center
   ) {
-    Text(label, style = SgType.inter(fontSize, (fontSize * 1.2f).toInt(), FontWeight.Medium, foreground), maxLines = 1, softWrap = false)
+    if (icon != null) SgIconView(icon, 26.dp, foreground, 1.8f)
+    else Text(label, style = SgType.inter(fontSize, (fontSize * 1.2f).toInt(), weight, foreground), maxLines = 1, softWrap = false)
   }
 }
 

@@ -156,7 +156,9 @@ fun ActivationFlowView(
   chooseFile: () -> Unit,
   takeFile: (File) -> Unit,
 ) {
-  val scene = flow.step.scene
+  // the code pages cover the whole panel; the right half keeps the choice behind them
+  val codePages = flow.step == ActivationStep.CALC_CODE
+  val scene = if (codePages) ActivationStep.PROTECTION.scene else flow.step.scene
   val rootFocus = remember { FocusRequester() }
   CompositionLocalProvider(LocalLanguage provides language) {
     val cut = rememberSgSceneCut(scene, reducedMotion)
@@ -168,8 +170,8 @@ fun ActivationFlowView(
         .focusRequester(rootFocus)
         .focusable()
         .onPreviewKeyEvent {
-          // the code's calculator takes its own keys, Enter included
-          if (!flow.codeOpen && (it.key == Key.Enter || it.key == Key.NumPadEnter) && it.type == KeyEventType.KeyDown && plate.enabled) {
+          // the code pages take their own keys, Enter included
+          if (!codePages && (it.key == Key.Enter || it.key == Key.NumPadEnter) && it.type == KeyEventType.KeyDown && plate.enabled) {
             flow.pressPlate(chooseFile)
             true
           } else false
@@ -189,60 +191,66 @@ fun ActivationFlowView(
         val shape = RoundedCornerShape(ActivationPanel.RADIUS.dp)
         SgBoxShadow(shape, SgColors.rgba(0, 0, 0, .55f), offsetY = 30.dp, blur = 80.dp)
         Box(Modifier.matchParentSize().clip(shape).background(PANEL)) {
-          LeftHalf(flow, reducedMotion)
-          GoldDivider(reducedMotion)
-          Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
-            SgScenePanes(cut) { s ->
-              if (s == ActivationStep.PROTECTION.scene) {
-                // the page of Briefing Desktop 17b: its own column and button
-                HalfPage { ProtectionChoiceScene(flow) { t(it) } }
-              } else {
-                Column(
-                  Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
-                  horizontalAlignment = Alignment.CenterHorizontally,
-                  verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
-                ) {
-                  when (s) {
-                    0 -> Welcome()
-                    1 -> FileScene(flow, chooseFile, takeFile)
-                    2 -> CodeScene(flow)
-                    3 -> ActivatedScene(flow)
-                    4 -> NameScene(flow)
-                    6 -> CalcCodeScene()
-                    7 -> ReadyScene(flow)
-                    else -> ApplyFailedScene()
+          // the two halves and the code pages change by the scene cut over the whole panel
+          val layer = rememberSgSceneCut(codePages, reducedMotion)
+          Box(Modifier.matchParentSize().panelLayer(layer, false)) {
+            LeftHalf(flow, reducedMotion)
+            GoldDivider(reducedMotion)
+            Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
+              SgScenePanes(cut) { s ->
+                if (s == ActivationStep.PROTECTION.scene) {
+                  // the page of Briefing Desktop 17b: its own column and button
+                  HalfPage { ProtectionChoiceScene(flow) { t(it) } }
+                } else {
+                  Column(
+                    Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
+                  ) {
+                    when (s) {
+                      0 -> Welcome()
+                      1 -> FileScene(flow, chooseFile, takeFile)
+                      2 -> CodeScene(flow)
+                      3 -> ActivatedScene(flow)
+                      4 -> NameScene(flow)
+                      7 -> ReadyScene(flow)
+                      else -> ApplyFailedScene()
+                    }
                   }
                 }
               }
+              if (!reducedMotion) Beam(cut)
+              // the 17b pages carry their button in the page: the plate leaves with the cut
+              val plateShown = flow.plateShown()
+              val plateAlpha by animateFloatAsState(if (plateShown) 1f else 0f, tween(if (reducedMotion) 150 else 420, easing = SgEasing.Ease))
+              if (plateShown || plateAlpha > 0f) {
+                ContinuePlate(
+                  label = plateText(plate.label),
+                  enabled = plate.enabled && plateShown,
+                  arrow = plate.arrow,
+                  onClick = { if (flow.plateShown()) flow.pressPlate(chooseFile) },
+                  modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp).width(352.dp).graphicsLayer { alpha = plateAlpha },
+                  labelModifier = Modifier.sgPlateLabel(cut),
+                  height = 52.dp,
+                  labelSize = 16,
+                  glow = false,
+                )
+              }
+              BackButton(flow.backVisible(), t(S.sg_act_back), { flow.back() }, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
             }
-            if (!reducedMotion) Beam(cut)
-            // the 17b pages carry their button in the page: the plate leaves with the cut
-            val plateShown = flow.plateShown()
-            val plateAlpha by animateFloatAsState(if (plateShown) 1f else 0f, tween(if (reducedMotion) 150 else 420, easing = SgEasing.Ease))
-            if (plateShown || plateAlpha > 0f) {
-              ContinuePlate(
-                label = plateText(plate.label),
-                enabled = plate.enabled && plateShown,
-                arrow = plate.arrow,
-                onClick = { if (flow.plateShown()) flow.pressPlate(chooseFile) },
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp).width(352.dp).graphicsLayer { alpha = plateAlpha },
-                labelModifier = Modifier.sgPlateLabel(cut),
-                height = 52.dp,
-                labelSize = 16,
-                glow = false,
-              )
-            }
-            BackButton(flow.backVisible(), t(S.sg_act_back), { flow.back() }, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
-            // step 5: the calculator opens inside the right half as a circle from the plate (its centre 240 / 542)
-            CodeKeypad(flow.codeEntry, flow.codeOpen, CodeKeypadPlace.ACTIVATION, Offset(ActivationPanel.HALF / 2, ActivationPanel.HEIGHT - 72f - 26f), flow::closeCodeCalculator)
           }
+          val entry = flow.codeEntry
+          if (entry != null && (layer.current || layer.previous == true)) {
+            CodePages(entry, { t(it) }, footer = true, reducedMotion = reducedMotion, onBack = flow::codeBack, modifier = Modifier.matchParentSize().panelLayer(layer, true))
+          }
+          if (!reducedMotion) Beam(layer, fromTick = 2)
           PanelBack(flow.topBackVisible(), t(S.sg_act_back), flow::topBack, Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 32.dp))
           PanelLanguagePill(language, setLanguage, Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 32.dp))
         }
       }
     }
     LaunchedEffect(flow.step) {
-      if (flow.step != ActivationStep.CODE && flow.step != ActivationStep.NAME) rootFocus.requestFocus()
+      if (flow.step != ActivationStep.CODE && flow.step != ActivationStep.NAME && flow.step != ActivationStep.CALC_CODE) rootFocus.requestFocus()
     }
   }
 }
@@ -407,19 +415,20 @@ private val beamScale = listOf(
 )
 
 /**
- * `.beam`: 2 high on the right half's middle line (320 from the top), 352 wide with the content's
- * 64 margin on each side, no glow, no bright points, no bloom.
+ * `.beam`: 2 high on the box's middle line (the right half: 320 from the top), with the content's
+ * [padding] of 64 on each side (352 wide in the right half), no glow, no bright points, no bloom.
+ * [fromTick] 2 draws it only for real cuts, not when the first scene opens.
  */
 @Composable
-private fun BoxScope.Beam(cut: SgSceneCut<*>) {
+internal fun BoxScope.Beam(cut: SgSceneCut<*>, padding: Dp = 64.dp, fromTick: Int = 1) {
   Box(
     Modifier
       .align(Alignment.CenterStart)
-      .padding(horizontal = 64.dp)
+      .padding(horizontal = padding)
       .fillMaxWidth()
       .height(2.dp)
       .graphicsLayer {
-        if (cut.tick == 0) {
+        if (cut.tick < fromTick) {
           alpha = 0f
           return@graphicsLayer
         }
@@ -466,7 +475,6 @@ private fun plateText(label: PlateLabel): String = t(
     PlateLabel.ONE_MOMENT -> S.sg_act_pw
     PlateLabel.CONTINUE -> S.sg_act_p3
     PlateLabel.START_SIMPLEGO -> S.sg_act_p4
-    PlateLabel.OPEN_CALCULATOR -> S.sg_act_pc5
     PlateLabel.GO_TO_CHATS -> S.sg_act_p5
     PlateLabel.TRY_AGAIN -> S.sg_act_try_again
   }
@@ -789,28 +797,39 @@ private fun InitialDisc(initial: String, modifier: Modifier) {
   }
 }
 
-/** Step 5, the calculator code: what the code does and its two steps; the plate opens the calculator. */
-@Composable
-private fun CalcCodeScene() {
-  StepRing(WelcomeIcons.keypad, 0)
-  Title(t(S.sg_act_c1), 1)
-  Body(t(S.sg_act_c2), 2)
-  SgCard(Modifier.fillMaxWidth().sgItem(3), background = CARD) {
-    val rows = listOf(t(S.sg_act_cr1) to t(S.sg_act_cr1b), t(S.sg_act_cr2) to t(S.sg_act_cr2b))
-    rows.forEachIndexed { i, (label, sub) ->
-      if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp).fillMaxWidth().height(2.dp).background(C.divider))
-      Row(
-        Modifier.fillMaxWidth().sgRow(2 * i).padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-      ) {
-        Ring(36.dp) { Text("${i + 1}", style = SgType.grotesk(16, 20, FontWeight.Bold, C.goldPale)) }
-        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-          Text(label, style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start))
-          Text(sub, style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
-        }
-      }
-    }
+/**
+ * A layer of the panel that the cut [layer] switches (the two halves or the code pages), drawn as
+ * SgScenePanes draws a pane (the clip to and from the middle line, the scale from 0.985), but kept
+ * composed, so the halves keep their state behind the code pages. The scene that stands at the start
+ * is not animated: the panel opens as before, only the right half by its own cut.
+ */
+private fun Modifier.panelLayer(layer: SgSceneCut<Boolean>, key: Boolean): Modifier = graphicsLayer {
+  val current = layer.current == key
+  val leaving = layer.previous == key
+  if (!current && !leaving) {
+    alpha = 0f
+    return@graphicsLayer
+  }
+  if (layer.tick <= 1) return@graphicsLayer
+  val t = layer.elapsed
+  if (layer.reducedMotion) {
+    alpha = if (leaving) sgTransition(t, 0f, SgSceneCut.REDUCED_MS, SgEasing.Ease, 1f, 0f) else sgTransition(t, 0f, SgSceneCut.REDUCED_MS, SgEasing.Ease, 0f, 1f)
+    return@graphicsLayer
+  }
+  val closed = if (leaving) sgTransition(t, 0f, SgSceneCut.LEAVE_MS, SgEasing.Close, 0f, 1f) else sgTransition(t, SgSceneCut.OPEN_DELAY_MS, 900f, SgEasing.Open, 1f, 0f)
+  val s = if (leaving) sgTransition(t, 0f, SgSceneCut.LEAVE_MS, SgEasing.Close, 1f, 0.985f) else sgTransition(t, SgSceneCut.OPEN_DELAY_MS, 1200f, SgEasing.Open, 0.985f, 1f)
+  clip = true
+  shape = MiddleInset(closed)
+  scaleX = s
+  scaleY = s
+  transformOrigin = TransformOrigin.Center
+}
+
+/** clip-path: inset(c 0 c 0) with c from 0 (open) to half the height (the line). */
+private class MiddleInset(private val closed: Float) : Shape {
+  override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+    val inset = size.height / 2f * closed
+    return Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, inset.coerceAtMost(size.height / 2f), size.width, (size.height - inset).coerceAtLeast(size.height / 2f)))
   }
 }
 
