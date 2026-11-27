@@ -47,7 +47,7 @@ key from the activation code, decrypts and checks the payload, and opens update 
 | Settings | `main/Settings*.kt` | seven categories bound to SimpleX Chat's preferences and commands |
 | Lock | `main/CalculatorScreen.kt`, `main/MainWindowLogic.kt`, `main/SettingsBackend.kt` | the cover after inactivity, on lid close or session lock |
 | Files | `OwnerOnlyFiles.kt` | owner-only permissions for everything the app creates |
-| Version | `SimpleGoBuild.kt`, `desktop/build.gradle.kts` | "SimpleGo Messenger 0.1.0 alpha (build ...)" |
+| Version | `SimpleGoBuild.kt`, `desktop/build.gradle.kts` | "Version 0.1.0 alpha (build ...)" under the wordmark, "SimpleGo Messenger 0.1.0 alpha (build ...)" where no wordmark stands above it |
 
 ## 2. Data flow
 

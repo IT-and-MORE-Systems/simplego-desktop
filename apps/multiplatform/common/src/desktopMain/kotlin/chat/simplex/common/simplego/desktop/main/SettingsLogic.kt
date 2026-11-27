@@ -827,7 +827,7 @@ object SettingsRows {
     val dev = p.developerTools.get()
     return SettingsPageModel(
       hero = SettingsHero.Plain(
-        HeroMark.LOGO, res(S.sg_set_version, f.version, f.build), res(S.sg_set_based_on, f.upstreamVersion),
+        HeroMark.LOGO, res(S.sg_version, f.version, f.build), res(S.sg_set_based_on, f.upstreamVersion),
         listOfNotNull(f.activated?.let { HeroStat(it, res(S.sg_set_activated)) })
       ),
       left = listOf(

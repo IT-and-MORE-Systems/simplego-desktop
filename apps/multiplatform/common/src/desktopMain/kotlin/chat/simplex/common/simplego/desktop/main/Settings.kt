@@ -278,7 +278,8 @@ private fun SettingsFooter(modifier: Modifier, enabled: Boolean, facts: Settings
   Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
     // the wordmark of the activation, 120 wide, never altered
     Wordmark(Modifier.size(120.dp, (120f * 993f / 4249f).dp))
-    Text(stringResource(MRdesktopMain.strings.sg_set_version, facts.version, facts.build), style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f), maxLines = 1)
+    // only the version under the wordmark: "SimpleGo" never twice (Briefing Desktop 17b)
+    Text(stringResource(MRdesktopMain.strings.sg_version, facts.version, facts.build), style = sentinelTextStyle(12f, SimpleGo.Secondary, lineHeight = 16f / 12f), maxLines = 1)
     val de = SettingsRows.languageIndex(language) == 1
     val switchLabel = stringResource(MRdesktopMain.strings.sg_set_language)
     Row(

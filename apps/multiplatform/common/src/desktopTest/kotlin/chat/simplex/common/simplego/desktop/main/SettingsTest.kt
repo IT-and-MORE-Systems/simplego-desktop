@@ -405,10 +405,10 @@ class SettingsTest {
     val data = page(SettingsCategory.DATA).hero as SettingsHero.Plain
     assertEquals(res(MRdesktopMain.strings.sg_set_h_data, SizeText(6_000)), data.title)
     assertEquals(SizeText(3_000).asText(), data.stats[0].value)
-    // about: the version text of the repository standard and the base
+    // about: the version text of the repository standard and the base, "SimpleGo" only in the mark
     val about = page(SettingsCategory.ABOUT).hero as SettingsHero.Plain
     assertEquals(HeroMark.LOGO, about.mark)
-    assertEquals(res(MRdesktopMain.strings.sg_set_version, "0.1.0 alpha", "123456789"), about.title)
+    assertEquals(res(MRdesktopMain.strings.sg_version, "0.1.0 alpha", "123456789"), about.title)
     assertEquals(res(MRdesktopMain.strings.sg_set_based_on, "7.1.4"), about.sub)
   }
 

@@ -31,6 +31,10 @@ object SimpleGoBuild {
     this.commit = commit
   }
 
-  /** The version line from its template `sg_set_version` ("SimpleGo Messenger %1$s (build %2$s)"). */
+  /**
+   * The version line from its template: `sg_version` ("Version %1$s (build %2$s)") under the wordmark,
+   * so "SimpleGo" never stands twice (Briefing Desktop 17b, section 2), or `sg_set_version` ("SimpleGo
+   * Messenger %1$s (build %2$s)") where no wordmark stands above it.
+   */
   fun versionLine(template: String): String = String.format(template, shownVersion, commit)
 }

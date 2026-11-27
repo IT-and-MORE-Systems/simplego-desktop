@@ -21,6 +21,9 @@ class SimpleGoBuildTest {
       // the repository standard: "SimpleGo <app> 0.1.0 alpha (build N)"
       assertEquals("SimpleGo Messenger 0.1.0 alpha (build 69ee29155)", en)
       assertEquals("SimpleGo Messenger 0.1.0 alpha (Build 69ee29155)", de)
+      // under the wordmark: the version only, never "SimpleGo" twice
+      assertEquals("Version 0.1.0 alpha (build 69ee29155)", SimpleGoBuild.versionLine(MRdesktopMain.strings.sg_version.localized(Locale.ENGLISH)))
+      assertEquals("Version 0.1.0 alpha (Build 69ee29155)", SimpleGoBuild.versionLine(MRdesktopMain.strings.sg_version.localized(Locale.GERMAN)))
       // upstream's version is no longer shown as SimpleGo's; the about card names it as the base
       for (line in listOf(en, de)) assertFalse(line.contains(BuildConfigCommon.DESKTOP_VERSION_NAME), line)
       assertEquals(BuildConfigCommon.DESKTOP_VERSION_NAME, SimpleGoBuild.upstreamVersion)

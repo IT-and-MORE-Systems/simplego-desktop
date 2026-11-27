@@ -274,7 +274,7 @@ private fun LeftHalf(flow: ActivationFlow, reducedMotion: Boolean) {
     Spacer(Modifier.height(8.dp))
     Wordmark(Modifier.size(120.dp, 28.dp).graphicsLayer { scaleX = 1.5f; scaleY = 1.5f })
     Spacer(Modifier.height(16.dp))
-    Text(SimpleGoBuild.versionLine(t(S.sg_set_version)), style = SgType.inter(12, 16, color = C.textSecondary), maxLines = 1)
+    Text(SimpleGoBuild.versionLine(t(S.sg_version)), style = SgType.inter(12, 16, color = C.textSecondary), maxLines = 1)
     Column(
       Modifier.layout { measurable, constraints ->
         val p = measurable.measure(constraints)
