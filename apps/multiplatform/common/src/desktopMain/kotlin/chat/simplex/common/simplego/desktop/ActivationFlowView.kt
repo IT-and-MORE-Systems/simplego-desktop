@@ -246,7 +246,10 @@ fun ActivationFlowView(
           }
           if (!reducedMotion) Beam(layer, fromTick = 2)
           PanelBack(flow.topBackVisible(), t(S.sg_act_back), flow::topBack, Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 32.dp))
-          PanelLanguagePill(language, setLanguage, Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 32.dp))
+          // the short-code sheet dims the whole panel, the switch too (rgba(5,5,6,.72) over it)
+          val sheet = codePages && flow.codeEntry?.weak == true
+          val pillAlpha by animateFloatAsState(if (sheet) 0.28f else 1f, tween(260, easing = SgEasing.Ease))
+          PanelLanguagePill(language, setLanguage, Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 32.dp).graphicsLayer { alpha = pillAlpha }, enabled = !sheet)
         }
       }
     }
@@ -326,7 +329,7 @@ private fun LeftHalf(flow: ActivationFlow, reducedMotion: Boolean) {
  * 12 weight 700; the chosen one gold with `#0A0A0B`, the other `#9C9CA3`.
  */
 @Composable
-internal fun PanelLanguagePill(language: String, setLanguage: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun PanelLanguagePill(language: String, setLanguage: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
   Row(modifier.clip(RoundedCornerShape(50)).background(CARD).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
     for ((code, text) in listOf("de" to "DE", "en" to "EN")) {
       val selected = language == code
@@ -336,7 +339,7 @@ internal fun PanelLanguagePill(language: String, setLanguage: (String) -> Unit, 
           .clip(RoundedCornerShape(50))
           .background(if (selected) C.gold else Color.Transparent)
           .pointerHoverIcon(PointerIcon.Hand)
-          .clickable(role = Role.Button) { if (!selected) setLanguage(code) }
+          .clickable(enabled = enabled, role = Role.Button) { if (!selected) setLanguage(code) }
           .semantics { this.selected = selected }
           .padding(horizontal = 13.dp),
         contentAlignment = Alignment.Center
