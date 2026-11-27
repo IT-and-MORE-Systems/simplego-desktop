@@ -66,8 +66,6 @@ interface ActivationFlowEnv {
   fun codeStepWanted(): Boolean = false
   /** Writes the first calculator code (a valid normalized code); true when it was written. */
   suspend fun setCode(code: String): Boolean = false
-  /** The code step of an existing install is done. */
-  fun codeStepDone() {}
 }
 
 /**
@@ -91,12 +89,10 @@ class ActivationFlow(
   private val env: ActivationFlowEnv,
   private val scope: CoroutineScope,
   activated: Boolean,
-  /** An activated install of an earlier build: only step 5, the calculator code, as its own scene. */
-  val codeOnly: Boolean = false,
 ) {
-  var activated by mutableStateOf(activated || codeOnly)
+  var activated by mutableStateOf(activated)
     private set
-  var step by mutableStateOf(if (codeOnly) ActivationStep.CALC_CODE else if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
+  var step by mutableStateOf(if (activated) ActivationStep.NAME else ActivationStep.WELCOME)
     private set
   /** The calculator of step 5 and whether it is open. */
   var codeEntry by mutableStateOf<CodeEntry?>(null)
@@ -330,7 +326,7 @@ class ActivationFlow(
     codeSet = true
     scope.launch {
       env.delay(CODE_CLOSE_MS)
-      if (codeOnly) env.codeStepDone() else step = ActivationStep.READY
+      step = ActivationStep.READY
     }
   }
 
@@ -428,10 +424,9 @@ class ActivationFlow(
   /**
    * The progress of the left half (`PROG` of `activation-desktop-v4.dc.html`): 0 on the welcome,
    * which hides it, then the reached bar of [STEPS]. The activated step still counts as 2. The failed
-   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name. The code
-   * step of an existing install hides it too: it is not part of an activation.
+   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name.
    */
-  fun progress(): Int = if (codeOnly) 0 else when (step) {
+  fun progress(): Int = when (step) {
     ActivationStep.WELCOME -> 0
     ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED -> 1
     ActivationStep.CODE, ActivationStep.ACTIVATED -> 2

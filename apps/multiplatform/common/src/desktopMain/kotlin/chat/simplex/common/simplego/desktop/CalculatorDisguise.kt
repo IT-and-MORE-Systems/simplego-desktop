@@ -11,19 +11,17 @@ import kotlinx.coroutines.*
 import java.util.Base64
 import java.util.concurrent.Executors
 
-/** What the window shows at the start (Briefing Desktop 17, section 3). */
+/** What the window shows at the start (Briefing Desktop 17, section 3, and Desktop 17b, section 3). */
 enum class StartStage {
   /** The calculator; nothing of the messenger runs until the code was typed once. */
   CALCULATOR,
-  /** An activated install without a code: the code step in the activation panel, then the calculator. */
-  SET_CODE,
   /** The messenger (or the activation of a new install), as before. */
   MESSENGER,
 }
 
 /** The disguise's settings in the app's settings file. */
 interface DisguisePrefs {
-  /** The user's choice: start as a calculator (default on). */
+  /** The user's choice: protection mode, start as a calculator (default off, Briefing Desktop 17b). */
   var disguise: Boolean
   /** The date and the digits of the code, sealed under K; null without a code. */
   var codeInfo: String?
@@ -47,7 +45,9 @@ interface LegacyData {
  * - A switch that was interrupted between its two writes (both wraps): finished as the setting says,
  *   which is written between the two writes.
  * - A code wrap: the calculator; K stays unknown until the code is typed.
- * - Only the plain wrap: K is used; an activated install with the disguise on sets its code first.
+ * - Only the plain wrap: K is used and the messenger starts. Protection mode is optional (decided
+ *   2026-11-21): nothing asks for a code at the start, also not on an install activated before; a
+ *   setting that says on without a code wrap is set back to off.
  */
 class DataKeyStart(private val store: DataKeyStore, private val prefs: DisguisePrefs, private val legacy: LegacyData) {
   fun decide(): StartStage {
@@ -87,11 +87,14 @@ class DataKeyStart(private val store: DataKeyStore, private val prefs: DisguiseP
     return afterPlain()
   }
 
-  private fun afterPlain(): StartStage = if (prefs.disguise && legacy.activated()) StartStage.SET_CODE else StartStage.MESSENGER
+  private fun afterPlain(): StartStage {
+    if (prefs.disguise) prefs.disguise = false
+    return StartStage.MESSENGER
+  }
 }
 
 object DisguiseRules {
-  /** No notification at all while the calculator shows (before the first unlock, the view lock) or the code step. */
+  /** No notification at all while the calculator shows (before the first unlock, the view lock). */
   fun notificationsAllowed(stage: StartStage, viewLocked: Boolean): Boolean = stage == StartStage.MESSENGER && !viewLocked
 }
 
@@ -143,7 +146,7 @@ class DisguiseKeys(private val store: DataKeyStore, private val prefs: DisguiseP
     return true
   }
 
-  /** The first code (activation, migration, switching on): the code wrap, the setting, then the plain wrap removed. */
+  /** The first code (the setup, switching on): the code wrap, the setting, then the plain wrap removed. */
   fun setCode(code: String) {
     val k = DataKey.copy() ?: throw IllegalStateException("the data key is locked")
     try {
@@ -223,7 +226,7 @@ object DesktopDisguise {
   var viewLocked by mutableStateOf(false)
     private set
   /** The disguise is on: a code wrap exists (or the code is being set). */
-  var enabled by mutableStateOf(true)
+  var enabled by mutableStateOf(false)
     private set
   /** Changes when the code or the switch changed, so the settings read the code's info again. */
   var revision by mutableStateOf(0)
@@ -277,7 +280,7 @@ object DesktopDisguise {
 
   /** The double click on GO, the lock after inactivity, the lid: the calculator shows; nothing with the disguise off. */
   fun lockView() {
-    // a new install has no code until step 5 of the activation: nothing could open the calculator again
+    // without a code (protection mode off, or not set yet) nothing could open the calculator again
     if (!enabled || stage != StartStage.MESSENGER || !keys.hasCode()) return
     calculator.clearDisplay()
     viewLocked = true
@@ -286,7 +289,7 @@ object DesktopDisguise {
   /** Whether a notification may show: only while the messenger is open and not locked. */
   fun notificationsAllowed(): Boolean = DisguiseRules.notificationsAllowed(stage, viewLocked)
 
-  /** Whether the window shows the messenger to the user now (not the calculator, not the code step). */
+  /** Whether the window shows the messenger to the user now (not the calculator). */
   val messengerVisible: Boolean get() = stage == StartStage.MESSENGER && !viewLocked
 
   /** Whether the activation of a new install asks for the code (step 5): the disguise is on and has no code yet. */
@@ -294,7 +297,7 @@ object DesktopDisguise {
 
   suspend fun verify(code: String): Boolean = withContext(checks) { keys.verify(code) }
 
-  /** Sets the first code (activation step 5, the code step of an existing install, switching on). */
+  /** Sets the first code (the setup's protection mode, switching on in the settings). */
   suspend fun setCode(code: String): Boolean = withContext(checks) {
     try {
       keys.setCode(code)
@@ -309,13 +312,6 @@ object DesktopDisguise {
       revision++
       CalculatorLauncher.follow(true)
     }
-  }
-
-  /** The code step of an existing install is done: K is forgotten and the calculator shows; the code opens it. */
-  fun codeStepDone() {
-    if (stage != StartStage.SET_CODE) return
-    DataKey.forget()
-    stage = StartStage.CALCULATOR
   }
 
   suspend fun changeCode(newCode: String): Boolean = withContext(checks) {

@@ -19,7 +19,7 @@ internal object FastKdf : Argon2idKdf {
   }
 }
 
-internal class MemoryPrefs(override var disguise: Boolean = true, override var codeInfo: String? = null) : DisguisePrefs
+internal class MemoryPrefs(override var disguise: Boolean = false, override var codeInfo: String? = null) : DisguisePrefs
 
 internal class FakeLegacy(var plain: Boolean = false, var activatedInstall: Boolean = false) : LegacyData {
   var migrations = 0
@@ -116,30 +116,55 @@ class DataKeyTest {
   }
 
   @Test
-  fun aNewInstallGetsAPlainKey() {
+  fun aNewInstallGetsAPlainKeyAndProtectionModeOff() {
     val prefs = MemoryPrefs()
     val stage = DataKeyStart(store(), prefs, FakeLegacy()).decide()
-    // not activated yet: the activation runs, step 5 sets the code
+    // not activated yet: the activation runs, protection mode is the user's choice there
     assertEquals(StartStage.MESSENGER, stage)
+    assertFalse(prefs.disguise, "protection mode is off by default")
     assertTrue(DataKey.unlocked)
     assertNotNull(store().openPlain())
   }
 
   @Test
-  fun anInstallOfAnEarlierBuildIsMigratedAndThenSetsItsCode() {
+  fun anInstallActivatedBeforeIsMigratedAndAsksNothing() {
+    // a B15 install: plain values, activated, no data key yet
     val legacy = FakeLegacy(plain = true, activatedInstall = true)
     val prefs = MemoryPrefs()
-    assertEquals(StartStage.SET_CODE, DataKeyStart(store(), prefs, legacy).decide())
+    assertEquals(StartStage.MESSENGER, DataKeyStart(store(), prefs, legacy).decide(), "no code step at the start")
     assertEquals(1, legacy.migrations)
-    // the code step: the code wrap, then the plain wrap removed; K is forgotten and the calculator shows
-    DisguiseKeys(store(), prefs).setCode(code)
-    assertTrue(store().read()!!.hasCode)
-    assertFalse(store().read()!!.hasPlain)
+    assertFalse(prefs.disguise)
+    assertNotNull(store().openPlain())
+    // the same at the next start
     DataKey.forget()
-    assertEquals(StartStage.CALCULATOR, DataKeyStart(store(), prefs, legacy).decide())
-    assertFalse(DataKey.unlocked)
-    assertTrue(DisguiseKeys(store(), prefs).unlock(code))
+    assertEquals(StartStage.MESSENGER, DataKeyStart(store(), prefs, legacy).decide())
     assertTrue(DataKey.unlocked)
+  }
+
+  @Test
+  fun aSettingOnWithoutACodeIsSetBackToOff() {
+    // B17 stored "on" without a code where its code step was never finished
+    val prefs = MemoryPrefs(disguise = true)
+    store().create()
+    assertEquals(StartStage.MESSENGER, DataKeyStart(store(), prefs, FakeLegacy(activatedInstall = true)).decide())
+    assertFalse(prefs.disguise)
+  }
+
+  @Test
+  fun aB17InstallWithACodeKeepsIt() {
+    val prefs = MemoryPrefs()
+    val k = store().create()
+    DataKey.use(k)
+    DisguiseKeys(store(), prefs).setCode(code)
+    DataKey.forget()
+    // the setting as B17 wrote it, and also when it reads off (the new default): the code wrap decides
+    for (setting in listOf(true, false)) {
+      prefs.disguise = setting
+      assertEquals(StartStage.CALCULATOR, DataKeyStart(store(), prefs, FakeLegacy(activatedInstall = true)).decide())
+      assertTrue(prefs.disguise, "the calculator stays on")
+      assertFalse(DataKey.unlocked)
+    }
+    assertTrue(DisguiseKeys(store(), prefs).unlock(code))
   }
 
   @Test
@@ -199,7 +224,8 @@ class DataKeyTest {
 
   @Test
   fun aCrashBetweenTheTwoWritesOfSwitchingOffLeavesAFileThatOpens() {
-    val prefs = MemoryPrefs()
+    // switching on wrote the setting "on"
+    val prefs = MemoryPrefs(disguise = true)
     val k = store().create()
     store().addCodeWrap(k, code)
     store().removeWraps(DataKeyStore.KIND_PLAIN)
@@ -250,7 +276,6 @@ class DataKeyTest {
   @Test
   fun noNotificationWhileTheCalculatorShows() {
     assertFalse(DisguiseRules.notificationsAllowed(StartStage.CALCULATOR, false))
-    assertFalse(DisguiseRules.notificationsAllowed(StartStage.SET_CODE, false))
     assertFalse(DisguiseRules.notificationsAllowed(StartStage.MESSENGER, true))
     assertTrue(DisguiseRules.notificationsAllowed(StartStage.MESSENGER, false))
   }

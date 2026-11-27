@@ -23,18 +23,14 @@ import javax.imageio.ImageIO
 
 /**
  * SimpleGo: what the window shows (Briefing Desktop 17, section 3). Before the first unlock only the
- * calculator, and the messenger's screens ([content]) are not composed at all; an activated install
- * of an earlier build shows its code step; after the unlock the messenger, with the calculator over it
+ * calculator, and the messenger's screens ([content]) are not composed at all; after the unlock the
+ * messenger, with the calculator over it
  * while the view is locked. The calculator fades and grows away (360 / 520 ms) while the messenger
  * comes in from 0.94, and back, as calculator-desktop-v2.dc.html draws it.
  */
 @Composable
 fun SimpleGoGate(content: @Composable () -> Unit) {
   val stage = DesktopDisguise.stage
-  if (stage == StartStage.SET_CODE) {
-    DesktopFirstStart.CodeStepView()
-    return
-  }
   val calculator = stage == StartStage.CALCULATOR || DesktopDisguise.viewLocked
   val reduced = ReducedMotion.enabled
   val alpha by animateFloatAsState(if (calculator) 1f else 0f, tween(if (reduced) 0 else 360, easing = SgEasing.Ease))
@@ -88,7 +84,7 @@ object DesktopDisguiseSettings : DisguisePrefs {
   const val CODE_INFO = "SimpleGoCalculatorCodeInfo"
 
   override var disguise: Boolean
-    get() = settings.getBoolean(DISGUISE, true)
+    get() = settings.getBoolean(DISGUISE, false)
     set(value) = settings.putBoolean(DISGUISE, value)
 
   override var codeInfo: String?

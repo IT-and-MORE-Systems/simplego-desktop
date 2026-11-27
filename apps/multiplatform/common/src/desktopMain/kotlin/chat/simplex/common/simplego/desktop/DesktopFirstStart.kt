@@ -139,21 +139,6 @@ object DesktopFirstStart {
     connection.Page(language(), ReducedMotion.enabled)
   }
 
-  /** The code step of an activated install of an earlier build (Briefing Desktop 17, section 4): step 5 alone. */
-  private val codeStep by lazy { ActivationFlow(Env, scope, activated = true, codeOnly = true) }
-
-  @Composable
-  fun CodeStepView() {
-    ActivationFlowView(
-      flow = codeStep,
-      language = language(),
-      reducedMotion = ReducedMotion.enabled,
-      setLanguage = ::setLanguage,
-      chooseFile = {},
-      takeFile = {},
-    )
-  }
-
   @Composable
   private fun FlowView() {
     val language = language()
@@ -245,8 +230,6 @@ object DesktopFirstStart {
     override fun codeStepWanted(): Boolean = DesktopDisguise.codeStepWanted()
 
     override suspend fun setCode(code: String): Boolean = DesktopDisguise.setCode(code)
-
-    override fun codeStepDone() = DesktopDisguise.codeStepDone()
   }
 }
 

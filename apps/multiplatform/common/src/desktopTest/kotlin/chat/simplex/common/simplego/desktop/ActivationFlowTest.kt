@@ -27,7 +27,6 @@ class ActivationFlowTest {
     /** Step 5: the disguise is on and has no code yet. */
     var wantCode = false
     val codes = mutableListOf<String>()
-    var codeStepsDone = 0
 
     override fun trustedKeys() = keys
     override fun readPreinstalled() = preinstalled?.copyOf()
@@ -54,9 +53,6 @@ class ActivationFlowTest {
     override suspend fun setCode(code: String): Boolean {
       codes += code
       return true
-    }
-    override fun codeStepDone() {
-      codeStepsDone++
     }
     override suspend fun delay(millis: Long) {
       delays += millis
@@ -444,23 +440,6 @@ class ActivationFlowTest {
     f.startSimpleGo()!!.join()
     assertEquals(ActivationStep.READY, f.step)
     assertFalse(f.codeSet)
-  }
-
-  @Test
-  fun anInstallOfAnEarlierBuildShowsOnlyTheCodeStep() = runBlocking {
-    val env = FakeEnv(desktop.trustedKeys)
-    env.wantCode = true
-    val f = ActivationFlow(env, this, activated = true, codeOnly = true)
-    env.flow = f
-    assertEquals(ActivationStep.CALC_CODE, f.step)
-    assertEquals(0, f.progress(), "not part of an activation")
-    f.openCodeCalculator()
-    f.codeEntry!!.type("123456+654321")
-    while (f.codeEntry!!.step != CodeStep.CONFIRM) yield()
-    f.codeEntry!!.type("123456+654321")
-    while (env.codeStepsDone == 0) yield()
-    assertEquals(listOf("123456+654321"), env.codes)
-    assertEquals(ActivationStep.CALC_CODE, f.step, "the calculator follows, not the last step")
   }
 
   @Test
