@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -63,6 +64,8 @@ object ActivationPanel {
   const val HEIGHT = 640f
   const val HALF = 480f
   const val MARGIN = 40f
+  /** `.panel` of the Briefing Desktop 17b design files (`protection-*-desktop`, `setup-done-desktop`). */
+  const val RADIUS = 32f
 
   /** The scale of the panel in a window of [width] x [height] dp: 1, or less in a small window. */
   fun scale(width: Float, height: Float): Float =
@@ -139,8 +142,9 @@ private fun body(color: Color = C.textSecondary) = SgType.inter(15, 22, color = 
 /**
  * SimpleGo: the activation at first start as drawn in `activation-desktop-v3.dc.html` (Briefing
  * Desktop 10): the quiet star field, one centred panel of two halves, the left half with the mark,
- * the wordmark, the progress and the language, the right half with the step, which changes by the
- * scene cut inside that half only, the continue plate and the back button. It draws [flow]'s state
+ * the wordmark, the version and the progress, the right half with the step, which changes by the
+ * scene cut inside that half only, the continue plate and the back button. The DE / EN switch stands
+ * at the panel's top right on every page (Briefing Desktop 17b, section 2). It draws [flow]'s state
  * and nothing else.
  */
 @Composable
@@ -182,10 +186,10 @@ fun ActivationFlowView(
             scaleY = scale
           }
       ) {
-        val shape = RoundedCornerShape(28.dp)
+        val shape = RoundedCornerShape(ActivationPanel.RADIUS.dp)
         SgBoxShadow(shape, SgColors.rgba(0, 0, 0, .55f), offsetY = 30.dp, blur = 80.dp)
         Box(Modifier.matchParentSize().clip(shape).background(PANEL)) {
-          LeftHalf(flow, language, setLanguage, reducedMotion)
+          LeftHalf(flow, reducedMotion)
           GoldDivider(reducedMotion)
           Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
             SgScenePanes(cut) { s ->
@@ -222,6 +226,7 @@ fun ActivationFlowView(
             // step 5: the calculator opens inside the right half as a circle from the plate (its centre 240 / 542)
             CodeKeypad(flow.codeEntry, flow.codeOpen, CodeKeypadPlace.ACTIVATION, Offset(ActivationPanel.HALF / 2, ActivationPanel.HEIGHT - 72f - 26f), flow::closeCodeCalculator)
           }
+          PanelLanguagePill(language, setLanguage, Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 32.dp))
         }
       }
     }
@@ -248,12 +253,14 @@ private fun StarField() {
 }
 
 /**
- * The left half: the mark (104), 28, "Welcome to", 6, the wordmark (40 high), 8, the version
- * line (16), 16, the progress
- * caption, 10, the five bars, 44, the language pill. It never moves while the steps change.
+ * The left half as the Briefing Desktop 17b design files draw it: the mark (112), 28, "Welcome to"
+ * (Inter 17 / 22, 600), 8, the wordmark (120 x 28 scaled 1.5 about its centre), 16, the version line
+ * (12 / 16). That block is centred in the half. The progress (16, the caption, 10, the three bars)
+ * hangs below it without taking part in the centring, so the block stands where the files draw it on
+ * every page, with or without a counter. It never moves while the steps change.
  */
 @Composable
-private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (String) -> Unit, reducedMotion: Boolean) {
+private fun LeftHalf(flow: ActivationFlow, reducedMotion: Boolean) {
   val progress = flow.progress()
   val progressAlpha by animateFloatAsState(if (progress == 0) 0f else 1f, tween(400, easing = SgEasing.Ease))
   Column(
@@ -263,35 +270,68 @@ private fun LeftHalf(flow: ActivationFlow, language: String, setLanguage: (Strin
   ) {
     Mark(reducedMotion)
     Spacer(Modifier.height(28.dp))
-    Text(t(S.sg_act_wb), style = SgType.grotesk(18, 24, FontWeight.SemiBold))
-    Spacer(Modifier.height(6.dp))
-    Wordmark(Modifier.size(171.2.dp, 40.dp))
-    // the version stands small under the wordmark (Briefing Desktop 14); 8 + 16 + 16 keep the 40
-    // to the progress, so nothing below moves
+    Text(t(S.sg_act_wb), style = SgType.inter(17, 22, FontWeight.SemiBold))
     Spacer(Modifier.height(8.dp))
-    Text(SimpleGoBuild.versionLine(t(S.sg_set_version)), style = SgType.inter(12, 16, color = C.textSecondary), maxLines = 1)
+    Wordmark(Modifier.size(120.dp, 28.dp).graphicsLayer { scaleX = 1.5f; scaleY = 1.5f })
     Spacer(Modifier.height(16.dp))
-    // the welcome hides the progress but keeps its space, so nothing jumps
-    val caption = String.format(t(S.sg_act_st), progress.coerceAtLeast(1))
-    Box(Modifier.height(18.dp).graphicsLayer { alpha = progressAlpha }.then(if (progress == 0) Modifier.clearAndSetSemantics {} else Modifier)) {
-      Text(caption, style = SgType.inter(13, 18, color = C.textSecondary))
-    }
-    Spacer(Modifier.height(10.dp))
-    Row(Modifier.graphicsLayer { alpha = progressAlpha }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      for (k in 1..ActivationFlow.STEPS) {
-        val color by animateColorAsState(if (k <= progress) C.gold else BAR_OFF, tween(600, easing = SgEasing.Ease))
-        Box(Modifier.size(40.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(color))
+    Text(SimpleGoBuild.versionLine(t(S.sg_set_version)), style = SgType.inter(12, 16, color = C.textSecondary), maxLines = 1)
+    Column(
+      Modifier.layout { measurable, constraints ->
+        val p = measurable.measure(constraints)
+        // no height of its own: the block above stays centred
+        layout(p.width, 0) { p.place(0, 0) }
+      },
+      horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+      Spacer(Modifier.height(16.dp))
+      // the welcome hides the progress but keeps its place, so nothing jumps
+      val caption = String.format(t(S.sg_act_st), progress.coerceAtLeast(1))
+      Box(Modifier.height(18.dp).graphicsLayer { alpha = progressAlpha }.then(if (progress == 0) Modifier.clearAndSetSemantics {} else Modifier)) {
+        Text(caption, style = SgType.inter(13, 18, color = C.textSecondary))
+      }
+      Spacer(Modifier.height(10.dp))
+      Row(Modifier.graphicsLayer { alpha = progressAlpha }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (k in 1..ActivationFlow.STEPS) {
+          val color by animateColorAsState(if (k <= progress) C.gold else BAR_OFF, tween(600, easing = SgEasing.Ease))
+          Box(Modifier.size(40.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(color))
+        }
       }
     }
-    Spacer(Modifier.height(44.dp))
-    LanguagePill(language, setLanguage, background = CARD)
   }
 }
 
 /**
- * The mark, 104, and once on open its sheen (`.mark .sheen`): a 2.5 `#FFF3C4` stroke of radius 50
- * that draws around the ring from the top in 1600 ms after 500 ms and fades out at the end. Its dash
- * of 640 is longer than the circle (2 pi 50), so the circle is complete well before 80 %.
+ * The DE / EN switch of the Briefing Desktop 17b design files, at the panel's top right (32 from the
+ * right, 36 from the top): `#1A1A1D`, 3 padding, 2 apart, buttons 32 high with 13 on each side, Inter
+ * 12 weight 700; the chosen one gold with `#0A0A0B`, the other `#9C9CA3`.
+ */
+@Composable
+internal fun PanelLanguagePill(language: String, setLanguage: (String) -> Unit, modifier: Modifier = Modifier) {
+  Row(modifier.clip(RoundedCornerShape(50)).background(CARD).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    for ((code, text) in listOf("de" to "DE", "en" to "EN")) {
+      val selected = language == code
+      Box(
+        Modifier
+          .height(32.dp)
+          .clip(RoundedCornerShape(50))
+          .background(if (selected) C.gold else Color.Transparent)
+          .pointerHoverIcon(PointerIcon.Hand)
+          .clickable(role = Role.Button) { if (!selected) setLanguage(code) }
+          .semantics { this.selected = selected }
+          .padding(horizontal = 13.dp),
+        contentAlignment = Alignment.Center
+      ) {
+        Text(text, style = SgType.inter(12, 15, FontWeight.Bold, if (selected) C.onGold else C.textSecondary))
+      }
+    }
+  }
+}
+
+/**
+ * The mark, 112 (the 17b design files; 104 before, the sheen scales with it), and once on open its
+ * sheen (`.mark .sheen`): a 2.5 `#FFF3C4` stroke of radius 50 that draws around the ring from the top
+ * in 1600 ms after 500 ms and fades out at the end. Its dash of 640 is longer than the circle (2 pi
+ * 50), so the circle is complete well before 80 %.
  */
 @Composable
 private fun Mark(reducedMotion: Boolean) {
@@ -301,7 +341,7 @@ private fun Mark(reducedMotion: Boolean) {
     kotlinx.coroutines.delay(500)
     sheen.animateTo(1f, tween(1600, easing = LinearEasing))
   }
-  Box(Modifier.size(104.dp)) {
+  Box(Modifier.size(112.dp)) {
     Image(painterResource(MRdesktopMain.images.simplego_mark), "SimpleGo", Modifier.fillMaxSize())
     if (!reducedMotion) {
       Canvas(Modifier.fillMaxSize()) {
