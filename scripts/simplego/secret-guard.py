@@ -14,7 +14,8 @@ characters), never in full.
 
 Allowed values and paths: scripts/simplego/secret-guard-allow.txt (committed).
 Names and folders of our own machines, users and servers: .git/info/simplego-guard-local (never committed;
-one literal per line, matched without case). See scripts/simplego/README.md.
+one literal per line, matched without case in the added lines and the file names; a line written as *word*
+also matches inside other words). See scripts/simplego/README.md.
 """
 import fnmatch
 import os
@@ -71,14 +72,11 @@ CONTENT = [
     ("user-path", re.compile(r"(?i)\b[A-Z]:[\\/]+Users[\\/]+([^\\/\s\"'`<>]+)"), 1),
     ("user-path", re.compile(r"(?<![\w.])/home/([a-z_][a-z0-9_-]{1,31})(?=/|\b)"), 1),
     ("secrets-path", re.compile(r"(?i)(?<![\w-])_secrets\b"), 0),
-    ("secrets-path", re.compile(r"(?i)\bsentinelx-provisioning\b"), 0),
     ("test-only-key-id", re.compile(r"(?i)\bdbbf11596d8029cbde96c679267d911e\b"), 0),
-    ("sentinelx-path", re.compile(r"(?<![\w-])\.sentinelx/"), 0),
 ]
 
 # ---- file name rules ----
 NAMES = [
-    ("sentinelx-path", re.compile(r"(^|/)\.sentinelx(/|$)")),
     ("local-file", re.compile(r"(?i)(^|/)(CLAUDE\.local\.md|local\.properties|\.env(\.[^/]*)?|\.build-commit)$")),
     ("secrets-path", re.compile(r"(?i)(^|/)_secrets(/|$)")),
     ("key-file", re.compile(r"(?i)(^|/)(id_(rsa|dsa|ecdsa|ed25519)|[^/]*\.(p12|pfx|jks|keystore|ppk)|[^/]*(signing-key|private[-_]?key)[^/]*)$")),
@@ -116,7 +114,12 @@ def load_local():
     out = []
     for line in open(LOCAL_FILE, encoding="utf-8"):
         line = line.strip()
-        if line and not line.startswith("#"):
+        if not line or line.startswith("#"):
+            continue
+        if len(line) > 2 and line.startswith("*") and line.endswith("*"):
+            # *word*: also inside other words and identifiers
+            out.append(re.compile(r"(?i)" + re.escape(line[1:-1])))
+        else:
             out.append(re.compile(r"(?i)(?<![A-Za-z0-9])" + re.escape(line) + r"(?![A-Za-z0-9])"))
     return out
 
@@ -154,6 +157,9 @@ def check_name(path, out):
     for kind, rx in NAMES:
         if rx.search(path) and not path_allowed(kind, path):
             out.append((path, 0, kind, "(file name)"))
+    for rx in LOCAL:
+        if rx.search(path) and not path_allowed("local-name", path):
+            out.append((path, 0, "local-name", "(file name)"))
 
 
 def check_blob(path, data, out):

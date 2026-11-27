@@ -20,12 +20,13 @@ another tool is not replaced.
 
 In the file names of the commit:
 
-- anything under `.sentinelx/`, `CLAUDE.local.md`, `local.properties`, `.env` files, `.build-commit`;
+- `CLAUDE.local.md`, `local.properties`, `.env` files, `.build-commit`;
 - anything under a `_secrets` folder;
 - key files (`id_rsa`, `id_ed25519` and the like, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`,
   `*.ppk`, any `*signing-key*` or `*private-key*`); a `*.pem` or `*.key` file is refused when it
   holds a private key (below), a certificate is not;
-- activation files (`*.sxact`) and any file that starts with the `SXACT` magic.
+- activation files (`*.sxact`) and any file that starts with the `SXACT` magic;
+- every name and folder of `.git/info/simplego-guard-local` (below).
 
 In the added lines:
 
@@ -37,10 +38,11 @@ In the added lines:
 - IPv4 addresses, except 127.x.x.x, 0.0.0.0, 255.x and the documentation ranges 192.0.2.x,
   198.51.100.x and 203.0.113.x;
 - mail addresses and phone numbers (at least 8 digits);
-- user folders (`C:\Users\<name>`, `/home/<name>`), `_secrets` and the provisioning repository;
+- user folders (`C:\Users\<name>`, `/home/<name>`) and `_secrets`;
 - the key id of the TEST ONLY activation key;
-- every name and folder in `.git/info/simplego-guard-local` (our machines, users, servers and project
-  folders), without case.
+- every name and folder in `.git/info/simplego-guard-local` (our machines, users, servers, project
+  folders and internal names), without case. A name matches as a whole word; a line written as
+  `*word*` also matches inside other words and identifiers.
 
 Findings are printed with the value masked (at most its first 4 and last 4 characters).
 
@@ -49,8 +51,8 @@ Findings are printed with the value masked (at most its first 4 and last 4 chara
 Move the value out of the repository:
 
 - server addresses, the support contact and the servers' keys come with the activation file;
-- build secrets go into `local.properties` or the secrets folder named there (`sentinelx.secretsDir`
-  for the Android build), never into a tracked file;
+- build secrets go into `local.properties` or the secrets folder that `local.properties` names for
+  the Android build, never into a tracked file;
 - tests use obviously fake values: hosts under `example.invalid`, onion names starting with
   `testonly`, documentation IP addresses, `TEST-ONLY` in keys and passwords.
 

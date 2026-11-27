@@ -107,7 +107,6 @@ id_ed25519
 *signing-key-encrypted
 *private-key*
 _secrets/
-.sentinelx/
 CLAUDE.local.md
 .build-commit
 .env
