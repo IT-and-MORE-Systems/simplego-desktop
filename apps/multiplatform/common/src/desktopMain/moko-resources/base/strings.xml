@@ -576,23 +576,8 @@
     <string name="sg_calc_functions">FUNCTIONS</string>
     <string name="sg_calc_tray_show">Show calculator</string>
     <string name="sg_calc_tray_quit">Quit calculator</string>
-    <string name="sg_calc_step">STEP %1$d OF %2$d</string>
-    <string name="sg_calc_current">Current code</string>
-    <string name="sg_calc_new">New code</string>
-    <string name="sg_calc_confirm">Confirm code</string>
-    <string name="sg_calc_h_current">Type your current code, then =</string>
-    <string name="sg_calc_h_new_first">Type your calculation, then =</string>
-    <string name="sg_calc_h_new">Type your new calculation, then =</string>
-    <string name="sg_calc_h_confirm_first">The same calculation again, then =\nYour code is not shown.</string>
-    <string name="sg_calc_h_confirm">The same calculation again, then =\nYour new code is not shown.</string>
-    <string name="sg_calc_invalid">Please enter a calculation: number, sign, number.</string>
-    <string name="sg_calc_wrong">That is not your current code.\nPlease try again.</string>
-    <string name="sg_calc_same">That is your current code.\nPlease choose a new one.</string>
-    <string name="sg_calc_mismatch">The codes do not match.\nPlease try again.</string>
-    <string name="sg_calc_failed">The code could not be saved.\nPlease try again.</string>
     <string name="sg_calc_set">Set</string>
     <string name="sg_calc_ok">Confirmed</string>
-    <string name="sg_calc_strength">Strength</string>
     <string name="sg_calc_weak">Weak</string>
     <string name="sg_calc_medium">Medium</string>
     <string name="sg_calc_strong">Strong</string>
@@ -600,34 +585,23 @@
     <string name="sg_calc_w_p">Short codes are easier to guess.\nSafest are 6 digits per number.</string>
     <string name="sg_calc_w_a">Choose a longer code</string>
     <string name="sg_calc_w_b">Use this code anyway</string>
-    <string name="sg_calc_cancel">Cancel</string>
-    <string name="sg_calc_keyboard">Keyboard: digits, + − * /, Enter for =, Esc cancels.</string>
-    <string name="sg_calc_i1">Change calculator code</string>
-    <string name="sg_calc_i2">First confirm your current code.\nThen choose a new one.</string>
-    <string name="sg_calc_r1">Enter your current code</string>
-    <string name="sg_calc_r1b">In the calculator, then press =.</string>
-    <string name="sg_calc_r2">Choose a new calculation</string>
-    <string name="sg_calc_r2b">Number, sign, number, 6 digits each.</string>
-    <string name="sg_calc_r3">Confirm it once more</string>
-    <string name="sg_calc_r3b">The same calculation, then = again.</string>
-    <string name="sg_calc_open">Open calculator</string>
     <string name="sg_calc_done">Done</string>
     <string name="sg_calc_d1">New code set</string>
     <string name="sg_calc_d2">The old code no longer works.\nYour new calculation opens the messenger.</string>
     <string name="sg_act_g4">Starts as a calculator</string>
-    <string name="sg_set_c_calc">Calculator</string>
+    <string name="sg_set_c_calc">Protection mode</string>
     <string name="sg_set_h_calc">Starts as a calculator</string>
     <string name="sg_set_h_calc_sub">Code set on %1$s · %2$s</string>
     <string name="sg_set_h_calc_off_sub">Off: SimpleGo starts straight into the messenger.</string>
     <string name="sg_set_hs_digits">digits</string>
     <string name="sg_set_hs_title">window title</string>
     <string name="sg_set_digits">%1$d + %2$d</string>
-    <string name="sg_set_k_disguise">CALCULATOR DISGUISE</string>
+    <string name="sg_set_k_disguise">PROTECTION MODE</string>
     <string name="sg_set_start_calc">Start as a calculator</string>
     <string name="sg_set_start_calc_sub">The window and the top bar say Calculator.</string>
     <string name="sg_set_code">Calculator code</string>
     <string name="sg_set_code_sub">Set on %1$s · %2$s</string>
-    <string name="sg_set_code_off">Set when the calculator is switched on.</string>
+    <string name="sg_set_code_off">Set when protection mode is turned on.</string>
     <string name="sg_set_change_code">Change code</string>
     <string name="sg_set_win_title">Window title while locked</string>
     <string name="sg_set_win_title_sub">Also in the top bar of SimpleGo OS.</string>
@@ -647,7 +621,7 @@
     <string name="sg_set_str_medium">medium</string>
     <string name="sg_set_str_strong">strong</string>
     <string name="sg_set_v_on">On</string>
-    <string name="sg_set_lock_needs_calc">Only with the calculator disguise on.</string>
+    <string name="sg_set_lock_needs_calc">Only with protection mode on.</string>
     <string name="sg_set_export_sub_assistant">Comes with the backup assistant.</string>
     <string name="sg_set_by_admin">Set by your administrator</string>
     <string name="sg_pm_optional">OPTIONAL</string>

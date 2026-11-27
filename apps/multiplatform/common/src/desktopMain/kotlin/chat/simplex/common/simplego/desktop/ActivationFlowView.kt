@@ -798,12 +798,13 @@ private fun InitialDisc(initial: String, modifier: Modifier) {
 }
 
 /**
- * A layer of the panel that the cut [layer] switches (the two halves or the code pages), drawn as
- * SgScenePanes draws a pane (the clip to and from the middle line, the scale from 0.985), but kept
- * composed, so the halves keep their state behind the code pages. The scene that stands at the start
- * is not animated: the panel opens as before, only the right half by its own cut.
+ * A layer that the cut [layer] switches (the panel's two halves or the code pages; the settings' code
+ * pages and "New code set"), drawn as SgScenePanes draws a pane (the clip to and from the middle line,
+ * the scale from 0.985), but kept composed, so the halves keep their state behind the code pages. The
+ * scene that stands at the start is not animated: the panel opens as before, only the right half by
+ * its own cut.
  */
-private fun Modifier.panelLayer(layer: SgSceneCut<Boolean>, key: Boolean): Modifier = graphicsLayer {
+internal fun <K> Modifier.panelLayer(layer: SgSceneCut<K>, key: K): Modifier = graphicsLayer {
   val current = layer.current == key
   val leaving = layer.previous == key
   if (!current && !leaving) {

@@ -576,23 +576,8 @@
     <string name="sg_calc_functions">FUNKTIONEN</string>
     <string name="sg_calc_tray_show">Rechner anzeigen</string>
     <string name="sg_calc_tray_quit">Rechner beenden</string>
-    <string name="sg_calc_step">SCHRITT %1$d VON %2$d</string>
-    <string name="sg_calc_current">Jetziger Code</string>
-    <string name="sg_calc_new">Neuer Code</string>
-    <string name="sg_calc_confirm">Code bestätigen</string>
-    <string name="sg_calc_h_current">Tippen Sie Ihren jetzigen Code und dann =</string>
-    <string name="sg_calc_h_new_first">Tippen Sie Ihre Rechnung und dann =</string>
-    <string name="sg_calc_h_new">Tippen Sie Ihre neue Rechnung und dann =</string>
-    <string name="sg_calc_h_confirm_first">Dieselbe Rechnung noch einmal und dann =\nIhr Code wird nicht angezeigt.</string>
-    <string name="sg_calc_h_confirm">Dieselbe Rechnung noch einmal und dann =\nIhr neuer Code wird nicht angezeigt.</string>
-    <string name="sg_calc_invalid">Bitte eine Rechnung: Zahl, Zeichen, Zahl.</string>
-    <string name="sg_calc_wrong">Das ist nicht Ihr jetziger Code.\nBitte noch einmal.</string>
-    <string name="sg_calc_same">Das ist Ihr jetziger Code.\nBitte wählen Sie einen neuen.</string>
-    <string name="sg_calc_mismatch">Die Codes stimmen nicht überein.\nBitte noch einmal.</string>
-    <string name="sg_calc_failed">Der Code konnte nicht gespeichert werden.\nBitte noch einmal.</string>
     <string name="sg_calc_set">Festgelegt</string>
     <string name="sg_calc_ok">Bestätigt</string>
-    <string name="sg_calc_strength">Stärke</string>
     <string name="sg_calc_weak">Schwach</string>
     <string name="sg_calc_medium">Mittel</string>
     <string name="sg_calc_strong">Stark</string>
@@ -600,34 +585,23 @@
     <string name="sg_calc_w_p">Kurze Codes sind leichter zu erraten.\nAm sichersten sind 6 Ziffern je Zahl.</string>
     <string name="sg_calc_w_a">Längeren Code wählen</string>
     <string name="sg_calc_w_b">Trotzdem diesen Code verwenden</string>
-    <string name="sg_calc_cancel">Abbrechen</string>
-    <string name="sg_calc_keyboard">Tastatur: Ziffern, + − * /, Enter für =, Esc bricht ab.</string>
-    <string name="sg_calc_i1">Rechnercode ändern</string>
-    <string name="sg_calc_i2">Zuerst bestätigen Sie Ihren jetzigen Code.\nDann legen Sie einen neuen fest.</string>
-    <string name="sg_calc_r1">Jetzigen Code eingeben</string>
-    <string name="sg_calc_r1b">Im Rechner, dann = drücken.</string>
-    <string name="sg_calc_r2">Neue Rechnung festlegen</string>
-    <string name="sg_calc_r2b">Zahl, Zeichen, Zahl, je 6 Ziffern.</string>
-    <string name="sg_calc_r3">Noch einmal bestätigen</string>
-    <string name="sg_calc_r3b">Dieselbe Rechnung, dann wieder =.</string>
-    <string name="sg_calc_open">Rechner öffnen</string>
     <string name="sg_calc_done">Fertig</string>
     <string name="sg_calc_d1">Neuer Code festgelegt</string>
     <string name="sg_calc_d2">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
     <string name="sg_act_g4">Startet als Rechner</string>
-    <string name="sg_set_c_calc">Rechner</string>
+    <string name="sg_set_c_calc">Schutzmodus</string>
     <string name="sg_set_h_calc">Startet als Rechner</string>
     <string name="sg_set_h_calc_sub">Code festgelegt am %1$s · %2$s</string>
     <string name="sg_set_h_calc_off_sub">Aus: SimpleGo startet direkt in den Messenger.</string>
     <string name="sg_set_hs_digits">Ziffern</string>
     <string name="sg_set_hs_title">Fenstertitel</string>
     <string name="sg_set_digits">%1$d + %2$d</string>
-    <string name="sg_set_k_disguise">RECHNER-TARNUNG</string>
+    <string name="sg_set_k_disguise">SCHUTZMODUS</string>
     <string name="sg_set_start_calc">Als Rechner starten</string>
     <string name="sg_set_start_calc_sub">Fenster und obere Leiste heißen Rechner.</string>
     <string name="sg_set_code">Rechnercode</string>
     <string name="sg_set_code_sub">Festgelegt am %1$s · %2$s</string>
-    <string name="sg_set_code_off">Wird beim Einschalten des Rechners festgelegt.</string>
+    <string name="sg_set_code_off">Wird beim Einschalten des Schutzmodus festgelegt.</string>
     <string name="sg_set_change_code">Code ändern</string>
     <string name="sg_set_win_title">Fenstertitel im gesperrten Zustand</string>
     <string name="sg_set_win_title_sub">Auch in der oberen Leiste von SimpleGo OS.</string>
@@ -647,7 +621,7 @@
     <string name="sg_set_str_medium">mittel</string>
     <string name="sg_set_str_strong">stark</string>
     <string name="sg_set_v_on">An</string>
-    <string name="sg_set_lock_needs_calc">Nur mit eingeschalteter Rechner-Tarnung.</string>
+    <string name="sg_set_lock_needs_calc">Nur mit eingeschaltetem Schutzmodus.</string>
     <string name="sg_set_export_sub_assistant">Kommt mit dem Sicherungsassistenten.</string>
     <string name="sg_set_by_admin">Von Ihrem Administrator festgelegt</string>
     <string name="sg_pm_optional">OPTIONAL</string>

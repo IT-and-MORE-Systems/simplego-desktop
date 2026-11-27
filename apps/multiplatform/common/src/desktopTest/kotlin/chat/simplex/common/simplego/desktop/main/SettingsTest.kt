@@ -17,6 +17,7 @@ import chat.simplex.common.model.SimplexLinkType
 import chat.simplex.common.model.TimedMessagesPreference
 import chat.simplex.common.model.TransportSessionMode
 import chat.simplex.common.simplego.activation.NetworkMode
+import chat.simplex.common.simplego.desktop.CodeStep
 import chat.simplex.res.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -689,6 +690,20 @@ class SettingsTest {
       assertTrue(SettingsLayout.categoriesBottom(SettingsLayout.CATEGORIES_WITH_CALCULATOR) <= SettingsLayout.footerTop(h), "height $h")
       assertTrue(SettingsLayout.footerTop(h) + SettingsLayout.FOOTER_HEIGHT <= h - MainLayout.DOCK_HEIGHT, "height $h")
     }
+  }
+
+  @Test
+  fun theCategoryIsProtectionModeAndUsesTheSetupsCodePages() {
+    // the label names the function; the calculator itself stays a calculator
+    val label = SettingsRows.label(SettingsCategory.CALCULATOR)
+    assertEquals("Protection mode", label.localized(java.util.Locale.ENGLISH))
+    assertEquals("Schutzmodus", label.localized(java.util.Locale.GERMAN))
+    assertEquals("PROTECTION MODE", MRdesktopMain.strings.sg_set_k_disguise.localized(java.util.Locale.ENGLISH))
+    assertEquals("Calculator", MRdesktopMain.strings.sg_calc_title.localized(java.util.Locale.ENGLISH))
+    // "Change code": one step more before the setup's two ("Step 1 of 3"); switching on: the setup's two; off: the current code
+    assertEquals(listOf(CodeStep.CURRENT, CodeStep.NEW, CodeStep.CONFIRM), codeSteps(CodeSceneMode.CHANGE))
+    assertEquals(listOf(CodeStep.NEW, CodeStep.CONFIRM), codeSteps(CodeSceneMode.ENABLE))
+    assertEquals(listOf(CodeStep.CURRENT), codeSteps(CodeSceneMode.DISABLE))
   }
 
   @Test
