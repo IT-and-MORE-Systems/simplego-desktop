@@ -466,7 +466,7 @@ private fun IconRow(icon: SgIcon, row: Int, vertical: Dp, iconStroke: Float = 1.
   }
 }
 
-/** Scene 0: what the setup needs, the title, the text and a card with the four things. */
+/** Scene 0: what the setup needs, the title, the text and a card with the three things every user does. */
 @Composable
 private fun Welcome() {
   Title(t(S.sg_act_w0), 0)
@@ -474,7 +474,6 @@ private fun Welcome() {
   SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
     val rows = listOf(
       WelcomeIcons.file to t(S.sg_act_wa), WelcomeIcons.keypad to t(S.sg_act_wc), WelcomeIcons.person to t(S.sg_act_wn),
-      WelcomeIcons.keypad to t(S.sg_act_wr),
     )
     rows.forEachIndexed { i, (icon, text) ->
       if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp).fillMaxWidth().height(2.dp).background(C.divider))

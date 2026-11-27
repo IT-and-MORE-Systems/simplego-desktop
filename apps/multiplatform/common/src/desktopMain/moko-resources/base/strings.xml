@@ -5,11 +5,11 @@
     <string name="sg_act_lock">Set by your administrator</string>
     <string name="sg_act_wb">Welcome to</string>
     <string name="sg_act_w2">Have your file\nand your card at hand.</string>
-    <string name="sg_act_w0">Ready in four steps</string>
+    <string name="sg_act_w0">Ready in three steps</string>
     <string name="sg_act_wa">Your activation file</string>
     <string name="sg_act_wc">The code from your card</string>
     <string name="sg_act_wn">Your name for your contacts</string>
-    <string name="sg_act_st">Step %d of 5</string>
+    <string name="sg_act_st">Step %d of 3</string>
     <string name="sg_act_f1">Your activation file</string>
     <string name="sg_act_f2">Drag the file here or choose it.</string>
     <string name="sg_act_f3">Drag the file here</string>
@@ -613,7 +613,6 @@
     <string name="sg_calc_done">Done</string>
     <string name="sg_calc_d1">New code set</string>
     <string name="sg_calc_d2">The old code no longer works.\nYour new calculation opens the messenger.</string>
-    <string name="sg_act_wr">Your secret calculation</string>
     <string name="sg_act_c1">Your calculator code</string>
     <string name="sg_act_c2">SimpleGo starts as a calculator.\nYour secret calculation and =\nopen the messenger.</string>
     <string name="sg_act_cr1">Choose a calculation</string>

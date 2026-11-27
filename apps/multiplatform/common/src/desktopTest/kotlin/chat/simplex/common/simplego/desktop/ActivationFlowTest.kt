@@ -1,6 +1,7 @@
 package chat.simplex.common.simplego.desktop
 
 import chat.simplex.common.simplego.activation.*
+import chat.simplex.res.*
 import kotlinx.coroutines.*
 import java.io.File
 import java.nio.file.FileSystems
@@ -380,7 +381,7 @@ class ActivationFlowTest {
     f.startSimpleGo()!!.join()
     assertEquals(ActivationStep.CALC_CODE, f.step)
     assertEquals(5, f.step.scene)
-    assertEquals(4, f.progress())
+    assertEquals(0, f.progress(), "optional: no counter")
     assertEquals(ActivationPlate(PlateLabel.OPEN_CALCULATOR, true, true), f.plate())
     assertFalse(f.backVisible())
     f.pressPlate {}
@@ -400,7 +401,7 @@ class ActivationFlowTest {
     assertEquals(listOf("123456+654321"), env.codes)
     assertFalse(f.codeOpen)
     assertTrue(f.codeSet)
-    assertEquals(5, f.progress())
+    assertEquals(0, f.progress(), "the last page shows no counter")
   }
 
   @Test
@@ -443,6 +444,16 @@ class ActivationFlowTest {
   }
 
   @Test
+  fun theWelcomeAndTheCounterAgree() = runBlocking {
+    // the three things of the welcome are the three counted steps: the file, the code from the card, the name
+    assertEquals(3, ActivationFlow.STEPS)
+    for ((locale, steps, of) in listOf(Triple(java.util.Locale.ENGLISH, "Ready in three steps", "Step 3 of 3"), Triple(java.util.Locale.GERMAN, "In drei Schritten bereit", "Schritt 3 von 3"))) {
+      assertEquals(steps, MRdesktopMain.strings.sg_act_w0.localized(locale))
+      assertEquals(of, String.format(MRdesktopMain.strings.sg_act_st.localized(locale), ActivationFlow.STEPS))
+    }
+  }
+
+  @Test
   fun theProgressAndTheBackButtonPerStep() = runBlocking {
     val (f, env) = flow(activated = false)
     fun check(step: ActivationStep, progress: Int, back: Boolean) {
@@ -464,7 +475,7 @@ class ActivationFlowTest {
     check(ActivationStep.NAME, 3, false)
     f.onNameChange("Ada")
     f.startSimpleGo()!!.join()
-    check(ActivationStep.READY, 5, false)
+    check(ActivationStep.READY, 0, false)
 
     val (r, _) = flow(activated = false)
     r.begin()

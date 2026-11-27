@@ -422,17 +422,17 @@ class ActivationFlow(
   fun backVisible(): Boolean = step in BACK_STEPS
 
   /**
-   * The progress of the left half (`PROG` of `activation-desktop-v4.dc.html`): 0 on the welcome,
-   * which hides it, then the reached bar of [STEPS]. The activated step still counts as 2. The failed
-   * apply, not in the design file, counts as 3: it is the start of SimpleGo after the name.
+   * The progress of the left half: only the steps every user does count (Briefing Desktop 17b,
+   * section 3): the file, the code from the card and the name, "Step n of 3". 0 hides it: the
+   * welcome, the optional protection mode and the last page show no counter. The activated step still
+   * counts as 2. The failed apply, not in the design file, counts as 3: it is the start of SimpleGo
+   * after the name.
    */
   fun progress(): Int = when (step) {
-    ActivationStep.WELCOME -> 0
+    ActivationStep.WELCOME, ActivationStep.CALC_CODE, ActivationStep.READY -> 0
     ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED -> 1
     ActivationStep.CODE, ActivationStep.ACTIVATED -> 2
     ActivationStep.NAME, ActivationStep.APPLY_FAILED -> 3
-    ActivationStep.CALC_CODE -> 4
-    ActivationStep.READY -> 5
   }
 
   /** Step 1's ring draws itself while the file is checked; step 2's while the code is derived. */
@@ -469,8 +469,8 @@ class ActivationFlow(
     // One byte more than the format allows, so a larger file is refused as too large
     const val MAX_READ_BYTES = 65_536 + 1
     const val PREINSTALLED_NAME = "messenger.sxact"
-    /** The steps of the progress (activation-desktop-v4: "Step n of 5"). */
-    const val STEPS = 5
+    /** The steps of the progress, the ones every user does ("Step n of 3", matching the welcome's three things). */
+    const val STEPS = 3
     /** After the calculator closed into the plate, the next scene cuts in (the design file's 420 ms). */
     const val CODE_CLOSE_MS = 420L
     private val BACK_STEPS = setOf(ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED, ActivationStep.CODE)

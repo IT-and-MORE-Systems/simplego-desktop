@@ -5,11 +5,11 @@
     <string name="sg_act_lock">Von Ihrem Administrator festgelegt</string>
     <string name="sg_act_wb">Willkommen bei</string>
     <string name="sg_act_w2">Halten Sie Ihre Datei\nund Ihre Karte bereit.</string>
-    <string name="sg_act_w0">In vier Schritten bereit</string>
+    <string name="sg_act_w0">In drei Schritten bereit</string>
     <string name="sg_act_wa">Ihre Aktivierungsdatei</string>
     <string name="sg_act_wc">Der Code von Ihrer Karte</string>
     <string name="sg_act_wn">Ihr Name für Ihre Kontakte</string>
-    <string name="sg_act_st">Schritt %d von 5</string>
+    <string name="sg_act_st">Schritt %d von 3</string>
     <string name="sg_act_f1">Ihre Aktivierungsdatei</string>
     <string name="sg_act_f2">Ziehen Sie die Datei hierher oder wählen Sie sie aus.</string>
     <string name="sg_act_f3">Datei hierher ziehen</string>
@@ -613,7 +613,6 @@
     <string name="sg_calc_done">Fertig</string>
     <string name="sg_calc_d1">Neuer Code festgelegt</string>
     <string name="sg_calc_d2">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
-    <string name="sg_act_wr">Ihre geheime Rechnung</string>
     <string name="sg_act_c1">Ihr Rechnercode</string>
     <string name="sg_act_c2">SimpleGo startet als Rechner.\nIhre geheime Rechnung und =\nöffnen den Messenger.</string>
     <string name="sg_act_cr1">Rechnung festlegen</string>
