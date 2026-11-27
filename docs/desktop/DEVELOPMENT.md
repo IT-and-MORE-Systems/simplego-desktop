@@ -42,14 +42,15 @@ From `apps/multiplatform`:
 | Tests | Where | What |
 |:------|:------|:-----|
 | Activation core | `common/src/commonTest/.../simplego/activation` | every test vector, the code input, payload and host rules |
-| Desktop | `common/src/desktopTest/.../simplego/desktop` | activation flow, applier, store, owner-only files, main window, GO menu, vault, settings, version |
+| Calculator code | `common/src/commonTest/.../simplego/unlock` | the code rules shared with the phone app, the strength |
+| Desktop | `common/src/desktopTest/.../simplego/desktop` | activation flow, applier, store, data key, protection mode and the calculator, owner-only files, main window, GO menu, vault, settings, version |
 | Desktop entry | `desktop/src/jvmTest` | the generated build configuration |
 
 ## 3. Code layout
 
 - SimpleGo's desktop code: `common/src/desktopMain/kotlin/chat/simplex/common/simplego/desktop` (activation, first
-  start, connection page) and its `main/` (main window, vault, settings).
-- Shared with the phone app: `common/src/commonMain` (`simplego/activation`, `simplego/ui`, `ui/theme`, the hooks of
+  start, connection page, data key, protection mode) and its `main/` (main window, vault, settings).
+- Shared with the phone app: `common/src/commonMain` (`simplego/activation`, `simplego/unlock`, `simplego/ui`, `ui/theme`, the hooks of
   [ARCHITECTURE.md](ARCHITECTURE.md), section 3). A change there affects the phone app too.
 - SimpleGo's texts of the desktop: `common/src/desktopMain/moko-resources/base/strings.xml` (English) and
   `de/strings.xml` (German); every text in both files.
