@@ -292,8 +292,8 @@ object DesktopDisguise {
   /** Whether the window shows the messenger to the user now (not the calculator). */
   val messengerVisible: Boolean get() = stage == StartStage.MESSENGER && !viewLocked
 
-  /** Whether the activation of a new install asks for the code (step 5): the disguise is on and has no code yet. */
-  fun codeStepWanted(): Boolean = prefs.disguise && !keys.hasCode()
+  /** Whether protection mode is on with its code (the setup does not ask for it again). */
+  fun hasCode(): Boolean = ::keys.isInitialized && keys.hasCode()
 
   suspend fun verify(code: String): Boolean = withContext(checks) { keys.verify(code) }
 

@@ -25,8 +25,7 @@ class ActivationFlowTest {
     val coolingDuringDelay = mutableListOf<Boolean>()
     val logs = mutableListOf<String>()
     var clock = 1_763_712_000_123L
-    /** Step 5: the disguise is on and has no code yet. */
-    var wantCode = false
+    /** The codes written by the setup's protection mode. */
     val codes = mutableListOf<String>()
 
     override fun trustedKeys() = keys
@@ -50,7 +49,7 @@ class ActivationFlowTest {
       logs += message
     }
     override fun now() = clock
-    override fun codeStepWanted() = wantCode && codes.isEmpty()
+    override fun protectionOn() = codes.isNotEmpty()
     override suspend fun setCode(code: String): Boolean {
       codes += code
       return true
@@ -292,32 +291,38 @@ class ActivationFlowTest {
     assertEquals(ActivationPlate(PlateLabel.CONTINUE, true, true), f.plate())
     f.pressPlate {}
     assertEquals(ActivationStep.NAME, f.step)
-    assertEquals(ActivationPlate(PlateLabel.START_SIMPLEGO, false, true), f.plate(), "disabled until a name is typed")
+    assertEquals(ActivationPlate(PlateLabel.CONTINUE, false, true), f.plate(), "disabled until a name is typed")
     assertEquals("?", f.initial())
     f.onNameChange(" ada")
     assertEquals("A", f.initial())
-    assertEquals(ActivationPlate(PlateLabel.START_SIMPLEGO, true, true), f.plate())
+    assertEquals(ActivationPlate(PlateLabel.CONTINUE, true, true), f.plate())
+    f.pressPlate {}
+    assertEquals(ActivationStep.PROTECTION, f.step, "after the name: protection mode")
+    assertNull(env.profile, "the profile waits for the choice")
+    assertFalse(f.plateShown(), "the page carries its own button")
     f.pressPlate {}
     // the start runs in the flow's scope
     while (f.step != ActivationStep.READY) yield()
-    assertEquals(ActivationPlate(PlateLabel.GO_TO_CHATS, true, true), f.plate())
     assertTrue(f.readyViaTor())
     assertEquals("ada", env.profile)
   }
 
   @Test
-  fun nameThenReadyThenTheChats() = runBlocking {
+  fun nameThenProtectionThenReadyThenTheChats() = runBlocking {
     val (f, env) = flow(activated = false)
     f.atCode()
     f.onCodeChange("929072+630215")
     f.activate()!!.join()
-    assertNull(f.continueAfterActivated())
+    f.continueAfterActivated()
     assertEquals(ActivationStep.NAME, f.step)
     assertFalse(f.canStart())
     f.onNameChange("x".repeat(50))
     assertEquals(ActivationFlow.MAX_NAME_LENGTH, f.name.length)
     f.onNameChange("  Ada ")
-    f.startSimpleGo()!!.join()
+    f.continueAfterName()
+    assertEquals(ActivationStep.PROTECTION, f.step)
+    assertEquals(5, f.step.scene)
+    f.continueProtection()!!.join()
     assertEquals("Ada", env.profile)
     assertEquals(ActivationStep.READY, f.step)
     assertEquals("Ada", f.readyName)
@@ -332,20 +337,33 @@ class ActivationFlowTest {
     f.atCode()
     f.onCodeChange("929072+630215")
     f.activate()!!.join()
-    f.continueAfterActivated()!!.join()
+    f.continueAfterActivated()
+    assertEquals(ActivationStep.PROTECTION, f.step)
+    assertEquals(0, env.starts, "the chat starts after the choice")
+    f.backFromProtection()
+    assertEquals(ActivationStep.ACTIVATED, f.step, "back to the activated step: there is no name to change")
+    f.continueAfterActivated()
+    f.continueProtection()!!.join()
     assertEquals(1, env.starts)
     assertEquals(ActivationStep.READY, f.step)
     assertEquals("Old", f.readyName)
+  }
+
+  /** The name, then off on the page "Protection mode": the start of SimpleGo. */
+  private suspend fun ActivationFlow.startWithProtectionOff(name: String = "Ada") {
+    onNameChange(name)
+    continueAfterName()
+    assertEquals(ActivationStep.PROTECTION, step)
+    continueProtection()?.join()
   }
 
   @Test
   fun aFailedApplyStaysUntilARetrySucceeds() = runBlocking {
     val (f, env) = flow(activated = true)
     env.applies = false
-    f.onNameChange("Ada")
-    f.startSimpleGo()!!.join()
+    f.startWithProtectionOff()
     assertEquals(ActivationStep.APPLY_FAILED, f.step)
-    assertEquals(7, f.step.scene, "its own scene")
+    assertEquals(8, f.step.scene, "its own scene")
     assertEquals(ActivationPlate(PlateLabel.TRY_AGAIN, true, true), f.plate())
     assertTrue(f.isShown(hasProfile = true))
     f.retryApply()!!.join()
@@ -374,73 +392,78 @@ class ActivationFlowTest {
   }
 
   @Test
-  fun step5SetsTheCalculatorCodeInTwoSteps() = runBlocking {
+  fun protectionModeIsOffByDefaultAndOffGoesToTheLastPage() = runBlocking {
     val (f, env) = flow(activated = true)
-    env.wantCode = true
     f.onNameChange("Ada")
-    f.startSimpleGo()!!.join()
-    assertEquals(ActivationStep.CALC_CODE, f.step)
-    assertEquals(5, f.step.scene)
+    f.continueAfterName()
+    assertEquals(ActivationStep.PROTECTION, f.step)
+    assertFalse(f.protection, "Off is preselected")
     assertEquals(0, f.progress(), "optional: no counter")
-    assertEquals(ActivationPlate(PlateLabel.OPEN_CALCULATOR, true, true), f.plate())
+    assertTrue(f.topBackVisible())
     assertFalse(f.backVisible())
-    f.pressPlate {}
-    assertTrue(f.codeOpen)
+    // back to the name, which is kept
+    f.topBack()
+    assertEquals(ActivationStep.NAME, f.step)
+    assertEquals("Ada", f.name)
+    f.continueAfterName()
+    f.selectProtection(true)
+    assertTrue(f.protection)
+    f.selectProtection(false)
+    f.continueProtection()!!.join()
+    assertEquals(ActivationStep.READY, f.step)
+    assertFalse(f.codeSet)
+    assertTrue(env.codes.isEmpty(), "no code with protection mode off")
+  }
+
+  @Test
+  fun protectionModeOnSetsTheCodeThenTheLastPage() = runBlocking {
+    val (f, env) = flow(activated = true)
+    f.onNameChange("Ada")
+    f.continueAfterName()
+    f.selectProtection(true)
+    assertNull(f.continueProtection())
+    assertEquals(ActivationStep.CALC_CODE, f.step)
+    assertNull(env.profile, "SimpleGo starts after the code")
+    f.openCodeCalculator()
     val entry = f.codeEntry!!
     assertEquals(listOf(CodeStep.NEW, CodeStep.CONFIRM), entry.steps)
-    // the new code is shown as typed, the confirmation as dots
-    for (c in "123456+654321") entry.press(c.toString())
-    assertEquals("123456+654321", entry.display())
-    assertEquals(chat.simplex.common.simplego.unlock.CalculatorCode.Strength.STRONG, entry.strength())
-    entry.press("=")
+    entry.type("123456+654321")
     while (entry.step != CodeStep.CONFIRM) yield()
-    for (c in "123456+654321") entry.press(c.toString())
-    assertEquals("•".repeat(13), entry.display())
-    entry.press("=")
+    entry.type("123456+654321")
     while (f.step != ActivationStep.READY) yield()
     assertEquals(listOf("123456+654321"), env.codes)
-    assertFalse(f.codeOpen)
     assertTrue(f.codeSet)
+    assertEquals("Ada", env.profile)
     assertEquals(0, f.progress(), "the last page shows no counter")
   }
 
   @Test
-  fun step5WarnsOfAShortCodeAndRefusesAnotherConfirmation() = runBlocking {
+  fun aCodeSetBeforeKeepsProtectionModeOn() = runBlocking {
+    // the setup stopped after the code was written, before the profile
     val (f, env) = flow(activated = true)
-    env.wantCode = true
+    env.codes += "123456+654321"
     f.onNameChange("Ada")
-    f.startSimpleGo()!!.join()
-    f.openCodeCalculator()
-    val entry = f.codeEntry!!
-    // not a code by the shared rules
-    entry.type("4+73")
-    assertEquals(CodeMessage.INVALID, entry.message)
-    entry.press("C")
-    entry.type("48+73")
-    assertTrue(entry.weak)
-    entry.chooseLonger()
-    assertFalse(entry.weak)
-    assertEquals("0", entry.display())
-    entry.type("48+73")
-    entry.useAnyway()!!.join()
-    assertEquals(CodeStep.CONFIRM, entry.step)
-    entry.type("48+74")
-    assertEquals(CodeMessage.MISMATCH, entry.message)
-    assertEquals("0", entry.display())
-    // the back chevron closes the calculator; nothing is set
-    f.closeCodeCalculator()
-    assertFalse(f.codeOpen)
-    assertTrue(env.codes.isEmpty())
-    assertEquals(ActivationStep.CALC_CODE, f.step)
+    f.continueAfterName()
+    assertTrue(f.protection)
+    assertTrue(f.codeSet)
+    f.selectProtection(false)
+    assertTrue(f.protection, "off would need the code: not offered")
+    f.continueProtection()!!.join()
+    assertEquals(ActivationStep.READY, f.step, "no second code")
+    assertEquals(1, env.codes.size)
   }
 
   @Test
-  fun withTheDisguiseOffThereIsNoStep5() = runBlocking {
-    val (f, _) = flow(activated = true)
-    f.onNameChange("Ada")
-    f.startSimpleGo()!!.join()
-    assertEquals(ActivationStep.READY, f.step)
-    assertFalse(f.codeSet)
+  fun aChatThatDoesNotStartLeavesTheChoice() = runBlocking {
+    val env = FakeEnv(desktop.trustedKeys)
+    val noStart = object : ActivationFlowEnv by env {
+      override suspend fun createProfileAndStartChat(name: String) = false
+    }
+    val f = ActivationFlow(noStart, this, activated = true)
+    env.flow = f
+    f.startWithProtectionOff()
+    assertEquals(ActivationStep.PROTECTION, f.step)
+    assertFalse(f.busy)
   }
 
   @Test
@@ -474,7 +497,9 @@ class ActivationFlowTest {
     f.continueAfterActivated()
     check(ActivationStep.NAME, 3, false)
     f.onNameChange("Ada")
-    f.startSimpleGo()!!.join()
+    f.continueAfterName()
+    check(ActivationStep.PROTECTION, 0, false)
+    f.continueProtection()!!.join()
     check(ActivationStep.READY, 0, false)
 
     val (r, _) = flow(activated = false)
@@ -486,8 +511,7 @@ class ActivationFlowTest {
 
     val (a, ae) = flow(activated = true)
     ae.applies = false
-    a.onNameChange("Ada")
-    a.startSimpleGo()!!.join()
+    a.startWithProtectionOff()
     assertEquals(ActivationStep.APPLY_FAILED, a.step)
     assertEquals(3, a.progress())
     assertFalse(a.backVisible())

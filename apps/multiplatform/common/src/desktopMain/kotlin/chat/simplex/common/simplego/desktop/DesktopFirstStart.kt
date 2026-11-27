@@ -227,7 +227,7 @@ object DesktopFirstStart {
 
     override val work: CoroutineDispatcher = Dispatchers.Default
 
-    override fun codeStepWanted(): Boolean = DesktopDisguise.codeStepWanted()
+    override fun protectionOn(): Boolean = DesktopDisguise.hasCode()
 
     override suspend fun setCode(code: String): Boolean = DesktopDisguise.setCode(code)
   }

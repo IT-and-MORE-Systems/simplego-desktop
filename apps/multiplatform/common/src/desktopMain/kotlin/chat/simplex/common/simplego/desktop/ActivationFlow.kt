@@ -12,7 +12,7 @@ import kotlinx.coroutines.*
  * are states of scene 1, and the failed apply has a scene of its own built like the refused file.
  */
 enum class ActivationStep(val scene: Int) {
-  WELCOME(0), FILE(1), CHECKING(1), REFUSED(1), CODE(2), ACTIVATED(3), NAME(4), CALC_CODE(5), READY(6), APPLY_FAILED(7)
+  WELCOME(0), FILE(1), CHECKING(1), REFUSED(1), CODE(2), ACTIVATED(3), NAME(4), PROTECTION(5), CALC_CODE(6), READY(7), APPLY_FAILED(8)
 }
 
 /** What step 3 shows: the network mode and the number of own servers (SMP plus XFTP). */
@@ -62,8 +62,8 @@ interface ActivationFlowEnv {
   suspend fun delay(millis: Long)
   /** Where the signature check and the key derivation run, off the UI thread. */
   val work: CoroutineDispatcher
-  /** Whether step 5 sets the calculator code: the disguise is on and has no code yet (Briefing Desktop 17). */
-  fun codeStepWanted(): Boolean = false
+  /** Whether protection mode is already on with its code (a setup that stopped after the code was set). */
+  fun protectionOn(): Boolean = false
   /** Writes the first calculator code (a valid normalized code); true when it was written. */
   suspend fun setCode(code: String): Boolean = false
 }
@@ -82,8 +82,9 @@ interface ActivationFlowEnv {
  *   other-device card; nothing is written. A successful import writes the record with its
  *   activation time, clears the code and shows step 3.
  * - With the record, a missing profile is step 4, also after a restart; an existing profile skips
- *   it. The chat is started for the profile, which applies the activation (start hook); a failed
- *   apply is its own scene until a retry succeeds.
+ *   it. Then the optional protection mode (Briefing Desktop 17b): off goes on, on sets the code
+ *   first. Then the profile is created with the name and the chat is started for it, which applies
+ *   the activation (start hook); a failed apply is its own scene until a retry succeeds.
  */
 class ActivationFlow(
   private val env: ActivationFlowEnv,
@@ -99,7 +100,10 @@ class ActivationFlow(
     private set
   var codeOpen by mutableStateOf(false)
     private set
-  /** The code was set in step 5: the last step says that SimpleGo starts as a calculator. */
+  /** The choice of the page "Protection mode": off (preselected) or on (Briefing Desktop 17b). */
+  var protection by mutableStateOf(false)
+    private set
+  /** The code was set: the last page says that SimpleGo starts as a calculator. */
   var codeSet by mutableStateOf(false)
     private set
   /** A check runs (the ring draws itself) or the chat starts; the plate waits. */
@@ -281,28 +285,54 @@ class ActivationFlow(
     step = ActivationStep.FILE
   }
 
-  /** Step 3 to step 4, or with an existing profile straight to the chat start. */
-  fun continueAfterActivated(): Job? {
-    if (step != ActivationStep.ACTIVATED || busy) return null
+  /** Step 3 to step 4, or with an existing profile straight to the choice of protection mode. */
+  fun continueAfterActivated() {
+    if (step != ActivationStep.ACTIVATED || busy) return
     if (!env.hasProfile()) {
       step = ActivationStep.NAME
-      return null
+      return
     }
-    busy = true
-    return scope.launch {
-      val running = env.startChat()
-      busy = false
-      if (running && !applyFailed) {
-        readyName = env.profileName()
-        step = afterStart()
-      }
-    }
+    enterProtection()
   }
 
-  /** After the chat started: step 5 while the calculator code is still to be set, else the last step. */
-  private fun afterStart(): ActivationStep = if (env.codeStepWanted()) ActivationStep.CALC_CODE else ActivationStep.READY
+  /** The name's plate: the name is kept, the choice of protection mode follows; SimpleGo starts after it. */
+  fun continueAfterName() {
+    if (!canStart()) return
+    enterProtection()
+  }
 
-  /** Step 5's plate: the code's calculator opens as a circle from the plate. */
+  /** A code set before (the setup stopped after it) keeps protection mode on: the code is not asked again. */
+  private fun enterProtection() {
+    if (env.protectionOn()) {
+      codeSet = true
+      protection = true
+    }
+    step = ActivationStep.PROTECTION
+  }
+
+  /** A radio of the page "Protection mode"; with a code already set, off is not offered. */
+  fun selectProtection(on: Boolean) {
+    if (step != ActivationStep.PROTECTION || busy || (codeSet && !on)) return
+    protection = on
+  }
+
+  /** The back button of the choice: to the name, or with an existing profile to the activated step. */
+  fun backFromProtection() {
+    if (step != ActivationStep.PROTECTION || busy) return
+    step = if (env.hasProfile()) ActivationStep.ACTIVATED else ActivationStep.NAME
+  }
+
+  /** "Continue" of the choice: on goes to the code, off (or a code already set) starts SimpleGo. */
+  fun continueProtection(): Job? {
+    if (step != ActivationStep.PROTECTION || busy) return null
+    if (protection && !codeSet) {
+      step = ActivationStep.CALC_CODE
+      return null
+    }
+    return startSimpleGo()
+  }
+
+  /** The code step's plate: the code's calculator opens as a circle from the plate. */
   fun openCodeCalculator() {
     if (step != ActivationStep.CALC_CODE || codeOpen) return
     codeEntry = CodeEntry(
@@ -326,7 +356,7 @@ class ActivationFlow(
     codeSet = true
     scope.launch {
       env.delay(CODE_CLOSE_MS)
-      step = ActivationStep.READY
+      startSimpleGo()
     }
   }
 
@@ -337,17 +367,25 @@ class ActivationFlow(
 
   fun canStart(): Boolean = step == ActivationStep.NAME && !busy && name.isNotBlank()
 
-  fun startSimpleGo(): Job? {
-    if (!canStart()) return null
+  /**
+   * After protection mode: the profile is created with the name (or the existing one is used) and the
+   * chat starts; then the last page. A chat that does not start leaves the choice to try again.
+   */
+  private fun startSimpleGo(): Job? {
+    if (busy) return null
     val profileName = name.trim()
     busy = true
     finishing = true
     return scope.launch {
-      val running = env.createProfileAndStartChat(profileName)
+      val existing = env.hasProfile()
+      val running = if (existing) env.startChat() else env.createProfileAndStartChat(profileName)
       busy = false
-      if (running && !applyFailed) {
-        readyName = profileName
-        step = afterStart()
+      when {
+        running && !applyFailed -> {
+          readyName = if (existing) env.profileName() else profileName
+          step = ActivationStep.READY
+        }
+        !applyFailed -> step = ActivationStep.PROTECTION
       }
     }
   }
@@ -367,7 +405,7 @@ class ActivationFlow(
       if (running && !applyFailed) {
         if (finishing) {
           readyName = env.profileName()
-          step = afterStart()
+          step = ActivationStep.READY
         } else {
           step = ActivationStep.NAME
         }
@@ -396,7 +434,8 @@ class ActivationFlow(
       else -> ActivationPlate(PlateLabel.ACTIVATE, canActivate(), true)
     }
     ActivationStep.ACTIVATED -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
-    ActivationStep.NAME -> ActivationPlate(PlateLabel.START_SIMPLEGO, canStart(), true)
+    ActivationStep.NAME -> ActivationPlate(PlateLabel.CONTINUE, canStart(), true)
+    ActivationStep.PROTECTION -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
     ActivationStep.CALC_CODE -> ActivationPlate(PlateLabel.OPEN_CALCULATOR, !codeOpen, true)
     ActivationStep.READY -> ActivationPlate(PlateLabel.GO_TO_CHATS, true, true)
     ActivationStep.APPLY_FAILED -> ActivationPlate(PlateLabel.TRY_AGAIN, !busy, true)
@@ -411,7 +450,8 @@ class ActivationFlow(
       ActivationStep.CHECKING -> {}
       ActivationStep.CODE -> if (otherDevice) chooseOtherFileAfterCode() else activate()
       ActivationStep.ACTIVATED -> continueAfterActivated()
-      ActivationStep.NAME -> startSimpleGo()
+      ActivationStep.NAME -> continueAfterName()
+      ActivationStep.PROTECTION -> continueProtection()
       ActivationStep.CALC_CODE -> openCodeCalculator()
       ActivationStep.READY -> goToChats()
       ActivationStep.APPLY_FAILED -> retryApply()
@@ -421,6 +461,16 @@ class ActivationFlow(
   /** The back button is shown on steps 1 and 2 only. */
   fun backVisible(): Boolean = step in BACK_STEPS
 
+  /** The pages of Briefing Desktop 17b draw their own button in the page: no plate at the bottom. */
+  fun plateShown(): Boolean = step != ActivationStep.PROTECTION
+
+  /** The round back button at the panel's top left (the 17b pages). */
+  fun topBackVisible(): Boolean = step == ActivationStep.PROTECTION && !busy
+
+  fun topBack() {
+    if (step == ActivationStep.PROTECTION) backFromProtection()
+  }
+
   /**
    * The progress of the left half: only the steps every user does count (Briefing Desktop 17b,
    * section 3): the file, the code from the card and the name, "Step n of 3". 0 hides it: the
@@ -429,7 +479,7 @@ class ActivationFlow(
    * after the name.
    */
   fun progress(): Int = when (step) {
-    ActivationStep.WELCOME, ActivationStep.CALC_CODE, ActivationStep.READY -> 0
+    ActivationStep.WELCOME, ActivationStep.PROTECTION, ActivationStep.CALC_CODE, ActivationStep.READY -> 0
     ActivationStep.FILE, ActivationStep.CHECKING, ActivationStep.REFUSED -> 1
     ActivationStep.CODE, ActivationStep.ACTIVATED -> 2
     ActivationStep.NAME, ActivationStep.APPLY_FAILED -> 3

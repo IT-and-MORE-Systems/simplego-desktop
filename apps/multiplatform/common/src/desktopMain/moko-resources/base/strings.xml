@@ -657,4 +657,11 @@
     <string name="sg_set_lock_needs_calc">Only with the calculator disguise on.</string>
     <string name="sg_set_export_sub_assistant">Comes with the backup assistant.</string>
     <string name="sg_set_by_admin">Set by your administrator</string>
+    <string name="sg_pm_optional">OPTIONAL</string>
+    <string name="sg_pm_title">Protection mode</string>
+    <string name="sg_pm_sub">An extra lock for your messages on this laptop.</string>
+    <string name="sg_pm_off">Off</string>
+    <string name="sg_pm_off_sub">Opens directly. You can turn it on later in the settings.</string>
+    <string name="sg_pm_on">On</string>
+    <string name="sg_pm_on_sub">Starts as a working calculator. Your secret calculation opens it.</string>
 </resources>

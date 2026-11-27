@@ -657,4 +657,11 @@
     <string name="sg_set_lock_needs_calc">Nur mit eingeschalteter Rechner-Tarnung.</string>
     <string name="sg_set_export_sub_assistant">Kommt mit dem Sicherungsassistenten.</string>
     <string name="sg_set_by_admin">Von Ihrem Administrator festgelegt</string>
+    <string name="sg_pm_optional">OPTIONAL</string>
+    <string name="sg_pm_title">Schutzmodus</string>
+    <string name="sg_pm_sub">Ein zusätzlicher Schutz für Ihre Nachrichten auf diesem Laptop.</string>
+    <string name="sg_pm_off">Aus</string>
+    <string name="sg_pm_off_sub">Öffnet direkt. Sie können ihn später in den Einstellungen einschalten.</string>
+    <string name="sg_pm_on">Ein</string>
+    <string name="sg_pm_on_sub">Startet als funktionierender Rechner. Ihre geheime Rechnung öffnet SimpleGo.</string>
 </resources>

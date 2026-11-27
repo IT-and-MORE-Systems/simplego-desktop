@@ -193,39 +193,50 @@ fun ActivationFlowView(
           GoldDivider(reducedMotion)
           Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
             SgScenePanes(cut) { s ->
-              Column(
-                Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
-              ) {
-                when (s) {
-                  0 -> Welcome()
-                  1 -> FileScene(flow, chooseFile, takeFile)
-                  2 -> CodeScene(flow)
-                  3 -> ActivatedScene(flow)
-                  4 -> NameScene(flow)
-                  5 -> CalcCodeScene()
-                  6 -> ReadyScene(flow)
-                  else -> ApplyFailedScene()
+              if (s == ActivationStep.PROTECTION.scene) {
+                // the page of Briefing Desktop 17b: its own column and button
+                HalfPage { ProtectionChoiceScene(flow) { t(it) } }
+              } else {
+                Column(
+                  Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
+                  horizontalAlignment = Alignment.CenterHorizontally,
+                  verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
+                ) {
+                  when (s) {
+                    0 -> Welcome()
+                    1 -> FileScene(flow, chooseFile, takeFile)
+                    2 -> CodeScene(flow)
+                    3 -> ActivatedScene(flow)
+                    4 -> NameScene(flow)
+                    6 -> CalcCodeScene()
+                    7 -> ReadyScene(flow)
+                    else -> ApplyFailedScene()
+                  }
                 }
               }
             }
             if (!reducedMotion) Beam(cut)
-            ContinuePlate(
-              label = plateText(plate.label),
-              enabled = plate.enabled,
-              arrow = plate.arrow,
-              onClick = { flow.pressPlate(chooseFile) },
-              modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp).width(352.dp),
-              labelModifier = Modifier.sgPlateLabel(cut),
-              height = 52.dp,
-              labelSize = 16,
-              glow = false,
-            )
+            // the 17b pages carry their button in the page: the plate leaves with the cut
+            val plateShown = flow.plateShown()
+            val plateAlpha by animateFloatAsState(if (plateShown) 1f else 0f, tween(if (reducedMotion) 150 else 420, easing = SgEasing.Ease))
+            if (plateShown || plateAlpha > 0f) {
+              ContinuePlate(
+                label = plateText(plate.label),
+                enabled = plate.enabled && plateShown,
+                arrow = plate.arrow,
+                onClick = { if (flow.plateShown()) flow.pressPlate(chooseFile) },
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp).width(352.dp).graphicsLayer { alpha = plateAlpha },
+                labelModifier = Modifier.sgPlateLabel(cut),
+                height = 52.dp,
+                labelSize = 16,
+                glow = false,
+              )
+            }
             BackButton(flow.backVisible(), t(S.sg_act_back), { flow.back() }, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
             // step 5: the calculator opens inside the right half as a circle from the plate (its centre 240 / 542)
             CodeKeypad(flow.codeEntry, flow.codeOpen, CodeKeypadPlace.ACTIVATION, Offset(ActivationPanel.HALF / 2, ActivationPanel.HEIGHT - 72f - 26f), flow::closeCodeCalculator)
           }
+          PanelBack(flow.topBackVisible(), t(S.sg_act_back), flow::topBack, Modifier.align(Alignment.TopStart).padding(start = 32.dp, top = 32.dp))
           PanelLanguagePill(language, setLanguage, Modifier.align(Alignment.TopEnd).padding(top = 36.dp, end = 32.dp))
         }
       }
