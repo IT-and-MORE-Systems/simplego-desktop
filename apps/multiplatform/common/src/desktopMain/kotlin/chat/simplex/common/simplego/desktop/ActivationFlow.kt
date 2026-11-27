@@ -31,7 +31,7 @@ class ChosenActivationFile(val name: String, bytes: ByteArray, val preinstalled:
 }
 
 /** The labels of the continue plate (`p0` to `p5`, `pc`, `px`, `pw` of the design file, and the retry). */
-enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, GO_TO_CHATS, TRY_AGAIN }
+enum class PlateLabel { LETS_START, CHOOSE_FILE, CHECKING, CHOOSE_OTHER_FILE, ACTIVATE, ONE_MOMENT, CONTINUE, START_SIMPLEGO, OPEN_SIMPLEGO, TRY_AGAIN }
 
 /** The continue plate of a step: its label, whether it can be pressed and whether it shows the arrow. */
 data class ActivationPlate(val label: PlateLabel, val enabled: Boolean, val arrow: Boolean)
@@ -66,6 +66,8 @@ interface ActivationFlowEnv {
   fun protectionOn(): Boolean = false
   /** Writes the first calculator code (a valid normalized code); true when it was written. */
   suspend fun setCode(code: String): Boolean = false
+  /** Whether the support has confirmed the contact (the last page says "Pending" until then). */
+  fun supportConnected(): Boolean = false
 }
 
 /**
@@ -126,6 +128,9 @@ class ActivationFlow(
   var summary by mutableStateOf<ActivationSummary?>(null)
     private set
   var readyName by mutableStateOf("")
+    private set
+  /** The last page's support row: confirmed, or "Pending". */
+  var supportConnected by mutableStateOf(false)
     private set
   var applyFailed by mutableStateOf(false)
     private set
@@ -373,8 +378,7 @@ class ActivationFlow(
       busy = false
       when {
         running && !applyFailed -> {
-          readyName = if (existing) env.profileName() else profileName
-          step = ActivationStep.READY
+          showReady(if (existing) env.profileName() else profileName)
         }
         !applyFailed -> step = ActivationStep.PROTECTION
       }
@@ -395,8 +399,7 @@ class ActivationFlow(
       busy = false
       if (running && !applyFailed) {
         if (finishing) {
-          readyName = env.profileName()
-          step = ActivationStep.READY
+          showReady(env.profileName())
         } else {
           step = ActivationStep.NAME
         }
@@ -404,6 +407,13 @@ class ActivationFlow(
     }
   }
 
+  private fun showReady(profileName: String) {
+    readyName = profileName
+    supportConnected = env.supportConnected()
+    step = ActivationStep.READY
+  }
+
+  /** "Open SimpleGo" of the last page: the chats. */
   fun goToChats() {
     if (step != ActivationStep.READY) return
     name = ""
@@ -429,7 +439,7 @@ class ActivationFlow(
     ActivationStep.PROTECTION -> ActivationPlate(PlateLabel.CONTINUE, !busy, true)
     // the code pages have no plate: = of the keypad ends each step
     ActivationStep.CALC_CODE -> ActivationPlate(PlateLabel.CONTINUE, false, false)
-    ActivationStep.READY -> ActivationPlate(PlateLabel.GO_TO_CHATS, true, true)
+    ActivationStep.READY -> ActivationPlate(PlateLabel.OPEN_SIMPLEGO, true, true)
     ActivationStep.APPLY_FAILED -> ActivationPlate(PlateLabel.TRY_AGAIN, !busy, true)
   }
 
@@ -454,7 +464,7 @@ class ActivationFlow(
   fun backVisible(): Boolean = step in BACK_STEPS
 
   /** The pages of Briefing Desktop 17b draw their own button in the page: no plate at the bottom. */
-  fun plateShown(): Boolean = step != ActivationStep.PROTECTION && step != ActivationStep.CALC_CODE
+  fun plateShown(): Boolean = step != ActivationStep.PROTECTION && step != ActivationStep.CALC_CODE && step != ActivationStep.READY
 
   /** The round back button at the panel's top left (the 17b pages). */
   fun topBackVisible(): Boolean = step == ActivationStep.PROTECTION && !busy
@@ -498,7 +508,7 @@ class ActivationFlow(
   /** Step 4's initial: the first letter of the name, upper case, or a question mark. */
   fun initial(): String = name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?"
 
-  /** Step 5's network line: connections through Tor unless the mode is `direct`. */
+  /** The last page's network row: connections through Tor unless the mode is `direct`. */
   fun readyViaTor(): Boolean = summary?.networkMode != NetworkMode.DIRECT
 
   companion object {

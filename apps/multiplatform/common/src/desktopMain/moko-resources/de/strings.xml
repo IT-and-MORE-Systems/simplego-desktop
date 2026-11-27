@@ -41,10 +41,7 @@
     <string name="sg_act_n1">Wie sollen Ihre\nKontakte Sie sehen?</string>
     <string name="sg_act_n2">Ein Vorname reicht.\nSie können ihn später ändern.</string>
     <string name="sg_act_n3">Ihr Name</string>
-    <string name="sg_act_d1">Willkommen</string>
-    <string name="sg_act_d2">SimpleGo ist eingerichtet.</string>
     <string name="sg_act_g1">Nur Ihre eigenen Server</string>
-    <string name="sg_act_g3">Support-Kontakt wartet auf Bestätigung</string>
     <string name="sg_act_gTor">Verbindungen über Tor</string>
     <string name="sg_act_gDir">Direkte Verbindungen</string>
     <string name="sg_act_p0">Los geht’s</string>
@@ -55,7 +52,6 @@
     <string name="sg_act_pw">Einen Moment</string>
     <string name="sg_act_p3">Weiter</string>
     <string name="sg_act_p4">SimpleGo starten</string>
-    <string name="sg_act_p5">Zu den Chats</string>
     <!-- The failed apply (Briefing Desktop 09, section 4.8): Desktop 08's texts, the title broken by hand -->
     <string name="sg_act_apply_failed_title">Die Verbindungseinstellungen\nkonnten nicht übernommen werden.</string>
     <string name="sg_act_apply_failed_body">SimpleGo stellt keine Verbindung her, bis das gelingt.\nBitte versuchen Sie es erneut oder wenden Sie sich an Ihren Administrator.</string>
@@ -588,7 +584,6 @@
     <string name="sg_calc_done">Fertig</string>
     <string name="sg_calc_d1">Neuer Code festgelegt</string>
     <string name="sg_calc_d2">Der alte Code gilt nicht mehr.\nIhre neue Rechnung öffnet den Messenger.</string>
-    <string name="sg_act_g4">Startet als Rechner</string>
     <string name="sg_set_c_calc">Schutzmodus</string>
     <string name="sg_set_h_calc">Startet als Rechner</string>
     <string name="sg_set_h_calc_sub">Code festgelegt am %1$s · %2$s</string>
@@ -649,4 +644,16 @@
     <string name="sg_pm_m_mismatch">Nicht dieselbe Rechnung. Bitte noch einmal.</string>
     <string name="sg_pm_m_failed">Der Code konnte nicht gespeichert werden. Bitte noch einmal.</string>
     <string name="sg_pm_footer">SimpleGo · %1$s</string>
+    <string name="sg_done_label">BEREIT</string>
+    <string name="sg_done_title">Alles bereit</string>
+    <string name="sg_done_sub">Ihr Messenger ist einsatzbereit.</string>
+    <string name="sg_done_srv_sub">Andere Server werden nicht verwendet.</string>
+    <string name="sg_done_tor_sub">Ihre IP-Adresse bleibt privat.</string>
+    <string name="sg_done_dir_sub">Direkt zu Ihren eigenen Servern.</string>
+    <string name="sg_done_support">Support-Kontakt</string>
+    <string name="sg_done_support_sub">Unser Team bestätigt ihn in Kürze.</string>
+    <string name="sg_done_pending">Ausstehend</string>
+    <string name="sg_done_pm">Schutzmodus ein</string>
+    <string name="sg_done_pm_sub">Startet ab jetzt als Rechner.</string>
+    <string name="sg_done_open">SimpleGo öffnen</string>
 </resources>

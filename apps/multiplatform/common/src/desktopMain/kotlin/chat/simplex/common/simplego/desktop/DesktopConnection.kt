@@ -24,6 +24,12 @@ private class PageRecord(
  * the test only when the button is pressed, the `tor_optional` choice written to the record and
  * applied at once. [ConnectionPageModel] decides what is shown; [ConnectionPageView] draws it.
  */
+/** Whether the contact of the support's connection is connected, read from the chat list (null: not a contact). */
+internal fun supportContactReady(connectionId: Long): Boolean? = chatModel.chatsContext.chats.value
+  .mapNotNull { (it.chatInfo as? ChatInfo.Direct)?.contact }
+  .firstOrNull { it.activeConn?.connId == connectionId }
+  ?.ready
+
 internal class DesktopConnection(
   private val store: DesktopActivationStore,
   private val scope: CoroutineScope,
@@ -66,11 +72,7 @@ internal class DesktopConnection(
     ))
   }
 
-  // The contact of the support's connection, read from the chat list
-  private fun contactReady(connectionId: Long): Boolean? = chatModel.chatsContext.chats.value
-    .mapNotNull { (it.chatInfo as? ChatInfo.Direct)?.contact }
-    .firstOrNull { it.activeConn?.connId == connectionId }
-    ?.ready
+  private fun contactReady(connectionId: Long): Boolean? = supportContactReady(connectionId)
 
   private fun runTest() {
     val r = record ?: return

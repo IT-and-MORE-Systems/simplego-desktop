@@ -199,8 +199,10 @@ fun ActivationFlowView(
             Box(Modifier.offset(x = ActivationPanel.HALF.dp).width(ActivationPanel.HALF.dp).fillMaxHeight()) {
               SgScenePanes(cut) { s ->
                 if (s == ActivationStep.PROTECTION.scene) {
-                  // the page of Briefing Desktop 17b: its own column and button
+                  // the pages of Briefing Desktop 17b: their own column and button
                   HalfPage { ProtectionChoiceScene(flow) { t(it) } }
+                } else if (s == ActivationStep.READY.scene) {
+                  HalfPage { SetupDoneScene(flow) { t(it) } }
                 } else {
                   Column(
                     Modifier.fillMaxSize().padding(start = 64.dp, end = 64.dp, top = 40.dp, bottom = 148.dp),
@@ -213,7 +215,6 @@ fun ActivationFlowView(
                       2 -> CodeScene(flow)
                       3 -> ActivatedScene(flow)
                       4 -> NameScene(flow)
-                      7 -> ReadyScene(flow)
                       else -> ApplyFailedScene()
                     }
                   }
@@ -475,7 +476,7 @@ private fun plateText(label: PlateLabel): String = t(
     PlateLabel.ONE_MOMENT -> S.sg_act_pw
     PlateLabel.CONTINUE -> S.sg_act_p3
     PlateLabel.START_SIMPLEGO -> S.sg_act_p4
-    PlateLabel.GO_TO_CHATS -> S.sg_act_p5
+    PlateLabel.OPEN_SIMPLEGO -> S.sg_done_open
     PlateLabel.TRY_AGAIN -> S.sg_act_try_again
   }
 )
@@ -831,26 +832,6 @@ private class MiddleInset(private val closed: Float) : Shape {
   override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
     val inset = size.height / 2f * closed
     return Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, inset.coerceAtMost(size.height / 2f), size.width, (size.height - inset).coerceAtLeast(size.height / 2f)))
-  }
-}
-
-@Composable
-private fun ReadyScene(flow: ActivationFlow) {
-  Title(String.format("%s, %s", t(S.sg_act_d1), flow.readyName), 0)
-  Body(t(S.sg_act_d2), 1)
-  SgCard(Modifier.fillMaxWidth().sgItem(2), background = CARD) {
-    val rows = listOfNotNull(
-      SgIcons.server to t(S.sg_act_g1),
-      SgIcons.tor to t(if (flow.readyViaTor()) S.sg_act_gTor else S.sg_act_gDir),
-      SgIcons.chat to t(S.sg_act_g3),
-      if (flow.codeSet) WelcomeIcons.keypad to t(S.sg_act_g4) else null,
-    )
-    rows.forEachIndexed { i, (icon, text) ->
-      if (i > 0) Box(Modifier.sgRow(2 * i - 1).padding(start = 62.dp)) { SgDivider() }
-      IconRow(icon, 2 * i, 9.dp) {
-        Text(text, style = SgType.inter(14, 19, align = TextAlign.Start))
-      }
-    }
   }
 }
 

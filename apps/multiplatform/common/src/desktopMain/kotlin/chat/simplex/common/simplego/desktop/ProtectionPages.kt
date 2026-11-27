@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import chat.simplex.common.simplego.ui.*
 import chat.simplex.res.*
+import dev.icerock.moko.resources.StringResource
 
 private val C = SgColors
 private val S = MRdesktopMain.strings
@@ -55,6 +56,10 @@ internal object PageIcons {
   )
   val back = SgIcon("M15 5l-7 7 7 7")
   val arrow = SgIcon("M5 12h14M13 6l6 6-6 6")
+  val servers = SgIcon("M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01")
+  val shield = SgIcon("M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5zM9.5 12l2 2 3.5-4")
+  val person = SgIcon("M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM5 19.5a7 7 0 0 1 14 0")
+  val check = SgIcon("M5 12.5l4.5 4.5L19 7.5")
 }
 
 /** `.lab`: Inter 12 / 16 weight 700, 1.6 letter spacing, gold. */
@@ -133,7 +138,7 @@ internal fun PageRing(icon: SgIcon, size: Dp, iconSize: Dp) {
  * options (Briefing Desktop 17b, section 2).
  */
 @Composable
-internal fun ColumnScope.ProtectionChoiceScene(flow: ActivationFlow, text: @Composable (dev.icerock.moko.resources.StringResource) -> String) {
+internal fun ColumnScope.ProtectionChoiceScene(flow: ActivationFlow, text: @Composable (StringResource) -> String) {
   Text(text(S.sg_pm_optional), Modifier.sgItem(0), style = labelStyle())
   Text(
     text(S.sg_pm_title), Modifier.padding(top = 12.dp).fillMaxWidth().sgItem(1).semantics { heading() },
@@ -180,4 +185,50 @@ private fun OptionCard(icon: SgIcon, title: String, sub: String, selected: Boole
       Box(Modifier.size(10.dp).graphicsLayer { alpha = dot; scaleX = dot; scaleY = dot }.clip(CircleShape).background(C.gold))
     }
   }
+}
+
+/** A row of the last page: what it says, its line, and its end (the check, or "Pending"). */
+internal class DoneRow(val icon: SgIcon, val title: StringResource, val sub: StringResource, val pending: Boolean = false)
+
+/**
+ * The rows of `setup-done-desktop.dc.html`: own servers, Tor (in `direct` the direct connections),
+ * the support contact ("Pending" until the support confirmed it), and "Protection mode on" only when
+ * it was turned on.
+ */
+internal fun doneRows(viaTor: Boolean, supportConnected: Boolean, protectionOn: Boolean): List<DoneRow> = listOfNotNull(
+  DoneRow(PageIcons.servers, S.sg_act_g1, S.sg_done_srv_sub),
+  if (viaTor) DoneRow(PageIcons.shield, S.sg_act_gTor, S.sg_done_tor_sub) else DoneRow(PageIcons.shield, S.sg_act_gDir, S.sg_done_dir_sub),
+  DoneRow(PageIcons.person, S.sg_done_support, if (supportConnected) S.sg_conn_support_connected else S.sg_done_support_sub, pending = !supportConnected),
+  if (protectionOn) DoneRow(PageIcons.calculator, S.sg_done_pm, S.sg_done_pm_sub) else null,
+)
+
+/**
+ * `setup-done-desktop.dc.html`, the right half: "READY", "All set", the line, the card of
+ * [doneRows] (`#151517`, radius 20, 4 / 18 padding; rows 12 high padding, 14 apart, 1 `#1E1E21`
+ * between them; the 40 ring with its 20 icon, the title 15 / 20, the line 13 / 18; the gold check 18,
+ * or "Pending" 12 / 600) and "Open SimpleGo". No back button.
+ */
+@Composable
+internal fun ColumnScope.SetupDoneScene(flow: ActivationFlow, text: @Composable (StringResource) -> String) {
+  Text(text(S.sg_done_label), Modifier.sgItem(0), style = labelStyle())
+  Text(
+    text(S.sg_done_title), Modifier.padding(top = 12.dp).fillMaxWidth().sgItem(1).semantics { heading() },
+    style = SgType.title(28, 34).copy(textAlign = TextAlign.Start)
+  )
+  BalancedText(text(S.sg_done_sub), SgType.inter(15, 22, color = C.textSecondary, align = TextAlign.Start), Modifier.padding(top = 8.dp).fillMaxWidth().sgItem(2))
+  Column(Modifier.padding(top = 18.dp).fillMaxWidth().sgItem(3).clip(RoundedCornerShape(20.dp)).background(PageColors.OptionOff).padding(horizontal = 18.dp, vertical = 4.dp)) {
+    doneRows(flow.readyViaTor(), flow.supportConnected, flow.codeSet).forEachIndexed { i, row ->
+      if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(C.rowDivider))
+      Row(Modifier.fillMaxWidth().sgRow(i).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        PageRing(row.icon, 40.dp, 20.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(text(row.title), style = SgType.inter(15, 20, FontWeight.SemiBold, align = TextAlign.Start))
+          Text(text(row.sub), style = SgType.inter(13, 18, color = C.textSecondary, align = TextAlign.Start))
+        }
+        if (row.pending) Text(text(S.sg_done_pending), style = SgType.inter(12, 16, FontWeight.SemiBold, C.textSecondary))
+        else SgIconView(PageIcons.check, 18.dp, C.gold, 2.4f)
+      }
+    }
+  }
+  PageButton(text(S.sg_done_open), enabled = true, onClick = { flow.goToChats() }, modifier = Modifier.padding(top = 24.dp).sgItem(4))
 }

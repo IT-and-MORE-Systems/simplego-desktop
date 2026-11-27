@@ -229,6 +229,15 @@ object DesktopFirstStart {
 
     override fun protectionOn(): Boolean = DesktopDisguise.hasCode()
 
+    override fun supportConnected(): Boolean {
+      val r = readRecord() ?: return false
+      return try {
+        SupportState.of(r.supportRequestedAt, r.supportConnectionId, ::supportContactReady) == SupportState.CONNECTED
+      } finally {
+        r.wipe()
+      }
+    }
+
     override suspend fun setCode(code: String): Boolean = DesktopDisguise.setCode(code)
   }
 }
